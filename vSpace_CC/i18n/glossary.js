@@ -467,5 +467,19 @@ window.GLOSSARY = {
   abs_haeufigkeit: { de: 'absolute Häufigkeit',   zh: '频数',         en: 'absolute frequency' },
   rel_haeufigkeit: { de: 'relative Häufigkeit',   zh: '频率',         en: 'relative frequency' },
   laplace:         { de: 'Laplace-Experiment',    zh: '古典概型',     en: 'equally likely experiment' },
-  pasch:           { de: 'Pasch',                 zh: '对子',         en: 'double' }
+  pasch:           { de: 'Pasch',                 zh: '对子',         en: 'double' },
+  urne:            { de: 'Urne',                  zh: '摸球罐',       en: 'urn' },
+  mehrstufig:      { de: 'mehrstufiges Zufallsexperiment', zh: '多步随机试验', en: 'multi-stage chance experiment' },
+  baumdiagramm:    { de: 'Baumdiagramm',          zh: '树状图',       en: 'tree diagram' },
+  pfadregel:       { de: 'Pfadregel',             zh: '路径乘法法则', en: 'path rule' },
+  summenregel:     { de: 'Summenregel',           zh: '路径加法法则', en: 'sum rule' },
+  mit_zuruecklegen: { de: 'Ziehen mit Zurücklegen', zh: '有放回地摸', en: 'drawing with replacement' },
+  ohne_zuruecklegen: { de: 'Ziehen ohne Zurücklegen', zh: '不放回地摸', en: 'drawing without replacement' },
+  galtonbrett:     { de: 'Galtonbrett',           zh: '高尔顿板',     en: 'Galton board' },
+  binomialverteilung: { de: 'Binomialverteilung', zh: '二项分布',     en: 'binomial distribution' },
+  erwartungswert:  { de: 'Erwartungswert',        zh: '期望',         en: 'expected value' },
+  koordinatensystem: { de: 'räumliches Koordinatensystem', zh: '空间直角坐标系', en: '3D coordinate system' },
+  koordinate:      { de: 'Koordinate',            zh: '坐标',         en: 'coordinate' },
+  ursprung:        { de: 'Ursprung',              zh: '原点',         en: 'origin' },
+  koordinatenebene: { de: 'Koordinatenebene',     zh: '坐标平面',     en: 'coordinate plane' }
 };

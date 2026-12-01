@@ -344,3 +344,8 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .dice-svg { display: block; width: 100%; height: auto; max-height: 320px; }
 .fill-svg { display: block; width: 100%; height: auto; max-height: 280px; }
 @media (max-width: 600px) { .dice-svg { max-height: none; } }
+.urn-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.galton-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.coords-info { padding: 4px 2px; }
+.coords-p, .coords-q { font: 600 22px/1.4 var(--mono); color: #c44832; }
+.coords-q { color: #2c63b8; font-size: 18px; }

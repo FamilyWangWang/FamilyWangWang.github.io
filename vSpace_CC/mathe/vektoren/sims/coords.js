@@ -1,0 +1,84 @@
+/* Vektoren – Punkte im räumlichen Koordinatensystem / 空间直角坐标系中的点 / points in a 3D coordinate system.
+   German school convention: x₁ points towards the viewer, x₂ to the right, x₃ up. A point P(x₁ | x₂ | x₃) with whole
+   coordinates −4…4 (x₃: −1…4, the table is below) is reached from the origin by going x₁ along the x₁-axis, x₂ parallel to the x₂-axis and x₃ up.
+   Optionally a second point Q is shown (its coordinates stay hidden until P sits on Q).
+   |OP| = √(x₁² + x₂² + x₃²) (Pythagoras in space).
+   This file holds the logic, the controls and the info panel; sims/coords3d.js renders 3D.
+
+   apply(cfg) keys: p [x1,x2,x3], q [x1,x2,x3] or null, path (bool: show the way along the axes), dist (bool: show |OP|),
+                    reset (clears seen), locked (any of 'x1', 'x2', 'x3')
+   state: p, q, path, dist, seen ('at|x1,x2,x3', 'onQ'), res { where, d } */
+(function () {
+  'use strict';
+  const { I18N, el } = window.CC;
+  const T = I18N.t, N_ = (x, d = 2) => I18N.num(x, d);
+  const STR = {
+    x: ['x₁', 'x₂', 'x₃'],
+    origin: { de: 'P ist der Ursprung.', zh: 'P 是原点。', en: 'P is the origin.' },
+    axis: { de: 'P liegt auf der {a}-Achse.', zh: 'P 在 {a} 轴上。', en: 'P lies on the {a}-axis.' },
+    plane: { de: 'P liegt in der {a}{b}-Ebene.', zh: 'P 在 {a}{b} 平面上。', en: 'P lies in the {a}{b}-plane.' },
+    free: { de: 'P liegt auf keiner Achse und in keiner Koordinatenebene.', zh: 'P 既不在坐标轴上，也不在坐标平面上。', en: 'P lies on no axis and in no coordinate plane.' },
+    dist: { de: '|OP| = √({a}² + {b}² + {c}²) = √{s} ≈ {d}', zh: '|OP| = √({a}² + {b}² + {c}²) = √{s} ≈ {d}', en: '|OP| = √({a}² + {b}² + {c}²) = √{s} ≈ {d}' },
+    qHidden: { de: 'Q( ? | ? | ? )', zh: 'Q( ? | ? | ? )', en: 'Q( ? | ? | ? )' },
+    onQ: { de: 'P liegt genau auf Q ✓', zh: 'P 正好在 Q 上 ✓', en: 'P sits exactly on Q ✓' }
+  };
+  const fmt = v => (v < 0 ? '−' + -v : String(v));
+
+  window.Sims = window.Sims || {};
+  window.Sims.coords = function (init) {
+    const st = Object.assign({ p: [2, 3, 4], q: null, path: true, dist: false, seen: [], locked: [] }, init);
+    let api = null, ctl = [], info, readout;
+    const locked = k => st.locked.includes(k);
+    const see = t => { if (!st.seen.includes(t)) st.seen.push(t); };
+
+    function compute() {
+      const p = st.p, zeros = p.map(v => v === 0);
+      const n0 = zeros.filter(Boolean).length;
+      let where;
+      if (n0 === 3) where = T(STR.origin);
+      else if (n0 === 2) where = T(STR.axis).replace('{a}', STR.x[zeros.indexOf(false)]);
+      else if (n0 === 1) { const ax = [0, 1, 2].filter(i => !zeros[i]); where = T(STR.plane).replace('{a}', STR.x[ax[0]]).replace('{b}', STR.x[ax[1]]); }
+      else where = T(STR.free);
+      st.res = { where, d: Math.hypot(...p), onQ: !!st.q && st.q.every((v, i) => v === p[i]) };
+      see('at|' + p.join(','));
+      if (st.res.onQ) see('onQ');
+    }
+
+    function build(stage, controls) {
+      info = el('div', { class: 'coords-info' });
+      stage.append(info);
+      ctl = [0, 1, 2].map(i => Controls.stepper({ label: () => STR.x[i], min: i === 2 ? -1 : -4, max: 4, value: st.p[i], onChange: v => { if (locked('x' + (i + 1))) return; st.p[i] = v; update(); } }));
+      readout = el('p', { class: 'sim-readout ray-readout' });
+      controls.append(el('div', { class: 'lens-ctl' }, ...ctl.map(c => c.el)), readout);
+    }
+
+    function update() {
+      compute();
+      ctl.forEach((c, i) => { c.set(st.p[i]); c.disable(locked('x' + (i + 1))); });
+      const p = st.p;
+      info.innerHTML = '';
+      info.append(el('div', { class: 'coords-p', text: `P( ${p.map(fmt).join(' | ')} )` }));
+      if (st.q) info.append(el('div', { class: 'coords-q', text: st.res.onQ ? `Q( ${st.q.map(fmt).join(' | ')} )` : T(STR.qHidden) }));
+      info.append(el('p', { class: 'sim-hint', text: st.res.where }));
+      const s = p[0] ** 2 + p[1] ** 2 + p[2] ** 2;
+      readout.textContent = st.res.onQ ? T(STR.onQ) : st.dist ? T(STR.dist).replace('{a}', fmt(p[0])).replace('{b}', fmt(p[1])).replace('{c}', fmt(p[2])).replace('{s}', s).replace('{d}', N_(st.res.d)) : '';
+      readout.style.display = readout.textContent ? '' : 'none';
+      if (api) api.changed();
+    }
+
+    return {
+      get state() { return st; },
+      fmt,
+      mount(stage, controls, a) { build(stage, controls); update(); api = a; },
+      apply(cfg) {
+        if (cfg.reset) st.seen = [];
+        if (cfg.p) st.p = cfg.p.slice();
+        if ('q' in cfg) st.q = cfg.q ? cfg.q.slice() : null;
+        ['path', 'dist'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
+        st.locked = cfg.locked ? cfg.locked.slice() : [];
+        update();
+      },
+      relabel() { ctl.forEach(c => c.relabel()); update(); }
+    };
+  };
+})();

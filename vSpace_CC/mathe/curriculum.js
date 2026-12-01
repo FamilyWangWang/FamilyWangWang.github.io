@@ -36,10 +36,10 @@
         ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { pre: ['P-A01'] }],
         ['B02', 'Das Gesetz der großen Zahlen', '大数定律', 'The law of large numbers', { pre: ['P-B01'] }],
         ['B03', 'Zwei Würfel: die Augensumme', '两个骰子：点数之和', 'Two dice: the sum', { status: 'ready' }],
-        ['B04', 'Urne und Baumdiagramm', '摸球与树状图', 'Urns and tree diagrams', { pre: ['P-B03'] }],
-        ['C01', 'Ziehen ohne Zurücklegen', '不放回地摸球', 'Drawing without replacement', { pre: ['P-B04'] }],
+        ['B04', 'Urne und Baumdiagramm', '摸球与树状图', 'Urns and tree diagrams', { status: 'ready', pre: ['P-B03'] }],
+        ['C01', 'Ziehen ohne Zurücklegen', '不放回地摸球', 'Drawing without replacement', { status: 'ready', pre: ['P-B04'] }],
         ['C02', 'Vierfeldertafel und bedingte Wahrscheinlichkeit', '四格表与条件概率', 'Two-way tables and conditional probability', { pre: ['P-C01'] }],
-        ['D01', 'Das Galtonbrett: Binomialverteilung', '高尔顿板：二项分布', 'The Galton board: binomial distribution', { pre: ['P-B04'] }],
+        ['D01', 'Das Galtonbrett: Binomialverteilung', '高尔顿板：二项分布', 'The Galton board: binomial distribution', { status: 'ready', pre: ['P-B04'] }],
         ['D02', 'Erwartungswert und Streuung', '期望与离散程度', 'Expected value and spread', { pre: ['P-D01'] }],
         ['D03', 'Die Normalverteilung', '正态分布', 'The normal distribution', { pre: ['P-D02'] }]
       ]
@@ -51,7 +51,7 @@
               zh: '空间直角坐标系中的点、箭头、直线和平面。',
               en: 'Points, arrows, lines and planes in a 3D coordinate system.' },
       lessons: [
-        ['C01', 'Punkte im räumlichen Koordinatensystem', '空间直角坐标系中的点', 'Points in a 3D coordinate system'],
+        ['C01', 'Punkte im räumlichen Koordinatensystem', '空间直角坐标系中的点', 'Points in a 3D coordinate system', { status: 'ready' }],
         ['D01', 'Vektoren als Verschiebungen', '向量：平移', 'Vectors as translations', { pre: ['V-C01'] }],
         ['D02', 'Geraden im Raum', '空间中的直线', 'Lines in space', { pre: ['V-D01'] }],
         ['D03', 'Ebenen im Raum', '空间中的平面', 'Planes in space', { pre: ['V-D02'] }],
