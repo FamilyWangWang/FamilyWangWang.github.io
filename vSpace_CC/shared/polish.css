@@ -1,5 +1,5 @@
 /* Physik-Labor – "Laborjournal" look (2026-12), loaded after style.css.
-   Paper background with a faint grid, ink text, serif headings (Fraunces), mono labels (JetBrains Mono),
+   Paper background with a faint grid, ink text, headings in Space Grotesk, body Inter, mono labels (JetBrains Mono), 3D readouts Chakra Petch,
    square cards with thin rules, one red accent. Uses only the colour tokens, so light and dark both work. */
 :root {
   --radius: 4px; --radius-sm: 3px;
@@ -17,7 +17,8 @@ body {
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 44px 44px;
 }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; }
+:lang(zh) :is(h1, h2, h3, h4) { letter-spacing: 0; }
 ::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
 a { color: var(--accent); text-underline-offset: 3px; }
 .mono { font-family: var(--mono); }
@@ -28,8 +29,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.brand { font: 600 21px/1 var(--serif); letter-spacing: -.01em; color: var(--text); gap: 0; }
-.brand em { font-style: italic; font-weight: 500; color: var(--accent); margin-left: .22em; }
+.hub-link { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--mono); color: var(--muted); text-decoration: none; white-space: nowrap; }
+.hub-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.hub-link:hover { color: var(--accent); }
+.brand-sep { color: var(--line); font: 400 20px/1 var(--display); margin: 0 -6px; }
+.brand { font: 700 20px/1 var(--display); letter-spacing: -.02em; color: var(--text); gap: 0; }
+.brand em { font-style: normal; font-weight: 700; color: var(--accent); margin-left: .25em; }
 .subjects { display: flex; gap: 22px; margin-left: 18px; font-size: 14px; align-self: stretch; }
 .subjects a, .subjects span {
   display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: var(--muted);
@@ -101,13 +106,13 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .ctl-slider input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
 .ctl-slider input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); border-color: var(--accent); }
 .ctl-slider input[type="range"]:disabled { cursor: default; }
-.slider-val { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--text); }
+.slider-val { font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--text); }
 
 /* ---------- stepper & toggle ---------- */
 .step { border-radius: var(--radius-sm); background: transparent; padding: 1px; gap: 1px; border-color: var(--line); }
 .step-btn { background: transparent; border-radius: 2px; width: 32px; height: 30px; color: var(--muted); }
 .step-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
-.step-val { min-width: 30px; font-family: var(--serif); font-size: 17px; color: var(--text); }
+.step-val { min-width: 30px; font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--text); }
 .toggle-track { width: 40px; height: 22px; border-radius: 11px; }
 .toggle-track::after { top: 3px; left: 3px; width: 16px; height: 16px; }
 .ctl-toggle input:checked + .toggle-track { background: var(--ink); }
@@ -182,7 +187,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .goal.is-done { border-style: solid; }
 .explain-after { border-left: 3px solid var(--ok); padding: 2px 0 2px 14px; }
 .quiz-q + .quiz-q { border-top: 1px solid var(--line); }
-.complete { border-radius: 0; padding: 16px; font: 600 20px var(--serif); background: var(--ok-bg); border-top: 1px solid var(--ok); border-bottom: 1px solid var(--ok); }
+.complete { border-radius: 0; padding: 16px; font: 600 20px var(--display); background: var(--ok-bg); border-top: 1px solid var(--ok); border-bottom: 1px solid var(--ok); }
 .step-nav { padding-top: 16px; }
 
 /* ---------- stage ---------- */
@@ -193,7 +198,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .bench-hint { font: 500 11px var(--mono); letter-spacing: .02em; }
 .bench-btn { font: 500 11.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 5px 10px; transition: background .15s; }
 .bench-btn:hover { background: #fbf9f3; }
-.bench-label { border-radius: 3px; box-shadow: 0 1px 6px rgba(0, 0, 0, .14); background: rgba(251, 249, 243, .94); color: #153d35; }
+.bench-label { font-family: var(--readout); font-weight: 600; letter-spacing: .01em; border-radius: 3px; box-shadow: 0 1px 6px rgba(0, 0, 0, .14); background: rgba(251, 249, 243, .94); color: #153d35; }
 .bench-label span { color: #2f6fae; }
 .schematic { border-radius: var(--radius); padding: 8px 10px 6px; background: var(--bg); }
 .schematic-title { font: 500 11px var(--mono); letter-spacing: .12em; margin-bottom: 2px; }
@@ -220,6 +225,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .subjects { order: 5; flex: 1 0 100%; margin: 0 -16px; padding: 0 16px; gap: 18px; height: 38px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
   .subjects::-webkit-scrollbar { display: none; }
   .page-lesson .subjects { display: none; }
+}
+@media (max-width: 700px) {
+  .hub-link span { display: none; }
 }
 @media (max-width: 560px) {
   .panel { padding: 18px 16px; }

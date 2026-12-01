@@ -6,7 +6,7 @@
 <title>vSpace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Chakra+Petch:wght@600&display=swap">
 <link rel="stylesheet" href="shared/style.css">
 <script>/* apply the saved light / dark choice before the first paint (list also in shared/core.js) */
 try { var s = JSON.parse(localStorage.getItem('cc.skin'));
@@ -16,6 +16,8 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 </head>
 <body class="page-home">
 <header class="topbar">
+  <a class="hub-link" href="https://familywangwang.github.io/" title="FamilyWangWang · Startseite / 家庭主页 / Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span>FamilyWangWang</span></a>
+  <span class="brand-sep" aria-hidden="true">/</span>
   <a class="brand" href="index.html">vSpace<em data-ui="brandSub">Labor</em></a>
   <nav id="subjects" class="subjects"></nav>
   <span class="spacer"></span>
@@ -47,7 +49,7 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
   <div id="others" class="soon"></div>
 
   <footer class="home-foot">
-    <span>vSpace · FamilyWangWang</span>
+    <a class="hub-foot" href="https://familywangwang.github.io/">← familywangwang.github.io</a>
     <button id="reset" type="button" class="link-btn" data-ui="resetProgress"></button>
   </footer>
 </main>

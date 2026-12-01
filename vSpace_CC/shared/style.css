@@ -1,5 +1,5 @@
 /* Physik-Labor – shared styles. Colours are tokens; dark mode redefines them.
-   Look: "Laborjournal" (2026-12) – paper, ink, serif headings, mono labels. Only light and dark. */
+   Look: "Laborjournal" (2026-12) – paper, ink, Space Grotesk headings, mono labels. Only light and dark. */
 :root {
   --bg: #f2efe6; --surface: #fbf9f3; --surface-2: #ece7da; --text: #153d35; --muted: #566c65; --line: #d5d2c4;
   --accent: #c44832; --accent-soft: #f6e3dc; --on-accent: #ffffff; --ink: #153d35; --on-ink: #f6f3ea;
@@ -8,7 +8,9 @@
   --grid: rgba(21, 61, 53, .035);
   --radius: 4px;
   --shadow: none;
-  --serif: "Fraunces", "Iowan Old Style", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  /* headings: technical grotesque; Chinese falls back to a bold sans (not a Song/serif face) */
+  --display: "Space Grotesk", "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --readout: "Chakra Petch", "Inter", "Microsoft YaHei", "Noto Sans SC", sans-serif; /* numbers on the 3D bench */
   --font: "Inter", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   color-scheme: light;
