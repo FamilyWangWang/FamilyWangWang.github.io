@@ -338,3 +338,9 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .skin-opt:hover { background: var(--surface-2); }
 .skin-opt[aria-pressed="true"] { background: var(--accent-soft); font-weight: 600; }
 .skin-sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+
+/* ---------- maths sims ---------- */
+.nets-svg { display: block; width: 100%; height: auto; max-height: 320px; }
+.dice-svg { display: block; width: 100%; height: auto; max-height: 320px; }
+.fill-svg { display: block; width: 100%; height: auto; max-height: 280px; }
+@media (max-width: 600px) { .dice-svg { max-height: none; } }

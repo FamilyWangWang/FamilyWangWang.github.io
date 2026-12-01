@@ -42,8 +42,19 @@ window.VSPACE = {
                 en: 'Circuits, light, forces, heat, waves, atoms and quanta – 112 experiments in 3D' }
     },
     {
-      id: 'mathe', dir: 'mathe', status: 'soon',
+      id: 'mathe', dir: 'mathe', status: 'ready',
       name: { de: 'Mathematik', zh: '数学', en: 'Maths' },
+      lab: { de: 'Mathe-Labor', zh: '数学实验室', en: 'Maths Lab' },
+      hero: {
+        eyebrow: { de: 'Mathematik · Klasse 5–13', zh: '数学 · 5–13 年级', en: 'Maths · Years 5–13' },
+        a: { de: 'Erst anfassen,', zh: '先摸一摸，', en: 'Touch it first,' },
+        b: { de: 'dann rechnen.', zh: '再算一算。', en: 'then calculate.' },
+        lede: { de: 'Körper falten und füllen, würfeln und zählen – {n} Versuche in 3D, bei denen man die Mathematik sieht, bevor man sie ausrechnet.',
+                zh: '折叠和灌满立体，掷骰子和计数——{n} 个 3D 实验，先看见数学，再把它算出来。',
+                en: 'Fold and fill solids, roll dice and count – {n} experiments in 3D where you see the maths before you work it out.' }
+      },
+      figure: { img: 'mathe/img/hero.jpg', lesson: 'G-A02',
+                caption: { de: 'Abb. 1 — Ein Würfelnetz faltet sich', zh: '图 1 — 正方体展开图折起来', en: 'Fig. 1 — A cube net folding up' } },
       teaser: { de: 'Raumgeometrie und Vektoren in 3D · Zufallsexperimente mit Würfeln und Urnen',
                 zh: '3D 空间几何与向量 · 用骰子和抽球做概率实验',
                 en: 'Solid geometry and vectors in 3D · chance experiments with dice and urns' }

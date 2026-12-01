@@ -1,4 +1,4 @@
-/* Physik-Labor – Fachbegriffe / 术语表 / glossary.
+/* vSpace – Fachbegriffe / 术语表 / glossary.
    Key → { de, zh, en }. In lesson texts write [[key]]; outside German the German term is shown alongside.
    Add new terms here as lessons need them (grouped by field). */
 window.GLOSSARY = {
@@ -436,5 +436,32 @@ window.GLOSSARY = {
   nukleon:         { de: 'Nukleon',               zh: '核子',         en: 'nucleon' },
   massendefekt:    { de: 'Massendefekt',          zh: '质量亏损',     en: 'mass defect' },
   bindungsenergie: { de: 'Bindungsenergie',       zh: '结合能',       en: 'binding energy' },
-  atomare_masseneinheit: { de: 'atomare Masseneinheit', zh: '原子质量单位', en: 'atomic mass unit' }
+  atomare_masseneinheit: { de: 'atomare Masseneinheit', zh: '原子质量单位', en: 'atomic mass unit' },
+
+  // ===== Mathematik =====
+  // --- Raumgeometrie ---
+  koerper:         { de: 'Körper',                zh: '立体',         en: 'solid' },
+  wuerfel_k:       { de: 'Würfel',                zh: '正方体',       en: 'cube' },
+  quader:          { de: 'Quader',                zh: '长方体',       en: 'cuboid' },
+  wuerfelnetz:     { de: 'Würfelnetz',            zh: '正方体的展开图', en: 'net of a cube' },
+  netz:            { de: 'Netz',                  zh: '展开图',       en: 'net' },
+  kante:           { de: 'Kante',                 zh: '棱',           en: 'edge' },
+  ecke:            { de: 'Ecke',                  zh: '顶点',         en: 'vertex' },
+  seitenflaeche:   { de: 'Seitenfläche',          zh: '面',           en: 'face' },
+  gegenueber:      { de: 'gegenüberliegende Seiten', zh: '相对的面', en: 'opposite faces' },
+  prisma_k:        { de: 'Prisma',                zh: '棱柱',         en: 'prism' },
+  pyramide:        { de: 'Pyramide',              zh: '棱锥',         en: 'pyramid' },
+  zylinder:        { de: 'Zylinder',              zh: '圆柱',         en: 'cylinder' },
+  kegel:           { de: 'Kegel',                 zh: '圆锥',         en: 'cone' },
+  grundflaeche:    { de: 'Grundfläche',           zh: '底面积',       en: 'base area' },
+  koerperhoehe:    { de: 'Höhe',                  zh: '高',           en: 'height' },
+  // --- Wahrscheinlichkeit ---
+  zufallsexperiment: { de: 'Zufallsexperiment',   zh: '随机试验',     en: 'chance experiment' },
+  ergebnis:        { de: 'Ergebnis',              zh: '结果',         en: 'outcome' },
+  ereignis:        { de: 'Ereignis',              zh: '事件',         en: 'event' },
+  augensumme:      { de: 'Augensumme',            zh: '点数之和',     en: 'sum of the dice' },
+  abs_haeufigkeit: { de: 'absolute Häufigkeit',   zh: '频数',         en: 'absolute frequency' },
+  rel_haeufigkeit: { de: 'relative Häufigkeit',   zh: '频率',         en: 'relative frequency' },
+  laplace:         { de: 'Laplace-Experiment',    zh: '古典概型',     en: 'equally likely experiment' },
+  pasch:           { de: 'Pasch',                 zh: '对子',         en: 'double' }
 };
