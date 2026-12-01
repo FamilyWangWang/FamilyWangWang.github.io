@@ -359,3 +359,9 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 /* vector arrows drawn by CSS (fonts often lack the combining arrow U+20D7) */
 .vec { position: relative; display: inline-block; padding-top: .18em; }
 .vec::after { content: "→"; position: absolute; left: 50%; top: -.42em; transform: translateX(-50%); font-size: .72em; line-height: 1; font-family: var(--font); font-weight: 600; }
+.four-table td.is-pos { background: color-mix(in srgb, #f2c230 18%, transparent); }
+.four-table tr.is-ill th { color: #c0392b; }
+.four-table tr.is-sum th, .four-table tr.is-sum td { font-weight: 700; }
+@media (max-width: 600px) { .four-table { width: 100%; } .four-table th, .four-table td { min-width: 0; padding: 4px 5px; font-size: 12px; } .four-table th { white-space: normal; } }
+.views-svg { display: block; width: 100%; height: auto; max-height: 230px; }
+.prism-svg { display: block; width: 100%; height: auto; max-height: 260px; }
