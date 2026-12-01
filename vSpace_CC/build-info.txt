@@ -1,2 +1,2 @@
-commit: 91f2c15db3ba91a235dbc975b0a891a9049bb44a
-built:  2026-12-01T13:33:58Z
+commit: bb4b5a1464ecde946b5e0b82681b8eb2ea1f43ef
+built:  2026-12-01T14:05:01Z

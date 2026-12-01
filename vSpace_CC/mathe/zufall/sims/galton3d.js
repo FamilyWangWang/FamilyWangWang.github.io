@@ -38,6 +38,9 @@ function createView(container, flat) {
   function build() {
     const n = flat.state.n;
     board.clear(); cols = [];
+    // large boards are scaled down as a whole so they still fit the view
+    const Hn = PEG0 + (n - 1) * DY + 0.28, Wn = (n + 2) * DX;
+    board.scale.setScalar(Math.min(1, 1.5 / Hn, 1.6 / Wn));
     if (hitBoard) bench.unpick(hitBoard);
     const W = (n + 2) * DX, Htop = pegY(0) + 0.28;
     const back = new THREE.Mesh(new RoundedBoxGeometry(W, Htop, 0.04, 2, 0.01), M.wood); back.position.set(0, Htop / 2, -0.04); back.receiveShadow = true;
@@ -64,7 +67,7 @@ function createView(container, flat) {
     const t0 = performance.now();
     paths.forEach((path, i) => {
       const m = pool.pop() || new THREE.Mesh(new THREE.SphereGeometry(BALL, 16, 12), M.ball);
-      m.castShadow = true; m.visible = true; scene.add(m);
+      m.castShadow = true; m.visible = true; board.add(m);
       flying.push({ m, path, t0: t0 + i * 180 });
     });
   }
@@ -86,7 +89,7 @@ function createView(container, flat) {
       } else {
         const fall = (t - n * STEP) / 0.25;
         b.m.position.set(binX(rights), 0.3 - Math.min(1, fall) * 0.2, 0);
-        if (fall >= 1) { b.m.visible = false; scene.remove(b.m); pool.push(b.m); flying.splice(f, 1); }
+        if (fall >= 1) { b.m.visible = false; board.remove(b.m); pool.push(b.m); flying.splice(f, 1); }
       }
     }
   }
@@ -95,7 +98,7 @@ function createView(container, flat) {
   let seenId = flat.state.dropId;
   function sync() {
     const st = flat.state;
-    if (built !== st.n) { flying.forEach(b => { scene.remove(b.m); pool.push(b.m); }); flying.length = 0; build(); }
+    if (built !== st.n) { flying.forEach(b => { board.remove(b.m); pool.push(b.m); }); flying.length = 0; build(); }
     if (st.dropId !== seenId) { seenId = st.dropId; spawn(st.paths); }
     const max = Math.max(1, ...st.bins);
     cols.forEach((c, k) => { const h = st.bins[k] / max * (BIN_H - 0.04); c.visible = st.bins[k] > 0; c.scale.y = Math.max(h, 0.004); c.position.y = 0.04 + c.scale.y / 2; });
