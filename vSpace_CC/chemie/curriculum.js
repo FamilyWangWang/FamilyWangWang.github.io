@@ -58,10 +58,10 @@
               zh: '指示剂、pH 值和滴定——用滴定管、锥形瓶和测量仪器。',
               en: 'Indicators, pH and titration – with burette, flask and meter.' },
       lessons: [
-        ['C01', 'Indikatoren und der pH-Wert', '指示剂和 pH 值', 'Indicators and pH', {}],
-        ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready' }],
-        ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { pre: ['H-C02'] }],
-        ['D02', 'Puffer', '缓冲溶液', 'Buffers', {}]
+        ['C01', 'Indikatoren und der pH-Wert', '指示剂和 pH 值', 'Indicators and pH', { status: 'ready' }],
+        ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready', pre: ['H-C01'] }],
+        ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', pre: ['H-C02'] }],
+        ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }]
       ]
     }
   ]

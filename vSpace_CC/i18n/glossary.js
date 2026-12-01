@@ -579,5 +579,10 @@ window.GLOSSARY = {
   rgt_regel:       { de: 'RGT-Regel',             zh: '范特霍夫规则', en: "van 't Hoff rule" },
   katalysator:     { de: 'Katalysator',           zh: '催化剂',       en: 'catalyst' },
   gleichgewicht_chem: { de: 'chemisches Gleichgewicht', zh: '化学平衡', en: 'chemical equilibrium' },
-  le_chatelier:    { de: 'Prinzip von Le Chatelier', zh: '勒夏特列原理', en: "Le Chatelier's principle" }
+  le_chatelier:    { de: 'Prinzip von Le Chatelier', zh: '勒夏特列原理', en: "Le Chatelier's principle" },
+  schwache_saeure: { de: 'schwache Säure',        zh: '弱酸',         en: 'weak acid' },
+  halbaequivalenzpunkt: { de: 'Halbäquivalenzpunkt', zh: '半计量点',   en: 'half-equivalence point' },
+  pks_wert:        { de: 'pKs-Wert',              zh: 'pKa 值',       en: 'pKa' },
+  puffer:          { de: 'Puffer',                zh: '缓冲溶液',     en: 'buffer' },
+  pufferkapazitaet: { de: 'Pufferkapazität',      zh: '缓冲容量',     en: 'buffer capacity' }
 };
