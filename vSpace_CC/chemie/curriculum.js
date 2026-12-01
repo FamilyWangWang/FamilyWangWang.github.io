@@ -31,8 +31,8 @@
         ['B02', 'Gesetz von der Erhaltung der Masse', '质量守恒定律', 'Conservation of mass', { status: 'ready', pre: ['R-B01'] }],
         ['B03', 'Reaktionsgleichungen ausgleichen', '配平化学方程式', 'Balancing chemical equations', { status: 'ready', pre: ['R-B02'] }],
         ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { status: 'ready', pre: ['R-B03'] }],
-        ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', {}],
-        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', {}]
+        ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', { status: 'ready', pre: ['R-B01'] }],
+        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }]
       ]
     },
     {

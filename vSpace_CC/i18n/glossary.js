@@ -574,5 +574,10 @@ window.GLOSSARY = {
   aktivierungsenergie: { de: 'Aktivierungsenergie', zh: '活化能',     en: 'activation energy' },
   avogadro:        { de: 'Avogadro',              zh: '阿伏伽德罗',   en: 'Avogadro' },
   molare_masse:    { de: 'molare Masse',          zh: '摩尔质量',     en: 'molar mass' },
-  stoffmenge:      { de: 'Stoffmenge',            zh: '物质的量',     en: 'amount of substance' }
+  stoffmenge:      { de: 'Stoffmenge',            zh: '物质的量',     en: 'amount of substance' },
+  reaktionsgeschwindigkeit: { de: 'Reaktionsgeschwindigkeit', zh: '反应速率', en: 'rate of reaction' },
+  rgt_regel:       { de: 'RGT-Regel',             zh: '范特霍夫规则', en: "van 't Hoff rule" },
+  katalysator:     { de: 'Katalysator',           zh: '催化剂',       en: 'catalyst' },
+  gleichgewicht_chem: { de: 'chemisches Gleichgewicht', zh: '化学平衡', en: 'chemical equilibrium' },
+  le_chatelier:    { de: 'Prinzip von Le Chatelier', zh: '勒夏特列原理', en: "Le Chatelier's principle" }
 };
