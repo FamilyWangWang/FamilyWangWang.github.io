@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physik-Labor</title>
+<link rel="stylesheet" href="shared/style.css">
+<script>/* apply the saved colour scheme before the first paint (table also in shared/core.js) */
+try { var s = JSON.parse(localStorage.getItem('cc.skin')), T = { light: 'light', dark: 'dark', ocean: 'dark', forest: 'light', paper: 'light', chalk: 'dark', space: 'dark' };
+  if (T[s]) { document.documentElement.dataset.skin = s; document.documentElement.dataset.theme = T[s]; } } catch (e) {}</script>
+<link rel="stylesheet" href="shared/home.css">
+<link rel="stylesheet" href="shared/polish.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M12 7h8M14 7v7l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-10V7" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="22" r="1.6" fill="var(--on-accent)"/><circle cx="18.5" cy="19.5" r="1.2" fill="var(--on-accent)"/></svg>
+    <span class="brand-text" data-ui="appName">Physik-Labor</span>
+  </a>
+  <span class="spacer"></span>
+  <div id="skin"></div>
+  <div id="lang"></div>
+</header>
+
+<main class="home">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 id="hero-title">Physik-Labor</h1>
+      <p id="hero-tagline"></p>
+      <div id="stats" class="stats"></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 320 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--hero-2)"/></linearGradient>
+        <radialGradient id="hg2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="210" cy="104" r="96" fill="url(#hg2)"/>
+      <g fill="none" stroke="url(#hg1)" stroke-width="3" stroke-linecap="round">
+        <ellipse cx="210" cy="104" rx="78" ry="28"/>
+        <ellipse cx="210" cy="104" rx="78" ry="28" transform="rotate(60 210 104)"/>
+        <ellipse cx="210" cy="104" rx="78" ry="28" transform="rotate(-60 210 104)"/>
+      </g>
+      <circle cx="210" cy="104" r="11" fill="url(#hg1)"/>
+      <circle cx="288" cy="104" r="6" fill="var(--hero-2)"/>
+      <circle cx="171" cy="36" r="5" fill="var(--accent)"/>
+      <circle cx="171" cy="172" r="5" fill="var(--hero-2)"/>
+      <path d="M14 182c18-30 36-30 54 0s36 30 54 0 36-30 54 0" fill="none" stroke="var(--hero-3)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <g transform="translate(40 40)">
+        <path d="M0 70 36 8 72 70Z" fill="color-mix(in srgb, var(--surface) 70%, transparent)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M-34 52 22 40" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <path d="M50 38l56-18M51 42l58-8M52 46l58 3M52 50l56 14" stroke-width="2.5" stroke-linecap="round" fill="none">
+          <animate attributeName="opacity" values=".75;1;.75" dur="4s" repeatCount="indefinite"/>
+        </path>
+        <path d="M50 38l56-18" stroke="#e5484d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M51 42l58-8" stroke="#f5a524" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M52 46l58 3" stroke="#30a46c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M52 50l56 14" stroke="#6e56cf" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </section>
+
+  <div class="toolbar">
+    <div id="grade-filter" class="ctl"></div>
+  </div>
+  <nav id="field-nav" class="field-nav" aria-label="Fields"></nav>
+
+  <div id="map" class="map"></div>
+
+  <footer class="home-foot">
+    <button id="reset" type="button" class="link-btn" data-ui="resetProgress"></button>
+  </footer>
+</main>
+
+<script src="i18n/glossary.js"></script>
+<script src="curriculum.js"></script>
+<script src="shared/core.js"></script>
+<script src="shared/home.js"></script>
+</body>
+</html>
