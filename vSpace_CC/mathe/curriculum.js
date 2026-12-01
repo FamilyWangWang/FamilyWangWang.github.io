@@ -53,10 +53,10 @@
       lessons: [
         ['C01', 'Punkte im räumlichen Koordinatensystem', '空间直角坐标系中的点', 'Points in a 3D coordinate system', { status: 'ready' }],
         ['D01', 'Vektoren als Verschiebungen', '向量：平移', 'Vectors as translations', { status: 'ready', pre: ['V-C01'] }],
-        ['D02', 'Geraden im Raum', '空间中的直线', 'Lines in space', { pre: ['V-D01'] }],
-        ['D03', 'Ebenen im Raum', '空间中的平面', 'Planes in space', { pre: ['V-D02'] }],
-        ['D04', 'Skalarprodukt und Winkel', '数量积与夹角', 'Dot product and angles', { pre: ['V-D01'] }],
-        ['D05', 'Lagebeziehungen und Abstände', '位置关系与距离', 'Relative positions and distances', { pre: ['V-D03', 'V-D04'] }]
+        ['D02', 'Geraden im Raum', '空间中的直线', 'Lines in space', { status: 'ready', pre: ['V-D01'] }],
+        ['D03', 'Ebenen im Raum', '空间中的平面', 'Planes in space', { status: 'ready', pre: ['V-D02'] }],
+        ['D04', 'Skalarprodukt und Winkel', '数量积与夹角', 'Dot product and angles', { status: 'ready', pre: ['V-D01'] }],
+        ['D05', 'Lagebeziehungen und Abstände', '位置关系与距离', 'Relative positions and distances', { status: 'ready', pre: ['V-D03', 'V-D04'] }]
       ]
     }
   ]

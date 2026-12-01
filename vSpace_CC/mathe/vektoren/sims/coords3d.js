@@ -20,7 +20,16 @@ const W = (a, b, c) => V3(b * U, c * U + LIFT, a * U);
 const AX_COL = [0xc44832, 0x2f8a4a, 0x2f6fae];
 
 function sprite(text, color = '#24302c', size = 0.13) {
-  const tex = makeCanvasTexture(128, 128, (g, w) => { g.fillStyle = color; g.font = '700 70px "Space Grotesk", Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, w / 2 + 4); });
+  const vec = text.includes('\u20D7'); text = text.replace(/\u20D7/g, '');
+  const tex = makeCanvasTexture(128, 128, (g, w) => {
+    g.fillStyle = color; g.strokeStyle = color; g.font = '700 70px "Space Grotesk", Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, w / 2, w / 2 + (vec ? 12 : 4));
+    if (vec) { // arrow above the letter
+      const half = Math.max(18, g.measureText(text).width / 2); g.lineWidth = 6;
+      g.beginPath(); g.moveTo(w / 2 - half, 26); g.lineTo(w / 2 + half - 6, 26); g.stroke();
+      g.beginPath(); g.moveTo(w / 2 + half + 4, 26); g.lineTo(w / 2 + half - 12, 16); g.lineTo(w / 2 + half - 12, 36); g.closePath(); g.fill();
+    }
+  });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   s.scale.set(size, size, 1);
   return s;
@@ -31,13 +40,8 @@ function rod(p, q, color, r = 0.012) {
   return m;
 }
 
-function createView(container, flat) {
-  const bench = createBench(container, {
-    cameraPos: V3(2.6, 2.0, 3.3), target: V3(0.05, 0.6, 0.15),
-    fov: 34, minDistance: 1.5, maxDistance: 10, designAspect: 1.6, maxPolar: 1.45
-  });
-  const { scene } = bench;
-  window.__bench = bench; // debugging aid
+/** Plinth, grid in the x₁x₂-plane, the three axes with arrow heads, names and ticks, and the label O. */
+export function setupSpace(scene) {
   // a low white plinth so the system floats above the table: x₃ can be negative
   const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.02, 2.3), new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.9 })); plinth.position.y = 0.01; plinth.receiveShadow = true; scene.add(plinth);
   // grid in the x1x2-plane
@@ -64,6 +68,28 @@ function createView(container, flat) {
     }
   });
   const oLab = sprite('O', '#24302c', 0.12); oLab.position.copy(W(0, 0, 0)).add(V3(-0.08, -0.07, 0.06)); scene.add(oLab);
+}
+
+/** Arrow from a to b (world vectors). */
+export function arrow(a, b, color, r = 0.01) {
+  const g = new THREE.Group(), len = a.distanceTo(b);
+  if (len < 1e-6) return g;
+  const dir = b.clone().sub(a).normalize(), head = Math.min(0.09, len * 0.4);
+  g.add(rod(a, b.clone().addScaledVector(dir, -head), color, r));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.03, head, 16), new THREE.MeshStandardMaterial({ color }));
+  cone.position.copy(b).addScaledVector(dir, -head / 2); cone.quaternion.setFromUnitVectors(V3(0, 1, 0), dir); g.add(cone);
+  return g;
+}
+export { W, sprite, rod, V3, U, LIFT, AX_COL };
+
+function createView(container, flat) {
+  const bench = createBench(container, {
+    cameraPos: V3(2.6, 2.0, 3.3), target: V3(0.05, 0.6, 0.15),
+    fov: 34, minDistance: 1.5, maxDistance: 10, designAspect: 1.6, maxPolar: 1.45
+  });
+  const { scene } = bench;
+  window.__bench = bench; // debugging aid
+  setupSpace(scene);
   // P and Q
   const ball = (color) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 24, 16), new THREE.MeshStandardMaterial({ color, roughness: 0.3 })); m.castShadow = true; scene.add(m); return m; };
   const P = ball(0xc44832), Q = ball(0x2c63b8);
@@ -102,15 +128,6 @@ function createView(container, flat) {
       g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.28 * opacity, side: THREE.DoubleSide, depthWrite: false })));
       for (let i = 0; i < P3.length; i++) g.add(rod(P3[i], P3[(i + 1) % P3.length], color, 0.006));
     }
-    return g;
-  }
-  function arrow(a, b, color) {
-    const g = new THREE.Group(), len = a.distanceTo(b);
-    if (len < 1e-6) return g;
-    const dir = b.clone().sub(a).normalize(), head = Math.min(0.09, len * 0.4);
-    g.add(rod(a, b.clone().addScaledVector(dir, -head), color, 0.01));
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.03, head, 16), new THREE.MeshStandardMaterial({ color }));
-    cone.position.copy(b).addScaledVector(dir, -head / 2); cone.quaternion.setFromUnitVectors(V3(0, 1, 0), dir); g.add(cone);
     return g;
   }
   function syncVec(st) {

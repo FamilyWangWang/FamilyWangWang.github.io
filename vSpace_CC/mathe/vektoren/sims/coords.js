@@ -68,7 +68,7 @@
     }
 
     function colVec(name, v) {
-      return el('div', { class: 'colvec' }, el('span', { class: 'colvec-name', text: name + ' =' }), el('span', { class: 'colvec-body' }, ...v.map(x => el('span', { text: fmt(x) }))));
+      return el('div', { class: 'colvec' }, el('span', { class: 'colvec-name', html: I18N.vec(name) + ' =' }), el('span', { class: 'colvec-body' }, ...v.map(x => el('span', { text: fmt(x) }))));
     }
     function updateVec() {
       vctl.forEach((c, i) => { c.set(st.v[i]); c.disable(locked('v' + (i + 1))); });
@@ -78,7 +78,7 @@
       st.shape.forEach((q, i) => list.append(el('div', { text: `${st.names[i]}( ${q.map(fmt).join(' | ')} ) → ${st.imgNames ? st.imgNames[i] : st.names[i] + '′'}( ${st.res.image[i].map(fmt).join(' | ')} )` })));
       info.append(list);
       const v = st.v;
-      readout.textContent = st.res.onTarget ? T(STR.onTarget) : T(STR.len).replace('{a}', fmt(v[0])).replace('{b}', fmt(v[1])).replace('{c}', fmt(v[2])).replace('{d}', N_(Math.hypot(...v)));
+      readout.innerHTML = I18N.vec(st.res.onTarget ? T(STR.onTarget) : T(STR.len).replace('{a}', fmt(v[0])).replace('{b}', fmt(v[1])).replace('{c}', fmt(v[2])).replace('{d}', N_(Math.hypot(...v))));
       readout.style.display = '';
       if (api) api.changed();
     }

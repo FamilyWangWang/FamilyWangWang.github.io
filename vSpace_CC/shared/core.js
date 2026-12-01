@@ -122,9 +122,14 @@
       const s = I18N.t(o)
         .replace(/\[\[([\w-]+)\]\]([A-Za-zÀ-ÖØ-öø-ÿ]*)/g, (m, k, suf) => I18N.term(k, suf))
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-      return s.split(/\n\s*\n/).map(p => p.trim())
-        .map(p => /^<(table|div|ul|ol)/.test(p) ? p : `<p>${p}</p>`).join('');
+      return I18N.vecMarks(s.split(/\n\s*\n/).map(p => p.trim())
+        .map(p => /^<(table|div|ul|ol)/.test(p) ? p : `<p>${p}</p>`).join(''));
     },
+    /** Vector arrows: "x⃗", "AB⃗" (combining U+20D7) → <span class="vec">x</span>; many fonts lack the combining
+        arrow, so CSS draws a plain → above the letters instead. */
+    vecMarks(html) { return html.replace(/([A-Za-z0-9]{1,2})\u20D7/g, '<span class="vec">$1</span>'); },
+    /** Plain text with vector arrows → safe HTML. */
+    vec(text) { return I18N.vecMarks(esc(text)); },
     /** Number in the local format (comma decimal in German). */
     num(x, digits = 2) {
       return Number(x).toLocaleString(I18N.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
