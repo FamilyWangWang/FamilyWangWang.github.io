@@ -5,7 +5,10 @@
    |OP| = √(x₁² + x₂² + x₃²) (Pythagoras in space).
    This file holds the logic, the controls and the info panel; sims/coords3d.js renders 3D.
 
-   apply(cfg) keys: p [x1,x2,x3], q [x1,x2,x3] or null, path (bool: show the way along the axes), dist (bool: show |OP|),
+   mode 'vec' (lesson V-D01): a figure (points `shape`, named `names`) is moved by the vector v = (v₁, v₂, v₃) (each −3…3);
+   the image is shown with an arrow from every point to its image; an optional `target` figure is reached when
+   shape + v = target. seen gets 'v|v1,v2,v3' and 'onTarget'.
+   apply(cfg) keys: mode ('point' | 'vec'), v, shape, names, target, p [x1,x2,x3], q [x1,x2,x3] or null, path (bool: show the way along the axes), dist (bool: show |OP|),
                     reset (clears seen), locked (any of 'x1', 'x2', 'x3')
    state: p, q, path, dist, seen ('at|x1,x2,x3', 'onQ'), res { where, d } */
 (function () {
@@ -20,14 +23,18 @@
     free: { de: 'P liegt auf keiner Achse und in keiner Koordinatenebene.', zh: 'P 既不在坐标轴上，也不在坐标平面上。', en: 'P lies on no axis and in no coordinate plane.' },
     dist: { de: '|OP| = √({a}² + {b}² + {c}²) = √{s} ≈ {d}', zh: '|OP| = √({a}² + {b}² + {c}²) = √{s} ≈ {d}', en: '|OP| = √({a}² + {b}² + {c}²) = √{s} ≈ {d}' },
     qHidden: { de: 'Q( ? | ? | ? )', zh: 'Q( ? | ? | ? )', en: 'Q( ? | ? | ? )' },
-    onQ: { de: 'P liegt genau auf Q ✓', zh: 'P 正好在 Q 上 ✓', en: 'P sits exactly on Q ✓' }
+    onQ: { de: 'P liegt genau auf Q ✓', zh: 'P 正好在 Q 上 ✓', en: 'P sits exactly on Q ✓' },
+    v: ['v₁', 'v₂', 'v₃'],
+    onTarget: { de: 'Die Figur liegt genau auf dem Ziel ✓', zh: '图形正好落在目标上 ✓', en: 'The figure sits exactly on the target ✓' },
+    len: { de: 'Länge |v⃗| = √({a}² + {b}² + {c}²) ≈ {d}', zh: '长度 |v⃗| = √({a}² + {b}² + {c}²) ≈ {d}', en: 'Length |v⃗| = √({a}² + {b}² + {c}²) ≈ {d}' }
   };
   const fmt = v => (v < 0 ? '−' + -v : String(v));
 
   window.Sims = window.Sims || {};
   window.Sims.coords = function (init) {
-    const st = Object.assign({ p: [2, 3, 4], q: null, path: true, dist: false, seen: [], locked: [] }, init);
-    let api = null, ctl = [], info, readout;
+    const st = Object.assign({ mode: 'point', p: [2, 3, 4], q: null, path: true, dist: false, v: [0, 0, 0], shape: [], names: [], target: null, seen: [], locked: [] }, init);
+    let api = null, ctl = [], vctl = [], info, readout, rowP, rowV;
+    const add = (a, b) => a.map((x, i) => x + b[i]);
     const locked = k => st.locked.includes(k);
     const see = t => { if (!st.seen.includes(t)) st.seen.push(t); };
 
@@ -42,18 +49,43 @@
       st.res = { where, d: Math.hypot(...p), onQ: !!st.q && st.q.every((v, i) => v === p[i]) };
       see('at|' + p.join(','));
       if (st.res.onQ) see('onQ');
+      if (st.mode === 'vec') {
+        st.res.image = st.shape.map(q => add(q, st.v));
+        st.res.onTarget = !!st.target && st.target.every((q, i) => q.every((x, k) => x === st.res.image[i][k]));
+        see('v|' + st.v.join(','));
+        if (st.res.onTarget) { see('onTarget'); see('onTarget|' + st.target.map(q => q.join(',')).join(';')); }
+      }
     }
 
     function build(stage, controls) {
       info = el('div', { class: 'coords-info' });
       stage.append(info);
       ctl = [0, 1, 2].map(i => Controls.stepper({ label: () => STR.x[i], min: i === 2 ? -1 : -4, max: 4, value: st.p[i], onChange: v => { if (locked('x' + (i + 1))) return; st.p[i] = v; update(); } }));
+      vctl = [0, 1, 2].map(i => Controls.stepper({ label: () => STR.v[i], min: i === 2 ? -1 : -3, max: 3, value: st.v[i], onChange: v => { if (locked('v' + (i + 1))) return; st.v[i] = v; update(); } }));
       readout = el('p', { class: 'sim-readout ray-readout' });
-      controls.append(el('div', { class: 'lens-ctl' }, ...ctl.map(c => c.el)), readout);
+      rowP = el('div', { class: 'lens-ctl' }, ...ctl.map(c => c.el)); rowV = el('div', { class: 'lens-ctl' }, ...vctl.map(c => c.el));
+      controls.append(rowP, rowV, readout);
     }
 
+    function colVec(name, v) {
+      return el('div', { class: 'colvec' }, el('span', { class: 'colvec-name', text: name + ' =' }), el('span', { class: 'colvec-body' }, ...v.map(x => el('span', { text: fmt(x) }))));
+    }
+    function updateVec() {
+      vctl.forEach((c, i) => { c.set(st.v[i]); c.disable(locked('v' + (i + 1))); });
+      info.innerHTML = '';
+      info.append(colVec('v⃗', st.v));
+      const list = el('div', { class: 'vec-list' });
+      st.shape.forEach((q, i) => list.append(el('div', { text: `${st.names[i]}( ${q.map(fmt).join(' | ')} ) → ${st.imgNames ? st.imgNames[i] : st.names[i] + '′'}( ${st.res.image[i].map(fmt).join(' | ')} )` })));
+      info.append(list);
+      const v = st.v;
+      readout.textContent = st.res.onTarget ? T(STR.onTarget) : T(STR.len).replace('{a}', fmt(v[0])).replace('{b}', fmt(v[1])).replace('{c}', fmt(v[2])).replace('{d}', N_(Math.hypot(...v)));
+      readout.style.display = '';
+      if (api) api.changed();
+    }
     function update() {
       compute();
+      rowP.style.display = st.mode === 'vec' ? 'none' : ''; rowV.style.display = st.mode === 'vec' ? '' : 'none';
+      if (st.mode === 'vec') return updateVec();
       ctl.forEach((c, i) => { c.set(st.p[i]); c.disable(locked('x' + (i + 1))); });
       const p = st.p;
       info.innerHTML = '';
@@ -73,12 +105,18 @@
       apply(cfg) {
         if (cfg.reset) st.seen = [];
         if (cfg.p) st.p = cfg.p.slice();
+        if (cfg.v) st.v = cfg.v.slice();
+        if (cfg.shape) st.shape = cfg.shape.map(q => q.slice());
+        if (cfg.names) st.names = cfg.names.slice();
+        if ('imgNames' in cfg) st.imgNames = cfg.imgNames ? cfg.imgNames.slice() : null;
+        if ('target' in cfg) st.target = cfg.target ? cfg.target.map(q => q.slice()) : null;
+        if (cfg.mode) st.mode = cfg.mode;
         if ('q' in cfg) st.q = cfg.q ? cfg.q.slice() : null;
         ['path', 'dist'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
         st.locked = cfg.locked ? cfg.locked.slice() : [];
         update();
       },
-      relabel() { ctl.forEach(c => c.relabel()); update(); }
+      relabel() { ctl.forEach(c => c.relabel()); vctl.forEach(c => c.relabel()); update(); }
     };
   };
 })();

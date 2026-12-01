@@ -19,9 +19,9 @@
         ['A03', 'Quader: Volumen und Oberfläche', '长方体：体积和表面积', 'Cuboids: volume and surface area', { status: 'ready', pre: ['G-A02'] }],
         ['B01', 'Schrägbilder und Ansichten', '斜二测画法和三视图', 'Oblique drawings and views', { pre: ['G-A01'] }],
         ['B02', 'Prismen: Netz, Oberfläche, Volumen', '棱柱：展开图、表面积、体积', 'Prisms: net, surface, volume', { pre: ['G-A03'] }],
-        ['C01', 'Zylinder: Oberfläche und Volumen', '圆柱：表面积和体积', 'Cylinders: surface and volume', { pre: ['G-B02'] }],
+        ['C01', 'Zylinder: Oberfläche und Volumen', '圆柱：表面积和体积', 'Cylinders: surface and volume', { status: 'ready', pre: ['G-B02'] }],
         ['C02', 'Pyramide und Kegel: das Drittel', '棱锥和圆锥：三分之一', 'Pyramid and cone: the one third', { status: 'ready', pre: ['G-B02'] }],
-        ['C03', 'Die Kugel', '球', 'The sphere', { pre: ['G-C02'] }],
+        ['C03', 'Die Kugel', '球', 'The sphere', { status: 'ready', pre: ['G-C02'] }],
         ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { status: 'ready', pre: ['G-A03'] }]
       ]
     },
@@ -34,7 +34,7 @@
       lessons: [
         ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies', { status: 'ready' }],
         ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { pre: ['P-A01'] }],
-        ['B02', 'Das Gesetz der großen Zahlen', '大数定律', 'The law of large numbers', { pre: ['P-B01'] }],
+        ['B02', 'Das Gesetz der großen Zahlen', '大数定律', 'The law of large numbers', { status: 'ready', pre: ['P-B01'] }],
         ['B03', 'Zwei Würfel: die Augensumme', '两个骰子：点数之和', 'Two dice: the sum', { status: 'ready' }],
         ['B04', 'Urne und Baumdiagramm', '摸球与树状图', 'Urns and tree diagrams', { status: 'ready', pre: ['P-B03'] }],
         ['C01', 'Ziehen ohne Zurücklegen', '不放回地摸球', 'Drawing without replacement', { status: 'ready', pre: ['P-B04'] }],
@@ -52,7 +52,7 @@
               en: 'Points, arrows, lines and planes in a 3D coordinate system.' },
       lessons: [
         ['C01', 'Punkte im räumlichen Koordinatensystem', '空间直角坐标系中的点', 'Points in a 3D coordinate system', { status: 'ready' }],
-        ['D01', 'Vektoren als Verschiebungen', '向量：平移', 'Vectors as translations', { pre: ['V-C01'] }],
+        ['D01', 'Vektoren als Verschiebungen', '向量：平移', 'Vectors as translations', { status: 'ready', pre: ['V-C01'] }],
         ['D02', 'Geraden im Raum', '空间中的直线', 'Lines in space', { pre: ['V-D01'] }],
         ['D03', 'Ebenen im Raum', '空间中的平面', 'Planes in space', { pre: ['V-D02'] }],
         ['D04', 'Skalarprodukt und Winkel', '数量积与夹角', 'Dot product and angles', { pre: ['V-D01'] }],

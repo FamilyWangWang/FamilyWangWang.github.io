@@ -1,7 +1,9 @@
 /* Vektoren – räumliches Koordinatensystem in 3D (ES module). Logic, controls and info from sims/coords.js.
    Axes: x₁ → world +z (towards the viewer), x₂ → world +x, x₃ → world +y; 1 unit = 0.25. A grid lies in the x₁x₂-plane,
    tick numbers sit on the axes. P is a red ball; its way from the origin (x₁, then x₂, then x₃) is drawn as coloured
-   dashed segments, plus a dotted drop line to the floor. Q is a blue ball with a grey way. Registers window.Sims.coords3d. */
+   dashed segments, plus a dotted drop line to the floor. Q is a blue ball with a grey way.
+   Mode 'vec': the figure (red), its image moved by v (purple) with an arrow from every point to its image, and an
+   optional target figure (blue). Registers window.Sims.coords3d. */
 import { THREE, createBench, makeCanvasTexture } from '../../../shared/bench3d.js';
 
 const { I18N, el } = window.CC;
@@ -84,8 +86,51 @@ function createView(container, flat) {
     [[a, b], [b, c], [c, d]].forEach(([s, e], i) => { if (s.distanceTo(e) > 0.02) dashRod(g, s, e, colors[i], r); });
     return g;
   }
+  // vector mode: figure, image, arrows, target
+  const vecG = new THREE.Group(); scene.add(vecG);
+  const VIOLET = 0x7a3fb0;
+  function figure(pts, color, opacity, names, prime) {
+    const g = new THREE.Group();
+    const P3 = pts.map(q => W(...q));
+    P3.forEach((p, i) => {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshStandardMaterial({ color, roughness: 0.35, transparent: opacity < 1, opacity }));
+      b.position.copy(p); g.add(b);
+      if (names) { const sp = sprite(names[i] + (prime ? '′' : ''), '#' + color.toString(16).padStart(6, '0'), 0.14); sp.position.copy(p).add(V3(0.06, 0.09, 0)); g.add(sp); }
+    });
+    if (P3.length >= 3) {
+      const geo = new THREE.BufferGeometry().setFromPoints(P3); geo.setIndex([0, 1, 2]); geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.28 * opacity, side: THREE.DoubleSide, depthWrite: false })));
+      for (let i = 0; i < P3.length; i++) g.add(rod(P3[i], P3[(i + 1) % P3.length], color, 0.006));
+    }
+    return g;
+  }
+  function arrow(a, b, color) {
+    const g = new THREE.Group(), len = a.distanceTo(b);
+    if (len < 1e-6) return g;
+    const dir = b.clone().sub(a).normalize(), head = Math.min(0.09, len * 0.4);
+    g.add(rod(a, b.clone().addScaledVector(dir, -head), color, 0.01));
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.03, head, 16), new THREE.MeshStandardMaterial({ color }));
+    cone.position.copy(b).addScaledVector(dir, -head / 2); cone.quaternion.setFromUnitVectors(V3(0, 1, 0), dir); g.add(cone);
+    return g;
+  }
+  function syncVec(st) {
+    vecG.clear();
+    if (st.mode !== 'vec') return;
+    if (st.target) vecG.add(figure(st.target, 0x2c63b8, 0.6, null));
+    vecG.add(figure(st.shape, 0xc44832, 1, st.names, false));
+    const img = st.res.image;
+    if (st.v.some(x => x)) {
+      vecG.add(figure(img, VIOLET, 1, st.imgNames || st.names, !st.imgNames));
+      st.shape.forEach((q, i) => vecG.add(arrow(W(...q), W(...img[i]), VIOLET)));
+    }
+  }
+
   function sync() {
     const st = flat.state;
+    const vec = st.mode === 'vec';
+    syncVec(st);
+    P.visible = pLab.visible = !vec;
+    if (vec) { Q.visible = qLab.visible = false; if (pathP) scene.remove(pathP); if (pathQ) scene.remove(pathQ); pathP = pathQ = null; return; }
     P.position.copy(W(...st.p)); pLab.position.copy(P.position).add(V3(0.07, 0.09, 0));
     if (pathP) scene.remove(pathP);
     pathP = st.path ? way(st.p, AX_COL) : null; if (pathP) scene.add(pathP);

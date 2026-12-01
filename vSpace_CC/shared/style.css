@@ -349,3 +349,7 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .coords-info { padding: 4px 2px; }
 .coords-p, .coords-q { font: 600 22px/1.4 var(--mono); color: #c44832; }
 .coords-q { color: #2c63b8; font-size: 18px; }
+.cyl-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.colvec { display: inline-flex; align-items: center; gap: 8px; font: 600 20px var(--mono); color: #7a3fb0; margin: 2px 0 6px; }
+.colvec-body { display: inline-flex; flex-direction: column; align-items: center; padding: 2px 10px; border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 10px; line-height: 1.25; }
+.vec-list { font: 500 13px var(--mono); color: var(--text); display: grid; gap: 2px; }

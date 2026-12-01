@@ -1,5 +1,5 @@
 /* Raumgeometrie – Pyramide / Kegel umschütten in 3D (ES module). Logic, controls and 2D view from sims/fill.js.
-   Left: a stand holding the hollow pyramid (or cone) upside down under a tap. Right: the glass prism (or cylinder).
+   Left: a stand holding the hollow pyramid (or cone, or hemisphere bowl) upside down under a tap. Right: the glass prism (or cylinder).
    Pouring lifts the small vessel over the big one, tips it and lets the water run over. Scale 1 cm = 0.07 units.
    Registers window.Sims.fill3d(init). */
 import { THREE, RoundedBoxGeometry, createBench } from '../../../shared/bench3d.js';
@@ -52,21 +52,34 @@ function createView(container, flat) {
 
   const small = new THREE.Group(); scene.add(small);
   const big = new THREE.Group(); big.position.set(BX, 0, 0); scene.add(big);
-  const bigLab = bench.label(big, { offset: V3(0, H + 0.25, 0) });
-  let built = '', smallR = 0, smallH = 0, sWater, bWater, bigInner;
+  const labMark = new THREE.Object3D(); big.add(labMark);
+  const bigLab = bench.label(labMark, { offset: V3(0, 0, 0) });
+  let built = '', smallR = 0, smallH = 0, bigH = H, sWater, bWater, bigInner, hemi = false;
+  const key = st => st.mode + st.k + (st.mode === 'sph' ? st.vessel : '');
 
   function build() {
-    const st = flat.state, cone = st.mode === 'cone';
-    small.clear(); big.clear(); holder.clear();
-    smallH = st.k * H;
-    const R = (cone ? flat.DIM.cone.r : flat.DIM.pyr.a / Math.SQRT2) * U;
+    const st = flat.state, sph = st.mode === 'sph', cone = st.mode === 'cone' || sph;
+    small.clear(); big.clear(); holder.clear(); big.add(labMark);
+    bigH = sph ? 3 * U : H;
+    hemi = sph && st.vessel === 'half';
+    smallH = sph ? 3 * U : st.k * H;
+    const R = (cone ? 3 : flat.DIM.pyr.a / Math.SQRT2) * U;
     smallR = R;
     const seg = cone ? 48 : 4;
-    const shell = withEdges(mesh(new THREE.ConeGeometry(R, smallH, seg, 1, true), M.glass, false));
-    shell.rotation.set(Math.PI, cone ? 0 : Math.PI / 4, 0); shell.position.y = -smallH / 2;
-    sWater = mesh(new THREE.ConeGeometry(1, 1, seg), M.water, false);
-    sWater.rotation.set(Math.PI, cone ? 0 : Math.PI / 4, 0);
-    small.add(shell, sWater);
+    if (hemi) {
+      // hemisphere bowl hanging below its rim (the group origin)
+      const shell = mesh(new THREE.SphereGeometry(R, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M.glass, false);
+      const rim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CircleGeometry(R, 48)), M.edge); rim.rotation.x = -Math.PI / 2;
+      sWater = mesh(new THREE.BufferGeometry(), M.water, false); sWater.userData.f = -1;
+      small.add(shell, rim, sWater);
+    } else {
+      const shell = withEdges(mesh(new THREE.ConeGeometry(R, smallH, seg, 1, true), M.glass, false));
+      shell.rotation.set(Math.PI, cone ? 0 : Math.PI / 4, 0); shell.position.y = -smallH / 2;
+      sWater = mesh(new THREE.ConeGeometry(1, 1, seg), M.water, false);
+      sWater.rotation.set(Math.PI, cone ? 0 : Math.PI / 4, 0);
+      small.add(shell, sWater);
+    }
+    labMark.position.y = bigH + 0.25;
     // holder frame at the rim
     if (cone) { const ring = mesh(new THREE.TorusGeometry(R + 0.012, 0.01, 8, 48), M.steel); ring.rotation.x = Math.PI / 2; holder.add(ring); }
     else { const a = flat.DIM.pyr.a * U + 0.03; [[0, a / 2, a, 0.02], [0, -a / 2, a, 0.02], [a / 2, 0, 0.02, a], [-a / 2, 0, 0.02, a]].forEach(([x, z, w, d]) => { const b = mesh(new THREE.BoxGeometry(w, 0.02, d), M.steel); b.position.set(x, 0, z); holder.add(b); }); }
@@ -75,7 +88,7 @@ function createView(container, flat) {
     if (cone) {
       const r = flat.DIM.cone.r * U;
       bigInner = { w: r * 2 * 0.985 };
-      big.add(withEdges(mesh(new THREE.CylinderGeometry(r, r, H, 48, 1, true), M.glass, false)).translateY(H / 2));
+      big.add(withEdges(mesh(new THREE.CylinderGeometry(r, r, bigH, 48, 1, true), M.glass, false)).translateY(bigH / 2));
       const bottom = mesh(new THREE.CircleGeometry(r, 48), M.glass, false); bottom.rotation.x = -Math.PI / 2; bottom.position.y = 0.002; big.add(bottom);
       bWater = mesh(new THREE.CylinderGeometry(r * 0.985, r * 0.985, 1, 48), M.water, false);
     } else {
@@ -85,17 +98,34 @@ function createView(container, flat) {
       bWater = mesh(new THREE.BoxGeometry(a * 0.985, 1, a * 0.985), M.water, false);
     }
     big.add(bWater);
-    built = st.mode + st.k;
+    built = key(st);
+  }
+  /** water in the hemisphere: a spherical cap of depth y (bowl radius R), rebuilt when the amount changes */
+  function hemiWater(f) {
+    if (Math.abs(sWater.userData.f - f) < 1e-4) return;
+    sWater.userData.f = f;
+    const R = smallR * 0.97;
+    let lo = 0, hi = R;
+    for (let i = 0; i < 40; i++) { const y = (lo + hi) / 2; if (y * y * (3 * R - y) / (2 * R ** 3) < f) lo = y; else hi = y; }
+    const y = (lo + hi) / 2, a = Math.acos(Math.max(-1, Math.min(1, (R - y) / R)));
+    sWater.geometry.dispose();
+    const cap = new THREE.SphereGeometry(R, 40, 16, 0, Math.PI * 2, Math.PI - a, a);
+    const top = new THREE.CircleGeometry(R * Math.sin(a), 40); top.rotateX(-Math.PI / 2); top.translate(0, -(R - y), 0);
+    const g = new THREE.BufferGeometry();
+    const merge = [cap, top].map(x => x.toNonIndexed());
+    const pos = []; merge.forEach(x => pos.push(...x.attributes.position.array));
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    sWater.geometry = g;
   }
 
   const restPos = () => V3(SX, rimY, 0);
   function sync() {
     const st = flat.state;
-    if (built !== st.mode + st.k) build();
+    if (built !== key(st)) build();
     // small vessel position / tilt
     let pos = restPos(), tilt = 0;
     // tipped by 2.15 rad the lowest rim point sits 0.55 R to the left of the pivot: put it over the middle
-    const over = V3(BX + 0.55 * smallR, H + 0.25 + smallR * 0.84, 0);
+    const over = V3(BX + 0.55 * smallR, bigH + 0.25 + smallR * 0.84, 0);
     if (st.busy === 'pour') {
       const u = st.u, e = x => x * x * (3 - 2 * x);
       if (u < 0.3) { const k = e(u / 0.3); pos = restPos().lerp(over, k); tilt = 2.15 * k * 0.35; }
@@ -104,14 +134,22 @@ function createView(container, flat) {
     }
     small.position.copy(pos); small.rotation.z = -tilt;
     // water in the small vessel: an upside-down cone / pyramid of height wy
-    const wy = smallH * Math.cbrt(Math.max(0, st.small));
+    let wy;
     sWater.visible = st.small > 0.002;
-    sWater.scale.set(smallR * wy / smallH * 0.97, Math.max(wy, 1e-4), smallR * wy / smallH * 0.97);
-    sWater.position.y = -smallH + wy / 2;
+    if (hemi) {
+      hemiWater(Math.max(0.002, st.small));
+      const R = smallR * 0.97; let lo = 0, hi = R;
+      for (let i = 0; i < 30; i++) { const y = (lo + hi) / 2; if (y * y * (3 * R - y) / (2 * R ** 3) < st.small) lo = y; else hi = y; }
+      wy = lo;
+    } else {
+      wy = smallH * Math.cbrt(Math.max(0, st.small));
+      sWater.scale.set(smallR * wy / smallH * 0.97, Math.max(wy, 1e-4), smallR * wy / smallH * 0.97);
+      sWater.position.y = -smallH + wy / 2;
+    }
     // water in the big vessel
     const lvl = Math.min(1, st.big / st.res.cap);
     bWater.visible = lvl > 0.002;
-    bWater.scale.y = Math.max(lvl * H, 1e-4); bWater.position.y = lvl * H / 2 + 0.003;
+    bWater.scale.y = Math.max(lvl * bigH, 1e-4); bWater.position.y = lvl * bigH / 2 + 0.003;
     // streams
     stream.visible = false;
     if (st.busy === 'fill') {
@@ -119,8 +157,8 @@ function createView(container, flat) {
       stream.visible = true; stream.scale.y = 1.33 - topY; stream.position.set(SX, (1.33 + topY) / 2, 0);
     } else if (st.busy === 'pour' && st.u > 0.36 && st.u < 0.7) {
       small.updateMatrixWorld(true);
-      const lip = small.localToWorld(V3(smallR * (st.mode === 'cone' ? 1 : Math.SQRT1_2), 0, 0));
-      const surf = lvl * H + 0.01;
+      const lip = small.localToWorld(V3(smallR * (st.mode === 'pyr' ? Math.SQRT1_2 : 1), 0, 0));
+      const surf = lvl * bigH + 0.01;
       stream.visible = true; stream.scale.y = Math.max(0.01, lip.y - surf); stream.position.set(lip.x, (lip.y + surf) / 2, 0);
     }
     bigLab.text = `${st.pours} × ` + (st.res.full ? T(STR.full) : '');
