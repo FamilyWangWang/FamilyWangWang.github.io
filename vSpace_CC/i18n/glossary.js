@@ -566,5 +566,13 @@ window.GLOSSARY = {
   alkan:           { de: 'Alkan',                 zh: '烷烃',         en: 'alkane' },
   homologe_reihe:  { de: 'homologe Reihe',        zh: '同系物',       en: 'homologous series' },
   isomer:          { de: 'Isomer',                zh: '同分异构体',   en: 'isomer' },
-  van_der_waals:   { de: 'Van-der-Waals-Kräfte',  zh: '范德华力',     en: 'van der Waals forces' }
+  van_der_waals:   { de: 'Van-der-Waals-Kräfte',  zh: '范德华力',     en: 'van der Waals forces' },
+  chem_reaktion:   { de: 'chemische Reaktion',    zh: '化学反应',     en: 'chemical reaction' },
+  exotherm:        { de: 'exotherm',              zh: '放热',         en: 'exothermic' },
+  endotherm:       { de: 'endotherm',             zh: '吸热',         en: 'endothermic' },
+  stoffgemisch:    { de: 'Stoffgemisch',          zh: '混合物',       en: 'mixture' },
+  aktivierungsenergie: { de: 'Aktivierungsenergie', zh: '活化能',     en: 'activation energy' },
+  avogadro:        { de: 'Avogadro',              zh: '阿伏伽德罗',   en: 'Avogadro' },
+  molare_masse:    { de: 'molare Masse',          zh: '摩尔质量',     en: 'molar mass' },
+  stoffmenge:      { de: 'Stoffmenge',            zh: '物质的量',     en: 'amount of substance' }
 };

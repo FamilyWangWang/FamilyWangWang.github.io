@@ -27,10 +27,10 @@
               zh: '反应中什么变了、什么不变——从燃烧到化学平衡。',
               en: 'What changes in a reaction and what stays – from burning to equilibrium.' },
       lessons: [
-        ['B01', 'Kennzeichen einer chemischen Reaktion', '化学反应的特征', 'Signs of a chemical reaction', {}],
-        ['B02', 'Gesetz von der Erhaltung der Masse', '质量守恒定律', 'Conservation of mass', {}],
-        ['B03', 'Reaktionsgleichungen ausgleichen', '配平化学方程式', 'Balancing chemical equations', { status: 'ready' }],
-        ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { pre: ['R-B03'] }],
+        ['B01', 'Kennzeichen einer chemischen Reaktion', '化学反应的特征', 'Signs of a chemical reaction', { status: 'ready' }],
+        ['B02', 'Gesetz von der Erhaltung der Masse', '质量守恒定律', 'Conservation of mass', { status: 'ready', pre: ['R-B01'] }],
+        ['B03', 'Reaktionsgleichungen ausgleichen', '配平化学方程式', 'Balancing chemical equations', { status: 'ready', pre: ['R-B02'] }],
+        ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { status: 'ready', pre: ['R-B03'] }],
         ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', {}],
         ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', {}]
       ]

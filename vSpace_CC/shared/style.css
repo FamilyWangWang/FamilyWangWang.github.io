@@ -395,3 +395,13 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .pb-line.is-pol { background: linear-gradient(90deg, #2f6fd6, #d8392c); }
 .ctl-wrap { flex-wrap: wrap; max-width: 100%; }
 .ctl-wrap .seg { flex-wrap: wrap; }
+/* chemistry: lab journal tables */
+.journal { display: grid; gap: 4px; }
+.journal-table { width: 100%; }
+.journal-table th, .journal-table td { white-space: normal; min-width: 0; font-size: 12.5px; }
+.journal-table tr.is-cur th, .journal-table tr.is-cur td { background: color-mix(in srgb, #f2c230 16%, transparent); }
+.btn.is-on { background: #d0632c; color: #fff; }
+@media (max-width: 600px) {
+  .journal-table { table-layout: fixed; }
+  .journal-table th, .journal-table td { padding: 3px 3px; font-size: 10.5px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; }
+}
