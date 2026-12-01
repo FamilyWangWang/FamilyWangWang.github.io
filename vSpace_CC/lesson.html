@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physik-Labor</title>
+<title>vSpace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -22,11 +22,7 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 <body class="page-lesson">
 <header class="topbar">
   <a class="brand" href="index.html">vSpace<em data-ui="brandSub">Labor</em></a>
-  <nav class="subjects">
-    <a class="is-on" href="index.html"><span data-ui="physics">Physik</span></a>
-    <span class="is-soon"><span data-ui="maths">Mathematik</span> <small data-ui="soon">bald</small></span>
-    <span class="is-soon"><span data-ui="chemistry">Chemie</span> <small data-ui="soon">bald</small></span>
-  </nav>
+  <nav id="subjects" class="subjects"></nav>
   <span class="spacer"></span>
   <div id="skin"></div>
   <div id="lang"></div>
@@ -54,7 +50,8 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 </main>
 
 <script src="i18n/glossary.js"></script>
-<script src="curriculum.js"></script>
+<script src="subjects.js"></script>
+<script src="physik/curriculum.js"></script>
 <script src="shared/core.js"></script>
 <script src="shared/controls.js"></script>
 <script src="shared/lesson.js"></script>

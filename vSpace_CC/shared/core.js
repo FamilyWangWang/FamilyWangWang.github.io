@@ -1,4 +1,4 @@
-/* Physik-Labor – core: storage, languages, progress, curriculum helpers.
+/* vSpace – core: storage, languages, progress, curriculum helpers.
    Plain script (no ES modules) so pages open directly via file://. */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
 
   // Interface strings shared by all pages.
   const UI = {
-    appName:      { de: 'Physik-Labor', zh: '物理实验室', en: 'Physics Lab' },
+    appName:      { de: 'vSpace', zh: 'vSpace', en: 'vSpace' },
     tagline:      { de: 'Physik zum Ausprobieren – von Klasse 5 bis zum Abitur.',
                     zh: '动手做的物理——从 5 年级到高中毕业。',
                     en: 'Hands-on physics – from year 5 to the Abitur.' },
@@ -61,32 +61,18 @@
     resetConfirm: { de: 'Wirklich den gesamten Fortschritt löschen?', zh: '确定要清除全部学习进度吗？', en: 'Really delete all progress?' },
     // Laborjournal home page (2026-12)
     brandSub:     { de: 'Labor', zh: '实验室', en: 'Lab' },
-    physics:      { de: 'Physik', zh: '物理', en: 'Physics' },
-    maths:        { de: 'Mathematik', zh: '数学', en: 'Maths' },
-    chemistry:    { de: 'Chemie', zh: '化学', en: 'Chemistry' },
     subjects:     { de: 'Fächer', zh: '学科', en: 'Subjects' },
-    eyebrow:      { de: 'Physik · Klasse 5–13', zh: '物理 · 5–13 年级', en: 'Physics · Years 5–13' },
-    heroA:        { de: 'Ausprobieren,', zh: '先动手，', en: 'Try it out' },
-    heroB:        { de: 'bevor man es glaubt.', zh: '再相信。', en: 'before you believe it.' },
-    lede:         { de: '{n} Versuche an einem Labortisch in 3D – erst vorhersagen, dann messen, dann verstehen.',
-                    zh: '{n} 个 3D 实验台上的实验——先预测，再测量，后理解。',
-                    en: '{n} experiments on a 3D lab bench – predict first, then measure, then understand.' },
     statLessons:  { de: 'Lektionen', zh: '节课', en: 'Lessons' },
     statFields:   { de: 'Gebiete', zh: '个领域', en: 'Fields' },
     statDone:     { de: 'Erledigt', zh: '已完成', en: 'Done' },
     continueAt:   { de: 'Weiter, wo du warst', zh: '继续上次的课', en: 'Continue where you left off' },
     startHere:    { de: 'Hier anfangen', zh: '从这里开始', en: 'Start here' },
-    figCaption:   { de: 'Abb. 1 — Drei Polarisationsfilter', zh: '图 1 — 三片偏振片', en: 'Fig. 1 — Three polarising filters' },
     contents:     { de: 'Inhaltsverzeichnis', zh: '目录', en: 'Contents' },
     upTo:         { de: 'bis {g}', zh: '到 {g} 年级', en: 'up to {g}' },
     gradesShown:  { de: 'Klassenstufe', zh: '年级', en: 'Year' },
     inPrep:       { de: 'In Vorbereitung', zh: '筹备中', en: 'In preparation' },
-    mathsSoon:    { de: 'Raumgeometrie und Vektoren in 3D · Zufallsexperimente mit Würfeln und Urnen',
-                    zh: '3D 空间几何与向量 · 用骰子和抽球做概率实验',
-                    en: 'Solid geometry and vectors in 3D · chance experiments with dice and urns' },
-    chemSoon:     { de: 'Glasgeräte, Flammen und Indikatoren – mit Blick in die Teilchenwelt',
-                    zh: '玻璃仪器、火焰和指示剂——再看看粒子世界',
-                    en: 'Glassware, flames and indicators – with a look into the particle world' },
+    otherSubject: { de: 'Weiteres Fach', zh: '其它学科', en: 'Another subject' },
+    openSubject:  { de: 'Öffnen →', zh: '进入 →', en: 'Open →' },
     stepShort:    { de: 'Schritt {i}/{n}', zh: '第 {i}/{n} 步', en: 'Step {i}/{n}' }
   };
 
@@ -195,43 +181,79 @@
     reset() { Store.set('progress', {}); }
   };
 
-  // ---------- curriculum ----------
+  // ---------- curriculum (all subjects) ----------
+  // subjects.js defines window.VSPACE (levels + subject list); each ready subject's <dir>/curriculum.js
+  // adds window.CURRICULA[<id>] = { fields }. Lesson ids are global: prefix + '-' + code.
   let cache = null;
   const Curriculum = {
-    /** Expanded view of window.CURRICULUM. */
-    data() {
+    build() {
       if (cache) return cache;
-      const raw = window.CURRICULUM;
-      const levels = raw.levels;
-      const fields = raw.fields.map(f => {
-        const lessons = f.lessons.map(row => {
-          const [code, de, zh, en, opts = {}] = row;
-          return {
-            id: f.prefix + '-' + code,
-            code,
-            level: code[0],
-            title: { de, zh, en },
-            status: opts.status || 'planned',
-            pre: opts.pre || [],
-            field: f.id
-          };
+      const V = window.VSPACE, C = window.CURRICULA || {};
+      const levels = V.levels, seenPrefix = {}, seenField = {};
+      const subjects = V.subjects.map(sub => {
+        const raw = C[sub.id];
+        const s = Object.assign({}, sub, { status: raw ? sub.status : 'soon' });
+        s.fields = (raw ? raw.fields : []).map(f => {
+          if (seenPrefix[f.prefix]) console.warn('vSpace: lesson prefix used twice:', f.prefix);
+          if (seenField[f.id]) console.warn('vSpace: field id used twice:', f.id);
+          seenPrefix[f.prefix] = seenField[f.id] = true;
+          const lessons = f.lessons.map(row => {
+            const [code, de, zh, en, opts = {}] = row;
+            return {
+              id: f.prefix + '-' + code, code, level: code[0], title: { de, zh, en },
+              status: opts.status || 'planned', pre: opts.pre || [], field: f.id, subject: sub.id
+            };
+          });
+          return Object.assign({}, f, { lessons, subject: sub.id, path: sub.dir + '/' + f.dir });
         });
-        return Object.assign({}, f, { lessons });
+        return s;
       });
-      cache = { levels, fields };
+      cache = { levels, subjects };
       return cache;
     },
-    level(id) { return Curriculum.data().levels.find(l => l.id === id); },
-    field(id) { return Curriculum.data().fields.find(f => f.id === id); },
+    subjects() { return Curriculum.build().subjects; },
+    subject(id) { return Curriculum.subjects().find(s => s.id === id); },
+    /** { levels, fields } of one subject (default: physics). */
+    data(subjectId = 'physik') {
+      const s = Curriculum.subject(subjectId);
+      return { levels: Curriculum.build().levels, fields: s ? s.fields : [] };
+    },
+    level(id) { return Curriculum.build().levels.find(l => l.id === id); },
+    field(id) {
+      for (const s of Curriculum.subjects()) { const f = s.fields.find(x => x.id === id); if (f) return f; }
+      return null;
+    },
     find(lessonId) {
-      for (const f of Curriculum.data().fields) {
+      for (const s of Curriculum.subjects()) for (const f of s.fields) {
         const l = f.lessons.find(x => x.id === lessonId);
-        if (l) return { field: f, lesson: l, level: Curriculum.level(l.level) };
+        if (l) return { subject: s, field: f, lesson: l, level: Curriculum.level(l.level) };
       }
       return null;
     },
-    lessonUrl(id) { return 'lesson.html?id=' + encodeURIComponent(id); }
+    lessonUrl(id) { return 'lesson.html?id=' + encodeURIComponent(id); },
+    homeUrl(subjectId, fieldId) { return 'index.html?s=' + encodeURIComponent(subjectId) + (fieldId ? '#' + fieldId : ''); }
   };
+
+  /** Subject tabs in the top bar (ready subjects link to their home page, the others are greyed out). */
+  function mountSubjects(container, currentId) {
+    if (!container) return;
+    const draw = () => {
+      container.innerHTML = '';
+      container.setAttribute('aria-label', I18N.ui('subjects'));
+      Curriculum.subjects().forEach(s => {
+        const ready = s.status === 'ready';
+        const n = s.fields.reduce((k, f) => k + f.lessons.filter(l => l.status === 'ready').length, 0);
+        const node = el(ready ? 'a' : 'span', {
+          class: s.id === currentId ? 'is-on' : ready ? '' : 'is-soon',
+          href: ready ? Curriculum.homeUrl(s.id) : null,
+          'aria-current': s.id === currentId ? 'page' : null
+        }, el('span', { text: I18N.t(s.name) }), ' ', el('small', { text: ready ? String(n) : I18N.ui('soon') }));
+        container.append(node);
+      });
+    };
+    draw();
+    I18N.onChange(draw);
+  }
 
   // ---------- tiny DOM helper ----------
   function el(tag, attrs, ...children) {
@@ -340,5 +362,5 @@
   const skinSlot = document.getElementById('skin');
   if (skinSlot) Skin.mountPicker(skinSlot);
 
-  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript };
+  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects };
 })();

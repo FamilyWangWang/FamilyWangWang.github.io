@@ -1,8 +1,8 @@
-/* Physik-Labor – lesson player.
+/* vSpace – lesson player (all subjects).
 
    A lesson file calls Lab.lesson({...}):
      id        'E-B03' (must exist in curriculum.js)
-     requires  scripts to load first, relative to the field folder, e.g. ['sims/circuit.js']
+     requires  scripts to load first, relative to the field folder (<subject>/<field>/), e.g. ['sims/circuit.js']
      sim       () => simulation object (see below), called after `requires` loaded
      steps     list of steps:
        { type:'explain', text, sim? }
@@ -40,6 +40,7 @@
       };
       document.documentElement.style.setProperty('--field', this.info.field.color);
       CC.Store.set('last', def.id); // for "continue where you left off" on the home page
+      CC.Store.set('subject', this.info.subject.id);
 
       this.sim = def.sim();
       window.__player = this; // debugging aid
@@ -48,7 +49,7 @@
       this.dom.back.addEventListener('click', () => this.go(this.i - 1));
       this.dom.next.addEventListener('click', () => {
         if (this.i < this.steps.length - 1) this.go(this.i + 1);
-        else location.href = 'index.html#' + this.info.field.id;
+        else location.href = Curriculum.homeUrl(this.info.subject.id, this.info.field.id);
       });
 
       const saved = Progress.get(def.id);
@@ -63,14 +64,14 @@
 
     renderHeader() {
       const { lesson, level, field } = this.info;
-      document.title = T(lesson.title) + ' · ' + U('appName');
+      document.title = T(lesson.title) + ' · ' + T(this.info.subject.name) + ' · vSpace';
       this.dom.title.textContent = T(lesson.title);
       const grades = T(level.gradeLabel);
       const pre = lesson.pre.map(id => Curriculum.find(id)).filter(Boolean);
       const crumbs = document.getElementById('lesson-crumbs');
       if (crumbs) {
         crumbs.innerHTML = '';
-        crumbs.append(el('a', { href: 'index.html#' + field.id, text: '← ' + T(field.name) }),
+        crumbs.append(el('a', { href: Curriculum.homeUrl(field.subject, field.id), text: '← ' + T(field.name) }),
           ` · ${lesson.code} · ${T(level.name)} · ${grades}`);
       }
       this.dom.meta.innerHTML = '';
@@ -285,8 +286,9 @@
       I18N.apply();
       const id = new URLSearchParams(location.search).get('id');
       const info = id && Curriculum.find(id);
+      CC.mountSubjects(document.getElementById('subjects'), info ? info.subject.id : null);
       if (!info || info.lesson.status !== 'ready') return Lab.fail(U('notFound'));
-      Lab._base = info.field.dir + '/';
+      Lab._base = info.field.path + '/';
       loadScript(Lab._base + 'lessons/' + info.lesson.id + '.js').catch(err => Lab.fail(U('loadError'), err));
     }
   };

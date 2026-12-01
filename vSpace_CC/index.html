@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physik-Labor</title>
+<title>vSpace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -17,11 +17,7 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 <body class="page-home">
 <header class="topbar">
   <a class="brand" href="index.html">vSpace<em data-ui="brandSub">Labor</em></a>
-  <nav class="subjects" data-ui-label="subjects">
-    <a class="is-on" href="index.html" aria-current="page"><span data-ui="physics">Physik</span></a>
-    <span class="is-soon"><span data-ui="maths">Mathematik</span> <small data-ui="soon">bald</small></span>
-    <span class="is-soon"><span data-ui="chemistry">Chemie</span> <small data-ui="soon">bald</small></span>
-  </nav>
+  <nav id="subjects" class="subjects"></nav>
   <span class="spacer"></span>
   <div id="skin"></div>
   <div id="lang"></div>
@@ -30,15 +26,15 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 <main class="home">
   <section class="hero">
     <div class="hero-text">
-      <div class="eyebrow" data-ui="eyebrow">Physik · Klasse 5–13</div>
-      <h1><span data-ui="heroA">Ausprobieren,</span><br><em data-ui="heroB">bevor man es glaubt.</em></h1>
+      <div id="eyebrow" class="eyebrow"></div>
+      <h1><span id="hero-a"></span><br><em id="hero-b"></em></h1>
       <p id="lede" class="lede"></p>
       <div id="stats" class="stats"></div>
       <div id="resume" class="resume"></div>
     </div>
     <figure class="hero-fig">
-      <a href="lesson.html?id=O-D05" tabindex="-1"><img src="img/hero.jpg" alt="" width="979" height="612"></a>
-      <figcaption><span data-ui="figCaption">Abb. 1 — Drei Polarisationsfilter</span><span>O-D05</span></figcaption>
+      <a id="hero-link" tabindex="-1"><img id="hero-img" alt="" width="979" height="612"></a>
+      <figcaption><span id="hero-cap"></span><span id="hero-id"></span></figcaption>
     </figure>
   </section>
 
@@ -48,10 +44,7 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
   </div>
   <div id="map" class="map"></div>
 
-  <div class="soon">
-    <div><div class="eyebrow" data-ui="inPrep">In Vorbereitung</div><h3 data-ui="maths">Mathematik</h3><p data-ui="mathsSoon"></p></div>
-    <div><div class="eyebrow" data-ui="inPrep">In Vorbereitung</div><h3 data-ui="chemistry">Chemie</h3><p data-ui="chemSoon"></p></div>
-  </div>
+  <div id="others" class="soon"></div>
 
   <footer class="home-foot">
     <span>vSpace · FamilyWangWang</span>
@@ -60,7 +53,8 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 </main>
 
 <script src="i18n/glossary.js"></script>
-<script src="curriculum.js"></script>
+<script src="subjects.js"></script>
+<script src="physik/curriculum.js"></script>
 <script src="shared/core.js"></script>
 <script src="shared/home.js"></script>
 </body>

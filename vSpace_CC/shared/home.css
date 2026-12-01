@@ -1,4 +1,4 @@
-/* Physik-Labor – home page, "Laborjournal" look (2026-12) */
+/* vSpace – subject home page, "Laborjournal" look (2026-12) */
 .home { max-width: 1180px; margin: 0 auto; padding: 0 28px 40px; }
 .eyebrow { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
@@ -76,7 +76,10 @@ a.entry:hover .entry-code { color: var(--c); }
 
 /* ---------- subjects in preparation ---------- */
 .soon { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 44px 0 10px; }
-.soon > div { border: 1px dashed var(--line); padding: 22px 24px; }
+.soon > * { border: 1px dashed var(--line); padding: 22px 24px; display: block; text-decoration: none; color: var(--text); }
+.soon > .is-ready { border-style: solid; background: var(--surface); transition: border-color .15s; }
+.soon > .is-ready:hover { border-color: var(--ink); }
+.other-go { display: inline-block; margin-top: 10px; font: 500 12px var(--mono); color: var(--accent); }
 .soon h3 { font-size: 22px; margin: 6px 0 4px; }
 .soon p { margin: 0; color: var(--muted); font-size: 14px; }
 

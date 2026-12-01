@@ -1,5 +1,7 @@
-/* Physik-Labor – home page in the "Laborjournal" look: hero, resume link, table of contents
-   (one collapsible chapter per field, lessons grouped by level), subjects in preparation. */
+/* vSpace – home page of one subject (index.html?s=physik) in the "Laborjournal" look:
+   hero, resume link, table of contents (one collapsible chapter per field, lessons grouped by level),
+   cards for the other subjects. Without ?s the subject comes from the #field hash, then the last
+   subject used, then the first ready one – so old links like index.html#optik keep working. */
 (function () {
   'use strict';
   const { I18N, Progress, Curriculum, Store, el } = window.CC;
@@ -10,6 +12,20 @@
   if (!GRADES.includes(maxGrade)) maxGrade = 13;
   let open = new Set(Store.get('openFields', []));
 
+  function pickSubject() {
+    const ready = Curriculum.subjects().filter(x => x.status === 'ready');
+    const q = new URLSearchParams(location.search).get('s');
+    let sub = ready.find(x => x.id === q);
+    if (!sub && location.hash) {
+      const f = Curriculum.field(location.hash.slice(1));
+      if (f) sub = ready.find(x => x.id === f.subject);
+    }
+    if (!sub) sub = ready.find(x => x.id === Store.get('subject', null));
+    return sub || ready[0];
+  }
+  const SUB = pickSubject();
+  Store.set('subject', SUB.id);
+
   /** "Kl. 5–13" / "5–13 年级" / "Yr 5–13" */
   function gradeRange(a, b) {
     const r = `${a}–${b}`;
@@ -17,14 +33,25 @@
   }
 
   function render() {
-    const data = Curriculum.data();
+    const data = Curriculum.data(SUB.id);
     const all = data.fields.flatMap(f => f.lessons);
     const ready = all.filter(l => l.status === 'ready');
     const done = all.filter(l => Progress.isDone(l.id));
+    const H = SUB.hero || {};
 
-    document.title = U('appName') + ' · vSpace';
-    document.querySelector('.subjects').setAttribute('aria-label', U('subjects'));
-    document.getElementById('lede').textContent = U('lede').replace('{n}', ready.length);
+    document.title = T(SUB.lab || SUB.name) + ' · vSpace';
+    document.getElementById('eyebrow').textContent = T(H.eyebrow);
+    document.getElementById('hero-a').textContent = T(H.a);
+    document.getElementById('hero-b').textContent = T(H.b);
+    document.getElementById('lede').textContent = T(H.lede).replace('{n}', ready.length);
+    const fig = SUB.figure;
+    document.querySelector('.hero-fig').hidden = !fig;
+    if (fig) {
+      document.getElementById('hero-img').src = fig.img;
+      document.getElementById('hero-link').href = fig.lesson ? Curriculum.lessonUrl(fig.lesson) : '';
+      document.getElementById('hero-cap').textContent = T(fig.caption);
+      document.getElementById('hero-id').textContent = fig.lesson || '';
+    }
 
     const stats = document.getElementById('stats');
     stats.innerHTML = '';
@@ -48,6 +75,18 @@
     map.innerHTML = '';
     const levels = data.levels.filter(l => l.maxGrade <= maxGrade);
     data.fields.forEach((f, i) => map.append(renderField(f, i, levels, data.levels)));
+
+    // the other subjects
+    const others = document.getElementById('others');
+    others.innerHTML = '';
+    Curriculum.subjects().filter(x => x.id !== SUB.id).forEach(x => {
+      const isReady = x.status === 'ready';
+      others.append(el(isReady ? 'a' : 'div', { class: 'other' + (isReady ? ' is-ready' : ''), href: isReady ? Curriculum.homeUrl(x.id) : null },
+        el('div', { class: 'eyebrow', text: U(isReady ? 'otherSubject' : 'inPrep') }),
+        el('h3', { text: T(x.name) }),
+        el('p', { text: T(x.teaser) }),
+        isReady ? el('span', { class: 'other-go', text: U('openSubject') }) : null));
+    });
   }
 
   function renderResume(ready) {
@@ -61,7 +100,7 @@
       target = last.lesson; label = U('continueAt');
       sub = `${target.id} · ${T(target.title)}` + (p.done ? ' · ✓' : '');
     } else {
-      target = ready.find(l => l.level === 'A') || ready[0];
+      target = ready.find(l => l.level === 'A') || ready[0]; // first lesson of this subject
       if (!target) return;
       label = U('startHere'); sub = `${target.id} · ${T(target.title)}`;
     }
@@ -96,7 +135,7 @@
         el('div', { class: 'meta' },
           el('span', { text: `${doneN} / ${total} ✓` }),
           el('span', { text: from ? gradeRange(from, to) : '' }))),
-      el('img', { class: 'field-img', src: `img/${f.id}.jpg`, alt: '', loading: 'lazy', width: '560', height: '244' }),
+      el('img', { class: 'field-img', src: `${SUB.dir}/img/${f.id}.jpg`, alt: '', loading: 'lazy', width: '560', height: '244', onerror: e => { e.target.style.visibility = 'hidden'; } }),
       el('span', { class: 'field-caret', 'aria-hidden': 'true' })
     ));
 
@@ -140,12 +179,15 @@
 
   function openFromHash() {
     const id = location.hash.slice(1);
+    const f = id && Curriculum.field(id);
+    if (f && f.subject !== SUB.id) { location.href = Curriculum.homeUrl(f.subject, id); return; }
     const target = id && document.getElementById(id);
     if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView(); }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     I18N.mountSwitcher(document.getElementById('lang'));
+    CC.mountSubjects(document.getElementById('subjects'), SUB.id);
     I18N.onChange(render);
     render();
     I18N.apply();
