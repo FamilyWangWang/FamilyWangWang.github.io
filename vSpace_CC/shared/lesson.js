@@ -39,6 +39,7 @@
         next: document.getElementById('btn-next')
       };
       document.documentElement.style.setProperty('--field', this.info.field.color);
+      CC.Store.set('last', def.id); // for "continue where you left off" on the home page
 
       this.sim = def.sim();
       window.__player = this; // debugging aid
@@ -66,11 +67,13 @@
       this.dom.title.textContent = T(lesson.title);
       const grades = T(level.gradeLabel);
       const pre = lesson.pre.map(id => Curriculum.find(id)).filter(Boolean);
+      const crumbs = document.getElementById('lesson-crumbs');
+      if (crumbs) {
+        crumbs.innerHTML = '';
+        crumbs.append(el('a', { href: 'index.html#' + field.id, text: '← ' + T(field.name) }),
+          ` · ${lesson.code} · ${T(level.name)} · ${grades}`);
+      }
       this.dom.meta.innerHTML = '';
-      this.dom.meta.append(
-        el('span', { class: 'chip chip-field', text: T(field.name) }),
-        el('span', { class: 'chip', text: `${lesson.code} · ${T(level.name)} · ${grades}` })
-      );
       if (pre.length) {
         this.dom.meta.append(el('span', { class: 'meta-pre' },
           U('prereq') + ': ',

@@ -1,62 +1,34 @@
-/* Physik-Labor – shared styles. Colours are tokens; dark mode redefines them. */
+/* Physik-Labor – shared styles. Colours are tokens; dark mode redefines them.
+   Look: "Laborjournal" (2026-12) – paper, ink, serif headings, mono labels. Only light and dark. */
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface-2: #eef1f4;
-  --text: #1a1e24;
-  --muted: #5a6370;
-  --line: #dce1e7;
-  --accent: #1f5fd6;
-  --accent-soft: #e6eefc;
-  --on-accent: #ffffff;
-  --ok: #157a3a;
-  --ok-bg: #e5f5eb;
-  --bad: #b42318;
-  --bad-bg: #fdeceb;
-  --info: #8a5a00;
-  --info-bg: #fff5dc;
-  --wire: #2a313b;
-  --bulb-off: #e9ecf0;
-  --bulb-on: #ffd23f;
-  --glow: #ffcc33;
-  --flow: #1f5fd6;
-  --field: #1f5fd6;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 2px 8px rgba(16, 24, 40, .05);
-  --font: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --bg: #f2efe6; --surface: #fbf9f3; --surface-2: #ece7da; --text: #153d35; --muted: #566c65; --line: #d5d2c4;
+  --accent: #c44832; --accent-soft: #f6e3dc; --on-accent: #ffffff; --ink: #153d35; --on-ink: #f6f3ea;
+  --ok: #2f7a3a; --ok-bg: #e4eedb; --bad: #b23a24; --bad-bg: #f7e2da; --info: #865a0c; --info-bg: #f5ead0;
+  --wire: #24302c; --bulb-off: #e6e2d6; --bulb-on: #ffd23f; --glow: #ffcc33; --flow: #2f6fae; --field: #2f6fae;
+  --grid: rgba(21, 61, 53, .035);
+  --radius: 4px;
+  --shadow: none;
+  --serif: "Fraunces", "Iowan Old Style", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1115;
-    --surface: #161a20;
-    --surface-2: #1e242c;
-    --text: #e7eaee;
-    --muted: #9aa3af;
-    --line: #2b323c;
-    --accent: #6b9bff;
-    --accent-soft: #1b2a45;
-    --on-accent: #0e1115;
-    --ok: #5fd08a;
-    --ok-bg: #12301f;
-    --bad: #ff8a80;
-    --bad-bg: #3a1a18;
-    --info: #f2c25b;
-    --info-bg: #3a2e12;
-    --wire: #c7cfd9;
-    --bulb-off: #2a3039;
-    --bulb-on: #ffd23f;
-    --glow: #ffcc33;
-    --flow: #7fa8ff;
-    --shadow: none;
+    --bg: #141a18; --surface: #1c2320; --surface-2: #252d2a; --text: #e9e5d8; --muted: #a2aea8; --line: #36403c;
+    --accent: #e8775f; --accent-soft: #3b2620; --on-accent: #141a18; --ink: #e9e5d8; --on-ink: #141a18;
+    --ok: #86cf8f; --ok-bg: #1d3324; --bad: #ff9c87; --bad-bg: #3e221c; --info: #e8c36a; --info-bg: #3a3119;
+    --wire: #d9d4c6; --bulb-off: #2b322f; --bulb-on: #ffd23f; --glow: #ffcc33; --flow: #86b6ea;
+    --grid: rgba(233, 229, 216, .03);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e1115; --surface: #161a20; --surface-2: #1e242c; --text: #e7eaee; --muted: #9aa3af;
-  --line: #2b323c; --accent: #6b9bff; --accent-soft: #1b2a45; --on-accent: #0e1115;
-  --ok: #5fd08a; --ok-bg: #12301f; --bad: #ff8a80; --bad-bg: #3a1a18; --info: #f2c25b; --info-bg: #3a2e12;
-  --wire: #c7cfd9; --bulb-off: #2a3039; --bulb-on: #ffd23f; --glow: #ffcc33; --flow: #7fa8ff; --shadow: none;
+  --bg: #141a18; --surface: #1c2320; --surface-2: #252d2a; --text: #e9e5d8; --muted: #a2aea8; --line: #36403c;
+  --accent: #e8775f; --accent-soft: #3b2620; --on-accent: #141a18; --ink: #e9e5d8; --on-ink: #141a18;
+  --ok: #86cf8f; --ok-bg: #1d3324; --bad: #ff9c87; --bad-bg: #3e221c; --info: #e8c36a; --info-bg: #3a3119;
+  --wire: #d9d4c6; --bulb-off: #2b322f; --bulb-on: #ffd23f; --glow: #ffcc33; --flow: #86b6ea;
+  --grid: rgba(233, 229, 216, .03);
   color-scheme: dark;
 }
 
@@ -232,7 +204,7 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .stage-wrap:has(.stage-3d) { padding: 0; overflow: hidden; }
 .stage-wrap:has(.stage-3d) .sim-controls { margin: 0 14px 12px; }
 .stage-3d { position: relative; }
-.bench { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 68vh; background: #d9dee3; overflow: hidden; }
+.bench { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 68vh; background: var(--bench-bg); overflow: hidden; }
 .bench-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .bench-labels { position: absolute; inset: 0; pointer-events: none; }
 .bench-label {
@@ -338,48 +310,10 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
   .bench-hint.is-folded::before { content: "?"; font-size: 15px; font-weight: 700; color: #3a424c; }
 }
 
-/* ---------- skins (colour schemes; picked with the palette button, see shared/core.js) ---------- */
-:root { --bench-bg: #d9dee3; --page-deco: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bench-bg: #b9c0c8; } }
-:root[data-theme="dark"] { --bench-bg: #b9c0c8; }
-:root[data-skin="ocean"] {
-  --bg: #071a2b; --surface: #0d2a40; --surface-2: #12344d; --text: #e3f2f8; --muted: #8fb3c4; --line: #1d4560;
-  --accent: #2ec5d3; --accent-soft: #0f3c4a; --on-accent: #04131d; --ok: #4fd6a0; --ok-bg: #0f3a30; --bad: #ff8f86; --bad-bg: #3d1c1f;
-  --info: #f5c76b; --info-bg: #3a2f15; --wire: #cfe3ec; --bulb-off: #1f3a4e; --flow: #5fd9e6; --bench-bg: #bcd3df;
-  --page-deco: radial-gradient(ellipse 120% 60% at 50% -10%, #0f3a5a 0%, transparent 70%);
-}
-:root[data-skin="forest"] {
-  --bg: #eef3ea; --surface: #ffffff; --surface-2: #e4ecdf; --text: #1c2a1f; --muted: #56685a; --line: #d2dfcc;
-  --accent: #2f7d4a; --accent-soft: #e0efe3; --on-accent: #ffffff; --ok: #1d7a3e; --ok-bg: #e2f3e7; --bad: #b0392b; --bad-bg: #fbe8e5;
-  --info: #8a5a00; --info-bg: #fff4d6; --wire: #2b3a2e; --flow: #2f7d4a; --bench-bg: #d5e2d2;
-  --page-deco: linear-gradient(180deg, #dfeadb 0, transparent 340px);
-}
-:root[data-skin="paper"] {
-  --bg: #f4ecdd; --surface: #fffaf0; --surface-2: #f1e6d2; --text: #2e2418; --muted: #7a6650; --line: #e3d4bb;
-  --accent: #b0412e; --accent-soft: #f6e1d8; --on-accent: #ffffff; --ok: #3c7a32; --ok-bg: #e6f0dc; --bad: #a8321f; --bad-bg: #f7e0d8;
-  --info: #8a5a00; --info-bg: #fbedcc; --wire: #3a2e20; --flow: #b0412e; --bench-bg: #e5dccb;
-  --page-deco: repeating-linear-gradient(0deg, rgba(120, 90, 50, .035) 0 1px, transparent 1px 28px);
-}
-:root[data-skin="paper"] h1, :root[data-skin="paper"] h2 { font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif; letter-spacing: 0; }
-:root[data-skin="chalk"] {
-  --bg: #1f3a2c; --surface: #264636; --surface-2: #2d5240; --text: #f3f1e7; --muted: #b9c8b8; --line: #3c624e;
-  --accent: #f4d35e; --accent-soft: #3e5a35; --on-accent: #1f2a1a; --ok: #9be08a; --ok-bg: #24502f; --bad: #ff9d8a; --bad-bg: #4a2a24;
-  --info: #f4d35e; --info-bg: #4a4424; --wire: #f3f1e7; --bulb-off: #2d5240; --flow: #f4d35e; --bench-bg: #c4d1c6;
-  --page-deco: radial-gradient(ellipse 90% 70% at 50% 40%, rgba(255, 255, 255, .05), transparent 70%);
-}
-:root[data-skin="chalk"] h1 { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Kaiti SC", "KaiTi", cursive; letter-spacing: .01em; }
-:root[data-skin="space"] {
-  --bg: #0d0a1f; --surface: #17122f; --surface-2: #1f1940; --text: #ece8ff; --muted: #a59fc9; --line: #2d2652;
-  --accent: #c06cff; --accent-soft: #2e1f52; --on-accent: #120a24; --ok: #6ff0b0; --ok-bg: #123a2e; --bad: #ff8fae; --bad-bg: #3e1a2c;
-  --info: #ffd36b; --info-bg: #3a2f14; --wire: #d9d2ff; --bulb-off: #2a2448; --flow: #c06cff; --bench-bg: #c3bfdc;
-  --page-deco: radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.7), transparent 2px),
-               radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,.5), transparent 2px),
-               radial-gradient(1.5px 1.5px at 200px 160px, rgba(220,200,255,.6), transparent 2px),
-               radial-gradient(1px 1px at 300px 50px, rgba(255,255,255,.45), transparent 2px),
-               radial-gradient(1px 1px at 360px 220px, rgba(255,255,255,.55), transparent 2px);
-}
-body { background-image: var(--page-deco); background-attachment: fixed; }
-:root[data-skin="space"] body { background-size: 400px 260px; }
+/* ---------- 3D room colour (bench3d reads --bench-bg; the warm paper tone of the journal) ---------- */
+:root { --bench-bg: #e4ddcc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bench-bg: #2c322f; } }
+:root[data-theme="dark"] { --bench-bg: #2c322f; }
 
 .skin-picker { position: relative; flex: none; }
 .skin-btn {

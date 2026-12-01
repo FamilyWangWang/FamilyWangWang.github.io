@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physik-Labor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="shared/style.css">
 <link rel="stylesheet" href="shared/polish.css">
-<script>/* apply the saved colour scheme before the first paint (table also in shared/core.js) */
-try { var s = JSON.parse(localStorage.getItem('cc.skin')), T = { light: 'light', dark: 'dark', ocean: 'dark', forest: 'light', paper: 'light', chalk: 'dark', space: 'dark' };
-  if (T[s]) { document.documentElement.dataset.skin = s; document.documentElement.dataset.theme = T[s]; } } catch (e) {}</script>
+<script>/* apply the saved light / dark choice before the first paint (list also in shared/core.js) */
+try { var s = JSON.parse(localStorage.getItem('cc.skin'));
+  if (s === 'light' || s === 'dark') { document.documentElement.dataset.skin = s; document.documentElement.dataset.theme = s; } } catch (e) {}</script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -16,15 +19,21 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin')), T = { light: 'light',
 } }
 </script>
 </head>
-<body>
+<body class="page-lesson">
 <header class="topbar">
-  <a class="back-link" href="index.html">← <span data-ui="overview">Übersicht</span></a>
+  <a class="brand" href="index.html">vSpace<em data-ui="brandSub">Labor</em></a>
+  <nav class="subjects">
+    <a class="is-on" href="index.html"><span data-ui="physics">Physik</span></a>
+    <span class="is-soon"><span data-ui="maths">Mathematik</span> <small data-ui="soon">bald</small></span>
+    <span class="is-soon"><span data-ui="chemistry">Chemie</span> <small data-ui="soon">bald</small></span>
+  </nav>
   <span class="spacer"></span>
   <div id="skin"></div>
   <div id="lang"></div>
 </header>
 
 <div class="lesson-head">
+  <div id="lesson-crumbs" class="lesson-crumbs"></div>
   <h1 id="lesson-title"></h1>
   <div id="lesson-meta" class="lesson-meta"></div>
 </div>

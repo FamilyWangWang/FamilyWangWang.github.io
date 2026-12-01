@@ -128,7 +128,7 @@ function createView(container, flat) {
   const bench = createBench(container, {
     cameraPos: new THREE.Vector3(-6.4, 5.4, 6.6),
     target: new THREE.Vector3(-1.4, 0.4, 0.4),
-    fov: 34, minDistance: 3, maxDistance: 18, designAspect: 1.55, exposure: 0.9, background: 0x9aa3ad
+    fov: 34, minDistance: 3, maxDistance: 18, designAspect: 1.55, exposure: 0.9, background: 0xa59d8e
   });
   const { scene, camera } = bench;
   window.__bench = bench; // debugging aid

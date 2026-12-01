@@ -107,7 +107,7 @@ function bundleGeo(rings) {
 function createView(container, flat) {
   const bench = createBench(container, {
     cameraPos: new THREE.Vector3(-2.6, 4.6, 10.6), target: new THREE.Vector3(0.9, 1.2, 0),
-    fov: 34, minDistance: 3, maxDistance: 20, designAspect: 1.55, exposure: 0.85, background: 0xbfc5cc
+    fov: 34, minDistance: 3, maxDistance: 20, designAspect: 1.55, exposure: 0.85, background: 0xc9c0ae
   });
   const { scene } = bench;
   window.__bench = bench; // debugging aid

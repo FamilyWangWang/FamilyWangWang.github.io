@@ -58,7 +58,36 @@
     notFound:     { de: 'Diese Lektion gibt es noch nicht.', zh: '这节课还没有做好。', en: 'This lesson does not exist yet.' },
     loadError:    { de: 'Die Lektion konnte nicht geladen werden.', zh: '课程加载失败。', en: 'The lesson could not be loaded.' },
     resetProgress:{ de: 'Fortschritt zurücksetzen', zh: '清除学习进度', en: 'Reset progress' },
-    resetConfirm: { de: 'Wirklich den gesamten Fortschritt löschen?', zh: '确定要清除全部学习进度吗？', en: 'Really delete all progress?' }
+    resetConfirm: { de: 'Wirklich den gesamten Fortschritt löschen?', zh: '确定要清除全部学习进度吗？', en: 'Really delete all progress?' },
+    // Laborjournal home page (2026-12)
+    brandSub:     { de: 'Labor', zh: '实验室', en: 'Lab' },
+    physics:      { de: 'Physik', zh: '物理', en: 'Physics' },
+    maths:        { de: 'Mathematik', zh: '数学', en: 'Maths' },
+    chemistry:    { de: 'Chemie', zh: '化学', en: 'Chemistry' },
+    subjects:     { de: 'Fächer', zh: '学科', en: 'Subjects' },
+    eyebrow:      { de: 'Physik · Klasse 5–13', zh: '物理 · 5–13 年级', en: 'Physics · Years 5–13' },
+    heroA:        { de: 'Ausprobieren,', zh: '先动手，', en: 'Try it out' },
+    heroB:        { de: 'bevor man es glaubt.', zh: '再相信。', en: 'before you believe it.' },
+    lede:         { de: '{n} Versuche an einem Labortisch in 3D – erst vorhersagen, dann messen, dann verstehen.',
+                    zh: '{n} 个 3D 实验台上的实验——先预测，再测量，后理解。',
+                    en: '{n} experiments on a 3D lab bench – predict first, then measure, then understand.' },
+    statLessons:  { de: 'Lektionen', zh: '节课', en: 'Lessons' },
+    statFields:   { de: 'Gebiete', zh: '个领域', en: 'Fields' },
+    statDone:     { de: 'Erledigt', zh: '已完成', en: 'Done' },
+    continueAt:   { de: 'Weiter, wo du warst', zh: '继续上次的课', en: 'Continue where you left off' },
+    startHere:    { de: 'Hier anfangen', zh: '从这里开始', en: 'Start here' },
+    figCaption:   { de: 'Abb. 1 — Drei Polarisationsfilter', zh: '图 1 — 三片偏振片', en: 'Fig. 1 — Three polarising filters' },
+    contents:     { de: 'Inhaltsverzeichnis', zh: '目录', en: 'Contents' },
+    upTo:         { de: 'bis {g}', zh: '到 {g} 年级', en: 'up to {g}' },
+    gradesShown:  { de: 'Klassenstufe', zh: '年级', en: 'Year' },
+    inPrep:       { de: 'In Vorbereitung', zh: '筹备中', en: 'In preparation' },
+    mathsSoon:    { de: 'Raumgeometrie und Vektoren in 3D · Zufallsexperimente mit Würfeln und Urnen',
+                    zh: '3D 空间几何与向量 · 用骰子和抽球做概率实验',
+                    en: 'Solid geometry and vectors in 3D · chance experiments with dice and urns' },
+    chemSoon:     { de: 'Glasgeräte, Flammen und Indikatoren – mit Blick in die Teilchenwelt',
+                    zh: '玻璃仪器、火焰和指示剂——再看看粒子世界',
+                    en: 'Glassware, flames and indicators – with a look into the particle world' },
+    stepShort:    { de: 'Schritt {i}/{n}', zh: '第 {i}/{n} 步', en: 'Step {i}/{n}' }
   };
 
   function guessLang() {
@@ -235,19 +264,15 @@
   }
 
   // ---------- skins (colour themes) ----------
-  // Each skin sets data-skin (colour tokens in style.css) and data-theme (light / dark base). 'auto' follows the system.
+  // Since the Laborjournal redesign (2026-12) there are only light and dark; 'auto' follows the system.
+  // Older saved skins (ocean, paper, …) fall back to 'auto'.
   // The same table is duplicated in the tiny inline script in the <head> of index.html and lesson.html (no flash).
   const SKINS = [
-    { id: 'auto',   theme: null,    sw: ['#f5f6f8', '#0e1115', '#1f5fd6'], name: { de: 'Automatisch', zh: '跟随系统', en: 'Automatic' } },
-    { id: 'light',  theme: 'light', sw: ['#f5f6f8', '#ffffff', '#1f5fd6'], name: { de: 'Hell', zh: '明亮', en: 'Light' } },
-    { id: 'dark',   theme: 'dark',  sw: ['#0e1115', '#161a20', '#6b9bff'], name: { de: 'Dunkel', zh: '深色', en: 'Dark' } },
-    { id: 'ocean',  theme: 'dark',  sw: ['#071a2b', '#0d2a40', '#2ec5d3'], name: { de: 'Ozean', zh: '海洋', en: 'Ocean' } },
-    { id: 'forest', theme: 'light', sw: ['#eef3ea', '#ffffff', '#2f7d4a'], name: { de: 'Wald', zh: '森林', en: 'Forest' } },
-    { id: 'paper',  theme: 'light', sw: ['#f4ecdd', '#fffaf0', '#b0412e'], name: { de: 'Papier', zh: '纸张', en: 'Paper' } },
-    { id: 'chalk',  theme: 'dark',  sw: ['#1f3a2c', '#264636', '#f4d35e'], name: { de: 'Tafel', zh: '黑板', en: 'Chalkboard' } },
-    { id: 'space',  theme: 'dark',  sw: ['#0d0a1f', '#17122f', '#c06cff'], name: { de: 'Weltraum', zh: '太空', en: 'Space' } }
+    { id: 'auto',  theme: null,    sw: ['#f2efe6', '#141a18', '#c44832'], name: { de: 'Automatisch', zh: '跟随系统', en: 'Automatic' } },
+    { id: 'light', theme: 'light', sw: ['#f2efe6', '#fbf9f3', '#c44832'], name: { de: 'Hell', zh: '浅色', en: 'Light' } },
+    { id: 'dark',  theme: 'dark',  sw: ['#141a18', '#1c2320', '#e8775f'], name: { de: 'Dunkel', zh: '深色', en: 'Dark' } }
   ];
-  const SKIN_UI = { de: 'Farbschema', zh: '界面皮肤', en: 'Colour scheme' };
+  const SKIN_UI = { de: 'Hell / Dunkel', zh: '浅色 / 深色', en: 'Light / dark' };
   const Skin = {
     list: SKINS,
     get() { const s = Store.get('skin', 'auto'); return SKINS.some(k => k.id === s) ? s : 'auto'; },
@@ -264,7 +289,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'skin-btn';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10.5" cy="7.3" r="1.3"/><circle cx="15" cy="7.6" r="1.3"/></svg>';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg>';
       btn.setAttribute('aria-haspopup', 'true');
       btn.setAttribute('aria-expanded', 'false');
       const pop = document.createElement('div');

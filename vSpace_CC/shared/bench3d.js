@@ -96,7 +96,7 @@ export function createBench(container, opts = {}) {
   // Room colour: fixed if the sim asks for one (e.g. a dark room), otherwise the skin's --bench-bg.
   const skinBg = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--bench-bg').trim();
-    try { return new THREE.Color(v || 0xd9dee3); } catch (e) { return new THREE.Color(0xd9dee3); }
+    try { return new THREE.Color(v || 0xe4ddcc); } catch (e) { return new THREE.Color(0xe4ddcc); }
   };
   const bg = opts.background != null ? new THREE.Color(opts.background) : skinBg();
   scene.background = bg;

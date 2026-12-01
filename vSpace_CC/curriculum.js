@@ -23,7 +23,7 @@ window.CURRICULUM = {
 
   fields: [
     {
-      id: 'elektrik', prefix: 'E', dir: 'elektrik', color: '#c26a00', icon: 'bolt',
+      id: 'elektrik', prefix: 'E', dir: 'elektrik', color: '#b07c14', icon: 'bolt',
       name: { de: 'Elektrizität & Magnetismus', zh: '电与磁', en: 'Electricity & Magnetism' },
       desc: { de: 'Stromkreise bauen, messen und verstehen – bis zu Feldern und Induktion.',
               zh: '搭电路、测电流电压，一直学到电场、磁场和电磁感应。',
@@ -57,7 +57,7 @@ window.CURRICULUM = {
       ]
     },
     {
-      id: 'optik', prefix: 'O', dir: 'optik', color: '#6d3fd1', icon: 'lens',
+      id: 'optik', prefix: 'O', dir: 'optik', color: '#6b4fb3', icon: 'lens',
       name: { de: 'Optik', zh: '光学', en: 'Optics' },
       desc: { de: 'Licht, Schatten, Spiegel und Linsen – bis zu Interferenz und Photoeffekt.',
               zh: '光与影、镜子和透镜，一直学到干涉和光电效应。',
@@ -87,7 +87,7 @@ window.CURRICULUM = {
       ]
     },
     {
-      id: 'mechanik', prefix: 'M', dir: 'mechanik', color: '#1f5fd6', icon: 'lever',
+      id: 'mechanik', prefix: 'M', dir: 'mechanik', color: '#2f6fae', icon: 'lever',
       name: { de: 'Mechanik', zh: '力学', en: 'Mechanics' },
       desc: { de: 'Kräfte, Hebel, Dichte und Bewegung – bis zu Impuls und Planetenbahnen.',
               zh: '力、杠杆、密度和运动，一直学到动量和行星轨道。',
@@ -121,7 +121,7 @@ window.CURRICULUM = {
       ]
     },
     {
-      id: 'waerme', prefix: 'W', dir: 'waerme', color: '#c8321f', icon: 'thermo',
+      id: 'waerme', prefix: 'W', dir: 'waerme', color: '#c4502f', icon: 'thermo',
       name: { de: 'Wärmelehre', zh: '热学', en: 'Heat' },
       desc: { de: 'Temperatur, Teilchen und Aggregatzustände – bis zu Gasgesetzen und Wärmekraftmaschinen.',
               zh: '温度、粒子和物态变化，一直学到气体定律和热机。',
@@ -145,7 +145,7 @@ window.CURRICULUM = {
       ]
     },
     {
-      id: 'wellen', prefix: 'S', dir: 'wellen', color: '#0b8178', icon: 'wave',
+      id: 'wellen', prefix: 'S', dir: 'wellen', color: '#1f8a7a', icon: 'wave',
       name: { de: 'Schwingungen & Wellen', zh: '振动与波', en: 'Oscillations & Waves' },
       desc: { de: 'Schall, Tonhöhe und Lautstärke zum Hören – bis zu Wellen, Resonanz und Doppler.',
               zh: '能听到的声音、音调和响度，一直学到波、共振和多普勒效应。',
@@ -169,7 +169,7 @@ window.CURRICULUM = {
       ]
     },
     {
-      id: 'atom', prefix: 'K', dir: 'atom', color: '#2f7d32', icon: 'atom',
+      id: 'atom', prefix: 'K', dir: 'atom', color: '#3e7d3a', icon: 'atom',
       name: { de: 'Atom- & Kernphysik', zh: '原子与核物理', en: 'Atomic & Nuclear Physics' },
       desc: { de: 'Atommodelle, Radioaktivität und Kernenergie.',
               zh: '原子模型、放射性与核能。',
@@ -184,7 +184,7 @@ window.CURRICULUM = {
       ]
     },
     {
-      id: 'quanten', prefix: 'Q', dir: 'quanten', color: '#b0306e', icon: 'quantum',
+      id: 'quanten', prefix: 'Q', dir: 'quanten', color: '#8a3f8f', icon: 'quantum',
       name: { de: 'Quantenphysik', zh: '量子物理', en: 'Quantum Physics' },
       desc: { de: 'Photonen, Materiewellen und Energieniveaus.',
               zh: '光子、物质波与能级。',

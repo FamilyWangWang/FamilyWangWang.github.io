@@ -20,7 +20,7 @@ const U = 10;               // world units per metre (1 unit = 10 cm)
 const HOOK = new THREE.Vector3(0.3, 6.7, 0);
 const L0 = { soft: 1.2, hard: 1.0, rubber: 0.8 };   // unloaded length (units)
 const MASS_H = 0.36;        // vertical pitch of hanging weights
-const BG = { earth: 0xd9dee3, moon: 0x15181f, mars: 0x6b3a26, jupiter: 0x5a4a3a };
+const BG = { earth: 0xe4ddcc, moon: 0x15181f, mars: 0x6b3a26, jupiter: 0x5a4a3a };
 
 /* ---------- stand ---------- */
 function makeStand() {
