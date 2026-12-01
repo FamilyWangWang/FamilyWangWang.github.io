@@ -365,3 +365,20 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 @media (max-width: 600px) { .four-table { width: 100%; } .four-table th, .four-table td { min-width: 0; padding: 4px 5px; font-size: 12px; } .four-table th { white-space: normal; } }
 .views-svg { display: block; width: 100%; height: auto; max-height: 230px; }
 .prism-svg { display: block; width: 100%; height: auto; max-height: 260px; }
+/* chemistry: equation sim */
+.eq-line { text-align: center; margin: 2px 0 8px; }
+.eq-name { font: 500 12px var(--mono); color: var(--muted); margin-bottom: 4px; }
+.eq-formula { font: 600 22px/1.3 var(--display); color: var(--text); }
+.eq-coef { color: #c0392b; margin-right: 1px; }
+.eq-arrow { margin: 0 6px; }
+.eq-table { margin: 0 auto; }
+.eq-table tr.is-ok td { color: #2e7d4f; font-weight: 700; }
+.eq-table tr.is-bad td { color: #c0392b; font-weight: 700; }
+.sim-readout.is-ok { color: #2e7d4f; }
+@media (max-width: 600px) { .eq-formula { font-size: 18px; } }
+/* chemistry: molecule shape */
+.shape-cap { font: 500 12px var(--mono); color: var(--muted); text-align: center; }
+.lewis-svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+/* chemistry: titration */
+.titr-acid { font: 500 12px var(--mono); color: var(--muted); text-align: center; margin-bottom: 4px; }
+.titr-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }

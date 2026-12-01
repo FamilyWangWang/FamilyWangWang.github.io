@@ -60,8 +60,19 @@ window.VSPACE = {
                 en: 'Solid geometry and vectors in 3D · chance experiments with dice and urns' }
     },
     {
-      id: 'chemie', dir: 'chemie', status: 'soon',
+      id: 'chemie', dir: 'chemie', status: 'ready',
       name: { de: 'Chemie', zh: '化学', en: 'Chemistry' },
+      lab: { de: 'Chemie-Labor', zh: '化学实验室', en: 'Chemistry Lab' },
+      hero: {
+        eyebrow: { de: 'Chemie · Klasse 7–13', zh: '化学 · 7–13 年级', en: 'Chemistry · Years 7–13' },
+        a: { de: 'Im Kolben sehen,', zh: '在烧瓶里看见，', en: 'See it in the flask,' },
+        b: { de: 'im Teilchen verstehen.', zh: '在粒子里看懂。', en: 'understand it in the particles.' },
+        lede: { de: 'Titrieren, Moleküle drehen, Atome umgruppieren – {n} Versuche in 3D, vom Glaskolben bis in die Teilchenwelt.',
+                zh: '滴定、旋转分子、重新组合原子——{n} 个 3D 实验，从玻璃烧瓶一直看到粒子世界。',
+                en: 'Titrate, turn molecules, regroup atoms – {n} experiments in 3D, from the glass flask down to the particle world.' }
+      },
+      figure: { img: 'chemie/img/hero.jpg', lesson: 'H-C02',
+                caption: { de: 'Abb. 1 — Titration mit Bromthymolblau', zh: '图 1 — 用溴百里酚蓝滴定', en: 'Fig. 1 — Titration with bromothymol blue' } },
       teaser: { de: 'Glasgeräte, Flammen und Indikatoren – mit Blick in die Teilchenwelt',
                 zh: '玻璃仪器、火焰和指示剂——再看看粒子世界',
                 en: 'Glassware, flames and indicators – with a look into the particle world' }

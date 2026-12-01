@@ -1,0 +1,68 @@
+/* Chemie – Lehrplan / 化学课程表 / chemistry curriculum.
+
+   Topics that gain from a 3D bench: glassware experiments (titration, separation, mass balance) and models of the
+   particle world (ball-and-stick molecules, electron-pair geometry, ionic lattices).
+   Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
+   Lesson-id prefixes T / R / B / H must not clash with other subjects (physics E O M W S K Q, maths G P V).
+   Molecule data shared by several fields lives in chemie/shared/molecules.js. */
+(window.CURRICULA = window.CURRICULA || {}).chemie = {
+  fields: [
+    {
+      id: 'stoffe', prefix: 'T', dir: 'stoffe', color: '#2a8a7a', icon: 'flask',
+      name: { de: 'Stoffe und Teilchen', zh: '物质与粒子', en: 'Substances and particles' },
+      desc: { de: 'Stoffe erkennen, trennen und lösen – und sich vorstellen, was die Teilchen dabei tun.',
+              zh: '辨认、分离和溶解物质——想一想粒子在其中做了什么。',
+              en: 'Identify, separate and dissolve substances – and picture what the particles do.' },
+      lessons: [
+        ['A01', 'Stoffeigenschaften: Dichte und Schmelzpunkt', '物质的性质：密度和熔点', 'Properties: density and melting point', {}],
+        ['A02', 'Trennverfahren', '分离方法', 'Separation methods', {}],
+        ['B01', 'Reinstoffe, Gemische und das Teilchenmodell', '纯净物、混合物和粒子模型', 'Pure substances, mixtures and the particle model', {}],
+        ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', {}]
+      ]
+    },
+    {
+      id: 'reaktion', prefix: 'R', dir: 'reaktion', color: '#d0632c', icon: 'flame',
+      name: { de: 'Chemische Reaktionen', zh: '化学反应', en: 'Chemical reactions' },
+      desc: { de: 'Was sich bei einer Reaktion ändert und was bleibt – von der Verbrennung bis zum Gleichgewicht.',
+              zh: '反应中什么变了、什么不变——从燃烧到化学平衡。',
+              en: 'What changes in a reaction and what stays – from burning to equilibrium.' },
+      lessons: [
+        ['B01', 'Kennzeichen einer chemischen Reaktion', '化学反应的特征', 'Signs of a chemical reaction', {}],
+        ['B02', 'Gesetz von der Erhaltung der Masse', '质量守恒定律', 'Conservation of mass', {}],
+        ['B03', 'Reaktionsgleichungen ausgleichen', '配平化学方程式', 'Balancing chemical equations', { status: 'ready' }],
+        ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { pre: ['R-B03'] }],
+        ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', {}],
+        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', {}]
+      ]
+    },
+    {
+      id: 'bindung', prefix: 'B', dir: 'bindung', color: '#5a4fb3', icon: 'atom',
+      name: { de: 'Atombau und Bindung', zh: '原子结构与化学键', en: 'Atoms and bonding' },
+      desc: { de: 'Wie Atome gebaut sind, wie sie sich verbinden und welche Form Moleküle dadurch bekommen.',
+              zh: '原子是怎样构成的，它们怎样结合，分子因此得到什么形状。',
+              en: 'How atoms are built, how they bond and what shape molecules get from it.' },
+      lessons: [
+        ['B01', 'Atombau: Kern und Schalen', '原子结构：原子核和电子层', 'Atomic structure: nucleus and shells', {}],
+        ['B02', 'Das Periodensystem', '元素周期表', 'The periodic table', {}],
+        ['C01', 'Ionenbindung und Salzkristalle', '离子键和盐晶体', 'Ionic bonding and salt crystals', {}],
+        ['C02', 'Elektronenpaarbindung', '共价键', 'Covalent bonding', {}],
+        ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready' }],
+        ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { pre: ['B-C03'] }],
+        ['D01', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', {}]
+      ]
+    },
+    {
+      id: 'saeure', prefix: 'H', dir: 'saeure', color: '#2f6fae', icon: 'drop',
+      name: { de: 'Säuren und Basen', zh: '酸和碱', en: 'Acids and bases' },
+      desc: { de: 'Indikatoren, pH-Wert und Titration – mit Bürette, Kolben und Messgerät.',
+              zh: '指示剂、pH 值和滴定——用滴定管、锥形瓶和测量仪器。',
+              en: 'Indicators, pH and titration – with burette, flask and meter.' },
+      lessons: [
+        ['C01', 'Indikatoren und der pH-Wert', '指示剂和 pH 值', 'Indicators and pH', {}],
+        ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready' }],
+        ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { pre: ['H-C02'] }],
+        ['D02', 'Puffer', '缓冲溶液', 'Buffers', {}]
+      ]
+    }
+  ]
+};
