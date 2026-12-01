@@ -385,3 +385,13 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 /* chemistry: atoms, ions, bonds */
 .atom-svg, .ionic-svg, .cov-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
 .atom-svg .pse-cell:hover rect { stroke: #2f6fd6; stroke-width: 2; }
+.polar-box { display: flex; justify-content: center; }
+.polar-bond { display: flex; align-items: center; gap: 4px; padding: 12px 0 6px; font: 700 28px var(--display); color: var(--text); }
+.pb-atom { position: relative; display: inline-flex; flex-direction: column; align-items: center; min-width: 46px; }
+.pb-atom small { font: 500 12px var(--mono); color: var(--muted); }
+.pb-atom i { position: absolute; top: -12px; font: 700 14px var(--font); font-style: normal; }
+.pb-atom i.dp { color: #2f6fd6; } .pb-atom i.dm { color: #d8392c; }
+.pb-line { width: 70px; height: 4px; border-radius: 2px; background: #1d2724; }
+.pb-line.is-pol { background: linear-gradient(90deg, #2f6fd6, #d8392c); }
+.ctl-wrap { flex-wrap: wrap; max-width: 100%; }
+.ctl-wrap .seg { flex-wrap: wrap; }

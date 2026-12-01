@@ -38,5 +38,16 @@
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   // radii in pm: atoms (covalent / metallic) and ions (Shannon, coordination 6)
   const RADII = { Na: 186, 'Na+': 102, Cl: 99, 'Cl-': 181, Mg: 160, 'Mg2+': 72, O: 66, 'O2-': 140 };
-  window.CHEM = { E, shells, SHELL, ROMAN, RADII, find: s => E.find(x => x && x.sym === s) };
+  // periodic trends for Z = 1…20 (index = Z):
+  //   rcov: covalent radius in pm (Cordero et al. 2008; noble gases included for comparison)
+  //   ie:   first ionisation energy in kJ/mol
+  //   en:   electronegativity (Pauling); null for He, Ne, Ar (no common compounds)
+  //   kind: 'm' metal, 'h' semimetal, 'n' non-metal, 'g' noble gas
+  const PROPS = {
+    rcov: [null, 31, 28, 128, 96, 84, 76, 71, 66, 57, 58, 166, 141, 121, 111, 107, 105, 102, 106, 203, 176],
+    ie:   [null, 1312, 2372, 520, 900, 801, 1086, 1402, 1314, 1681, 2081, 496, 738, 578, 787, 1012, 1000, 1251, 1521, 419, 590],
+    en:   [null, 2.20, null, 0.98, 1.57, 2.04, 2.55, 3.04, 3.44, 3.98, null, 0.93, 1.31, 1.61, 1.90, 2.19, 2.58, 3.16, null, 0.82, 1.00],
+    kind: [null, 'n', 'g', 'm', 'm', 'h', 'n', 'n', 'n', 'n', 'g', 'm', 'm', 'm', 'h', 'n', 'n', 'n', 'g', 'm', 'm']
+  };
+  window.CHEM = { E, shells, SHELL, ROMAN, RADII, PROPS, find: s => E.find(x => x && x.sym === s) };
 })();

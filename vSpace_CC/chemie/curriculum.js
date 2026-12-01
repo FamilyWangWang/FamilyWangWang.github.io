@@ -43,12 +43,12 @@
               en: 'How atoms are built, how they bond and what shape molecules get from it.' },
       lessons: [
         ['B01', 'Atombau: Kern und Schalen', '原子结构：原子核和电子层', 'Atomic structure: nucleus and shells', { status: 'ready' }],
-        ['B02', 'Das Periodensystem', '元素周期表', 'The periodic table', {}],
+        ['B02', 'Das Periodensystem', '元素周期表', 'The periodic table', { status: 'ready', pre: ['B-B01'] }],
         ['C01', 'Ionenbindung und Salzkristalle', '离子键和盐晶体', 'Ionic bonding and salt crystals', { status: 'ready', pre: ['B-B01'] }],
         ['C02', 'Elektronenpaarbindung', '共价键', 'Covalent bonding', { status: 'ready', pre: ['B-B01'] }],
         ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready', pre: ['B-C02'] }],
-        ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { pre: ['B-C03'] }],
-        ['D01', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', {}]
+        ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { status: 'ready', pre: ['B-C03', 'B-B02'] }],
+        ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', pre: ['B-C03'] }]
       ]
     },
     {

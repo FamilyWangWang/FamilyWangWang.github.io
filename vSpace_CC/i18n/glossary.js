@@ -552,5 +552,19 @@ window.GLOSSARY = {
   oktettregel:     { de: 'Oktettregel',           zh: '八隅体规则',   en: 'octet rule' },
   bindungsenergie_chem: { de: 'Bindungsenergie',  zh: '键能',         en: 'bond energy' },
   bindungslaenge:  { de: 'Bindungslänge',         zh: '键长',         en: 'bond length' },
-  dreifachbindung: { de: 'Dreifachbindung',       zh: '三键',         en: 'triple bond' }
+  dreifachbindung: { de: 'Dreifachbindung',       zh: '三键',         en: 'triple bond' },
+  elektronegativitaet: { de: 'Elektronegativität', zh: '电负性',     en: 'electronegativity' },
+  atomradius:      { de: 'Atomradius',            zh: '原子半径',     en: 'atomic radius' },
+  ionisierungsenergie: { de: 'Ionisierungsenergie', zh: '电离能',     en: 'ionisation energy' },
+  alkalimetall:    { de: 'Alkalimetall',          zh: '碱金属',       en: 'alkali metal' },
+  halogen:         { de: 'Halogen',               zh: '卤素',         en: 'halogen' },
+  polare_bindung:  { de: 'polare Elektronenpaarbindung', zh: '极性共价键', en: 'polar covalent bond' },
+  teilladung:      { de: 'Teilladung',            zh: '部分电荷',     en: 'partial charge' },
+  dipol:           { de: 'Dipol',                 zh: '极性分子（偶极子）', en: 'dipole' },
+  wasserstoffbruecke: { de: 'Wasserstoffbrücke',  zh: '氢键',         en: 'hydrogen bond' },
+  kohlenwasserstoff: { de: 'Kohlenwasserstoff',   zh: '烃',           en: 'hydrocarbon' },
+  alkan:           { de: 'Alkan',                 zh: '烷烃',         en: 'alkane' },
+  homologe_reihe:  { de: 'homologe Reihe',        zh: '同系物',       en: 'homologous series' },
+  isomer:          { de: 'Isomer',                zh: '同分异构体',   en: 'isomer' },
+  van_der_waals:   { de: 'Van-der-Waals-Kräfte',  zh: '范德华力',     en: 'van der Waals forces' }
 };
