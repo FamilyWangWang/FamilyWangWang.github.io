@@ -1,0 +1,1 @@
+function e(e){return((e+180)%360+360)%360-180}var t=(e,t,n)=>Math.min(n,Math.max(t,e)),n=(e,t)=>Math.round(e/t)*t;export{n,e as r,t};
