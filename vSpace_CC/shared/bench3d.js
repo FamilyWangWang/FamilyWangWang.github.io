@@ -238,7 +238,7 @@ export function createBench(container, opts = {}) {
       for (let q = o; q; q = q.parent) if (q.visible === false) { hidden = true; break; }
       if (hidden) continue;   // objects inside hidden groups cannot be picked
       while (o && !pickables.has(o)) o = o.parent;
-      if (o) { const p = pickables.get(o); if (!p.isEnabled || p.isEnabled()) return { obj: o, p }; return null; }
+      if (o) { const p = pickables.get(o); if (!p.isEnabled || p.isEnabled()) return { obj: o, p }; if (p.seeThrough) continue; return null; }
     }
     return null;
   };
@@ -364,7 +364,8 @@ export function createBench(container, opts = {}) {
     onFrame(fn) { frameFns.push(fn); },
     /** Testing aid: run one frame now (the loop is throttled while the page is hidden). */
     tick() { frameLoop(); },
-    pickable(obj, onClick, { isEnabled, onHover } = {}) { pickables.set(obj, { onClick, isEnabled, onHover }); },
+    /** seeThrough: while disabled, clicks pass through to objects behind it (default: a disabled object blocks). */
+    pickable(obj, onClick, { isEnabled, onHover, seeThrough = false } = {}) { pickables.set(obj, { onClick, isEnabled, onHover, seeThrough }); },
     /** Drag `obj` across the horizontal plane y = planeY (or, with planeNormal, across the plane with that normal
         through the object); onDrag receives the world point under the pointer plus the grab offset. */
     draggable(obj, { onDrag, onDragStart, onDragEnd, planeY = 0, planeNormal = null, isEnabled, onHover } = {}) {

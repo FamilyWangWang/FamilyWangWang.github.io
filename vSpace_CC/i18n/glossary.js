@@ -455,6 +455,10 @@ window.GLOSSARY = {
   kegel:           { de: 'Kegel',                 zh: '圆锥',         en: 'cone' },
   grundflaeche:    { de: 'Grundfläche',           zh: '底面积',       en: 'base area' },
   koerperhoehe:    { de: 'Höhe',                  zh: '高',           en: 'height' },
+  einheitswuerfel: { de: 'Einheitswürfel',        zh: '单位正方体',   en: 'unit cube' },
+  oberflaeche:     { de: 'Oberfläche',            zh: '表面积',       en: 'surface area' },
+  flaechendiagonale: { de: 'Flächendiagonale',    zh: '面对角线',     en: 'face diagonal' },
+  raumdiagonale:   { de: 'Raumdiagonale',         zh: '体对角线',     en: 'space diagonal' },
   // --- Wahrscheinlichkeit ---
   zufallsexperiment: { de: 'Zufallsexperiment',   zh: '随机试验',     en: 'chance experiment' },
   ergebnis:        { de: 'Ergebnis',              zh: '结果',         en: 'outcome' },

@@ -14,15 +14,15 @@
               zh: '把立体折起来、灌满、切开——从正方体展开图到球。',
               en: 'Fold, fill and cut solids – from cube nets to the sphere.' },
       lessons: [
-        ['A01', 'Körper: Ecken, Kanten, Flächen', '立体：顶点、棱和面', 'Solids: vertices, edges, faces'],
+        ['A01', 'Körper: Ecken, Kanten, Flächen', '立体：顶点、棱和面', 'Solids: vertices, edges, faces', { status: 'ready' }],
         ['A02', 'Würfelnetze', '正方体的展开图', 'Nets of a cube', { status: 'ready' }],
-        ['A03', 'Quader: Volumen und Oberfläche', '长方体：体积和表面积', 'Cuboids: volume and surface area', { pre: ['G-A02'] }],
+        ['A03', 'Quader: Volumen und Oberfläche', '长方体：体积和表面积', 'Cuboids: volume and surface area', { status: 'ready', pre: ['G-A02'] }],
         ['B01', 'Schrägbilder und Ansichten', '斜二测画法和三视图', 'Oblique drawings and views', { pre: ['G-A01'] }],
         ['B02', 'Prismen: Netz, Oberfläche, Volumen', '棱柱：展开图、表面积、体积', 'Prisms: net, surface, volume', { pre: ['G-A03'] }],
         ['C01', 'Zylinder: Oberfläche und Volumen', '圆柱：表面积和体积', 'Cylinders: surface and volume', { pre: ['G-B02'] }],
         ['C02', 'Pyramide und Kegel: das Drittel', '棱锥和圆锥：三分之一', 'Pyramid and cone: the one third', { status: 'ready', pre: ['G-B02'] }],
         ['C03', 'Die Kugel', '球', 'The sphere', { pre: ['G-C02'] }],
-        ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { pre: ['G-A03'] }]
+        ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { status: 'ready', pre: ['G-A03'] }]
       ]
     },
     {
@@ -32,7 +32,7 @@
               zh: '掷骰子、摸球、计数——从第一次随机试验到正态分布。',
               en: 'Rolling, drawing, counting – from the first chance experiment to the normal distribution.' },
       lessons: [
-        ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies'],
+        ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies', { status: 'ready' }],
         ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { pre: ['P-A01'] }],
         ['B02', 'Das Gesetz der großen Zahlen', '大数定律', 'The law of large numbers', { pre: ['P-B01'] }],
         ['B03', 'Zwei Würfel: die Augensumme', '两个骰子：点数之和', 'Two dice: the sum', { status: 'ready' }],

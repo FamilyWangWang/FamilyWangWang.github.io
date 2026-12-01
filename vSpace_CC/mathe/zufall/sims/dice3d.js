@@ -1,4 +1,4 @@
-/* Wahrscheinlichkeit – zwei Würfel in 3D (ES module). Logic, controls and 2D view from sims/dice.js.
+/* Wahrscheinlichkeit – ein oder zwei Würfel in 3D (ES module). Logic, controls and 2D view from sims/dice.js.
    A wooden dice tray with green felt; a red and a blue die with white pips (opposite faces add up to 7).
    A single throw is animated (fly in, tumble, settle on the thrown faces); many throws only update the result.
    Registers window.Sims.dice3d(init). */
@@ -65,9 +65,8 @@ function createView(container, flat) {
 
   let anim = null, seenId = flat.state.throwId;
   function startThrow() {
-    const [a, b] = flat.state.last;
     const t0 = performance.now();
-    anim = { t0, dur: 1100, parts: [a, b].map((v, i) => {
+    anim = { t0, dur: 1100, parts: flat.state.last.map((v, i) => {
       const end = new THREE.Vector3((i ? 0.25 : -0.25) + (Math.random() - 0.5) * 0.5, FLOOR, (Math.random() - 0.5) * 0.6);
       const start = new THREE.Vector3(-1.4 + i * 0.15, 0.9 + i * 0.1, 0.9);
       const spin = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1).normalize();
@@ -95,10 +94,12 @@ function createView(container, flat) {
     if (st.throwId !== seenId && st.last) { seenId = st.throwId; startThrow(); }
     if (!anim && st.last) {
       // many throws: dice simply lie on the last result
-      dice.forEach((d, i) => { const want = restQuat(st.last[i], 0); const up = new THREE.Vector3(...NORMAL[st.last[i]]).applyQuaternion(d.quaternion); if (up.y < 0.99) d.quaternion.copy(want); });
+      dice.forEach((d, i) => { if (st.last[i] == null) return; const want = restQuat(st.last[i], 0); const up = new THREE.Vector3(...NORMAL[st.last[i]]).applyQuaternion(d.quaternion); if (up.y < 0.99) d.quaternion.copy(want); });
     }
+    dice[1].visible = st.n !== 1;
     sumLab.show(!!st.last);
-    if (st.last) sumLab.text = anim ? '…' : `${st.last[0]} + ${st.last[1]} = ${st.last[0] + st.last[1]}` + (st.total > 1 ? ` · ${T(STR.throws).replace('{n}', st.total)}` : '');
+    const res = !st.last ? '' : st.n === 1 ? `${st.last[0]}` : `${st.last[0]} + ${st.last[1]} = ${st.last[0] + st.last[1]}`;
+    if (st.last) sumLab.text = anim ? '…' : res + (st.total > 1 ? ` · ${T(STR.throws).replace('{n}', st.total)}` : '');
   }
   return { sync, bench, finish() { if (anim) { anim.t0 = -1e9; bench.tick(); } } };
 }
