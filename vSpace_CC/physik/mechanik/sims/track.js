@@ -189,7 +189,7 @@
       for (let t = 0, i = 0; t <= xMax + 1e-9; t += xStep, i++) { S('line', { x1: X(t), y1: y0, x2: X(t), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if (xMax / xStep <= 6 || i % 2 === 0) txt(X(t), y0 + h + 18, N(t, xDec)); }
       for (let v = 0; v <= yMax + 1e-9; v += yStep) { S('line', { x1: x0, y1: Y(v), x2: x0 + w, y2: Y(v), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(x0 - 6, Y(v) + 5, N(v, 0), { 'text-anchor': 'end' }); }
       txt(x0 + w, y0 + h + 36, xLab, { 'text-anchor': 'end' });
-      txt(x0 + 4, y0 - 8, yLab, { 'text-anchor': x0 > 300 ? 'end' : 'start' });
+      txt(x0 + 4, y0 - 10, yLab, { 'text-anchor': 'start' });
       if (title) txt(x0 + w / 2, 16, title);
       return { X, Y };
     }
@@ -212,8 +212,8 @@
         });
         if (run.trace.length > 1) S('polyline', { points: run.trace.filter(p => p[1] <= 100 && p[0] <= 5).map(p => `${g.X(p[0])},${g.Y(p[1])}`).join(' '), fill: 'none', stroke: '#c0392b', 'stroke-width': 2 }, svg);
       } else if (st.mode === 'pull') {
-        const gs = graph(56, 46, 240, 196, 4, 80, 1, 20, 't / s', 's / cm', null);
-        const ga = graph(372, 46, 240, 196, 0.4, 200, 0.1, 40, 'F / N', 'a / (cm/s²)', null, 1);
+        const gs = graph(56, 58, 240, 184, 4, 80, 1, 20, 't / s', 's / cm', null);
+        const ga = graph(372, 58, 240, 184, 0.4, 200, 0.1, 40, 'F / N', 'a / (cm/s²)', null, 1);
         txt(176, 16, T(STR.stShort));
         txt(492, 16, T(STR.aF));
         const ms = [...new Set(recs.map(x => x.load))].sort((a, b) => a - b);
@@ -231,8 +231,8 @@
         });
         if (run.trace.length > 1) S('polyline', { points: run.trace.filter(p => p[1] <= 80 && p[0] <= 4).map(p => `${gs.X(p[0])},${gs.Y(p[1])}`).join(' '), fill: 'none', stroke: '#c0392b', 'stroke-width': 2 }, svg);
       } else {
-        const gs = graph(56, 46, 240, 196, 5, 100, 1, 20, 't / s', 's / cm', null);
-        const gv = graph(372, 46, 240, 196, 5, 100, 1, 20, 't / s', 'v / (cm/s)', null);
+        const gs = graph(56, 58, 240, 184, 5, 100, 1, 20, 't / s', 's / cm', null);
+        const gv = graph(372, 58, 240, 184, 5, 100, 1, 20, 't / s', 'v / (cm/s)', null);
         txt(176, 16, T(STR.stShort));
         txt(492, 16, T(STR.vtShort));
         const hs = [...new Set(recs.map(x => x.h))].sort();

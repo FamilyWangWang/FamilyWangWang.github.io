@@ -310,6 +310,8 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
   /* folded help line: only a round "?" (tap to open; see shared/bench3d.js) */
   .bench-hint.is-folded { font-size: 0; width: 28px; height: 28px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
   .bench-hint.is-folded::before { content: "?"; font-size: 15px; font-weight: 700; color: #3a424c; }
+  /* open help line sits below the "reset view" button, which would otherwise cover its left part */
+  .bench-hint:not(.is-folded) { top: 46px; }
 }
 
 /* ---------- 3D room colour (bench3d reads --bench-bg; the warm paper tone of the journal) ---------- */

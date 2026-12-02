@@ -171,7 +171,7 @@
       for (let t = 0, i = 0; t <= xMax + 1e-9; t += xStep, i++) { S('line', { x1: X(t), y1: y0, x2: X(t), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if ((xMax / xStep <= 6 && xd === 0) || i % 2 === 0) txt(X(t), y0 + h + 18, N(t, xd)); }
       for (let v = 0; v <= yMax + 1e-9; v += yStep) { S('line', { x1: x0, y1: Y(v), x2: x0 + w, y2: Y(v), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(x0 - 6, Y(v) + 5, N(v, yd), { 'text-anchor': 'end' }); }
       txt(x0 + w, y0 + h + 36, xLab, { 'text-anchor': 'end' });
-      txt(x0 + 4, y0 - 8, yLab, { 'text-anchor': x0 > 300 ? 'end' : 'start' });
+      txt(x0 + 4, y0 - 10, yLab, { 'text-anchor': 'start' });
       if (title) txt(x0 + w / 2, 16, title);
       return { X, Y };
     }
@@ -180,8 +180,8 @@
       svg.innerHTML = '';
       const r = st.res;
       if (st.mode === 'gate') {
-        const gs = graph(56, 46, 240, 196, 0.5, 120, 0.1, 20, 't / s', 'h / cm', T(STR.st));
-        const gv = graph(372, 46, 240, 196, 0.5, 5, 0.1, 1, 't / s', 'v / (m/s)', T(STR.vt));
+        const gs = graph(56, 58, 240, 184, 0.5, 120, 0.1, 20, 't / s', 'h / cm', T(STR.st));
+        const gv = graph(372, 58, 240, 184, 0.5, 5, 0.1, 1, 't / s', 'v / (m/s)', T(STR.vt));
         // model curves
         const pl = []; for (let t = 0; t <= 0.5; t += 0.01) { const x = xFree(t); if (x > 120) break; pl.push(`${gs.X(t)},${gs.Y(x)}`); }
         S('polyline', { points: pl.join(' '), fill: 'none', stroke: '#1f5fd6', 'stroke-width': 2, opacity: st.records.length ? 0.45 : 0 }, svg);
