@@ -60,13 +60,13 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { alpha: 50, angles: true, locked: ['alpha', 'record', 'material'] },
+      sim: { alpha: 50, angles: true, locked: ['alpha', 'material'] },
       text: {
-        de: 'Lies β ab. Vergleiche mit α = 50°.',
-        zh: '读出 β，和 α = 50° 比较一下。',
-        en: 'Read β. Compare it with α = 50°.'
+        de: 'Lies β ab, vergleiche mit α = 50° und trage den Messwert in die Tabelle ein.',
+        zh: '读出 β，和 α = 50° 比较一下，并把测量值记入表格。',
+        en: 'Read β, compare it with α = 50° and enter the reading in the table.'
       },
-      goal: s => s.angles && s.alpha === 50,
+      goal: s => s.records.some(r => r.a === 50),
       done: {
         de: 'β ≈ 31°. Der Strahl wird **zum Lot hin** gebrochen. Plexiglas ist [[optisch_dichter]] als Luft.\n\nMerke: Geht Licht von einem optisch dünneren in einen optisch dichteren Stoff, wird es zum Lot hin gebrochen.',
         zh: 'β ≈ 31°。光线**向法线偏折**。有机玻璃比空气更[[optisch_dichter]]。\n\n记住：光从光疏介质射入光密介质时，折射光线向法线偏折。',

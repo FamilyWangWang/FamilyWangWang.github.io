@@ -9,8 +9,8 @@ Lab.lesson({
       sim: { mode: 'series', n: 1, present: [true, true, true], closed: false, meters: false, locked: ['mode', 'n', 'meters', 'bulbs', 'switch'] },
       text: {
         de: 'Damit eine [[lampe]] leuchtet, braucht sie eine Spannungsquelle – hier ein Netzgerät, sonst oft eine [[batterie]]. Jede Quelle hat zwei Anschlüsse: den [[pluspol]] (+, rot) und den [[minuspol]] (−, blau).\n\nAuf der Steckplatte sind die Quelle, ein [[schalter]] und eine Lampe durch Kabel verbunden; jedes Kabel ist eine [[leitung]]. Unter dem 3D-Bild siehst du dieselbe Anordnung als Zeichnung.',
-        zh: '[[lampe]]要发光，需要一个电源——这里是学生电源，平时也常用[[batterie]]。每个电源都有两个接线柱：[[pluspol]]（+，红色）和[[minuspol]]（−，蓝色）。\n\n插接板上，电源、一个[[schalter]]和一个灯泡用导线连在一起。3D 画面下方是同样的电路图。',
-        en: 'For a [[lampe]] to shine it needs a power source – here a power supply, often a [[batterie]]. Every source has two terminals: the [[pluspol]] (+, red) and the [[minuspol]] (−, blue).\n\nOn the plug-in board the source, a [[schalter]] and a bulb are joined by wires. Below the 3D view you see the same set-up as a drawing.'
+        zh: '[[lampe]]要发光，需要一个电源——这里是学生电源，平时也常用[[batterie]]。每个电源都有两个接线柱：[[pluspol]]（+，红色）和[[minuspol]]（−，蓝色）。\n\n插接板上，电源、一个[[schalter]]和一个灯泡用[[leitung]]连在一起。3D 画面下方是同样的电路图。',
+        en: 'For a [[lampe]] to shine it needs a power source – here a power supply, often a [[batterie]]. Every source has two terminals: the [[pluspol]] (+, red) and the [[minuspol]] (−, blue).\n\nOn the plug-in board the source, a [[schalter]] and a bulb are joined by [[leitung]]s. Below the 3D view you see the same set-up as a drawing.'
       }
     },
     {

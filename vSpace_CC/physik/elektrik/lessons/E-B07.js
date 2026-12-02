@@ -60,7 +60,7 @@ Lab.lesson({
         zh: '再用粗导线造成一次短路。然后把导线拿掉，换上**新的保险丝**（点击按钮或点击保险丝）。',
         en: 'Cause a short circuit again with the thick wire. Then take the wire out again and fit a **new fuse** (button or click the fuse).'
       },
-      goal: s => s.c2 !== 'wire' && !s.fuseBlown && s.res.b1 > 0.5 && s.fuse > 0,
+      goal: s => s.fuseCount > 0 && s.c2 !== 'wire' && !s.fuseBlown && s.res.b1 > 0.5 && s.fuse > 0,
       done: {
         de: 'Beim Kurzschluss ist die Sicherung sofort **durchgebrannt**, der Strom war null, kein Kabel wurde heiß. Erst nachdem der Fehler (der Draht) beseitigt war, durfte eine neue Sicherung eingesetzt werden – genau so muss man es auch zu Hause machen.',
         zh: '短路时保险丝立刻**熔断**了，电流变为零，导线没有发烫。只有在排除故障（拿掉导线）之后，才能换上新的保险丝——在家里也必须这样做。',

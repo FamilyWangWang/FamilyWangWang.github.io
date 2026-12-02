@@ -140,7 +140,7 @@
   window.Sims.network = function (init) {
     const st = Object.assign({ topo: 'series', topos: ['single', 'series', 'parallel'], c1: 'l6', c2: 'l6',
       comps: ['l6', 'l12', 'l12h', 'none'], U: 12, vAt: 'src', power: false, cols: ['vAt', 'Uv'], records: [], locked: [],
-      blown: [false, false], timer: { run: false, t: 0, E: 0 }, ri: 0, fuse: 0, fuseBlown: false }, init);
+      blown: [false, false], timer: { run: false, t: 0, E: 0 }, ri: 0, fuse: 0, fuseBlown: false, fuseCount: 0 }, init); // fuseCount: how often the fuse has blown since it was set
     let api, svg, ctl = {}, readout, powerBox, fuseBtn, warn, timerBtn, timerReset, timerOut, tableBox, recBtn, clrBtn, hint, raf = 0, lastT = 0;
     const locked = k => st.locked.includes(k);
     const VATS = ['src', 's1', 's2', 'w', 'both'];
@@ -196,7 +196,7 @@
         if (isLamp(k) && !st.blown[i] && Ux > 1.4 * PARTS[k].Un && !r.open[i]) { st.blown[i] = true; }
       });
       r = solve(st);
-      if (st.fuse > 0 && !st.fuseBlown && r.I > st.fuse) { st.fuseBlown = true; r = solve(st); }
+      if (st.fuse > 0 && !st.fuseBlown && r.I > st.fuse) { st.fuseBlown = true; st.fuseCount++; r = solve(st); }
       r.hot = !(st.fuse > 0) && r.I > 3;                    // without a fuse the leads get hot
       r.shownU = Math.round(r.Uv * 100) / 100;
       r.shownI = Math.round(r.I * 10000) / 10;
@@ -381,7 +381,7 @@
         if (!cfg.locked) st.locked = [];
         if (!keepBlown) st.blown = [false, false];
         if ('c1' in cfg || 'c2' in cfg || 'U' in cfg || 'topo' in cfg || 'power' in cfg) resetTimer();
-        if ('fuse' in cfg && !('fuseBlown' in cfg)) st.fuseBlown = false;
+        if ('fuse' in cfg && !('fuseBlown' in cfg)) { st.fuseBlown = false; st.fuseCount = 0; }
         update(true);
       },
       newFuse() { if (locked('newfuse')) return; st.fuseBlown = false; update(); },
