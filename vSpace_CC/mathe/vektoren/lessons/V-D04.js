@@ -80,13 +80,13 @@ Lab.lesson({
           q: { de: 'Wie liegen (1 | 2 | 3) und (3 | 0 | −1) zueinander?', zh: '(1 | 2 | 3) 和 (3 | 0 | −1) 的位置关系是怎样的？', en: 'How are (1 | 2 | 3) and (3 | 0 | −1) related?' },
           options: [{ de: 'parallel', zh: '平行', en: 'parallel' }, { de: 'Sie schließen einen spitzen Winkel ein.', zh: '夹角是锐角。', en: 'They enclose an acute angle.' }, { de: 'orthogonal', zh: '垂直', en: 'orthogonal' }],
           answer: 2,
-          explain: { de: '3 + 0 − 3 = 0.', zh: '3 + 0 − 3 = 0。', en: '3 + 0 − 3 = 0.' }
+          explain: { de: 'Skalarprodukt: 1 · 3 + 2 · 0 + 3 · (−1) = 3 + 0 − 3 = 0. Ist das Skalarprodukt 0, stehen die Vektoren senkrecht aufeinander.', zh: '数量积：1 × 3 + 2 × 0 + 3 × (−1) = 3 + 0 − 3 = 0。数量积为 0，两个向量互相垂直。', en: 'Dot product: 1 · 3 + 2 · 0 + 3 · (−1) = 3 + 0 − 3 = 0. A dot product of 0 means the vectors are perpendicular.' }
         },
         {
           q: { de: 'Welcher Vektor steht senkrecht auf a⃗ = (2 | 1 | 2)?', zh: '哪个向量垂直于 a⃗ = (2 | 1 | 2)？', en: 'Which vector is perpendicular to a⃗ = (2 | 1 | 2)?' },
           options: [{ de: '(1 | 2 | −2)', zh: '(1 | 2 | −2)', en: '(1 | 2 | −2)' }, { de: '(1 | 1 | 1)', zh: '(1 | 1 | 1)', en: '(1 | 1 | 1)' }, { de: '(2 | −1 | 0)', zh: '(2 | −1 | 0)', en: '(2 | −1 | 0)' }],
           answer: 0,
-          explain: { de: '2 + 2 − 4 = 0. Die anderen ergeben 5 und 3.', zh: '2 + 2 − 4 = 0。另外两个的结果是 5 和 3。', en: '2 + 2 − 4 = 0. The others give 5 and 3.' }
+          explain: { de: 'a⃗ · (1 | 2 | −2) = 2 · 1 + 1 · 2 + 2 · (−2) = 0, also senkrecht. Mit den anderen beiden Vektoren ergibt das Skalarprodukt 5 bzw. 3.', zh: 'a⃗ · (1 | 2 | −2) = 2 × 1 + 1 × 2 + 2 × (−2) = 0，所以互相垂直。另外两个向量与 a⃗ 的数量积分别是 5 和 3。', en: 'a⃗ · (1 | 2 | −2) = 2 · 1 + 1 · 2 + 2 · (−2) = 0, so they are perpendicular. With the other two vectors the dot product is 5 and 3.' }
         }
       ]
     },
