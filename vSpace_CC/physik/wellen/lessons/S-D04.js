@@ -118,12 +118,14 @@ Lab.lesson({
         {
           q: { de: 'Du stehst am Straßenrand. Ein Auto mit gleichmäßig tönender Hupe fährt an dir vorbei. Wie ändert sich der Ton, den du hörst?', zh: '你站在路边。一辆汽车按着喇叭从你身边驶过，喇叭发出的声音始终不变。你听到的声音怎样变化？', en: 'You stand at the roadside. A car with its horn sounding steadily drives past you. How does the tone you hear change?' },
           options: [{ de: 'Erst höher als die Hupe, nach dem Vorbeifahren tiefer', zh: '先比喇叭的音调高，驶过后变低', en: 'First higher than the horn, lower after it has passed' }, { de: 'Erst tiefer, danach höher', zh: '先低，后高', en: 'First lower, then higher' }, { de: 'Er bleibt gleich, nur die Lautstärke ändert sich.', zh: '音调不变，只有响度变化', en: 'It stays the same; only the loudness changes.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Solange das Auto auf dich zufährt, werden die Wellen vor ihm zusammengeschoben: kürzere Wellenlänge, höherer Ton. Nach dem Vorbeifahren werden sie auseinandergezogen: tieferer Ton. Das ist der Doppler-Effekt, wie beim Martinshorn.', zh: '汽车朝你驶来时，前方的声波被压缩：波长变短，音调变高。驶过之后，声波被拉长：音调变低。这就是多普勒效应，和救护车的警笛一样。', en: 'While the car comes towards you, the waves in front of it are squeezed together: shorter wavelength, higher note. After it has passed they are stretched out: lower note. That is the Doppler effect, as with a siren.' }
         },
         {
           q: { de: 'Wann hört man den Überschallknall eines Flugzeugs, das mit doppelter Schallgeschwindigkeit fliegt?', zh: '一架以两倍声速飞行的飞机，什么时候能听到它的音爆？', en: 'When do you hear the sonic boom of a plane flying at twice the speed of sound?' },
           options: [{ de: 'Wenn sein Machkegel an einem vorbeistreicht', zh: '当它的马赫锥扫过你所在的地方时', en: 'When its Mach cone sweeps past you' }, { de: 'Nur in dem Moment, in dem es die Schallmauer durchbricht', zh: '只在它突破音障的那一刻', en: 'Only at the moment it breaks the sound barrier' }, { de: 'Gar nicht, weil der Schall es nie erreicht', zh: '根本听不到，因为声音永远追不上它', en: 'Never, because the sound never catches up with it' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei Überschall bleiben die Schallwellen hinter dem Flugzeug zurück und bilden einen Machkegel, den das Flugzeug ständig hinter sich herzieht. Den Knall hört man, wenn der Kegel an einem vorbeistreicht – nicht nur in dem Moment, in dem die Schallgeschwindigkeit überschritten wird.', zh: '超音速飞行时，声波落在飞机后面，形成一个马赫锥，飞机一直拖着它前进。当马赫锥扫过你时，你就会听到音爆——并不只是在飞机突破声速的那一刻。', en: 'At supersonic speed the sound waves fall behind the plane and form a Mach cone, which the plane drags along behind it all the time. You hear the bang when the cone sweeps past you – not only at the moment the speed of sound is exceeded.' }
         }
       ]
     }

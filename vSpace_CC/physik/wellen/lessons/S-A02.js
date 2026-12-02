@@ -97,17 +97,20 @@ Lab.lesson({
         {
           q: { de: 'Welcher Teil des Ohres wandelt die Schwingung in Nervensignale um?', zh: '耳朵的哪个部分把振动变成神经信号？', en: 'Which part of the ear turns the vibration into nerve signals?' },
           options: [{ de: 'Die Sinneszellen in der Hörschnecke', zh: '耳蜗里的感觉细胞', en: 'The sensory cells in the cochlea' }, { de: 'Das Trommelfell', zh: '鼓膜', en: 'The eardrum' }, { de: 'Die Ohrmuschel', zh: '耳廓', en: 'The outer ear' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ohrmuschel und Trommelfell leiten die Schwingung nur weiter. Erst in der flüssigkeitsgefüllten Hörschnecke wandeln Sinneszellen mit feinen Härchen sie in Nervensignale um, die über den Hörnerv zum Gehirn laufen.', zh: '耳廓和鼓膜只是把振动传过去。直到充满液体的耳蜗里，带细毛的感觉细胞才把振动转换成神经信号，经听神经传到大脑。', en: 'The outer ear and the eardrum only pass the vibration on. Only in the fluid-filled cochlea do sensory cells with fine hairs turn it into nerve signals, which travel along the auditory nerve to the brain.' }
         },
         {
           q: { de: 'Eine Hundepfeife pfeift mit 30 kHz. Warum hört der Hund sie, du aber nicht?', zh: '一个训狗哨发出 30 kHz 的声音。为什么狗能听到，你却听不到？', en: 'A dog whistle sounds at 30 kHz. Why does the dog hear it but you do not?' },
           options: [{ de: 'Das ist Ultraschall – über dem Hörbereich des Menschen.', zh: '这是超声波——超出了人的听觉范围。', en: 'It is ultrasound – above the human hearing range.' }, { de: 'Der Ton ist zu leise.', zh: '声音太轻了。', en: 'The tone is too quiet.' }, { de: 'Das ist Infraschall.', zh: '这是次声波。', en: 'It is infrasound.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Menschen hören etwa 20 Hz bis 20 kHz. 30 kHz liegt darüber – das ist Ultraschall. Hunde hören bis etwa 45 kHz. Infraschall wäre unter 20 Hz.', zh: '人能听到大约 20 Hz 到 20 kHz 的声音。30 kHz 高于这个范围——是超声波。狗能听到约 45 kHz。次声波则低于 20 Hz。', en: 'People hear about 20 Hz to 20 kHz. 30 kHz is above that – it is ultrasound. Dogs hear up to about 45 kHz. Infrasound would be below 20 Hz.' }
         },
         {
           q: { de: 'Ab welchem Schallpegel kann dauernder Lärm das Gehör schädigen?', zh: '长期处于多大声级的噪声中会损伤听力？', en: 'From what sound level can lasting noise damage your hearing?' },
           options: [{ de: 'etwa 85 dB', zh: '大约 85 dB', en: 'about 85 dB' }, { de: 'etwa 30 dB', zh: '大约 30 dB', en: 'about 30 dB' }, { de: 'erst ab 150 dB', zh: '150 dB 以上', en: 'only from 150 dB' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ab etwa 85 dB schädigt Lärm, den man lange und oft hört, die Sinneszellen in der Hörschnecke. Zerstörte Sinneszellen wachsen nicht nach. 30 dB ist ein leises Flüstern, und schon ab 120 dB tut Schall weh.', zh: '大约 85 dB 起，长时间、经常听到的噪声会损伤耳蜗里的感觉细胞。被破坏的感觉细胞不会再生。30 dB 是轻声耳语，而 120 dB 起声音就会让人疼痛。', en: 'From about 85 dB, noise heard long and often damages the sensory cells in the cochlea. Destroyed sensory cells do not grow back. 30 dB is a quiet whisper, and from 120 dB sound already hurts.' }
         }
       ]
     }

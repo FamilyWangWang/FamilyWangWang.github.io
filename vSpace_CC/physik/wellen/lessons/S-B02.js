@@ -105,22 +105,26 @@ Lab.lesson({
         {
           q: { de: 'Zwei Töne haben die gleiche Frequenz, aber der zweite hat die doppelte Amplitude. Wie klingt er?', zh: '两个声音频率相同，但第二个的振幅是第一个的两倍。它听起来怎样？', en: 'Two tones have the same frequency, but the second has twice the amplitude. How does it sound?' },
           options: [{ de: 'Gleich hoch, aber lauter', zh: '音调相同，但更响', en: 'Same pitch, but louder' }, { de: 'Höher und lauter', zh: '更高也更响', en: 'Higher and louder' }, { de: 'Eine Oktave höher', zh: '高一个八度', en: 'One octave higher' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Tonhöhe hängt nur von der Frequenz ab, die Lautstärke von der Amplitude. Doppelte Amplitude: gleicher Ton, 6 dB lauter.', zh: '音调只取决于频率，响度取决于振幅。振幅加倍：音调不变，响度增加 6 dB。', en: 'The pitch depends only on the frequency, the loudness on the amplitude. Double the amplitude: the same note, 6 dB louder.' }
         },
         {
           q: { de: 'Woran erkennt man auf dem Oszilloskop einen lauteren Ton?', zh: '在示波器上怎样看出声音更响？', en: 'How can you spot a louder tone on the oscilloscope?' },
           options: [{ de: 'Die Kurve schlägt höher aus.', zh: '曲线振动的幅度更大。', en: 'The curve swings higher.' }, { de: 'Die Schwingungen liegen enger beieinander.', zh: '振动更密集。', en: 'The oscillations are closer together.' }, { de: 'Die Kurve wird breiter.', zh: '曲线变宽了。', en: 'The curve gets wider.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein lauterer Ton hat eine größere Amplitude: Die Kurve schlägt höher nach oben und unten aus. Enger liegende Schwingungen bedeuten eine höhere Frequenz, also einen höheren Ton.', zh: '响度更大的声音振幅更大：曲线上下摆动得更高。振动排得更密表示频率更高，也就是音调更高。', en: 'A louder sound has a larger amplitude: the curve swings higher up and down. Vibrations packed closer together mean a higher frequency, i.e. a higher note.' }
         },
         {
           q: { de: 'In 2 m Abstand misst man 70 dB. Etwa wie viel in 4 m (freies Feld)?', zh: '在 2 m 处测得 70 dB。在 4 m 处（空旷处）大约是多少？', en: 'At 2 m you measure 70 dB. About how much at 4 m (open field)?' },
           options: [{ de: '64 dB', zh: '64 dB', en: '64 dB' }, { de: '35 dB', zh: '35 dB', en: '35 dB' }, { de: '70 dB', zh: '70 dB', en: '70 dB' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Im freien Feld halbiert sich die Amplitude bei doppeltem Abstand: 6 dB weniger. 2 m → 4 m: 70 dB − 6 dB = 64 dB. Der Pegel halbiert sich nicht.', zh: '在自由声场中，距离加倍时振幅减半：声级减少 6 dB。2 m → 4 m：70 dB − 6 dB = 64 dB。声级并不是减半。', en: 'In the open, the amplitude halves when the distance doubles: 6 dB less. 2 m → 4 m: 70 dB − 6 dB = 64 dB. The level does not halve.' }
         },
         {
           q: { de: 'Ab welchem Schallpegel kann dauerhaftes Hören dem Gehör schaden?', zh: '长期处于多大声级的环境中会损害听力？', en: 'From what sound level can long-term listening damage hearing?' },
           options: [{ de: 'etwa 85 dB', zh: '大约 85 dB', en: 'about 85 dB' }, { de: 'etwa 30 dB', zh: '大约 30 dB', en: 'about 30 dB' }, { de: 'erst ab 200 dB', zh: '200 dB 以上', en: 'only from 200 dB' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ab etwa 85 dB kann Lärm, den man lange und oft hört, das Gehör dauerhaft schädigen. 30 dB ist sehr leise, und ab etwa 120 dB tut Schall schon weh.', zh: '大约 85 dB 起，长时间、经常听到的噪声会对听力造成永久损伤。30 dB 非常安静，而大约 120 dB 起声音就会让人疼痛。', en: 'From about 85 dB, noise heard long and often can damage hearing permanently. 30 dB is very quiet, and from about 120 dB sound already hurts.' }
         }
       ]
     }

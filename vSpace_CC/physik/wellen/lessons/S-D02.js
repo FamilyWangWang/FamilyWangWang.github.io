@@ -94,12 +94,14 @@ Lab.lesson({
         {
           q: { de: 'Was transportiert eine Wasserwelle über den See?', zh: '水波在湖面上传递的是什么？', en: 'What does a water wave carry across a lake?' },
           options: [{ de: 'Energie', zh: '能量', en: 'Energy' }, { de: 'Wasser', zh: '水', en: 'Water' }, { de: 'Gar nichts', zh: '什么也不传递', en: 'Nothing at all' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Wasserteilchen schwingen nur auf und ab (genauer: auf kleinen Kreisen) und bleiben im Mittel an ihrem Platz. Weitergegeben wird die Schwingung – also Energie. Ein Korken auf dem Wasser hüpft auf und ab, wandert aber nicht mit.', zh: '水的粒子只是上下振动（更准确地说是沿小圆周运动），平均来说留在原处。传递下去的是振动——也就是能量。水面上的软木塞只是上下跳动，并不随波前进。', en: 'The water particles only move up and down (more precisely: in small circles) and on average stay where they are. What is passed on is the oscillation – that is, energy. A cork on the water bobs up and down but does not travel along.' }
         },
         {
           q: { de: 'Man verdoppelt die Frequenz am Anfang eines Seils. Was passiert?', zh: '把绳子起端的频率加倍。会怎样？', en: 'You double the frequency at the start of a rope. What happens?' },
           options: [{ de: 'Die Wellenlänge halbiert sich, c bleibt gleich.', zh: '波长减半，c 不变。', en: 'The wavelength halves; c stays the same.' }, { de: 'Die Welle wird doppelt so schnell.', zh: '波速加倍。', en: 'The wave becomes twice as fast.' }, { de: 'Die Wellenlänge verdoppelt sich.', zh: '波长加倍。', en: 'The wavelength doubles.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Ausbreitungsgeschwindigkeit c hängt vom Seil ab (Spannung, Masse), nicht von der Frequenz. Aus c = λ · f folgt: doppelte Frequenz, halbe Wellenlänge.', zh: '传播速度 c 由绳子决定（张力、质量），与频率无关。由 c = λ · f 得：频率加倍，波长减半。', en: 'The wave speed c depends on the rope (tension, mass), not on the frequency. From c = λ · f: double the frequency, half the wavelength.' }
         }
       ]
     }

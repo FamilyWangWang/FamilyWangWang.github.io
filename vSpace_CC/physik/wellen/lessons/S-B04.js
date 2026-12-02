@@ -111,17 +111,20 @@ Lab.lesson({
         {
           q: { de: 'Vor einer Felswand rufst du laut und hörst das Echo nach 2 s. Wie weit ist die Wand entfernt?', zh: '你对着一面岩壁大喊，2 s 后听到回声。岩壁离你有多远？', en: 'You shout at a rock face and hear the echo after 2 s. How far away is the wall?' },
           options: [{ de: 'etwa 340 m', zh: '大约 340 m', en: 'about 340 m' }, { de: 'etwa 680 m', zh: '大约 680 m', en: 'about 680 m' }, { de: 'etwa 170 m', zh: '大约 170 m', en: 'about 170 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In 2 s läuft der Schall etwa 2 s · 343 m/s ≈ 690 m – hin zur Wand und wieder zurück. Die Wand ist also halb so weit weg: etwa 340 m.', zh: '2 s 内声音传播约 2 s × 343 m/s ≈ 690 m——到崖壁再返回。所以崖壁的距离是一半：约 340 m。', en: 'In 2 s sound travels about 2 s × 343 m/s ≈ 690 m – to the wall and back again. The wall is therefore half as far away: about 340 m.' }
         },
         {
           q: { de: 'Warum klingt ein leerer Raum hallig, ein möblierter nicht?', zh: '为什么空房间回声大，摆满家具的房间却不明显？', en: 'Why does an empty room sound echoey but a furnished one does not?' },
           options: [{ de: 'Möbel, Vorhänge und Teppiche schlucken den Schall.', zh: '家具、窗帘和地毯吸收了声音。', en: 'Furniture, curtains and carpets swallow the sound.' }, { de: 'In einem möblierten Raum ist der Schall langsamer.', zh: '在摆满家具的房间里声速更小。', en: 'Sound is slower in a furnished room.' }, { de: 'Leere Räume sind kälter.', zh: '空房间更冷。', en: 'Empty rooms are colder.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Glatte, harte Wände werfen den Schall viele Male hin und her – er klingt lange nach. Weiche Stoffe wie Vorhänge, Teppiche und Polster schlucken bei jedem Auftreffen einen großen Teil. Die Schallgeschwindigkeit ist in beiden Räumen gleich.', zh: '光滑坚硬的墙壁把声音来回反射许多次——余音很长。窗帘、地毯和软垫这类柔软的材料每次都会吸收很大一部分声音。两个房间里的声速是一样的。', en: 'Smooth, hard walls bounce the sound back and forth many times – it rings on for a long time. Soft materials such as curtains, carpets and cushions absorb a large part each time it hits them. The speed of sound is the same in both rooms.' }
         },
         {
           q: { de: 'Ab welchem Abstand zur Wand hört man ein getrenntes Echo?', zh: '离墙多远时才能听到单独的回声？', en: 'From what distance to the wall do you hear a separate echo?' },
           options: [{ de: 'ab etwa 17 m', zh: '大约 17 m 以上', en: 'from about 17 m' }, { de: 'ab etwa 1 m', zh: '大约 1 m 以上', en: 'from about 1 m' }, { de: 'ab etwa 340 m', zh: '大约 340 m 以上', en: 'from about 340 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Ohr trennt zwei Schallereignisse nur, wenn mindestens etwa 0,1 s dazwischen liegen. In 0,1 s läuft der Schall 34 m – hin und zurück. Die Wand muss also mindestens etwa 17 m entfernt sein.', zh: '只有两个声音至少相隔约 0.1 s，耳朵才能把它们分开。0.1 s 内声音传播 34 m——去和回。所以墙至少要在约 17 m 之外。', en: 'The ear only separates two sounds if at least about 0.1 s lies between them. In 0.1 s sound travels 34 m – there and back. So the wall must be at least about 17 m away.' }
         }
       ]
     }

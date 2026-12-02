@@ -82,17 +82,20 @@ Lab.lesson({
         {
           q: { de: 'Wann ist die Amplitude einer erzwungenen Schwingung am größten?', zh: '受迫振动的振幅什么时候最大？', en: 'When is the amplitude of a forced oscillation largest?' },
           options: [{ de: 'Wenn die Erregerfrequenz gleich der Eigenfrequenz ist', zh: '驱动频率等于固有频率时', en: 'When the driving frequency equals the natural frequency' }, { de: 'Bei möglichst hoher Erregerfrequenz', zh: '驱动频率越高越大', en: 'At the highest possible driving frequency' }, { de: 'Bei möglichst niedriger Erregerfrequenz', zh: '驱动频率越低越大', en: 'At the lowest possible driving frequency' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Stimmt die Erregerfrequenz mit der Eigenfrequenz überein, kommt jeder Anstoß im passenden Moment und verstärkt die Schwingung: Resonanz. Bei viel höherer Erregerfrequenz kommt der Körper kaum mit, bei sehr niedriger folgt er nur der Auslenkung des Erregers.', zh: '激励频率等于固有频率时，每次推动都恰好在合适的时刻，使振动不断加强：这就是共振。激励频率高很多时，物体几乎跟不上；频率很低时，它只是跟着激励器的位移走。', en: 'If the driving frequency equals the natural frequency, every push comes at the right moment and strengthens the oscillation: resonance. At a much higher driving frequency the body can hardly follow; at a very low one it just follows the driver\'s movement.' }
         },
         {
           q: { de: 'Wie wirkt eine stärkere Dämpfung auf die Resonanzkurve?', zh: '阻尼变大时，共振曲线会怎样？', en: 'How does stronger damping affect the resonance curve?' },
           options: [{ de: 'Der Gipfel wird niedriger und breiter.', zh: '峰变低、变宽。', en: 'The peak gets lower and wider.' }, { de: 'Der Gipfel wird höher.', zh: '峰变高。', en: 'The peak gets higher.' }, { de: 'Die Eigenfrequenz verdoppelt sich.', zh: '固有频率加倍。', en: 'The natural frequency doubles.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Dämpfung entzieht der Schwingung in jeder Periode Energie. Darum schaukelt sie sich auch bei Resonanz nicht so hoch auf: Der Gipfel wird niedriger und breiter. Die Eigenfrequenz ändert sich dabei kaum.', zh: '阻尼在每个周期都从振动中带走能量。所以即使共振时，振幅也不会增大得那么多：峰变低变宽。固有频率几乎不变。', en: 'Damping takes energy out of the oscillation in every period. So even at resonance it does not build up so high: the peak becomes lower and broader. The natural frequency hardly changes.' }
         },
         {
           q: { de: 'Ein Kind (Schaukel mit T = 2,5 s) wird angeschubst. In welchem Abstand sollte man schubsen?', zh: '一个孩子在荡秋千（周期 T = 2.5 s）。应该每隔多长时间推一次？', en: 'A child on a swing (T = 2.5 s) is being pushed. How often should you push?' },
           options: [{ de: 'Alle 2,5 s', zh: '每 2.5 s', en: 'Every 2.5 s' }, { de: 'Jede Sekunde', zh: '每 1 s', en: 'Every second' }, { de: 'Alle 4 s', zh: '每 4 s', en: 'Every 4 s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Man schubst am besten im Takt der Eigenschwingung, also alle 2,5 s, jedes Mal am selben Umkehrpunkt. Dann kommt jeder Stoß im richtigen Moment – Resonanz. In anderem Takt würde man manchmal gegen die Bewegung schieben.', zh: '最好按秋千的固有周期推，也就是每 2.5 s 推一次，每次都在同一个转折点推。这样每次推动都在正确的时刻——发生共振。节奏不对的话，有时会逆着运动方向推。', en: 'It is best to push in time with the natural oscillation, i.e. every 2.5 s, each time at the same turning point. Then every push comes at the right moment – resonance. With another rhythm you would sometimes push against the motion.' }
         }
       ]
     }

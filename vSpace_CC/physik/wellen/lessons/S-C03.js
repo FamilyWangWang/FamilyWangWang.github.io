@@ -109,17 +109,20 @@ Lab.lesson({
         {
           q: { de: 'Du stehst im Freien (keine Wände in der Nähe) in 10 m Abstand von einer Schallquelle und misst 70 dB. Dann gehst du auf 20 m Abstand. Was misst du?', zh: '你在室外（附近没有墙）离声源 10 m，测得 70 dB。然后你走到离声源 20 m 处。测得多少？', en: 'You stand outdoors (no walls nearby) 10 m from a sound source and measure 70 dB. Then you move to 20 m. What do you measure?' },
           options: [{ de: 'etwa 64 dB', zh: '约 64 dB', en: 'about 64 dB' }, { de: '35 dB', zh: '35 dB', en: '35 dB' }, { de: 'etwa 67 dB', zh: '约 67 dB', en: 'about 67 dB' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Im freien Feld senkt jede Verdopplung des Abstands den Pegel um 6 dB: 10 m → 20 m ergibt 70 dB − 6 dB = 64 dB. Der Pegel halbiert sich nicht.', zh: '在自由声场中，距离每加倍一次，声级降低 6 dB：10 m → 20 m 得 70 dB − 6 dB = 64 dB。声级并不是减半。', en: 'In the open, each doubling of distance lowers the level by 6 dB: 10 m → 20 m gives 70 dB − 6 dB = 64 dB. The level does not halve.' }
         },
         {
           q: { de: 'Zwei gleiche Maschinen erzeugen am selben Ort jede für sich 80 dB. Wie laut sind beide zusammen dort?', zh: '两台相同的机器在同一地点各自产生 80 dB。两台一起工作时那里的声级是多少？', en: 'Two identical machines each produce 80 dB at the same place on their own. How loud are both together there?' },
           options: [{ de: 'etwa 83 dB', zh: '约 83 dB', en: 'about 83 dB' }, { de: '160 dB', zh: '160 dB', en: '160 dB' }, { de: '80 dB', zh: '80 dB', en: '80 dB' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Zwei unabhängige, gleich laute Quellen geben die doppelte Schallleistung. Doppelte Leistung bedeutet nur 3 dB mehr: 80 dB + 3 dB = 83 dB. Dezibel addiert man nicht einfach.', zh: '两个相互独立、同样响的声源，声功率加倍。功率加倍只增加 3 dB：80 dB + 3 dB = 83 dB。分贝不能直接相加。', en: 'Two independent, equally loud sources give double the sound power. Double the power means only 3 dB more: 80 dB + 3 dB = 83 dB. Decibels are not simply added.' }
         },
         {
           q: { de: 'Ab welchem Schallpegel schadet Lärm dem Gehör, wenn man ihn lange und oft hört?', zh: '长时间、经常听的话，多高的声级会损伤听力？', en: 'From what sound level does noise damage your hearing if you hear it for a long time and often?' },
           options: [{ de: 'ab etwa 85 dB', zh: '约 85 dB 以上', en: 'from about 85 dB' }, { de: 'ab etwa 30 dB', zh: '约 30 dB 以上', en: 'from about 30 dB' }, { de: 'erst ab etwa 140 dB', zh: '要到约 140 dB 以上', en: 'only from about 140 dB' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ab etwa 85 dB kann Lärm, den man lange und oft hört, die Sinneszellen im Innenohr dauerhaft schädigen. 30 dB ist sehr leise; ab etwa 120 dB tut Schall weh, und schon lange davor ist er schädlich.', zh: '大约 85 dB 起，长时间、经常听到的噪声会永久损伤内耳的感觉细胞。30 dB 非常安静；大约 120 dB 起声音就会让人疼痛，而在此之前很久就已经有害了。', en: 'From about 85 dB, noise heard long and often can permanently damage the sensory cells in the inner ear. 30 dB is very quiet; from about 120 dB sound hurts, and it is harmful long before that.' }
         }
       ]
     }

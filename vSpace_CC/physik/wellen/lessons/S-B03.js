@@ -82,22 +82,26 @@ Lab.lesson({
         {
           q: { de: 'Zwischen Blitz und Donner vergehen 9 s. Wie weit ist das Gewitter entfernt?', zh: '闪电和雷声之间相隔 9 s。雷雨离这里有多远？', en: '9 s pass between lightning and thunder. How far away is the storm?' },
           options: [{ de: 'etwa 3 km', zh: '大约 3 km', en: 'about 3 km' }, { de: 'etwa 9 km', zh: '大约 9 km', en: 'about 9 km' }, { de: 'etwa 300 m', zh: '大约 300 m', en: 'about 300 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Licht kommt praktisch sofort an, der Schall legt etwa 1 km in 3 s zurück: 9 s · 343 m/s ≈ 3 km.', zh: '光几乎是瞬间到达的，声音大约每 3 s 传 1 km：9 s × 343 m/s ≈ 3 km。', en: 'The light arrives practically at once; sound travels about 1 km in 3 s: 9 s × 343 m/s ≈ 3 km.' }
         },
         {
           q: { de: 'Warum hört man auf dem Mond keinen Knall?', zh: '为什么在月球上听不到爆炸声？', en: 'Why can\'t you hear a bang on the Moon?' },
           options: [{ de: 'Dort gibt es keine Luft, die den Schall weiterträgt.', zh: '那里没有空气传播声音。', en: 'There is no air there to carry the sound.' }, { de: 'Es ist dort zu kalt.', zh: '那里太冷了。', en: 'It is too cold there.' }, { de: 'Der Mond ist zu klein.', zh: '月球太小了。', en: 'The Moon is too small.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Mond hat keine Lufthülle. Ohne Teilchen, die die Schwingung weitergeben, kann sich Schall nicht ausbreiten.', zh: '月球没有大气层。没有粒子传递振动，声音就无法传播。', en: 'The Moon has no atmosphere. Without particles to pass the vibration on, sound cannot travel.' }
         },
         {
           q: { de: 'Welche Laufzeit misst man für 68,7 m Luft bei 20 °C?', zh: '20 °C 时，声音在空气中传播 68.7 m 需要多长时间？', en: 'What travel time is measured for 68.7 m of air at 20 °C?' },
           options: [{ de: '0,2 s', zh: '0.2 s', en: '0.2 s' }, { de: '2 s', zh: '2 s', en: '2 s' }, { de: '0,02 s', zh: '0.02 s', en: '0.02 s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 't = s / v = 68,7 m : 343,5 m/s = 0,2 s.', zh: 't = s / v = 68.7 m ÷ 343.5 m/s = 0.2 s。', en: 't = s / v = 68.7 m ÷ 343.5 m/s = 0.2 s.' }
         },
         {
           q: { de: 'Ein Hammerschlag auf eine lange Stahlschiene: Was hört ein Beobachter am anderen Ende zuerst?', zh: '用锤子敲击一根长钢轨的一端。另一端的观察者先听到哪个声音？', en: 'A hammer strikes a long steel rail. What does an observer at the far end hear first?' },
           options: [{ de: 'Den Schall durch die Schiene', zh: '通过钢轨传来的声音', en: 'The sound through the rail' }, { de: 'Den Schall durch die Luft', zh: '通过空气传来的声音', en: 'The sound through the air' }, { de: 'Beide gleichzeitig', zh: '两个同时听到', en: 'Both at the same time' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In Stahl ist Schall rund 15-mal so schnell wie in Luft (etwa 5000 m/s statt 343 m/s). Darum kommt der Schall durch die Schiene zuerst an, der durch die Luft erst danach.', zh: '声音在钢中的传播速度约为空气中的 15 倍（约 5000 m/s，而空气中是 343 m/s）。所以经铁轨传来的声音先到，经空气传来的声音后到。', en: 'In steel, sound is about 15 times as fast as in air (about 5000 m/s instead of 343 m/s). So the sound through the rail arrives first, the one through the air only afterwards.' }
         }
       ]
     }

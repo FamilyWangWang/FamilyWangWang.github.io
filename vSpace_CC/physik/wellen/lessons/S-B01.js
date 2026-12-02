@@ -106,22 +106,26 @@ Lab.lesson({
         {
           q: { de: 'Eine Stimmgabel schwingt 256-mal pro Sekunde. Welche Frequenz hat sie?', zh: '一个音叉每秒振动 256 次。它的频率是多少？', en: 'A tuning fork vibrates 256 times per second. What is its frequency?' },
           options: [{ de: '256 Hz', zh: '256 Hz', en: '256 Hz' }, { de: '1/256 Hz', zh: '1/256 Hz', en: '1/256 Hz' }, { de: '25,6 Hz', zh: '25.6 Hz', en: '25.6 Hz' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Frequenz gibt an, wie viele Schwingungen pro Sekunde stattfinden: 256 pro Sekunde = 256 Hz.', zh: '频率表示每秒振动多少次：每秒 256 次 = 256 Hz。', en: 'The frequency tells how many vibrations happen per second: 256 per second = 256 Hz.' }
         },
         {
           q: { de: 'Auf dem Oszilloskop dauert eine Schwingung 5 ms. Welche Frequenz hat der Ton?', zh: '示波器上一次振动持续 5 ms。这个声音的频率是多少？', en: 'On the oscilloscope one oscillation lasts 5 ms. What is the frequency of the tone?' },
           options: [{ de: '200 Hz', zh: '200 Hz', en: '200 Hz' }, { de: '5 Hz', zh: '5 Hz', en: '5 Hz' }, { de: '500 Hz', zh: '500 Hz', en: '500 Hz' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'f = 1 / T = 1 / 0,005 s = 200 Hz. In einer Sekunde passen 200 Schwingungen von je 5 ms.', zh: 'f = 1 / T = 1 ÷ 0.005 s = 200 Hz。一秒钟里能容纳 200 次各为 5 ms 的振动。', en: 'f = 1 / T = 1 ÷ 0.005 s = 200 Hz. 200 vibrations of 5 ms each fit into one second.' }
         },
         {
           q: { de: 'Welcher Ton klingt eine Oktave höher als 330 Hz?', zh: '哪个声音比 330 Hz 高一个八度？', en: 'Which tone sounds one octave higher than 330 Hz?' },
           options: [{ de: '660 Hz', zh: '660 Hz', en: '660 Hz' }, { de: '340 Hz', zh: '340 Hz', en: '340 Hz' }, { de: '165 Hz', zh: '165 Hz', en: '165 Hz' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Oktave höher heißt: doppelte Frequenz. 2 · 330 Hz = 660 Hz. Eine Oktave tiefer wären 165 Hz.', zh: '高八度就是频率加倍：2 × 330 Hz = 660 Hz。低八度则是 165 Hz。', en: 'One octave higher means double the frequency: 2 × 330 Hz = 660 Hz. One octave lower would be 165 Hz.' }
         },
         {
           q: { de: 'Eine Hundepfeife pfeift mit 25 kHz. Warum hören wir sie nicht?', zh: '狗哨的频率是 25 kHz。为什么我们听不到？', en: 'A dog whistle sounds at 25 kHz. Why can\'t we hear it?' },
           options: [{ de: 'Das ist Ultraschall, oberhalb unseres Hörbereichs.', zh: '这是超声波，超出了我们的听觉范围。', en: 'It is ultrasound, above our range of hearing.' }, { de: 'Das ist Infraschall.', zh: '这是次声波。', en: 'It is infrasound.' }, { de: 'Die Pfeife ist zu leise.', zh: '哨声太小了。', en: 'The whistle is too quiet.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Unser Hörbereich reicht von etwa 20 Hz bis 20 kHz. 25 kHz liegt darüber: Ultraschall. Infraschall liegt unter 20 Hz.', zh: '我们的听觉范围约为 20 Hz 到 20 kHz。25 kHz 高于这个范围：是超声波。次声波低于 20 Hz。', en: 'Our hearing range is about 20 Hz to 20 kHz. 25 kHz is above that: ultrasound. Infrasound is below 20 Hz.' }
         }
       ]
     }

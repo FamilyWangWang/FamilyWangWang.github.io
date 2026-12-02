@@ -126,17 +126,20 @@ Lab.lesson({
         {
           q: { de: 'Wie gelangt die Wärme der Sonne zur Erde?', zh: '太阳的热量是怎样传到地球的？', en: 'How does the Sun\'s heat reach the Earth?' },
           options: [{ de: 'Durch Strahlung', zh: '通过辐射', en: 'By radiation' }, { de: 'Durch Leitung', zh: '通过传导', en: 'By conduction' }, { de: 'Durch Strömung', zh: '通过对流', en: 'By convection' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Zwischen Sonne und Erde ist fast leerer Raum. Leitung und Strömung brauchen einen Stoff; nur Strahlung kommt auch durch das Vakuum.', zh: '太阳和地球之间几乎是真空。传导和对流都需要物质；只有辐射能穿过真空。', en: 'Between the Sun and the Earth there is almost empty space. Conduction and convection need a material; only radiation gets through a vacuum.' }
         },
         {
           q: { de: 'Warum sind die Innenwände einer Thermoskanne verspiegelt?', zh: '为什么保温瓶的内壁镀成镜面？', en: 'Why are the inner walls of a vacuum flask mirrored?' },
           options: [{ de: 'Damit die Wärmestrahlung zurückgeworfen wird', zh: '为了把热辐射反射回去', en: 'So that thermal radiation is reflected back' }, { de: 'Damit man den Füllstand sieht', zh: '为了看到里面装了多少', en: 'So you can see the level' }, { de: 'Damit sie leichter ist', zh: '为了更轻', en: 'To make it lighter' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Vakuum zwischen den Wänden unterbindet Leitung und Strömung fast ganz. Wärmestrahlung käme aber auch durch das Vakuum. Die verspiegelten Flächen werfen sie zurück – so geht kaum Wärme verloren.', zh: '两层瓶壁之间的真空几乎完全阻断了传导和对流。但热辐射也能穿过真空。镀银的表面把它反射回去——这样几乎不散失热量。', en: 'The vacuum between the walls almost completely stops conduction and convection. Thermal radiation, though, would get through the vacuum too. The mirrored surfaces reflect it back – so hardly any heat is lost.' }
         },
         {
           q: { de: 'Welches T-Shirt ist in der Sommersonne angenehmer?', zh: '夏天在太阳下，穿哪件 T 恤更舒服？', en: 'Which T-shirt is more comfortable in the summer sun?' },
           options: [{ de: 'Ein weißes', zh: '白色的', en: 'A white one' }, { de: 'Ein schwarzes', zh: '黑色的', en: 'A black one' }, { de: 'Das ist egal.', zh: '都一样。', en: 'It makes no difference.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Sonnenlicht ist vor allem sichtbares Licht. Weißer Stoff wirft es zum großen Teil zurück, schwarzer absorbiert es fast ganz. Im Versuch erreichte die schwarze Dose 34,6 °C, die weiße nur 25,4 °C.', zh: '阳光主要是可见光。白色布料把大部分阳光反射回去，黑色布料几乎全部吸收。实验中黑色罐子达到 34.6 °C，白色罐子只有 25.4 °C。', en: 'Sunlight is mainly visible light. White fabric reflects most of it, black fabric absorbs almost all of it. In the experiment the black can reached 34.6 °C, the white one only 25.4 °C.' }
         }
       ]
     }

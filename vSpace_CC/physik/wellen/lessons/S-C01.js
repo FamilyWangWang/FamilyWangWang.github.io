@@ -127,17 +127,20 @@ Lab.lesson({
         {
           q: { de: 'Wo ist ein schwingender Körper am schnellsten?', zh: '振动的物体在哪里速度最大？', en: 'Where is an oscillating body fastest?' },
           options: [{ de: 'In der Ruhelage', zh: '在平衡位置', en: 'At the equilibrium position' }, { de: 'An den Umkehrpunkten', zh: '在最大位移处', en: 'At the turning points' }, { de: 'Überall gleich schnell', zh: '处处一样快', en: 'Equally fast everywhere' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'An den Umkehrpunkten bleibt der Körper kurz stehen und kehrt um. Zur Ruhelage hin wird er immer schneller und schießt dort mit der größten Geschwindigkeit hindurch.', zh: '在转折点，物体短暂停住并折返。向平衡位置运动时它越来越快，经过平衡位置时速度最大。', en: 'At the turning points the body stops briefly and turns round. Towards the rest position it gets faster and faster and passes through it at its greatest speed.' }
         },
         {
           q: { de: 'Eine Saite schwingt mit 200 Hz. Wie groß ist ihre Periodendauer?', zh: '一根弦以 200 Hz 振动。它的周期是多少？', en: 'A string vibrates at 200 Hz. What is its period?' },
           options: [{ de: '5 ms', zh: '5 ms', en: '5 ms' }, { de: '0,2 s', zh: '0.2 s', en: '0.2 s' }, { de: '200 s', zh: '200 s', en: '200 s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'T = 1 / f = 1 / 200 Hz = 0,005 s = 5 ms.', zh: 'T = 1 / f = 1 ÷ 200 Hz = 0.005 s = 5 ms。', en: 'T = 1 / f = 1 ÷ 200 Hz = 0.005 s = 5 ms.' }
         },
         {
           q: { de: 'Was bedeutet ŝ = 3 cm bei einem Federpendel?', zh: '弹簧振子的 ŝ = 3 cm 表示什么？', en: 'What does ŝ = 3 cm mean for a spring pendulum?' },
           options: [{ de: 'Es schwingt bis 3 cm über und 3 cm unter die Ruhelage.', zh: '它在平衡位置上下各 3 cm 之间振动。', en: 'It swings up to 3 cm above and 3 cm below the equilibrium position.' }, { de: 'Es legt pro Schwingung 3 cm zurück.', zh: '它每振动一次走过 3 cm。', en: 'It travels 3 cm per oscillation.' }, { de: 'Es schwingt 3-mal pro Sekunde.', zh: '它每秒振动 3 次。', en: 'It oscillates 3 times per second.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Amplitude ŝ ist die größte Auslenkung aus der Ruhelage – nach oben wie nach unten. Pro Schwingung legt das Pendel also 4 · 3 cm = 12 cm zurück. Wie oft es pro Sekunde schwingt, gibt die Frequenz an.', zh: '振幅 ŝ 是偏离平衡位置的最大位移——向上和向下都是这么多。所以弹簧振子每振动一次走过 4 × 3 cm = 12 cm。每秒振动几次由频率表示。', en: 'The amplitude ŝ is the largest displacement from the rest position – upwards as well as downwards. So in each oscillation the pendulum travels 4 × 3 cm = 12 cm. How often it oscillates per second is given by the frequency.' }
         }
       ]
     }

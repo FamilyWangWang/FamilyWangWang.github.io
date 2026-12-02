@@ -82,17 +82,20 @@ Lab.lesson({
         {
           q: { de: 'Warum hat eine Bratpfanne einen Griff aus Kunststoff?', zh: '为什么煎锅的手柄是塑料做的？', en: 'Why does a frying pan have a plastic handle?' },
           options: [{ de: 'Kunststoff leitet die Wärme schlecht.', zh: '塑料导热差。', en: 'Plastic conducts heat poorly.' }, { de: 'Kunststoff leitet die Wärme gut.', zh: '塑料导热好。', en: 'Plastic conducts heat well.' }, { de: 'Damit die Pfanne leichter ist.', zh: '为了让锅更轻。', en: 'To make the pan lighter.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Kunststoff ist ein schlechter Wärmeleiter. Die Hitze der Pfanne kommt kaum bis zur Hand. Ein Metallgriff würde schnell heiß.', zh: '塑料是热的不良导体。锅的热量几乎传不到手上。金属把手很快就会变烫。', en: 'Plastic is a poor conductor of heat. The heat of the pan hardly reaches the hand. A metal handle would get hot quickly.' }
         },
         {
           q: { de: 'Warum hält ein Wollpullover warm?', zh: '为什么羊毛衫保暖？', en: 'Why does a woollen jumper keep you warm?' },
           options: [{ de: 'Zwischen den Fasern ist viel ruhende Luft, die schlecht leitet.', zh: '纤维之间有大量静止的空气，而空气导热差。', en: 'There is a lot of still air between the fibres, which conducts poorly.' }, { de: 'Wolle erzeugt Wärme.', zh: '羊毛会产生热量。', en: 'Wool produces heat.' }, { de: 'Wolle leitet die Wärme besonders gut.', zh: '羊毛导热特别好。', en: 'Wool conducts heat especially well.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Wolle erzeugt keine Wärme. Zwischen den Fasern ist viel Luft eingeschlossen, die sich kaum bewegen kann – und ruhende Luft leitet Wärme sehr schlecht. So hält der Pullover die Körperwärme zurück.', zh: '羊毛本身不产生热量。纤维之间夹着许多几乎不能流动的空气——静止的空气导热很差。所以毛衣能把身体的热量留住。', en: 'Wool does not produce heat. A lot of air is trapped between the fibres and can hardly move – and still air conducts heat very poorly. So the jumper keeps the body\'s heat in.' }
         },
         {
           q: { de: 'Welcher Stoff ist der beste Wärmeleiter?', zh: '哪种物质导热最好？', en: 'Which material is the best conductor of heat?' },
           options: [{ de: 'Kupfer', zh: '铜', en: 'Copper' }, { de: 'Eisen', zh: '铁', en: 'Iron' }, { de: 'Glas', zh: '玻璃', en: 'Glass' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Im Versuch kam die Wärme im Kupferstab am schnellsten an, im Eisen deutlich langsamer, im Glas praktisch gar nicht. Kupfer ist einer der besten Wärmeleiter überhaupt – darum haben gute Töpfe oft einen Kupferboden.', zh: '实验中热量在铜棒里传得最快，在铁棒里慢得多，在玻璃棒里几乎传不过去。铜是最好的导热体之一——所以好锅常常有铜底。', en: 'In the experiment the heat travelled fastest in the copper rod, much more slowly in iron, and practically not at all in glass. Copper is one of the best heat conductors of all – that is why good pans often have a copper base.' }
         }
       ]
     }

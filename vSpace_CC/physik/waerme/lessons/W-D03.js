@@ -124,12 +124,14 @@ Lab.lesson({
         {
           q: { de: 'Ein ideales Gas dehnt sich isotherm aus. Was gilt?', zh: '理想气体等温膨胀。下列哪一项正确？', en: 'An ideal gas expands isothermally. Which is true?' },
           options: [{ de: 'ΔU = 0: Die aufgenommene Wärme wird vollständig als Arbeit abgegeben.', zh: 'ΔU = 0：吸收的热量全部以做功的形式放出。', en: 'ΔU = 0: all the heat taken in is given off as work.' }, { de: 'Q = 0: Es wird keine Wärme ausgetauscht.', zh: 'Q = 0：没有热交换。', en: 'Q = 0: no heat is exchanged.' }, { de: 'W = 0: Es wird keine Arbeit verrichtet.', zh: 'W = 0：不做功。', en: 'W = 0: no work is done.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die innere Energie eines idealen Gases hängt nur von der Temperatur ab. Isotherm heißt T = konstant, also ΔU = 0. Aus ΔU = Q + W folgt Q = −W: Die aufgenommene Wärme wird vollständig als Arbeit nach außen abgegeben.', zh: '理想气体的内能只取决于温度。等温意味着 T 不变，所以 ΔU = 0。由 ΔU = Q + W 得 Q = −W：吸收的热量全部以功的形式对外输出。', en: 'The internal energy of an ideal gas depends only on its temperature. Isothermal means T is constant, so ΔU = 0. From ΔU = Q + W it follows that Q = −W: the heat taken in is given out completely as work.' }
         },
         {
           q: { de: 'Warum wird Luft in einer Luftpumpe warm, wenn man sie schnell zusammendrückt?', zh: '为什么快速压缩打气筒里的空气时，空气会变热？', en: 'Why does the air in a pump get warm when you compress it quickly?' },
           options: [{ de: 'Es wird Arbeit am Gas verrichtet, und in der kurzen Zeit kann kaum Wärme abfließen – U steigt.', zh: '外界对气体做功，而在这么短的时间里几乎没有热量散出——U 增大。', en: 'Work is done on the gas, and in the short time hardly any heat can flow away – U rises.' }, { de: 'Durch das Zusammendrücken entstehen neue Luftteilchen.', zh: '压缩时产生了新的空气粒子。', en: 'Compressing it creates new air particles.' }, { de: 'Die Hand gibt Wärme an die Luft ab.', zh: '手把热量传给了空气。', en: 'The hand gives off heat to the air.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim schnellen Zusammendrücken ist W > 0 (Arbeit am Gas), und in der kurzen Zeit fließt kaum Wärme ab (Q ≈ 0). Nach ΔU = Q + W steigt die innere Energie, also die Temperatur. Neue Teilchen entstehen nicht.', zh: '快速压缩时 W > 0（对气体做功），而在很短的时间内几乎没有热量散失（Q ≈ 0）。由 ΔU = Q + W，内能增加，温度也就升高。并没有产生新的粒子。', en: 'With quick compression W > 0 (work on the gas), and in the short time hardly any heat flows away (Q ≈ 0). By ΔU = Q + W the internal energy, and so the temperature, rises. No new particles are created.' }
         }
       ]
     }

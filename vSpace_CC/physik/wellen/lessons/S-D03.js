@@ -82,17 +82,20 @@ Lab.lesson({
         {
           q: { de: 'Eine an beiden Enden fest eingespannte Saite hat den Grundton 110 Hz. Welche Frequenzen haben die nächsten beiden Eigenschwingungen?', zh: '一根两端固定的琴弦的基音是 110 Hz。接下来的两个固有振动的频率是多少？', en: 'A string fixed at both ends has a fundamental of 110 Hz. What are the frequencies of the next two natural modes?' },
           options: [{ de: '220 Hz und 330 Hz', zh: '220 Hz 和 330 Hz', en: '220 Hz and 330 Hz' }, { de: '220 Hz und 440 Hz', zh: '220 Hz 和 440 Hz', en: '220 Hz and 440 Hz' }, { de: '55 Hz und 27,5 Hz', zh: '55 Hz 和 27.5 Hz', en: '55 Hz and 27.5 Hz' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Auf die Saite passen ganzzahlig viele halbe Wellenlängen: L = n · λ/2. Darum sind die Eigenfrequenzen ganzzahlige Vielfache des Grundtons: f_n = n · 110 Hz = 110, 220, 330 Hz …', zh: '弦上只能容纳整数个半波长：L = n · λ/2。所以固有频率是基频的整数倍：f_n = n × 110 Hz = 110、220、330 Hz……', en: 'A whole number of half wavelengths fits on the string: L = n · λ/2. So the natural frequencies are whole-number multiples of the fundamental: f_n = n × 110 Hz = 110, 220, 330 Hz …' }
         },
         {
           q: { de: 'In einer stehenden Welle mit λ = 1,2 m: Wie weit liegen zwei benachbarte Knoten auseinander?', zh: '在 λ = 1.2 m 的驻波中，相邻两个波节相距多远？', en: 'In a standing wave with λ = 1.2 m, how far apart are two neighbouring nodes?' },
           options: [{ de: '0,6 m', zh: '0.6 m', en: '0.6 m' }, { de: '1,2 m', zh: '1.2 m', en: '1.2 m' }, { de: '0,3 m', zh: '0.3 m', en: '0.3 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Benachbarte Knoten liegen eine halbe Wellenlänge auseinander: λ/2 = 0,6 m. Zwischen Knoten und benachbartem Bauch ist es λ/4 = 0,3 m.', zh: '相邻两个波节相距半个波长：λ/2 = 0.6 m。波节到相邻波腹的距离是 λ/4 = 0.3 m。', en: 'Neighbouring nodes are half a wavelength apart: λ/2 = 0.6 m. From a node to the neighbouring antinode it is λ/4 = 0.3 m.' }
         },
         {
           q: { de: 'Was passiert mit dem Grundton einer Gitarrensaite, wenn man sie mit dem Finger auf die Hälfte verkürzt? (Die Spannung der Saite bleibt gleich.)', zh: '用手指把吉他弦按到原长的一半，它的基音会怎样？（弦的张力不变。）', en: 'What happens to the fundamental of a guitar string if you shorten it to half with your finger? (The tension of the string stays the same.)' },
           options: [{ de: 'Die Frequenz verdoppelt sich (eine Oktave höher).', zh: '频率加倍（高一个八度）。', en: 'The frequency doubles (one octave higher).' }, { de: 'Die Frequenz halbiert sich.', zh: '频率减半。', en: 'The frequency halves.' }, { de: 'Sie bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Grundton ist die Saitenlänge λ/2. Halbe Länge → halbe Wellenlänge. Die Wellengeschwindigkeit bleibt gleich (gleiche Spannung), also verdoppelt sich f = c / λ: eine Oktave höher.', zh: '基音时弦长等于 λ/2。长度减半 → 波长减半。波速不变（张力相同），所以 f = c / λ 加倍：高八度。', en: 'For the fundamental the string length is λ/2. Half the length → half the wavelength. The wave speed stays the same (same tension), so f = c / λ doubles: one octave higher.' }
         }
       ]
     }

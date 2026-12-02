@@ -88,12 +88,14 @@ Lab.lesson({
         {
           q: { de: 'Ein Federpendel hat T = 1 s. Welche Periodendauer hat es mit der vierfachen Masse?', zh: '一个弹簧振子的周期 T = 1 s。质量变为 4 倍时，周期是多少？', en: 'A spring pendulum has T = 1 s. What is its period with four times the mass?' },
           options: [{ de: '2 s', zh: '2 s', en: '2 s' }, { de: '4 s', zh: '4 s', en: '4 s' }, { de: '0,5 s', zh: '0.5 s', en: '0.5 s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'T = 2π · √(m / D): T wächst mit der Wurzel der Masse. Vierfache Masse → √4 = 2 → T = 2 s.', zh: 'T = 2π · √(m / D)：T 随质量的平方根增大。质量变为四倍 → √4 = 2 → T = 2 s。', en: 'T = 2π · √(m / D): T grows with the square root of the mass. Four times the mass → √4 = 2 → T = 2 s.' }
         },
         {
           q: { de: 'Wo ist bei einer harmonischen Schwingung die Beschleunigung null?', zh: '简谐振动中，加速度在哪里为零？', en: 'Where is the acceleration zero in a harmonic oscillation?' },
           options: [{ de: 'In der Ruhelage', zh: '在平衡位置', en: 'At the rest position' }, { de: 'An den Umkehrpunkten', zh: '在端点', en: 'At the turning points' }, { de: 'Nirgends', zh: '任何地方都不为零', en: 'Nowhere' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Es gilt a = −ω² · x: Die Beschleunigung ist proportional zur Auslenkung. In der Ruhelage ist x = 0, also auch a = 0 – dort ist der Körper am schnellsten. An den Umkehrpunkten ist die Beschleunigung am größten.', zh: 'a = −ω² · x：加速度与位移成正比。在平衡位置 x = 0，所以 a = 0——物体在那里速度最大。在转折点加速度最大。', en: 'a = −ω² · x: the acceleration is proportional to the displacement. At the rest position x = 0, so a = 0 too – that is where the body is fastest. At the turning points the acceleration is greatest.' }
         },
         {
           q: { de: 'Ein 200-g-Körper schwingt mit T = 0,5 s. Wie groß ist D?', zh: '一个 200 g 的物体以 T = 0.5 s 振动。D 是多少？', en: 'A 200 g body oscillates with T = 0.5 s. What is D?' },

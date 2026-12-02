@@ -88,12 +88,14 @@ Lab.lesson({
         {
           q: { de: 'Warum hört man eine Einparkhilfe nicht direkt, nur ihr Warnpiepen?', zh: '为什么听不到倒车雷达本身发出的声音，只能听到它的提示音？', en: 'Why can\'t you hear a parking sensor itself, only its warning beep?' },
           options: [{ de: 'Sie sendet Ultraschall über 20 kHz.', zh: '它发出的是高于 20 kHz 的超声波。', en: 'It sends ultrasound above 20 kHz.' }, { de: 'Sie sendet Licht.', zh: '它发出的是光。', en: 'It sends light.' }, { de: 'Ihr Schall ist zu langsam.', zh: '它的声音太慢了。', en: 'Its sound is too slow.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Sensoren senden Ultraschall (meist etwa 40 kHz) – über unserer Hörgrenze von 20 kHz. Ultraschall ist genauso schnell wie hörbarer Schall. Das Piepen ist ein eigener, hörbarer Warnton.', zh: '传感器发出超声波（通常约 40 kHz）——高于我们 20 kHz 的听觉上限。超声波和可听声传播得一样快。我们听到的“嘀嘀”声是另外发出的、可以听见的提示音。', en: 'The sensors send out ultrasound (usually about 40 kHz) – above our hearing limit of 20 kHz. Ultrasound is just as fast as audible sound. The beeping is a separate, audible warning tone.' }
         },
         {
           q: { de: 'Welche Wellenlänge hat 40-kHz-Ultraschall in Luft (343 m/s)?', zh: '40 kHz 的超声波在空气中（343 m/s）的波长是多少？', en: 'What is the wavelength of 40 kHz ultrasound in air (343 m/s)?' },
           options: [{ de: 'etwa 8,6 mm', zh: '大约 8.6 mm', en: 'about 8.6 mm' }, { de: 'etwa 8,6 m', zh: '大约 8.6 m', en: 'about 8.6 m' }, { de: 'etwa 86 cm', zh: '大约 86 cm', en: 'about 86 cm' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'λ = c / f = 343 m/s : 40 000 Hz ≈ 0,0086 m = 8,6 mm.', zh: 'λ = c / f = 343 m/s ÷ 40 000 Hz ≈ 0.0086 m = 8.6 mm。', en: 'λ = c / f = 343 m/s ÷ 40 000 Hz ≈ 0.0086 m = 8.6 mm.' }
         }
       ]
     }

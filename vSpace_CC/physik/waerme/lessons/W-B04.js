@@ -105,17 +105,20 @@ Lab.lesson({
         {
           q: { de: 'Bei welcher Temperatur hat Wasser die größte Dichte?', zh: '水在什么温度时密度最大？', en: 'At what temperature does water have its greatest density?' },
           options: [{ de: '4 °C', zh: '4 °C', en: '4 °C' }, { de: '0 °C', zh: '0 °C', en: '0 °C' }, { de: '100 °C', zh: '100 °C', en: '100 °C' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das ist die Anomalie des Wassers: Bei 4 °C hat es sein kleinstes Volumen und damit die größte Dichte. Unter 4 °C dehnt es sich beim Abkühlen wieder aus. Darum bleibt es am Grund eines zugefrorenen Sees 4 °C warm.', zh: '这就是水的反常膨胀：水在 4 °C 时体积最小，因而密度最大。低于 4 °C 时，水冷却反而膨胀。所以结冰的湖底仍保持 4 °C。', en: 'That is the anomaly of water: at 4 °C it has its smallest volume and therefore its greatest density. Below 4 °C it expands again as it cools. That is why the bottom of a frozen lake stays at 4 °C.' }
         },
         {
           q: { de: 'Warum soll man im Winter keine volle Glasflasche mit Wasser im Auto lassen?', zh: '冬天为什么不能把装满水的玻璃瓶留在车里？', en: 'Why shouldn\'t you leave a full glass bottle of water in the car in winter?' },
           options: [{ de: 'Gefrierendes Wasser dehnt sich aus und sprengt die Flasche.', zh: '水结冰时膨胀，会把瓶子胀破。', en: 'Freezing water expands and bursts the bottle.' }, { de: 'Das Wasser verdunstet.', zh: '水会蒸发掉。', en: 'The water evaporates.' }, { de: 'Das Glas wird weich.', zh: '玻璃会变软。', en: 'The glass goes soft.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Gefrieren braucht Wasser etwa 9 % mehr Platz. In einer vollen, geschlossenen Flasche ist dieser Platz nicht da – das Eis sprengt sie.', zh: '水结冰时体积大约增大 9%。装满并盖紧的瓶子里没有这么多空间——冰会把瓶子胀破。', en: 'When water freezes it needs about 9 % more room. In a full, closed bottle that room is not there – the ice bursts it.' }
         },
         {
           q: { de: 'Warum schwimmt Eis auf Wasser?', zh: '为什么冰会浮在水面上？', en: 'Why does ice float on water?' },
           options: [{ de: 'Eis hat eine kleinere Dichte als Wasser.', zh: '冰的密度比水小。', en: 'Ice has a lower density than water.' }, { de: 'Im Eis sind Luftblasen, ohne sie würde es sinken.', zh: '冰里有气泡，没有气泡它会沉下去。', en: 'There are air bubbles in ice; without them it would sink.' }, { de: 'Eis ist kälter.', zh: '冰更冷。', en: 'Ice is colder.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eis hat eine Dichte von etwa 0,92 g/cm³, Wasser 1,00 g/cm³. Das liegt am lockeren Gitter der Wassermoleküle im Eis, nicht an Luftblasen: Auch ganz klares, blasenfreies Eis schwimmt.', zh: '冰的密度约为 0.92 g/cm³，水是 1.00 g/cm³。这是因为冰中水分子排成疏松的晶格，而不是因为气泡：完全透明、没有气泡的冰也能浮起来。', en: 'Ice has a density of about 0.92 g/cm³, water 1.00 g/cm³. This is due to the open lattice of water molecules in ice, not to air bubbles: even completely clear, bubble-free ice floats.' }
         }
       ]
     }

@@ -142,22 +142,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Pendel braucht für 10 Schwingungen 15 s. Wie groß ist T?', zh: '单摆 10 次全振动用时 15 s。T 是多少？', en: 'A pendulum takes 15 s for 10 oscillations. What is T?' },
           options: [{ de: '1,5 s', zh: '1.5 s', en: '1.5 s' }, { de: '150 s', zh: '150 s', en: '150 s' }, { de: '0,67 s', zh: '0.67 s', en: '0.67 s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'T = 15 s / 10 = 1,5 s. Man misst mehrere Schwingungen und teilt, weil das genauer ist als eine einzige zu stoppen.', zh: 'T = 15 s ÷ 10 = 1.5 s。测量多次振动再相除，比只测一次振动更准确。', en: 'T = 15 s ÷ 10 = 1.5 s. You time several oscillations and divide because that is more accurate than timing a single one.' }
         },
         {
           q: { de: 'Wie lang muss ein Pendel sein, damit es doppelt so lange für eine Schwingung braucht?', zh: '单摆要多长，周期才会变为原来的两倍？', en: 'How long must a pendulum be to take twice as long for one oscillation?' },
           options: [{ de: 'Viermal so lang', zh: '四倍长', en: 'Four times as long' }, { de: 'Doppelt so lang', zh: '两倍长', en: 'Twice as long' }, { de: 'Halb so lang', zh: '一半长', en: 'Half as long' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'T = 2π · √(l / g): T wächst mit der Wurzel der Länge. Doppelte Periodendauer braucht √4 = 2, also die vierfache Länge.', zh: 'T = 2π · √(l / g)：T 随摆长的平方根增大。周期加倍需要 √4 = 2，也就是摆长变为四倍。', en: 'T = 2π · √(l / g): T grows with the square root of the length. Double the period needs √4 = 2, i.e. four times the length.' }
         },
         {
           q: { de: 'Auf dem Mond (g = 1,6 m/s²) schwingt ein Pendel …', zh: '在月球上（g = 1.6 m/s²），单摆……', en: 'On the Moon (g = 1.6 m/s²) a pendulum swings …' },
           options: [{ de: 'langsamer als auf der Erde.', zh: '比在地球上摆得慢。', en: 'more slowly than on Earth.' }, { de: 'schneller als auf der Erde.', zh: '比在地球上摆得快。', en: 'faster than on Earth.' }, { de: 'genauso schnell.', zh: '和在地球上一样快。', en: 'just as fast.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'T = 2π · √(l / g): Kleineres g gibt größeres T. Auf dem Mond ist g etwa 6-mal kleiner, also T etwa √6 ≈ 2,5-mal größer – das Pendel schwingt langsamer.', zh: 'T = 2π · √(l / g)：g 越小，T 越大。月球上的 g 约为地球的六分之一，所以 T 约为 √6 ≈ 2.5 倍——摆动得更慢。', en: 'T = 2π · √(l / g): a smaller g gives a larger T. On the Moon g is about 6 times smaller, so T is about √6 ≈ 2.5 times larger – the pendulum swings more slowly.' }
         },
         {
           q: { de: 'Eine Pendeluhr geht im Sommer nach, weil sich die Pendelstange ausdehnt. Warum?', zh: '摆钟在夏天会走慢，因为摆杆受热伸长了。为什么会这样？', en: 'A pendulum clock runs slow in summer because the rod expands. Why?' },
           options: [{ de: 'Längeres Pendel – größere Periodendauer', zh: '摆长变长，周期变大', en: 'Longer pendulum – longer period' }, { de: 'Das Pendel wird schwerer.', zh: '摆变重了。', en: 'The pendulum gets heavier.' }, { de: 'Die Auslenkung wird kleiner.', zh: '摆角变小了。', en: 'The angle gets smaller.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Periodendauer hängt nur von l und g ab, nicht von Masse oder Auslenkung. Eine längere Stange gibt eine größere Periodendauer: Jeder Takt dauert etwas länger, die Uhr geht nach.', zh: '周期只取决于 l 和 g，与质量和摆幅无关。摆杆变长，周期就变大：每一拍都稍长一点，钟就走慢了。', en: 'The period depends only on l and g, not on mass or amplitude. A longer rod gives a larger period: each tick lasts a little longer, so the clock runs slow.' }
         }
       ]
     }

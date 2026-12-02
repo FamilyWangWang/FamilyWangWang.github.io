@@ -97,17 +97,20 @@ Lab.lesson({
         {
           q: { de: 'Nach dem Baden im kalten See fühlt sich die Dusche mit 25 °C …', zh: '在冷湖里游完泳后，25 °C 的淋浴水感觉……', en: 'After swimming in a cold lake, a 25 °C shower feels …' },
           options: [{ de: 'warm an.', zh: '很暖和。', en: 'warm.' }, { de: 'kalt an.', zh: '很冷。', en: 'cold.' }, { de: 'genau wie 25 °C an.', zh: '正好是 25 °C 的感觉。', en: 'exactly like 25 °C.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Haut vergleicht mit dem, was sie gerade gewohnt ist. Nach dem kalten See ist sie abgekühlt, und 25 °C fühlen sich dagegen warm an. Ein Thermometer würde trotzdem 25 °C anzeigen.', zh: '皮肤会和它刚刚适应的温度作比较。从冷湖里出来后皮肤变凉了，相比之下 25 °C 就感觉是温暖的。温度计仍然显示 25 °C。', en: 'The skin compares with what it has just got used to. After the cold lake it has cooled down, and 25 °C feels warm by comparison. A thermometer would still show 25 °C.' }
         },
         {
           q: { de: 'Womit misst man die Temperatur zuverlässig?', zh: '用什么能可靠地测量温度？', en: 'What measures temperature reliably?' },
           options: [{ de: 'Mit einem Thermometer', zh: '温度计', en: 'A thermometer' }, { de: 'Mit der Hand', zh: '用手', en: 'Your hand' }, { de: 'Mit der Waage', zh: '天平', en: 'A balance' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Temperaturgefühl der Hand täuscht – es hängt davon ab, was sie vorher berührt hat und wie gut ein Stoff Wärme leitet. Ein Thermometer zeigt immer denselben Wert für dieselbe Temperatur. Eine Waage misst die Masse.', zh: '手对冷热的感觉会骗人——它取决于手之前摸过什么，以及物体导热的好坏。温度计对同样的温度总是显示同样的数值。天平测量的是质量。', en: 'The hand\'s sense of temperature is deceptive – it depends on what it touched before and how well a material conducts heat. A thermometer always shows the same value for the same temperature. A balance measures mass.' }
         },
         {
           q: { de: 'Warum fühlt sich ein Metalllöffel kälter an als ein Holzlöffel, obwohl beide im selben Raum liegen?', zh: '为什么同一个房间里的金属勺摸起来比木勺冷？', en: 'Why does a metal spoon feel colder than a wooden one, although both lie in the same room?' },
           options: [{ de: 'Metall leitet die Wärme schneller aus der Hand ab.', zh: '金属能更快地把手上的热量导走。', en: 'Metal draws heat out of the hand faster.' }, { de: 'Der Metalllöffel ist wirklich kälter.', zh: '金属勺的温度确实更低。', en: 'The metal spoon really is colder.' }, { de: 'Holz ist immer warm.', zh: '木头总是热的。', en: 'Wood is always warm.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beide Löffel haben Zimmertemperatur. Metall leitet aber die Wärme schnell aus der wärmeren Hand ab; die Haut kühlt an der Stelle ab, und wir spüren „kalt“. Holz leitet schlecht, die Haut bleibt warm.', zh: '两把勺子都是室温。但金属能很快把较暖的手上的热量导走；接触处的皮肤变凉，我们就觉得“冷”。木头导热差，皮肤保持温暖。', en: 'Both spoons are at room temperature. But metal quickly conducts heat away from the warmer hand; the skin there cools and we feel “cold”. Wood conducts poorly, so the skin stays warm.' }
         }
       ]
     }

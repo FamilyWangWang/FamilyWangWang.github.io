@@ -118,17 +118,20 @@ Lab.lesson({
         {
           q: { de: 'Was haben alle Schallquellen gemeinsam?', zh: '所有声源的共同点是什么？', en: 'What do all sound sources have in common?' },
           options: [{ de: 'Sie schwingen.', zh: '它们都在振动。', en: 'They vibrate.' }, { de: 'Sie sind aus Metall.', zh: '它们都是金属做的。', en: 'They are made of metal.' }, { de: 'Sie brauchen Strom.', zh: '它们都需要电。', en: 'They need electricity.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Jede Schallquelle schwingt hin und her – Saite, Stimmgabel, Lautsprechermembran, Stimmbänder. Die Schwingung stößt die Luftteilchen an. Material und Strom spielen keine Rolle: Auch eine Holztrommel oder eine Stimme erzeugt Schall.', zh: '每个声源都在来回振动——琴弦、音叉、扬声器的膜片、声带都是这样。振动推动空气粒子。材料和电都不重要：木鼓和人声也能发出声音。', en: 'Every sound source vibrates back and forth – string, tuning fork, loudspeaker cone, vocal cords. The vibration pushes the air particles. Material and electricity do not matter: a wooden drum or a voice makes sound too.' }
         },
         {
           q: { de: 'Warum können sich Astronauten im Weltall nicht einfach zurufen?', zh: '为什么宇航员在太空中不能直接互相喊话？', en: 'Why can astronauts in space not simply shout to each other?' },
           options: [{ de: 'Dort gibt es keine Luft, die den Schall weiterträgt.', zh: '那里没有传播声音的空气。', en: 'There is no air there to carry the sound.' }, { de: 'Es ist dort zu kalt.', zh: '那里太冷了。', en: 'It is too cold there.' }, { de: 'Die Helme sind zu dick.', zh: '头盔太厚了。', en: 'The helmets are too thick.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Schall braucht einen Stoff, dessen Teilchen die Schwingung weitergeben – Luft, Wasser oder einen festen Körper. Im Weltall ist fast leerer Raum, da kommt kein Schall an. Astronauten sprechen deshalb über Funk.', zh: '声音需要一种物质，由它的粒子把振动传递下去——空气、水或固体。太空几乎是真空，声音传不过去。所以宇航员要用无线电通话。', en: 'Sound needs a material whose particles pass the vibration on – air, water or a solid. Space is almost empty, so no sound arrives. That is why astronauts talk by radio.' }
         },
         {
           q: { de: 'Ein Gitarrenspieler drückt eine Saite kürzer. Wie ändert sich der Ton?', zh: '吉他手把一根弦按短了。声音会怎样变化？', en: 'A guitarist presses a string to make it shorter. How does the tone change?' },
           options: [{ de: 'Er wird höher, weil die Saite schneller schwingt.', zh: '变高，因为弦振动得更快。', en: 'It gets higher because the string vibrates faster.' }, { de: 'Er wird tiefer.', zh: '变低。', en: 'It gets lower.' }, { de: 'Er wird nur lauter.', zh: '只是变响。', en: 'It only gets louder.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein kürzeres Stück Saite schwingt schneller hin und her. Mehr Schwingungen pro Sekunde bedeuten einen höheren Ton. Die Lautstärke hängt dagegen davon ab, wie weit die Saite ausschlägt.', zh: '弦变短后振动得更快。每秒振动次数越多，音调越高。响度则取决于弦振动的幅度有多大。', en: 'A shorter piece of string vibrates faster. More vibrations per second mean a higher note. The loudness, on the other hand, depends on how far the string swings.' }
         }
       ]
     }
