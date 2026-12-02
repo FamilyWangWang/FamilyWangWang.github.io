@@ -270,7 +270,7 @@
       if (!silent && api) api.changed();
     }
 
-    const txt = (x, y, s, cls = 'ray-medium ray-small', anchor = 'middle') => { S('text', { x, y, 'text-anchor': anchor, class: cls }, gT).textContent = s; };
+    const txt = (x, y, s, cls = 'ray-medium ray-small', anchor = 'middle') => { const t = S('text', { x, y, 'text-anchor': anchor, class: cls }, gT); t.textContent = s; return t; };
     function lensPath(x, f) {
       const half = 62, top = AX - half, bot = AX + half, t = Math.min(16, 4 + 90 / Math.abs(f));
       if (f > 0) return `M${x},${top} Q${x + t},${AX} ${x},${bot} Q${x - t},${AX} ${x},${top} Z`;
@@ -289,7 +289,8 @@
       const res = st.res, lenses = res.lenses;
       S('line', { x1: 14, y1: AX, x2: VW - 14, y2: AX, stroke: 'var(--muted)', 'stroke-width': 1.2, 'stroke-dasharray': '14 5 3 5' }, g0);
       // lenses with focal points
-      lenses.forEach((L, i) => {
+      const lensLabs = [];
+      lenses.forEach(L => {
         const x = X(L.x);
         S('line', { x1: x, y1: AX - 70, x2: x, y2: AX + 70, stroke: 'var(--medium-line)', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, g0);
         S('path', { d: lensPath(x, L.f), fill: 'var(--medium)', stroke: 'var(--medium-line)', 'stroke-width': 2 }, g0);
@@ -297,11 +298,12 @@
           const xf = X(L.x + k * Math.abs(L.f));
           if (xf > 16 && xf < VW - 16) S('circle', { cx: xf, cy: AX, r: 3.5, fill: 'var(--text)' }, g0);
         });
-        txt(x, AX - 78 - (i && Math.abs(lenses[1].x - lenses[0].x) < 6 ? 18 : 0), `${lenses.length > 1 ? L.id + ': ' : ''}${fLabel(L.f)}`);
+        lensLabs.push(txt(x, AX - 78, `${lenses.length > 1 ? L.id + ': ' : ''}${fLabel(L.f)}`));
       });
+      CC.declutter(lensLabs); // lenses close together: lift the second label
       // object
       if (st.obj === 'far') {
-        txt(X(0) + 4, AX - 108, '← ' + T(STR.tower), 'ray-medium ray-small', 'start');
+        txt(X(0) + 4, AX + 96, '← ' + T(STR.tower), 'ray-medium ray-small', 'start'); // below the incoming rays, clear of the screen label
       } else {
         const xO = X(st.x1 - st.g), G = SIZE[st.obj];
         if (st.obj === 'candle') {

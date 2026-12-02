@@ -72,7 +72,7 @@
         box.append(t);
       } else {
         const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 320 170'); svg.setAttribute('class', 'cov-svg');
+        svg.setAttribute('viewBox', '0 0 320 208'); svg.setAttribute('class', 'cov-svg');
         const S_ = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
         const txt = (x, y, s, css) => { const t = S_('text', { x, y, 'text-anchor': 'middle' }); t.textContent = s; t.style.cssText = css; };
         const Y = v => 110 - v * 0.42, css = 'font-size:10px;fill:#55615c;font-family:var(--font)';
@@ -83,7 +83,7 @@
           [[a, va, '#2f6fae', 0], [b, vb, '#9fb3c8', 30]].forEach(([s, v, c, dx]) => {
             S_('rect', { x: x + dx, y: Math.min(Y(0), Y(v)), width: 26, height: Math.abs(Y(v) - Y(0)), style: `fill:${c}` });
             txt(x + dx + 13, v >= 0 ? Y(v) - 4 : Y(v) + 11, String(v).replace('-', '−'), 'font-size:9.5px;fill:#1d2724;font-weight:600;font-family:var(--font)');
-            txt(x + dx + 13, 166, s, css);
+            txt(x + dx + 13, 203, s, css); // below the lowest bar value (CH₄ −161 at y ≈ 189)
           });
         });
         box.append(svg);

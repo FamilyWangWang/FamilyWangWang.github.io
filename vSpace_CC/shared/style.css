@@ -290,6 +290,9 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 @media (max-width: 560px) {
   .lens-svg .ray-medium { font-size: 26px; }
   .lens-svg .ray-small { font-size: 24px; }
+  /* incline (M-B07): a crowded sketch, so smaller phone labels; the summary must stay right of the steep board */
+  .incl-svg .ray-medium, .incl-svg .ray-small { font-size: 21px; }
+  .lens-svg .incl-sum { font-size: 20px; }
 }
 
 /* eclipse sketches (O-B01) */

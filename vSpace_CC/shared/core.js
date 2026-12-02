@@ -369,5 +369,25 @@
   const skinSlot = document.getElementById('skin');
   if (skinSlot) Skin.mountPicker(skinSlot);
 
-  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects };
+  /** Keep SVG labels from covering each other: labels are placed in order; one that overlaps an
+      earlier label is moved by its own height (dir -1 = up, +1 = down), at most "tries" times.
+      "fixed" are elements that never move but must not be covered either.
+      Overlap is tested on screen boxes, so rotated labels work too (they move along their own y).
+      Needs the SVG to be shown (uses getBBox / getBoundingClientRect). Returns nothing. */
+  function declutter(labels, dir = -1, tries = 3, fixed = []) {
+    const placed = fixed.filter(Boolean).map(e => e.getBoundingClientRect()).filter(r => r.width);
+    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    for (const t of labels) {
+      if (!t || !t.getBBox) continue;
+      let r = t.getBoundingClientRect();
+      if (!r.width) continue;
+      for (let k = 0; k < tries && placed.some(p => hit(r, p)); k++) {
+        t.setAttribute('y', +t.getAttribute('y') + dir * t.getBBox().height * 0.95);
+        r = t.getBoundingClientRect();
+      }
+      placed.push(r);
+    }
+  }
+
+  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects, declutter };
 })();

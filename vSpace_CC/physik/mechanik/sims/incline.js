@@ -53,7 +53,7 @@
     const cm = x => `${N(x, 0)} cm`;
 
     function build(stage, controls) {
-      svg = S('svg', { viewBox: '0 0 640 300', role: 'img', class: 'ray-svg lens-svg' });
+      svg = S('svg', { viewBox: '0 0 640 300', role: 'img', class: 'ray-svg lens-svg incl-svg' });
       svg.style.cursor = 'default';
       stage.append(svg);
       ctl.m = Controls.slider({ label: () => T(STR.m), min: 100, max: 500, step: 100, value: st.m, format: x => `${N(x, 0)} g`, onChange: v => { st.m = v; update(); } });
@@ -113,19 +113,23 @@
       // height triangle
       S('line', { x1: A.x, y1: A.y, x2: B.x, y2: A.y, stroke: 'var(--muted)', 'stroke-dasharray': '5 4' }, svg);
       S('line', { x1: B.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#7a3fb0', 'stroke-width': 2 }, svg);
-      txt(B.x + 8, (A.y + B.y) / 2 + 5, `h = ${cm(st.h)}`, { 'text-anchor': 'start', fill: '#7a3fb0' });
+      const hLab = txt(B.x + 8, (A.y + B.y) / 2 + 5, `h = ${cm(st.h)}`, { 'text-anchor': 'start', fill: '#7a3fb0' });
+      const ptLabs = [];
       [[A, 'A'], [B, 'B']].forEach(([p, s]) => {
         S('circle', { cx: p.x, cy: p.y, r: 4, fill: 'var(--text)' }, svg);
         const q = { x: p.x - 20 * nx + 8 * ux, y: p.y - 20 * ny + 8 * uy };
-        txt(q.x + 4, q.y + 10, s, { class: 'ray-medium' });
+        ptLabs.push(txt(q.x + 4, q.y + 10, s, { class: 'ray-medium' }));
       });
-      // l along the board (below it)
-      const lm = P(35, -24);
-      txt(lm.x, lm.y + 5, 'l = 50 cm', { transform: `rotate(${-r.alpha} ${lm.x} ${lm.y})` });
+      // l along the board (below it), on the half of the board away from the cart and its G arrow
+      const lm = P(10 + st.s < 35 ? 47 : 22, -24);
+      // only the letter: l = 50 cm stands in the summary, the table title and the readout
+      txt(lm.x, lm.y + 5, 'l', { transform: `rotate(${-r.alpha} ${lm.x} ${lm.y})` });
       // angle
       const ar = 40, aP = P(0);
       S('path', { d: `M${aP.x + ar},${aP.y} A${ar},${ar} 0 0 0 ${aP.x + ar * ux},${aP.y + ar * uy}`, fill: 'none', stroke: 'var(--muted)' }, svg);
-      txt(aP.x + 4, aP.y + 26, `α = ${N(r.alpha, 0)}°`, { 'text-anchor': 'start' });
+      // the corner at the hinge is too tight for the value: the arc only gets the letter (if the wedge is wide enough),
+      // the value stands in the summary on the right
+      if (r.alpha >= 20) txt(aP.x + ar + 8, aP.y - 2, 'α', { 'text-anchor': 'start' });
       // cart (10 cm long), centre at d = 10 + s
       const dc = 10 + st.s;
       const cc = P(dc, 16);
@@ -139,11 +143,12 @@
       txt(cc.x - 8, cc.y + r.G * k + 2, 'G', { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' });
       const hook = P(dc + 5, 15);
       arrow(hook.x, hook.y, hook.x + ux * r.F * k * 1.6, hook.y + uy * r.F * k * 1.6, '#1a9a4a');
-      txt(hook.x + ux * r.F * k * 1.6 + 6, hook.y + uy * r.F * k * 1.6 - 8, 'F', { 'text-anchor': 'start', fill: '#1a9a4a', class: 'ray-medium' });
+      const fLab = txt(hook.x + ux * r.F * k * 1.6 + 6, Math.max(24, hook.y + uy * r.F * k * 1.6 - 8), 'F', { 'text-anchor': 'start', fill: '#1a9a4a', class: 'ray-medium' });
+      const sketchLabs = [];
       if (st.parts) {
-        // force components in a separate sketch on the right (G drawn 110 px long)
-        const O = { x: 552, y: 172 }, kk = 104 / r.G;
-        S('line', { x1: O.x - ux * 60, y1: O.y - uy * 60, x2: O.x + ux * 60, y2: O.y + uy * 60, stroke: '#c9a878', 'stroke-width': 4 }, svg);
+        // force components in a separate sketch on the right (G drawn 88 px long), below the summary lines
+        const O = { x: 552, y: 190 }, kk = 88 / r.G;
+        S('line', { x1: O.x - ux * 44, y1: O.y - uy * 44, x2: O.x + ux * 44, y2: O.y + uy * 44, stroke: '#c9a878', 'stroke-width': 4 }, svg);
         const gx = O.x, gy = O.y + r.G * kk;
         const hx = O.x - ux * r.FH * kk, hy = O.y - uy * r.FH * kk;
         const nX = O.x - nx * r.FN * kk, nY = O.y - ny * r.FN * kk;
@@ -153,19 +158,24 @@
         arrow(O.x, O.y, hx, hy, '#e07a10');
         arrow(O.x, O.y, nX, nY, '#1f5fd6');
         S('circle', { cx: O.x, cy: O.y, r: 4, fill: 'var(--text)' }, svg);
-        txt(gx - 6, gy + 2, 'G', { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' });
-        txt(hx - 6, hy + 4, 'F_H', { 'text-anchor': 'end', fill: '#e07a10', class: 'ray-medium' });
-        txt(nX + 6, nY + 4, 'F_N', { 'text-anchor': 'start', fill: '#1f5fd6', class: 'ray-medium' });
+        sketchLabs.push(txt(gx - 6, gy + 2, 'G', { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' }));
+        sketchLabs.push(txt(hx - 6, hy + 4, 'F_H', { 'text-anchor': 'end', fill: '#e07a10', class: 'ray-medium' }));
+        sketchLabs.push(txt(nX + 6, nY + 4, 'F_N', { 'text-anchor': 'start', fill: '#1f5fd6', class: 'ray-medium' }));
       }
       // right-hand summary
       const rx = 632;
-      txt(rx, 30, `G = ${fmtN(r.G)}`, { 'text-anchor': 'end', fill: '#c0392b' });
-      txt(rx, 54, `h / l = ${N(st.h, 0)} / 50 = ${N(r.sin, 2)}`, { 'text-anchor': 'end' });
-      txt(rx, 78, `F = G · h / l = ${fmtN(r.F)}`, { 'text-anchor': 'end', fill: '#1a9a4a' });
+      txt(rx, 30, `G = ${fmtN(r.G)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#c0392b' });
+      txt(rx, 56, `h / l = ${N(st.h, 0)} / 50 = ${N(r.sin, 2)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum' });
+      txt(rx, 82, `α = ${N(r.alpha, 0)}°`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum' });
+      txt(rx, 108, `F = G · h / l = ${fmtN(r.F)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#1a9a4a' });
       if (st.parts) {
-        txt(rx, 102, `F_H = ${fmtN(r.FH)}`, { 'text-anchor': 'end', fill: '#e07a10' });
-        txt(rx, 126, `F_N = ${fmtN(r.FN)}`, { 'text-anchor': 'end', fill: '#1f5fd6' });
+        txt(rx, 134, `F_H = ${fmtN(r.FH)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#e07a10' });
+        txt(rx, 160, `F_N = ${fmtN(r.FN)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#1f5fd6' });
       }
+      // at the larger phone font F and h can run into other labels: F moves down, h moves up (room above B)
+      const fixed = [...svg.querySelectorAll('.incl-sum'), ...sketchLabs, ...ptLabs];
+      CC.declutter([fLab], 1, 3, fixed);
+      CC.declutter([hLab], -1, 3, [...fixed, fLab]);
 
       readout.textContent = `${T(STR.weight)} G = ${fmtN(r.G)}  ·  ${T(STR.pull)} F = ${fmtN(r.F)}  ·  h = ${cm(st.h)}, l = 50 cm, α = ${N(r.alpha, 0)}°  ·  s = ${cm(st.s)}`
         + (st.parts ? `  ·  ${T(STR.fh)} ${fmtN(r.FH)}, ${T(STR.fn)} ${fmtN(r.FN)}` : '');

@@ -239,7 +239,7 @@
       const res = st.res, eye = st.mode === 'eye';
       const xL = X(LENS_AT), xO = X(LENS_AT - st.g), xS = X(LENS_AT + st.s);
       const txt = (x, y, s, cls = 'ray-medium ray-small', anchor = 'middle') => {
-        S('text', { x, y, 'text-anchor': anchor, class: cls }, gText).textContent = s;
+        const t = S('text', { x, y, 'text-anchor': anchor, class: cls }, gText); t.textContent = s; return t;
       };
 
       // eye outline
@@ -312,10 +312,11 @@
       const dim = (x1, x2, y, label) => {
         S('line', { x1, y1: y, x2, y2: y, stroke: 'var(--muted)', 'stroke-width': 1.2 }, gStatic);
         [x1, x2].forEach(x => S('line', { x1: x, y1: y - 6, x2: x, y2: y + 6, stroke: 'var(--muted)', 'stroke-width': 1.2 }, gStatic));
-        txt((x1 + x2) / 2, y - 6, label, 'ray-medium ray-small');
+        return txt((x1 + x2) / 2, y - 6, label, 'ray-medium ray-small');
       };
-      dim(xO, xL, VH - 14, `g = ${cm(st.g)}`);
-      dim(xL, xS, VH - 14, (res.sharp ? 'b = ' : '') + cm(st.s));
+      const gLab = dim(xO, xL, VH - 14, `g = ${cm(st.g)}`);
+      const bLab = dim(xL, xS, VH - 14, (res.sharp ? 'b = ' : '') + cm(st.s));
+      CC.declutter([gLab, bLab]); // short distances: lift the second label instead of overlapping
 
       // readout, status, preview
       readout.textContent = res.sharp
