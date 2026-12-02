@@ -50,9 +50,9 @@ Lab.lesson({
       type: 'predict',
       sim: { locked: ['lamp', 'lam', 'record'] },
       text: {
-        de: 'Licht einer Glühlampe (kontinuierliches Spektrum) wird durch kühles Natriumgas geschickt. Was sieht man im Spektroskop?',
-        zh: '让白炽灯的光（连续光谱）穿过较冷的钠蒸气。在分光镜中会看到什么？',
-        en: 'The light of a light bulb (continuous spectrum) is sent through cool sodium vapour. What do you see in the spectroscope?'
+        de: 'Licht einer Glühlampe (kontinuierliches Spektrum) wird durch Natriumdampf geschickt, der viel kühler ist als der Glühdraht. Was sieht man im Spektroskop?',
+        zh: '让白炽灯的光（连续光谱）穿过比灯丝冷得多的钠蒸气。在分光镜中会看到什么？',
+        en: 'The light of a light bulb (continuous spectrum) is sent through sodium vapour that is much cooler than the filament. What do you see in the spectroscope?'
       },
       options: [
         { de: 'das bunte Spektrum mit einer dunklen Linie bei 589 nm', zh: '彩色光谱，在 589 nm 处有一条暗线', en: 'the colourful spectrum with a dark line at 589 nm' },
