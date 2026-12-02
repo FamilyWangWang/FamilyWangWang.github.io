@@ -146,7 +146,7 @@ Lab.lesson({
       },
       goal: s => s.stick && s.r && s.g && s.b,
       done: {
-        de: 'Drei **farbige Schatten**! Jeder Schatten fehlt das Licht **einer** Lampe: Wo Rot fehlt, mischen sich Grün + Blau zu **Cyan**; wo Grün fehlt, ergibt Rot + Blau **Magenta**; wo Blau fehlt, Rot + Grün **Gelb**. Schalte einzelne Lampen aus und beobachte, welcher Schatten verschwindet.',
+        de: 'Drei **farbige Schatten**! Jedem Schatten fehlt das Licht **einer** Lampe: Wo Rot fehlt, mischen sich Grün + Blau zu **Cyan**; wo Grün fehlt, ergibt Rot + Blau **Magenta**; wo Blau fehlt, Rot + Grün **Gelb**. Schalte einzelne Lampen aus und beobachte, welcher Schatten verschwindet.',
         zh: '三个**彩色的影子**！每个影子里都缺了**一盏**灯的光：缺红光的地方，绿 + 蓝混合成**青色**；缺绿光的地方，红 + 蓝是**品红**；缺蓝光的地方，红 + 绿是**黄色**。关掉某一盏灯，看看哪个影子消失了。',
         en: 'Three **coloured shadows**! Each shadow is missing the light of **one** lamp: where red is missing, green + blue mix to **cyan**; where green is missing, red + blue give **magenta**; where blue is missing, red + green give **yellow**. Switch off single lamps and watch which shadow disappears.'
       }
