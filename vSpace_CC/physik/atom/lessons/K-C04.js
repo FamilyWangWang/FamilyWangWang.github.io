@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => ['pb5', 'pb10', 'pb20'].every(a => s.records.some(r => r.mode === 'gm' && r.src === 'co' && r.r === 4 && r.abs === a)),
       done: {
-        de: 'Ohne Nulleffekt etwa 225, 170 und 95 Impulse (von 300). Jede Bleischicht von etwa 1,2 cm halbiert die γ-Strahlung von Co-60 – das ist ihre [[halbwertsdicke]]. Ganz auf null bringt man γ-Strahlung nie, aber man kann sie beliebig stark schwächen.\n\nFür α- und β-Strahlung genügt schon wenig: α wird von der obersten Hautschicht gestoppt, β von einigen Millimetern Kunststoff oder Aluminium.',
-        zh: '扣除本底后约为 225、170 和 95 个脉冲（原来是 300 个）。每约 1.2 cm 厚的铅层能使 Co-60 的 γ 射线减半——这就是它的[[halbwertsdicke]]。γ 射线永远无法减到零，但可以任意地削弱。\n\n对于 α 和 β 射线，少量材料就够了：α 射线被皮肤最外层挡住，β 射线被几毫米厚的塑料或铝挡住。',
-        en: 'Without background about 225, 170 and 95 counts (from 300). Every layer of lead about 1.2 cm thick halves the γ radiation of Co-60 – this is its [[halbwertsdicke]]. γ radiation can never be brought down to zero, but it can be weakened as much as you like.\n\nFor α and β radiation a little is enough: α is stopped by the outermost layer of skin, β by a few millimetres of plastic or aluminium.'
+        de: 'Ohne Nulleffekt etwa 225, 170 und 95 Impulse (von 300). Jede Bleischicht von etwa 1,2 cm halbiert die γ-Strahlung von Co-60 – das ist ihre [[halbwertsdicke]]. Ganz auf null bringt man γ-Strahlung nie, aber man kann sie beliebig stark schwächen.\n\nFür α- und β-Strahlung genügt schon wenig: α wird von der obersten Hautschicht gestoppt, β von einigen Millimetern Aluminium oder etwa einem Zentimeter Kunststoff.',
+        zh: '扣除本底后约为 225、170 和 95 个脉冲（原来是 300 个）。每约 1.2 cm 厚的铅层能使 Co-60 的 γ 射线减半——这就是它的[[halbwertsdicke]]。γ 射线永远无法减到零，但可以任意地削弱。\n\n对于 α 和 β 射线，少量材料就够了：α 射线被皮肤最外层挡住，β 射线被几毫米厚的铝或约 1 cm 厚的塑料挡住。',
+        en: 'Without background about 225, 170 and 95 counts (from 300). Every layer of lead about 1.2 cm thick halves the γ radiation of Co-60 – this is its [[halbwertsdicke]]. γ radiation can never be brought down to zero, but it can be weakened as much as you like.\n\nFor α and β radiation a little is enough: α is stopped by the outermost layer of skin, β by a few millimetres of aluminium or about a centimetre of plastic.'
       }
     },
     {

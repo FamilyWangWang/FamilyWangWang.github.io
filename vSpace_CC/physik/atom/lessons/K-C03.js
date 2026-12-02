@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'dice', modes: ['dice'], dice: 600, throws: 0, history: [[0, 600]], reset: true, records: [], locked: ['throw', 'record'] },
       text: {
-        de: 'Wann ein bestimmter instabiler Atomkern zerfällt, kann niemand vorhersagen – es ist reiner Zufall. Jeder Kern hat aber in jeder Sekunde dieselbe Wahrscheinlichkeit zu zerfallen.\n\nDas kann man mit Würfeln nachspielen: 600 Würfel stehen für 600 Kerne. Bei jedem Wurf „zerfällt“ jeder Würfel, der eine Sechs zeigt, und wird herausgenommen.',
-        zh: '一个不稳定的原子核什么时候衰变，没有人能预言——这完全是偶然的。但是每一个原子核在每一秒内衰变的概率都相同。\n\n可以用骰子来模拟这一过程：600 个骰子代表 600 个原子核。每掷一次，所有掷出六点的骰子都“衰变”了，并被拿走。',
-        en: 'Nobody can predict when a particular unstable nucleus will decay – it is pure chance. But every nucleus has the same probability of decaying in every second.\n\nYou can act this out with dice: 600 dice stand for 600 nuclei. With every throw, each die showing a six “decays” and is taken out.'
+        de: 'Wann ein bestimmter instabiler Atomkern zerfällt, kann niemand vorhersagen – es ist reiner Zufall. Jeder Kern einer bestimmten Sorte hat aber in jeder Sekunde dieselbe Wahrscheinlichkeit zu zerfallen.\n\nDas kann man mit Würfeln nachspielen: 600 Würfel stehen für 600 Kerne. Bei jedem Wurf „zerfällt“ jeder Würfel, der eine Sechs zeigt, und wird herausgenommen.',
+        zh: '一个不稳定的原子核什么时候衰变，没有人能预言——这完全是偶然的。但是同一种原子核中的每一个，在每一秒内衰变的概率都相同。\n\n可以用骰子来模拟这一过程：600 个骰子代表 600 个原子核。每掷一次，所有掷出六点的骰子都“衰变”了，并被拿走。',
+        en: 'Nobody can predict when a particular unstable nucleus will decay – it is pure chance. But every nucleus of a given kind has the same probability of decaying in every second.\n\nYou can act this out with dice: 600 dice stand for 600 nuclei. With every throw, each die showing a six “decays” and is taken out.'
       }
     },
     {
