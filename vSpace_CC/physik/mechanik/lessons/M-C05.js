@@ -145,22 +145,26 @@ Lab.lesson({
         {
           q: { de: 'Du schiebst eine Kiste mit 50 N über 4 m. Welche Arbeit verrichtest du?', zh: '你用 50 N 的力把箱子推动 4 m。你做了多少功？', en: 'You push a box with 50 N over 4 m. How much work do you do?' },
           options: [{ de: '200 J', zh: '200 J', en: '200 J' }, { de: '12,5 J', zh: '12.5 J', en: '12.5 J' }, { de: '54 J', zh: '54 J', en: '54 J' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'W = F · s = 50 N · 4 m = 200 J (Kraft in Wegrichtung).', zh: 'W = F · s = 50 N × 4 m = 200 J（力沿运动方向）。', en: 'W = F · s = 50 N × 4 m = 200 J (force along the direction of motion).' }
         },
         {
           q: { de: 'Ein Körper mit 2 kg wird 1,5 m hoch gehoben. Wie groß ist die Hubarbeit (g = 9,81 N/kg)?', zh: '把 2 kg 的物体提高 1.5 m。提升做的功是多少（g = 9.81 N/kg）？', en: 'A 2 kg body is lifted by 1.5 m. How much lifting work is done (g = 9.81 N/kg)?' },
           options: [{ de: 'etwa 29 J', zh: '约 29 J', en: 'about 29 J' }, { de: '3 J', zh: '3 J', en: '3 J' }, { de: 'etwa 300 J', zh: '约 300 J', en: 'about 300 J' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'W = m · g · h = 2 kg · 9,81 N/kg · 1,5 m ≈ 29 J.', zh: 'W = m · g · h = 2 kg × 9.81 N/kg × 1.5 m ≈ 29 J。', en: 'W = m · g · h = 2 kg × 9.81 N/kg × 1.5 m ≈ 29 J.' }
         },
         {
           q: { de: 'Zwei gleich schwere Kinder laufen dieselbe Treppe hoch, eines doppelt so schnell. Was stimmt?', zh: '两个体重相同的孩子跑上同一段楼梯，其中一个快一倍。哪种说法正确？', en: 'Two children of the same weight run up the same stairs, one twice as fast. What is true?' },
           options: [{ de: 'Beide verrichten dieselbe Arbeit, das schnellere hat die doppelte Leistung.', zh: '两人做的功相同，快的那个功率是两倍。', en: 'Both do the same work; the faster one has twice the power.' }, { de: 'Das schnellere verrichtet die doppelte Arbeit.', zh: '快的那个做的功是两倍。', en: 'The faster one does twice the work.' }, { de: 'Beide haben dieselbe Leistung.', zh: '两人的功率相同。', en: 'Both have the same power.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Hubarbeit G · h ist für beide gleich. Leistung ist Arbeit pro Zeit, P = W / t: Wer in der halben Zeit oben ist, hat die doppelte Leistung.', zh: '两人所做的功 G · h 相同。功率是单位时间内做的功，P = W / t：用一半时间到达楼上的人，功率是另一个人的两倍。', en: 'The lifting work G · h is the same for both. Power is work per time, P = W / t: whoever gets to the top in half the time has double the power.' }
         },
         {
           q: { de: 'Ein Motor hat die Leistung 500 W. Welche Arbeit verrichtet er in 1 Minute?', zh: '一台电机的功率是 500 W。它 1 分钟做多少功？', en: 'A motor has a power of 500 W. How much work does it do in 1 minute?' },
           options: [{ de: '30 000 J', zh: '30 000 J', en: '30,000 J' }, { de: '500 J', zh: '500 J', en: '500 J' }, { de: '8,3 J', zh: '8.3 J', en: '8.3 J' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'W = P · t = 500 W · 60 s = 30 000 J.', zh: 'W = P · t = 500 W × 60 s = 30 000 J。', en: 'W = P · t = 500 W × 60 s = 30 000 J.' }
         }
       ]
     }

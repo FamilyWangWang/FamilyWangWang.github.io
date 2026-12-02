@@ -181,22 +181,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Stein wiegt in Luft 5,0 N, ganz in Wasser getaucht 3,0 N. Wie groß ist der Auftrieb?', zh: '一块石头在空气中重 5.0 N，完全浸入水中时测力计读数为 3.0 N。浮力是多少？', en: 'A stone weighs 5.0 N in air and 3.0 N fully under water. How large is the buoyancy?' },
           options: [{ de: '2,0 N', zh: '2.0 N', en: '2.0 N' }, { de: '8,0 N', zh: '8.0 N', en: '8.0 N' }, { de: '3,0 N', zh: '3.0 N', en: '3.0 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Auftrieb ist die Differenz: F<sub>A</sub> = G − F = 5,0 N − 3,0 N = 2,0 N.', zh: '浮力就是两次示数之差：F<sub>A</sub> = G − F = 5.0 N − 3.0 N = 2.0 N。', en: 'The buoyant force is the difference: F<sub>A</sub> = G − F = 5.0 N − 3.0 N = 2.0 N.' }
         },
         {
           q: { de: 'Wie groß ist der Auftrieb auf einen Körper mit 500 cm³, der ganz in Wasser taucht (g ≈ 10 N/kg)?', zh: '一个 500 cm³ 的物体完全浸没在水中，它受到的浮力是多少（g ≈ 10 N/kg）？', en: 'How large is the buoyancy on a 500 cm³ body completely under water (g ≈ 10 N/kg)?' },
           options: [{ de: 'etwa 5 N', zh: '约 5 N', en: 'about 5 N' }, { de: 'etwa 50 N', zh: '约 50 N', en: 'about 50 N' }, { de: 'etwa 0,5 N', zh: '约 0.5 N', en: 'about 0.5 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Archimedes: F<sub>A</sub> ist die Gewichtskraft des verdrängten Wassers. 500 cm³ Wasser haben 500 g = 0,5 kg, also F<sub>A</sub> ≈ 0,5 kg · 10 N/kg = 5 N.', zh: '阿基米德原理：F<sub>A</sub> 等于排开的水的重力。500 cm³ 水的质量是 500 g = 0.5 kg，所以 F<sub>A</sub> ≈ 0.5 kg × 10 N/kg = 5 N。', en: 'Archimedes: F<sub>A</sub> is the weight of the displaced water. 500 cm³ of water has 500 g = 0.5 kg, so F<sub>A</sub> ≈ 0.5 kg × 10 N/kg = 5 N.' }
         },
         {
           q: { de: 'Eine Kerze (ρ = 0,9 g/cm³) wird in Wasser gelegt. Was passiert?', zh: '把一支蜡烛（ρ = 0.9 g/cm³）放进水里。会发生什么？', en: 'A candle (ρ = 0.9 g/cm³) is put into water. What happens?' },
           options: [{ de: 'Sie schwimmt, fast ganz eingetaucht.', zh: '漂浮，几乎整个浸在水里。', en: 'It floats, almost completely under water.' }, { de: 'Sie sinkt auf den Boden.', zh: '沉到底部。', en: 'It sinks to the bottom.' }, { de: 'Sie schwimmt fast ganz über dem Wasser.', zh: '漂浮，几乎整个露出水面。', en: 'It floats almost completely above the water.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Wachs ist etwas weniger dicht als Wasser, also schwimmt die Kerze. Sie taucht so tief ein, bis das verdrängte Wasser so schwer ist wie sie selbst – bei 0,9 g/cm³ sind das 90 % ihres Volumens.', zh: '蜡的密度比水略小，所以蜡烛会浮起来。它会浸入到排开的水和它自身一样重为止——密度 0.9 g/cm³ 时，浸入体积是 90%。', en: 'Wax is a little less dense than water, so the candle floats. It sinks in until the displaced water weighs as much as the candle – at 0.9 g/cm³ that is 90 % of its volume.' }
         },
         {
           q: { de: 'Warum schwimmt ein Schiff aus Stahl?', zh: '钢铁做的轮船为什么能浮在水面上？', en: 'Why does a steel ship float?' },
           options: [{ de: 'Es ist hohl; seine mittlere Dichte ist kleiner als die von Wasser.', zh: '它是空心的，平均密度比水小。', en: 'It is hollow; its average density is smaller than that of water.' }, { de: 'Stahl ist leichter als Wasser.', zh: '钢比水轻。', en: 'Steel is lighter than water.' }, { de: 'Der Motor hält es oben.', zh: '发动机把它托在水面上。', en: 'The engine keeps it up.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Stahl allein (7,9 g/cm³) würde sinken. Ein Schiff ist aber hohl und enthält viel Luft. Seine mittlere Dichte – Gesamtmasse durch Gesamtvolumen – ist kleiner als die von Wasser, deshalb verdrängt es genug Wasser, um zu schwimmen.', zh: '钢本身（7.9 g/cm³）会下沉。但船是空心的，里面有很多空气。它的平均密度——总质量除以总体积——小于水的密度，所以它能排开足够多的水而浮起来。', en: 'Steel alone (7.9 g/cm³) would sink. But a ship is hollow and contains a lot of air. Its average density – total mass divided by total volume – is smaller than that of water, so it displaces enough water to float.' }
         }
       ]
     }

@@ -151,22 +151,26 @@ Lab.lesson({
         {
           q: { de: 'Eine Person (600 N) steht auf beiden Füßen. Jede Schuhsohle hat 150 cm². Wie groß ist der Druck auf den Boden?', zh: '一个人（600 N）双脚站立，每只鞋底的面积是 150 cm²。他对地面的压强是多少？', en: 'A person (600 N) stands on both feet. Each shoe sole has 150 cm². What is the pressure on the floor?' },
           options: [{ de: '2 N/cm²', zh: '2 N/cm²', en: '2 N/cm²' }, { de: '4 N/cm²', zh: '4 N/cm²', en: '4 N/cm²' }, { de: '0,5 N/cm²', zh: '0.5 N/cm²', en: '0.5 N/cm²' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beide Sohlen zusammen: A = 2 · 150 cm² = 300 cm². p = F / A = 600 N : 300 cm² = 2 N/cm².', zh: '两只鞋底加起来：A = 2 × 150 cm² = 300 cm²。p = F / A = 600 N ÷ 300 cm² = 2 N/cm²。', en: 'Both soles together: A = 2 × 150 cm² = 300 cm². p = F / A = 600 N ÷ 300 cm² = 2 N/cm².' }
         },
         {
           q: { de: 'Warum sinkt man mit Schneeschuhen weniger tief ein?', zh: '为什么穿雪鞋陷得浅一些？', en: 'Why do you sink in less with snowshoes?' },
           options: [{ de: 'Die Gewichtskraft verteilt sich auf eine größere Fläche – der Druck ist kleiner.', zh: '重力分配到更大的面积上——压强变小了。', en: 'The weight is spread over a larger area – the pressure is smaller.' }, { de: 'Mit Schneeschuhen ist man leichter.', zh: '穿上雪鞋人就变轻了。', en: 'With snowshoes you are lighter.' }, { de: 'Der Schnee wird fester.', zh: '雪变硬了。', en: 'The snow gets harder.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'p = F / A: Die Gewichtskraft bleibt gleich, aber die Fläche wird viel größer – der Druck auf den Schnee wird kleiner.', zh: 'p = F / A：重力不变，但面积变大很多——对雪的压强就变小了。', en: 'p = F / A: the weight stays the same, but the area becomes much larger – the pressure on the snow becomes smaller.' }
         },
         {
           q: { de: 'Warum lässt sich eine Reißzwecke mit dem Daumen in Holz drücken?', zh: '为什么用拇指就能把图钉按进木头里？', en: 'Why can you push a drawing pin into wood with your thumb?' },
           options: [{ de: 'Die Spitze hat eine winzige Fläche, deshalb ist der Druck dort riesig.', zh: '钉尖的面积非常小，所以那里的压强非常大。', en: 'The tip has a tiny area, so the pressure there is huge.' }, { de: 'Der Daumen drückt mit einer riesigen Kraft.', zh: '拇指的力非常大。', en: 'The thumb presses with a huge force.' }, { de: 'Holz ist weich wie Schaumstoff.', zh: '木头和海绵一样软。', en: 'Wood is as soft as foam.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Auf Kopf und Spitze wirkt dieselbe Kraft. Die Spitze hat aber eine winzige Fläche, deshalb ist der Druck dort riesig – groß genug, um ins Holz einzudringen. Am breiten Kopf ist er für den Daumen klein.', zh: '图钉帽和图钉尖受到的力相同。但钉尖的面积极小，所以那里的压强非常大——足以扎进木头。宽大的钉帽对拇指的压强很小。', en: 'The same force acts on the head and on the point. But the point has a tiny area, so the pressure there is enormous – large enough to go into the wood. At the wide head it is small for the thumb.' }
         },
         {
           q: { de: 'Wie viel Pascal sind 1 N/cm²?', zh: '1 N/cm² 等于多少帕斯卡？', en: 'How many pascals is 1 N/cm²?' },
           options: [{ de: '10 000 Pa', zh: '10 000 Pa', en: '10 000 Pa' }, { de: '100 Pa', zh: '100 Pa', en: '100 Pa' }, { de: '1 Pa', zh: '1 Pa', en: '1 Pa' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 Pa = 1 N/m², und 1 m² = 10 000 cm². 1 N auf 1 cm² ist so viel wie 10 000 N auf 1 m², also 10 000 Pa.', zh: '1 Pa = 1 N/m²，而 1 m² = 10 000 cm²。1 N 作用在 1 cm² 上，相当于 10 000 N 作用在 1 m² 上，即 10 000 Pa。', en: '1 Pa = 1 N/m², and 1 m² = 10 000 cm². 1 N on 1 cm² is as much as 10 000 N on 1 m², i.e. 10 000 Pa.' }
         }
       ]
     }

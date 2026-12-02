@@ -124,12 +124,14 @@ Lab.lesson({
         {
           q: { de: 'Welche Feder ist härter: A mit D = 20 N/m oder B mit D = 50 N/m?', zh: '哪根弹簧更硬：A 的 D = 20 N/m，B 的 D = 50 N/m？', en: 'Which spring is stiffer: A with D = 20 N/m or B with D = 50 N/m?' },
           options: [{ de: 'B', zh: 'B', en: 'B' }, { de: 'A', zh: 'A', en: 'A' }, { de: 'Beide gleich', zh: '一样硬', en: 'Both the same' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Federkonstante D gibt an, wie viel Kraft man für 1 m Dehnung braucht. Je größer D, desto härter die Feder: B braucht für dieselbe Dehnung zweieinhalbmal so viel Kraft wie A.', zh: '劲度系数 D 表示伸长 1 m 需要多大的力。D 越大，弹簧越硬：伸长同样长度，B 需要的力是 A 的 2.5 倍。', en: 'The spring constant D tells how much force is needed for 1 m of stretch. The larger D, the stiffer the spring: B needs two and a half times as much force as A for the same stretch.' }
         },
         {
           q: { de: 'Wann gilt das hookesche Gesetz nicht mehr?', zh: '什么时候胡克定律不再成立？', en: 'When does Hooke\'s law no longer apply?' },
           options: [{ de: 'Wenn die Feder überdehnt wird', zh: '弹簧被拉过头时', en: 'When the spring is overstretched' }, { de: 'Wenn man leichte Massestücke nimmt', zh: '用很轻的钩码时', en: 'When light weights are used' }, { de: 'Wenn die Feder aus Metall ist', zh: '弹簧是金属做的时候', en: 'When the spring is made of metal' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das hookesche Gesetz (Dehnung proportional zur Kraft) gilt nur im elastischen Bereich. Wird die Feder überdehnt, verformt sie sich bleibend und geht nicht mehr in ihre alte Länge zurück.', zh: '胡克定律（伸长量与力成正比）只在弹性限度内成立。弹簧被拉过头后会发生永久形变，不能再恢复原长。', en: 'Hooke\'s law (stretch proportional to force) only holds in the elastic range. If the spring is overstretched, it deforms permanently and no longer returns to its old length.' }
         }
       ]
     }

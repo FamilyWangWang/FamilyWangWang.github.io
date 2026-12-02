@@ -121,22 +121,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Auto beschleunigt in 8 s gleichmäßig von 0 auf 20 m/s. Wie groß ist die Beschleunigung?', zh: '一辆汽车在 8 s 内从 0 匀加速到 20 m/s。加速度是多少？', en: 'A car accelerates uniformly from 0 to 20 m/s in 8 s. What is the acceleration?' },
           options: [{ de: '2,5 m/s²', zh: '2.5 m/s²', en: '2.5 m/s²' }, { de: '160 m/s²', zh: '160 m/s²', en: '160 m/s²' }, { de: '0,4 m/s²', zh: '0.4 m/s²', en: '0.4 m/s²' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'a = Δv / Δt = 20 m/s : 8 s = 2,5 m/s².', zh: 'a = Δv / Δt = 20 m/s ÷ 8 s = 2.5 m/s²。', en: 'a = Δv / Δt = 20 m/s ÷ 8 s = 2.5 m/s².' }
         },
         {
           q: { de: 'Ein Körper startet aus der Ruhe mit a = 2 m/s². Welchen Weg legt er in 4 s zurück?', zh: '一个物体从静止开始以 a = 2 m/s² 运动。4 s 内通过的路程是多少？', en: 'A body starts from rest with a = 2 m/s². How far does it travel in 4 s?' },
           options: [{ de: '16 m', zh: '16 m', en: '16 m' }, { de: '8 m', zh: '8 m', en: '8 m' }, { de: '32 m', zh: '32 m', en: '32 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 's = ½ · a · t² = ½ · 2 m/s² · (4 s)² = 16 m.', zh: 's = ½ · a · t² = ½ × 2 m/s² × (4 s)² = 16 m。', en: 's = ½ · a · t² = ½ × 2 m/s² × (4 s)² = 16 m.' }
         },
         {
           q: { de: 'Wie sieht das v-t-Diagramm einer gleichförmigen Bewegung aus?', zh: '匀速直线运动的 v–t 图像是什么样的？', en: 'What does the v–t graph of a uniform motion look like?' },
           options: [{ de: 'Eine waagerechte Linie', zh: '一条水平线', en: 'A horizontal line' }, { de: 'Eine Gerade durch den Ursprung', zh: '一条过原点的直线', en: 'A straight line through the origin' }, { de: 'Eine Parabel', zh: '一条抛物线', en: 'A parabola' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Gleichförmig heißt: Die Geschwindigkeit ändert sich nicht. Im v-t-Diagramm ist das eine waagerechte Linie. Eine Ursprungsgerade wäre eine gleichmäßig beschleunigte Bewegung aus der Ruhe.', zh: '匀速运动就是速度不变。在 v-t 图中是一条水平线。过原点的直线则表示从静止开始的匀加速运动。', en: 'Uniform means the speed does not change. In a v-t diagram that is a horizontal line. A straight line through the origin would be uniformly accelerated motion from rest.' }
         },
         {
           q: { de: 'Ein Wagen rollt aus der Ruhe gleichmäßig beschleunigt. In der doppelten Zeit legt er …', zh: '小车从静止开始做匀加速运动。时间加倍时，它通过的路程……', en: 'A cart rolls off from rest with uniform acceleration. In twice the time it covers …' },
           options: [{ de: '… den vierfachen Weg zurück.', zh: '……变成四倍。', en: '… four times the distance.' }, { de: '… den doppelten Weg zurück.', zh: '……变成两倍。', en: '… twice the distance.' }, { de: '… den gleichen Weg zurück.', zh: '……不变。', en: '… the same distance.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 's = ½ · a · t²: Der Weg wächst mit dem Quadrat der Zeit. Doppelte Zeit → 2² = 4-facher Weg.', zh: 's = ½ · a · t²：路程与时间的平方成正比。时间加倍 → 路程变为 2² = 4 倍。', en: 's = ½ · a · t²: the distance grows with the square of the time. Double the time → 2² = 4 times the distance.' }
         }
       ]
     }

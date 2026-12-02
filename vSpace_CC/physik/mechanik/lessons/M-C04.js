@@ -146,22 +146,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Auto (1200 kg) beschleunigt mit 2 m/s². Wie groß ist die beschleunigende Kraft?', zh: '一辆汽车（1200 kg）以 2 m/s² 的加速度加速。使它加速的力有多大？', en: 'A car (1200 kg) accelerates at 2 m/s². How large is the accelerating force?' },
           options: [{ de: '2400 N', zh: '2400 N', en: '2400 N' }, { de: '600 N', zh: '600 N', en: '600 N' }, { de: '1202 N', zh: '1202 N', en: '1202 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'F = m · a = 1200 kg · 2 m/s² = 2400 N.', zh: 'F = m · a = 1200 kg × 2 m/s² = 2400 N。', en: 'F = m · a = 1200 kg × 2 m/s² = 2400 N.' }
         },
         {
           q: { de: 'Die Kraft auf einen Wagen wird verdoppelt, seine Masse auch. Wie ändert sich die Beschleunigung?', zh: '作用在小车上的力加倍，小车的质量也加倍。加速度怎样变化？', en: 'The force on a cart is doubled, and so is its mass. How does the acceleration change?' },
           options: [{ de: 'Sie bleibt gleich.', zh: '不变。', en: 'It stays the same.' }, { de: 'Sie verdoppelt sich.', zh: '加倍。', en: 'It doubles.' }, { de: 'Sie vervierfacht sich.', zh: '变成四倍。', en: 'It quadruples.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'a = F / m: Werden Kraft und Masse beide verdoppelt, kürzt sich der Faktor 2 heraus – die Beschleunigung bleibt gleich.', zh: 'a = F / m：力和质量都加倍，因子 2 约掉了——加速度不变。', en: 'a = F / m: if force and mass are both doubled, the factor 2 cancels – the acceleration stays the same.' }
         },
         {
           q: { de: 'Warum schützt ein Sicherheitsgurt bei einer Vollbremsung?', zh: '紧急刹车时，安全带为什么能起保护作用？', en: 'Why does a seat belt protect you when a car brakes hard?' },
           options: [{ de: 'Wegen der Trägheit bewegt sich der Körper weiter nach vorn; der Gurt bremst ihn.', zh: '由于惯性，身体会继续向前运动；安全带使它减速。', en: 'Because of inertia the body keeps moving forwards; the belt slows it down.' }, { de: 'Der Gurt macht das Auto leichter.', zh: '安全带使汽车变轻。', en: 'The belt makes the car lighter.' }, { de: 'Ohne Gurt würde der Körper sofort mit dem Auto stehen bleiben.', zh: '没有安全带，身体也会和汽车一起立刻停下来。', en: 'Without a belt the body would stop together with the car at once.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Bremsen wirkt die Bremskraft auf das Auto, nicht auf deinen Körper. Wegen seiner Trägheit bewegt er sich mit der alten Geschwindigkeit weiter nach vorn – bis ihn etwas aufhält. Der Gurt bremst ihn rechtzeitig und über eine größere Fläche.', zh: '刹车时制动力作用在汽车上，而不是你的身体上。由于惯性，身体会以原来的速度继续向前——直到被什么东西挡住。安全带及时地、并通过较大的面积使身体减速。', en: 'When braking, the braking force acts on the car, not on your body. Because of its inertia, your body moves on forward at the old speed – until something stops it. The belt slows it down in time and over a larger area.' }
         },
         {
           q: { de: 'Du ziehst mit 50 N an einem Seil, das an einer Wand befestigt ist. Mit welcher Kraft zieht das Seil an dir?', zh: '你用 50 N 的力拉一根拴在墙上的绳子。绳子用多大的力拉你？', en: 'You pull with 50 N on a rope tied to a wall. With what force does the rope pull on you?' },
           options: [{ de: '50 N', zh: '50 N', en: '50 N' }, { de: '0 N', zh: '0 N', en: '0 N' }, { de: '100 N', zh: '100 N', en: '100 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Wechselwirkung: Kraft und Gegenkraft sind gleich groß und entgegengesetzt. Ziehst du mit 50 N am Seil, zieht das Seil mit 50 N an dir.', zh: '相互作用：作用力与反作用力大小相等、方向相反。你用 50 N 拉绳子，绳子就用 50 N 拉你。', en: 'Interaction: force and counterforce are equal in size and opposite in direction. If you pull the rope with 50 N, the rope pulls you with 50 N.' }
         }
       ]
     }

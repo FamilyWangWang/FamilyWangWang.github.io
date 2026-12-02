@@ -112,12 +112,14 @@ Lab.lesson({
         {
           q: { de: 'Bei welcher Beobachtung erkennst du an der Wirkung, dass eine Kraft im Spiel ist?', zh: '从下面哪一种现象，可以根据力的作用效果看出有力在起作用？', en: 'In which observation can you tell from its effect that a force is at work?' },
           options: [{ de: 'Ein rollender Ball wird langsamer.', zh: '一个滚动的球慢了下来。', en: 'A rolling ball slows down.' }, { de: 'Ein Buch ist rot.', zh: '一本书是红色的。', en: 'A book is red.' }, { de: 'Eine Lampe leuchtet.', zh: '一盏灯亮着。', en: 'A lamp is shining.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Wird ein Körper langsamer, muss eine Kraft wirken – hier die Reibung. Farbe und Leuchten haben mit Kräften nichts zu tun.', zh: '物体变慢，一定有力在作用——这里是摩擦力。颜色和发光与力无关。', en: 'If a body slows down, a force must be acting – here friction. Colour and glowing have nothing to do with forces.' }
         },
         {
           q: { de: 'Ungefähr welche Kraft braucht man, um 200 g zu halten?', zh: '托住 200 g 的东西大约需要多大的力？', en: 'Roughly what force do you need to hold 200 g?' },
           options: [{ de: '2 N', zh: '2 N', en: '2 N' }, { de: '200 N', zh: '200 N', en: '200 N' }, { de: '0,2 N', zh: '0.2 N', en: '0.2 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Auf der Erde wirkt auf 1 kg eine Gewichtskraft von etwa 10 N (genau 9,81 N). 200 g = 0,2 kg, also etwa 0,2 · 10 N = 2 N.', zh: '在地球上，1 kg 物体受到的重力约为 10 N（准确值 9.81 N）。200 g = 0.2 kg，所以约为 0.2 × 10 N = 2 N。', en: 'On Earth, 1 kg has a weight of about 10 N (exactly 9.81 N). 200 g = 0.2 kg, so about 0.2 × 10 N = 2 N.' }
         },
         {
           q: { de: 'Du erwartest etwa 0,7 N. Welcher Kraftmesser ist am besten?', zh: '你估计大约是 0.7 N。用哪个测力计最合适？', en: 'You expect about 0.7 N. Which balance is best?' },

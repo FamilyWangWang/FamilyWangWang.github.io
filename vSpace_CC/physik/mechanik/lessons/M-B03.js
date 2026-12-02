@@ -88,7 +88,8 @@ Lab.lesson({
         {
           q: { de: 'Ein Astronaut hat auf der Erde die Masse 80 kg. Welche Masse hat er auf dem Mond?', zh: '一名宇航员在地球上的质量是 80 kg。他在月球上的质量是多少？', en: 'An astronaut has a mass of 80 kg on the Earth. What is his mass on the Moon?' },
           options: [{ de: '80 kg', zh: '80 kg', en: '80 kg' }, { de: 'etwa 13 kg', zh: '大约 13 kg', en: 'about 13 kg' }, { de: '0 kg', zh: '0 kg', en: '0 kg' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Masse gibt an, wie viel Stoff ein Körper hat – sie ist überall gleich. Auf dem Mond ist nur die Gewichtskraft kleiner (etwa ein Sechstel).', zh: '质量表示物体所含物质的多少——在哪里都一样。在月球上只是重力变小了（约为六分之一）。', en: 'Mass tells how much matter a body has – it is the same everywhere. On the Moon only the weight is smaller (about a sixth).' }
         },
         {
           q: { de: 'Wie groß ist die Gewichtskraft eines 2-kg-Körpers auf der Erde?', zh: '一个 2 kg 的物体在地球上受到的重力是多少？', en: 'What is the weight of a 2 kg body on the Earth?' },
@@ -99,12 +100,14 @@ Lab.lesson({
         {
           q: { de: 'Warum zeigt eine Balkenwaage auf dem Mond dasselbe wie auf der Erde?', zh: '为什么天平在月球上的结果和在地球上一样？', en: 'Why does a beam balance show the same on the Moon as on the Earth?' },
           options: [{ de: 'Beide Seiten werden gleich stark schwächer angezogen.', zh: '两边受到的引力同样地变小了。', en: 'Both sides are pulled equally more weakly.' }, { de: 'Auf dem Mond gibt es keine Schwerkraft.', zh: '月球上没有引力。', en: 'There is no gravity on the Moon.' }, { de: 'Die Waage ist zu ungenau.', zh: '天平不够精确。', en: 'The balance is not precise enough.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Balkenwaage vergleicht zwei Massen. Auf dem Mond werden Körper und Wägestücke gleichermaßen schwächer angezogen – das Gleichgewicht bleibt. Ein Federkraftmesser würde dagegen weniger anzeigen.', zh: '天平比较的是两个质量。在月球上，物体和砝码受到的引力同样地减小——平衡不变。而弹簧测力计的示数会变小。', en: 'A beam balance compares two masses. On the Moon the object and the weights are both attracted less strongly by the same factor – the balance stays. A spring balance, however, would show less.' }
         },
         {
           q: { de: 'Ein Federkraftmesser zeigt auf einem fremden Planeten für 1 kg genau 3,7 N. Wo bist du?', zh: '在一颗陌生的行星上，1 kg 的物体在弹簧测力计上显示 3.7 N。你在哪里？', en: 'On an unknown planet a spring balance shows exactly 3.7 N for 1 kg. Where are you?' },
           options: [{ de: 'Auf dem Mars', zh: '火星', en: 'On Mars' }, { de: 'Auf dem Jupiter', zh: '木星', en: 'On Jupiter' }, { de: 'Auf dem Mond', zh: '月球', en: 'On the Moon' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'F / m ist der Ortsfaktor g. 3,7 N/kg passt zum Mars (3,71 N/kg). Auf dem Mond wären es 1,6 N/kg, auf dem Jupiter etwa 24,8 N/kg.', zh: 'F / m 就是当地的 g 值。3.7 N/kg 与火星（3.71 N/kg）相符。月球上是 1.6 N/kg，木星上约为 24.8 N/kg。', en: 'F / m is the local value of g. 3.7 N/kg matches Mars (3.71 N/kg). On the Moon it would be 1.6 N/kg, on Jupiter about 24.8 N/kg.' }
         }
       ]
     }

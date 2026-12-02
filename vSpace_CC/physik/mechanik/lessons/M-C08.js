@@ -130,22 +130,26 @@ Lab.lesson({
         {
           q: { de: 'Wie groß ist der Schweredruck des Wassers in 2 m Tiefe (ohne den Luftdruck darüber; ρ = 1000 kg/m³, g ≈ 10 N/kg)?', zh: '水深 2 m 处由水产生的压强是多少（不计水面上的大气压；ρ = 1000 kg/m³，g ≈ 10 N/kg）？', en: 'How large is the pressure due to the water at a depth of 2 m (not counting the air pressure above it; ρ = 1000 kg/m³, g ≈ 10 N/kg)?' },
           options: [{ de: '20 000 Pa', zh: '20 000 Pa', en: '20,000 Pa' }, { de: '2000 Pa', zh: '2000 Pa', en: '2000 Pa' }, { de: '200 Pa', zh: '200 Pa', en: '200 Pa' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'p = ρ · g · h = 1000 kg/m³ · 10 N/kg · 2 m = 20 000 Pa (das sind 0,2 bar).', zh: 'p = ρ · g · h = 1000 kg/m³ × 10 N/kg × 2 m = 20 000 Pa（即 0.2 bar）。', en: 'p = ρ · g · h = 1000 kg/m³ × 10 N/kg × 2 m = 20 000 Pa (that is 0.2 bar).' }
         },
         {
           q: { de: 'In welche Richtung wirkt der Schweredruck in einer Flüssigkeit?', zh: '液体压强朝哪个方向？', en: 'In which direction does the pressure in a liquid act?' },
           options: [{ de: 'In alle Richtungen gleich stark', zh: '向各个方向，大小相等', en: 'Equally in all directions' }, { de: 'Nur nach unten', zh: '只向下', en: 'Only downwards' }, { de: 'Nur zur Seite', zh: '只向侧面', en: 'Only sideways' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Teilchen einer Flüssigkeit sind frei verschiebbar und geben den Druck in alle Richtungen weiter. In einer bestimmten Tiefe drückt das Wasser nach unten, nach oben und zur Seite gleich stark – deshalb spritzt es aus einem Loch in der Seitenwand.', zh: '液体的粒子可以自由移动，会把压强向各个方向传递。在某一深度，水向下、向上和向侧面的压强一样大——所以水会从侧壁上的孔喷出来。', en: 'The particles of a liquid can move freely and pass the pressure on in all directions. At a given depth the water pushes down, up and sideways equally hard – that is why it spurts out of a hole in the side wall.' }
         },
         {
           q: { de: 'Zwei Gefäße – ein schmales und ein breites – sind gleich hoch mit Wasser gefüllt. Wo ist der Druck am Boden größer?', zh: '两个容器——一个细、一个粗——装的水一样高。哪个底部的压强更大？', en: 'Two vessels – a narrow one and a wide one – are filled with water to the same height. Where is the pressure on the bottom greater?' },
           options: [{ de: 'Er ist in beiden gleich.', zh: '两个一样大。', en: 'It is the same in both.' }, { de: 'Im breiten Gefäß', zh: '粗的容器', en: 'In the wide vessel' }, { de: 'Im schmalen Gefäß', zh: '细的容器', en: 'In the narrow vessel' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'p = ρ · g · h hängt nur von der Tiefe und der Flüssigkeit ab, nicht von der Form oder Breite des Gefäßes. Gleiche Füllhöhe – gleicher Bodendruck (hydrostatisches Paradoxon).', zh: 'p = ρ · g · h 只取决于深度和液体种类，与容器的形状或宽窄无关。液面高度相同——底部压强就相同（流体静力学佯谬）。', en: 'p = ρ · g · h depends only on the depth and the liquid, not on the shape or width of the container. Same filling height – same pressure at the bottom (hydrostatic paradox).' }
         },
         {
           q: { de: 'Warum ist ein Staudamm unten dicker als oben?', zh: '水坝为什么下部比上部厚？', en: 'Why is a dam thicker at the bottom than at the top?' },
           options: [{ de: 'Weil der Wasserdruck mit der Tiefe zunimmt', zh: '因为水的压强随深度增大', en: 'Because the water pressure increases with depth' }, { de: 'Weil oben mehr Wasser ist', zh: '因为上面的水更多', en: 'Because there is more water at the top' }, { de: 'Damit er schöner aussieht', zh: '为了更好看', en: 'So that it looks nicer' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Schweredruck wächst mit der Tiefe: p = ρ · g · h. Unten drückt das Wasser am stärksten gegen die Mauer, darum muss sie dort am dicksten sein.', zh: '液体压强随深度增大：p = ρ · g · h。水在下面对坝体的压强最大，所以大坝在底部必须最厚。', en: 'The pressure increases with depth: p = ρ · g · h. At the bottom the water pushes hardest against the wall, so it must be thickest there.' }
         }
       ]
     }

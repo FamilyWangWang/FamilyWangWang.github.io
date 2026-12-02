@@ -171,7 +171,8 @@ Lab.lesson({
         {
           q: { de: 'Warum lässt sich eine feste Schraube mit einem langen Schraubenschlüssel leichter lösen?', zh: '为什么用长扳手更容易拧松一颗很紧的螺丝？', en: 'Why is a tight screw easier to loosen with a long spanner?' },
           options: [{ de: 'Der Hebelarm ist länger, also reicht eine kleinere Kraft.', zh: '力臂更长，所以用更小的力就够了。', en: 'The lever arm is longer, so a smaller force is enough.' }, { de: 'Ein langer Schlüssel ist schwerer.', zh: '长扳手更重。', en: 'A long spanner is heavier.' }, { de: 'Der lange Schlüssel macht die Schraube lockerer.', zh: '长扳手会让螺丝自己变松。', en: 'The long spanner makes the screw looser.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Hebelgesetz: F₁ · a₁ = F₂ · a₂. Für dieselbe Drehwirkung an der Schraube reicht bei doppeltem Hebelarm die halbe Kraft.', zh: '杠杆原理：F₁ · a₁ = F₂ · a₂。对螺丝施加同样的转动效果，力臂加倍时只需要一半的力。', en: 'Law of the lever: F₁ · a₁ = F₂ · a₂. For the same turning effect on the screw, double the lever arm needs only half the force.' }
         },
         {
           q: { de: 'Wo legt man eine harte Nuss in den Nussknacker?', zh: '用核桃夹夹一个很硬的核桃时，应该把它放在哪里？', en: 'Where do you put a hard nut in a nutcracker?' },

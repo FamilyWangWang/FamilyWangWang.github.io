@@ -112,22 +112,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Auto (1000 kg) fährt mit 10 m/s durch eine Kurve mit r = 50 m. Wie groß muss die Zentripetalkraft sein?', zh: '一辆汽车（1000 kg）以 10 m/s 的速度通过半径 r = 50 m 的弯道。需要多大的向心力？', en: 'A car (1000 kg) drives through a bend with r = 50 m at 10 m/s. How large must the centripetal force be?' },
           options: [{ de: '2000 N', zh: '2000 N', en: '2000 N' }, { de: '200 N', zh: '200 N', en: '200 N' }, { de: '500 N', zh: '500 N', en: '500 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'F = m · v² / r = 1000 kg · (10 m/s)² / 50 m = 2000 N. Diese Kraft liefert die Haftreibung zwischen Reifen und Straße.', zh: 'F = m · v² / r = 1000 kg × (10 m/s)² ÷ 50 m = 2000 N。这个力由轮胎与路面之间的静摩擦力提供。', en: 'F = m · v² / r = 1000 kg × (10 m/s)² ÷ 50 m = 2000 N. This force is supplied by the static friction between tyres and road.' }
         },
         {
           q: { de: 'Das Auto fährt doppelt so schnell durch dieselbe Kurve. Die nötige Kraft wird …', zh: '汽车以两倍的速度通过同一弯道。所需的力会……', en: 'The car drives through the same bend twice as fast. The force needed becomes …' },
           options: [{ de: '… viermal so groß.', zh: '……变成四倍。', en: '… four times as large.' }, { de: '… doppelt so groß.', zh: '……变成两倍。', en: '… twice as large.' }, { de: '… gleich groß.', zh: '……不变。', en: '… the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'F = m · v² / r: v geht im Quadrat ein. Doppelte Geschwindigkeit → 4-fache Zentripetalkraft. Darum ist zu schnelles Fahren in Kurven so gefährlich.', zh: 'F = m · v² / r：v 是平方关系。速度加倍 → 向心力变为 4 倍。所以转弯时开得太快非常危险。', en: 'F = m · v² / r: v enters squared. Double the speed → 4 times the centripetal force. That is why driving too fast round bends is so dangerous.' }
         },
         {
           q: { de: 'Ein Stein wird an einer Schnur im Kreis geschleudert, die Schnur reißt. Wie fliegt er weiter (von oben gesehen)?', zh: '用绳子拴着石块做圆周运动，绳子断了。（从上往下看）石块怎样飞出？', en: 'A stone is whirled round on a string, and the string breaks. How does it fly on (seen from above)?' },
           options: [{ de: 'Geradeaus, tangential zur Kreisbahn', zh: '沿圆周的切线方向直线飞出', en: 'Straight on, along the tangent to the circle' }, { de: 'Radial nach außen', zh: '沿半径向外', en: 'Radially outwards' }, { de: 'In einer Kurve weiter', zh: '继续沿曲线飞行', en: 'On in a curve' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Schnur hat den Stein ständig zur Mitte gezogen. Reißt sie, wirkt (von oben gesehen) keine Kraft mehr: Der Stein fliegt nach dem Trägheitsgesetz geradeaus weiter, in Richtung der Tangente an dem Punkt, an dem er gerade war. Nach außen zieht ihn nichts.', zh: '绳子一直把石头拉向圆心。绳子断后（从上方看）就没有力了：根据惯性定律，石头沿断开那一刻所在点的切线方向直线飞出。没有什么把它向外拉。', en: 'The string was constantly pulling the stone towards the centre. When it breaks, no force acts any more (seen from above): by the law of inertia the stone flies straight on, along the tangent at the point where it was. Nothing pulls it outwards.' }
         },
         {
           q: { de: 'Was liefert die Zentripetalkraft für den Mond auf seiner Bahn um die Erde?', zh: '月球绕地球运行所需的向心力由什么提供？', en: 'What provides the centripetal force for the Moon on its orbit around the Earth?' },
           options: [{ de: 'Die Gravitation der Erde', zh: '地球的引力', en: 'The Earth\'s gravity' }, { de: 'Der Luftwiderstand', zh: '空气阻力', en: 'Air resistance' }, { de: 'Gar nichts – der Mond braucht keine Kraft.', zh: '什么都没有——月球不需要力。', en: 'Nothing – the Moon needs no force.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ohne Kraft würde der Mond geradeaus fliegen. Die Gravitation der Erde zieht ihn ständig zur Erde hin und zwingt ihn so auf seine Bahn. Im Weltraum gibt es keine Luft, also auch keinen Luftwiderstand.', zh: '没有力的话，月球会沿直线飞走。地球的引力一直把它拉向地球，迫使它沿轨道运行。太空中没有空气，也就没有空气阻力。', en: 'Without a force the Moon would fly off in a straight line. The Earth\'s gravity constantly pulls it towards the Earth and so forces it onto its orbit. Space has no air, so there is no air resistance either.' }
         }
       ]
     }

@@ -172,22 +172,26 @@ Lab.lesson({
         {
           q: { de: 'Warum ist es schwerer, einen schweren Schrank anzuschieben, als ihn weiterzuschieben?', zh: '为什么推动一个很重的柜子比让它继续移动更费力？', en: 'Why is it harder to start pushing a heavy cupboard than to keep it moving?' },
           options: [{ de: 'Die Haftreibung ist größer als die Gleitreibung.', zh: '最大静摩擦力比滑动摩擦力大。', en: 'Static friction is larger than sliding friction.' }, { de: 'Der Schrank wird beim Schieben leichter.', zh: '柜子推着推着就变轻了。', en: 'The cupboard gets lighter while it moves.' }, { de: 'Die Gleitreibung ist größer als die Haftreibung.', zh: '滑动摩擦力比最大静摩擦力大。', en: 'Sliding friction is larger than static friction.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Solange der Schrank ruht, muss man die Haftreibung überwinden. Sie ist größer als die Gleitreibung, die beim Weiterschieben wirkt. Die Masse des Schranks ändert sich nicht.', zh: '柜子静止时，必须克服静摩擦力。静摩擦力比继续推动时的滑动摩擦力大。柜子的质量并没有变。', en: 'While the wardrobe is at rest, you must overcome static friction. It is larger than the sliding friction that acts once it moves. The wardrobe\'s mass does not change.' }
         },
         {
           q: { de: 'Eine Kiste gleitet mit F<sub>R</sub> = 50 N über den Boden. Man stellt eine zweite, gleiche Kiste darauf. Wie groß ist die Gleitreibung jetzt?', zh: '一个箱子在地面上滑动时，滑动摩擦力 F<sub>R</sub> = 50 N。在上面再放一个一样的箱子，现在滑动摩擦力是多少？', en: 'A crate slides across the floor with F<sub>R</sub> = 50 N. A second, identical crate is put on top. How large is the sliding friction now?' },
           options: [{ de: '100 N', zh: '100 N', en: '100 N' }, { de: '50 N', zh: '50 N', en: '50 N' }, { de: '25 N', zh: '25 N', en: '25 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'F<sub>R</sub> = μ · F<sub>N</sub>: Mit der zweiten Kiste drückt doppelt so viel Gewicht auf den Boden, F<sub>N</sub> verdoppelt sich – und damit auch die Reibung: 2 · 50 N = 100 N.', zh: 'F<sub>R</sub> = μ · F<sub>N</sub>：放上第二个箱子后，压在地面上的重量加倍，F<sub>N</sub> 加倍——摩擦力也加倍：2 × 50 N = 100 N。', en: 'F<sub>R</sub> = μ · F<sub>N</sub>: with the second box twice the weight presses on the floor, F<sub>N</sub> doubles – and so does the friction: 2 × 50 N = 100 N.' }
         },
         {
           q: { de: 'Wo ist Reibung erwünscht?', zh: '在哪里摩擦是有益的？', en: 'Where is friction wanted?' },
           options: [{ de: 'Bei den Bremsen und dem Reifenprofil eines Fahrrads', zh: '自行车的刹车和轮胎花纹', en: 'In the brakes and tyre tread of a bicycle' }, { de: 'In den Kugellagern einer Radnabe', zh: '车轮轴里的滚珠轴承', en: 'In the ball bearings of a wheel hub' }, { de: 'Zwischen Kolben und Zylinder im Motor', zh: '发动机里活塞和汽缸之间', en: 'Between piston and cylinder in an engine' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bremsen funktionieren nur durch Reibung, und das Reifenprofil sorgt für Haftung auf der Straße. In Kugellagern und im Motor dagegen soll die Reibung möglichst klein sein – dort verschwendet sie Energie und nutzt die Teile ab.', zh: '刹车只有靠摩擦才能起作用，轮胎花纹保证轮胎抓住路面。而在滚珠轴承和发动机里，摩擦越小越好——在那里它浪费能量，还会磨损零件。', en: 'Brakes only work through friction, and the tyre tread provides grip on the road. In ball bearings and the engine, by contrast, friction should be as small as possible – there it wastes energy and wears out the parts.' }
         },
         {
           q: { de: 'Ein Ziegelstein wird einmal flach und einmal hochkant über denselben Tisch gezogen. Was gilt für die Gleitreibung?', zh: '一块砖分别平放和侧立着在同一张桌子上拉动。滑动摩擦力怎样？', en: 'A brick is pulled across the same table once lying flat and once on its side. What about the sliding friction?' },
           options: [{ de: 'Sie ist (fast) gleich groß.', zh: '（几乎）一样大。', en: 'It is (almost) the same.' }, { de: 'Flach ist sie viel größer.', zh: '平放时大得多。', en: 'Lying flat it is much larger.' }, { de: 'Hochkant ist sie viel größer.', zh: '侧立时大得多。', en: 'On its side it is much larger.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Gleitreibung hängt von der Normalkraft und den Oberflächen ab, aber (fast) nicht von der Größe der Auflagefläche. F<sub>N</sub> ist beide Male die Gewichtskraft des Ziegels – also ist auch F<sub>R</sub> gleich.', zh: '滑动摩擦力取决于压力和接触面的材料，但（几乎）与接触面积大小无关。两次的 F<sub>N</sub> 都等于砖的重力——所以 F<sub>R</sub> 也相同。', en: 'Sliding friction depends on the normal force and the surfaces, but (almost) not on the size of the contact area. F<sub>N</sub> is the brick\'s weight both times – so F<sub>R</sub> is the same too.' }
         }
       ]
     }

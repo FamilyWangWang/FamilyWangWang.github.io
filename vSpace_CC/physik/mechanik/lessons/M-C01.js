@@ -121,22 +121,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Radfahrer fährt 6 km in 20 Minuten. Wie groß ist seine Durchschnittsgeschwindigkeit?', zh: '一个骑自行车的人 20 分钟骑了 6 km。他的平均速度是多少？', en: 'A cyclist rides 6 km in 20 minutes. What is the average speed?' },
           options: [{ de: '18 km/h', zh: '18 km/h', en: '18 km/h' }, { de: '3 km/h', zh: '3 km/h', en: '3 km/h' }, { de: '120 km/h', zh: '120 km/h', en: '120 km/h' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '20 min = ⅓ h. v = s / t = 6 km : ⅓ h = 18 km/h.', zh: '20 min = ⅓ h。v = s / t = 6 km ÷ ⅓ h = 18 km/h。', en: '20 min = ⅓ h. v = s / t = 6 km ÷ ⅓ h = 18 km/h.' }
         },
         {
           q: { de: 'Ein Zug fährt mit 30 m/s. Wie viel ist das in km/h?', zh: '一列火车的速度是 30 m/s，合多少 km/h？', en: 'A train travels at 30 m/s. How much is that in km/h?' },
           options: [{ de: '108 km/h', zh: '108 km/h', en: '108 km/h' }, { de: '8,3 km/h', zh: '8.3 km/h', en: '8.3 km/h' }, { de: '30 km/h', zh: '30 km/h', en: '30 km/h' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 m/s = 3,6 km/h (3600 s pro Stunde, 1000 m pro km). 30 · 3,6 km/h = 108 km/h.', zh: '1 m/s = 3.6 km/h（每小时 3600 s，每千米 1000 m）。30 × 3.6 km/h = 108 km/h。', en: '1 m/s = 3.6 km/h (3600 s per hour, 1000 m per km). 30 × 3.6 km/h = 108 km/h.' }
         },
         {
           q: { de: 'Zwei Geraden im s-t-Diagramm: A ist steiler als B. Was bedeutet das?', zh: 's–t 图像中有两条直线：A 比 B 陡。这说明什么？', en: 'Two lines in an s–t graph: A is steeper than B. What does that mean?' },
           options: [{ de: 'A ist schneller als B.', zh: 'A 比 B 快。', en: 'A is faster than B.' }, { de: 'A ist langsamer als B.', zh: 'A 比 B 慢。', en: 'A is slower than B.' }, { de: 'A ist weiter weg als B.', zh: 'A 比 B 离得远。', en: 'A is further away than B.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Steigung im s-t-Diagramm ist die Geschwindigkeit: Eine steilere Gerade bedeutet mehr Weg in derselben Zeit.', zh: 's-t 图中直线的斜率就是速度：直线越陡，表示相同时间内走过的路程越多。', en: 'The slope in an s-t diagram is the speed: a steeper line means more distance in the same time.' }
         },
         {
           q: { de: 'Nach einem Blitz hört man den Donner 3 s später. Schall legt 340 m in einer Sekunde zurück. Wie weit ist das Gewitter entfernt?', zh: '看到闪电 3 s 后听到雷声。声音每秒传播 340 m。雷雨离这里有多远？', en: 'You hear the thunder 3 s after the lightning. Sound travels 340 m in one second. How far away is the storm?' },
           options: [{ de: 'etwa 1 km', zh: '约 1 km', en: 'about 1 km' }, { de: 'etwa 113 m', zh: '约 113 m', en: 'about 113 m' }, { de: 'etwa 340 m', zh: '约 340 m', en: 'about 340 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Licht kommt praktisch sofort an. Der Schall braucht 3 s: s = v · t = 340 m/s · 3 s = 1020 m ≈ 1 km.', zh: '光几乎是瞬间到达的。声音用了 3 s：s = v · t = 340 m/s × 3 s = 1020 m ≈ 1 km。', en: 'The light arrives practically at once. The sound takes 3 s: s = v · t = 340 m/s × 3 s = 1020 m ≈ 1 km.' }
         }
       ]
     }

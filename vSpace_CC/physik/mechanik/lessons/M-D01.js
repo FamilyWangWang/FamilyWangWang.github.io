@@ -122,22 +122,26 @@ Lab.lesson({
         {
           q: { de: 'Eine Kugel rollt mit 2 m/s über eine 1,25 m hohe Tischkante (g ≈ 10 m/s²). Wie lange fällt sie?', zh: '一个小球以 2 m/s 的速度从 1.25 m 高的桌边滚落（g ≈ 10 m/s²）。它下落多长时间？', en: 'A ball rolls off a 1.25 m high table edge at 2 m/s (g ≈ 10 m/s²). How long does it fall?' },
           options: [{ de: '0,5 s', zh: '0.5 s', en: '0.5 s' }, { de: '0,25 s', zh: '0.25 s', en: '0.25 s' }, { de: '1,0 s', zh: '1.0 s', en: '1.0 s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Senkrecht fällt die Kugel frei, egal wie schnell sie waagerecht ist: h = ½ · g · t² → t = √(2 · 1,25 m / 10 m/s²) = √0,25 s² = 0,5 s.', zh: '在竖直方向上，球自由下落，与水平速度无关：h = ½ · g · t² → t = √(2 × 1.25 m ÷ 10 m/s²) = √0.25 s² = 0.5 s。', en: 'Vertically the ball falls freely, however fast it moves horizontally: h = ½ · g · t² → t = √(2 × 1.25 m ÷ 10 m/s²) = √0.25 s² = 0.5 s.' }
         },
         {
           q: { de: 'Dieselbe Kugel (2 m/s, Tischhöhe 1,25 m): Wie weit vom Tisch entfernt landet sie?', zh: '还是这个小球（2 m/s，桌高 1.25 m）：它落在离桌边多远的地方？', en: 'The same ball (2 m/s, table height 1.25 m): how far from the table does it land?' },
           options: [{ de: '1,0 m', zh: '1.0 m', en: '1.0 m' }, { de: '2,5 m', zh: '2.5 m', en: '2.5 m' }, { de: '0,5 m', zh: '0.5 m', en: '0.5 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Waagerecht fliegt die Kugel gleichförmig weiter: x = v₀ · t = 2 m/s · 0,5 s = 1,0 m.', zh: '水平方向上球做匀速运动：x = v₀ · t = 2 m/s × 0.5 s = 1.0 m。', en: 'Horizontally the ball moves on uniformly: x = v₀ · t = 2 m/s × 0.5 s = 1.0 m.' }
         },
         {
           q: { de: 'Ein Ball wird auf ebenem Boden mit 20° geworfen und landet 8 m entfernt (ohne Luftwiderstand). Unter welchem anderen Winkel landet er (gleiches v₀) ebenso weit?', zh: '在水平地面上以 20° 抛出一个球，它落在 8 m 远处（不计空气阻力）。以同样的 v₀，用哪个角度抛出也会落在同样远的地方？', en: 'On level ground a ball thrown at 20° lands 8 m away (no air resistance). At which other angle (same v₀) does it land just as far?' },
           options: [{ de: '70°', zh: '70°', en: '70°' }, { de: '40°', zh: '40°', en: '40°' }, { de: '45°', zh: '45°', en: '45°' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ohne Luftwiderstand ist die Wurfweite auf ebenem Boden proportional zu sin(2α). Zwei Winkel, die sich zu 90° ergänzen, geben dieselbe Weite: sin 40° = sin 140°. Zu 20° gehört also 70°. 45° gäbe die größte Weite.', zh: '没有空气阻力时，在水平地面上的射程与 sin(2α) 成正比。两个互余的角（和为 90°）射程相同：sin 40° = sin 140°。所以与 20° 对应的是 70°。45° 时射程最远。', en: 'Without air resistance, the range on level ground is proportional to sin(2α). Two angles that add up to 90° give the same range: sin 40° = sin 140°. So 20° goes with 70°. 45° would give the greatest range.' }
         },
         {
           q: { de: 'Warum ist die waagerechte Geschwindigkeit beim Wurf (ohne Luftwiderstand) konstant?', zh: '为什么（不计空气阻力时）抛体的水平速度保持不变？', en: 'Why is the horizontal speed constant during a throw (without air resistance)?' },
           options: [{ de: 'Waagerecht wirkt keine Kraft – Trägheit.', zh: '水平方向不受力——惯性。', en: 'No force acts horizontally – inertia.' }, { de: 'Die Gewichtskraft zieht auch zur Seite.', zh: '重力也向侧面拉。', en: 'Gravity pulls sideways too.' }, { de: 'Das Wurfgerät schiebt weiter.', zh: '发射器一直在推它。', en: 'The launcher keeps pushing.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Nach dem Abwurf wirkt (ohne Luft) nur die Gewichtskraft, und die zeigt senkrecht nach unten. Waagerecht wirkt keine Kraft, also bleibt die waagerechte Geschwindigkeit nach dem Trägheitsgesetz erhalten. Das Wurfgerät wirkt nach dem Abwurf nicht mehr.', zh: '抛出后（不计空气阻力）只有重力作用，而重力竖直向下。水平方向不受力，所以根据惯性定律，水平速度保持不变。抛出后，抛射装置就不再起作用了。', en: 'After release (without air) only the weight acts, and it points straight down. No force acts horizontally, so by the law of inertia the horizontal speed stays the same. The launcher no longer acts after release.' }
         }
       ]
     }

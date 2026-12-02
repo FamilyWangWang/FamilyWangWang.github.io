@@ -136,22 +136,26 @@ Lab.lesson({
         {
           q: { de: 'Wie ändert sich die Anziehungskraft zweier Körper, wenn man ihren Abstand verdreifacht?', zh: '两个物体之间的距离变为三倍时，引力怎样变化？', en: 'How does the attraction between two bodies change if their distance is tripled?' },
           options: [{ de: 'Sie wird 9-mal kleiner.', zh: '变为原来的 1/9。', en: 'It becomes 9 times smaller.' }, { de: 'Sie wird 3-mal kleiner.', zh: '变为原来的 1/3。', en: 'It becomes 3 times smaller.' }, { de: 'Sie bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Gravitationsgesetz: F ∝ 1/r². Dreifacher Abstand → 1/3² = 1/9 der Kraft.', zh: '万有引力定律：F ∝ 1/r²。距离变为三倍 → 力变为 1/3² = 1/9。', en: 'Law of gravitation: F ∝ 1/r². Three times the distance → 1/3² = 1/9 of the force.' }
         },
         {
           q: { de: 'Wie groß ist die Gewichtskraft eines 70-kg-Astronauten in 2 R vom Erdmittelpunkt (am Boden 687 N)?', zh: '一名 70 kg 的宇航员在离地心 2 R 处受到的重力是多少（在地面上为 687 N）？', en: 'What is the weight of a 70 kg astronaut 2 R from the centre of the Earth (687 N at the ground)?' },
           options: [{ de: 'etwa 172 N', zh: '大约 172 N', en: 'about 172 N' }, { de: 'etwa 344 N', zh: '大约 344 N', en: 'about 344 N' }, { de: '0 N', zh: '0 N', en: '0 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Doppelter Abstand vom Erdmittelpunkt → ein Viertel der Kraft: 687 N : 4 ≈ 172 N. Null wird die Gewichtskraft nie.', zh: '到地心的距离加倍 → 力变为四分之一：687 N ÷ 4 ≈ 172 N。重力永远不会变为零。', en: 'Twice the distance from the Earth\'s centre → a quarter of the force: 687 N ÷ 4 ≈ 172 N. The weight never becomes zero.' }
         },
         {
           q: { de: 'Warum „schweben“ Astronauten in der ISS?', zh: '为什么国际空间站里的宇航员会“飘浮”？', en: 'Why do astronauts "float" in the ISS?' },
           options: [{ de: 'Sie fallen zusammen mit der Station ständig um die Erde herum.', zh: '他们和空间站一起不停地绕地球“下落”。', en: 'They keep falling around the Earth together with the station.' }, { de: 'In 400 km Höhe gibt es keine Schwerkraft mehr.', zh: '在 400 km 高处已经没有重力了。', en: 'There is no gravity at 400 km altitude.' }, { de: 'Die Station schirmt die Schwerkraft ab.', zh: '空间站屏蔽了重力。', en: 'The station shields them from gravity.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In 400 km Höhe ist die Gewichtskraft noch etwa 90 % so groß wie am Boden. Die ISS und die Astronauten fallen aber gemeinsam ständig um die Erde herum – nichts drückt sie gegeneinander. Darum fühlen sie sich schwerelos.', zh: '在 400 km 高处，重力仍约为地面上的 90%。但空间站和宇航员一起不停地绕地球“下落”——彼此之间没有挤压。所以他们感觉失重。', en: 'At 400 km altitude the weight is still about 90 % of its value on the ground. But the ISS and the astronauts are constantly falling round the Earth together – nothing presses them against each other. That is why they feel weightless.' }
         },
         {
           q: { de: 'Ein Satellit soll auf einer höheren Kreisbahn fliegen. Wie muss seine Geschwindigkeit dort sein?', zh: '一颗卫星要在更高的圆轨道上运行。它在那里的速度应该怎样？', en: 'A satellite is to fly on a higher circular orbit. What must its speed be there?' },
           options: [{ de: 'Kleiner', zh: '更小', en: 'Smaller' }, { de: 'Größer', zh: '更大', en: 'Larger' }, { de: 'Gleich', zh: '一样', en: 'The same' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Auf einer Kreisbahn liefert die Gravitation die Zentripetalkraft: G·m·M/r² = m·v²/r, also v = √(G·M/r). Weiter draußen ist die Anziehung schwächer, und der Satellit muss langsamer fliegen.', zh: '在圆轨道上，引力提供向心力：G·m·M/r² = m·v²/r，所以 v = √(G·M/r)。轨道越高，引力越弱，卫星的速度就必须越小。', en: 'On a circular orbit gravity supplies the centripetal force: G·m·M/r² = m·v²/r, so v = √(G·M/r). Further out the attraction is weaker, and the satellite must fly more slowly.' }
         }
       ]
     }

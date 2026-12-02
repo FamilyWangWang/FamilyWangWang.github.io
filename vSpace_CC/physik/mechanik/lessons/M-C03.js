@@ -157,22 +157,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Stein fällt 2 s lang in einen Brunnen. Wie tief ist der Brunnen (ohne Luftwiderstand)?', zh: '一块石头落入井中，下落了 2 s。（不计空气阻力）井有多深？', en: 'A stone falls into a well for 2 s. How deep is the well (without air resistance)?' },
           options: [{ de: 'etwa 19,6 m', zh: '约 19.6 m', en: 'about 19.6 m' }, { de: 'etwa 9,8 m', zh: '约 9.8 m', en: 'about 9.8 m' }, { de: 'etwa 39,2 m', zh: '约 39.2 m', en: 'about 39.2 m' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 's = ½ · g · t² = ½ · 9,81 m/s² · (2 s)² ≈ 19,6 m.', zh: 's = ½ · g · t² = ½ × 9.81 m/s² × (2 s)² ≈ 19.6 m。', en: 's = ½ · g · t² = ½ × 9.81 m/s² × (2 s)² ≈ 19.6 m.' }
         },
         {
           q: { de: 'Wie schnell ist ein frei fallender Körper nach 3 s?', zh: '自由下落的物体 3 s 后的速度是多少？', en: 'How fast is a freely falling body after 3 s?' },
           options: [{ de: 'etwa 29,4 m/s', zh: '约 29.4 m/s', en: 'about 29.4 m/s' }, { de: 'etwa 9,81 m/s', zh: '约 9.81 m/s', en: 'about 9.81 m/s' }, { de: 'etwa 44,1 m/s', zh: '约 44.1 m/s', en: 'about 44.1 m/s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'v = g · t = 9,81 m/s² · 3 s ≈ 29,4 m/s – pro Sekunde kommen etwa 9,81 m/s dazu.', zh: 'v = g · t = 9.81 m/s² × 3 s ≈ 29.4 m/s——每秒速度增加约 9.81 m/s。', en: 'v = g · t = 9.81 m/s² × 3 s ≈ 29.4 m/s – every second adds about 9.81 m/s.' }
         },
         {
           q: { de: 'Ein glattes Blatt Papier und ein zusammengeknülltes gleiches Blatt fallen. Welches ist zuerst unten – und warum?', zh: '一张平整的纸和一张同样的、揉成团的纸同时下落。哪个先落地？为什么？', en: 'A flat sheet of paper and an identical crumpled sheet fall. Which one lands first – and why?' },
           options: [{ de: 'Das geknüllte – es hat weniger Luftwiderstand.', zh: '纸团——它受到的空气阻力更小。', en: 'The crumpled one – it has less air resistance.' }, { de: 'Das glatte – es ist schwerer.', zh: '平整的纸——它更重。', en: 'The flat one – it is heavier.' }, { de: 'Beide gleichzeitig – sie sind gleich schwer.', zh: '同时落地——它们一样重。', en: 'Both together – they weigh the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beide Blätter sind gleich schwer. Das glatte Blatt bietet der Luft aber eine große Fläche und wird stark gebremst; das geknüllte hat viel weniger Luftwiderstand und fällt fast frei.', zh: '两张纸一样重。但平展的纸迎风面积大，受到很大的阻力；揉成团的纸空气阻力小得多，几乎是自由下落。', en: 'Both sheets weigh the same. But the flat sheet presents a large area to the air and is strongly slowed; the crumpled one has much less air resistance and falls almost freely.' }
         },
         {
           q: { de: 'Auf dem Mond gibt es keine Luft. Ein Astronaut lässt einen Hammer und eine Feder gleichzeitig los. Was passiert?', zh: '月球上没有空气。宇航员同时松开一把锤子和一根羽毛。会怎样？', en: 'There is no air on the Moon. An astronaut drops a hammer and a feather at the same time. What happens?' },
           options: [{ de: 'Beide kommen gleichzeitig auf dem Boden an.', zh: '两者同时落到地面。', en: 'Both reach the ground at the same time.' }, { de: 'Der Hammer ist zuerst unten.', zh: '锤子先落地。', en: 'The hammer lands first.' }, { de: 'Die Feder schwebt davon.', zh: '羽毛飘走了。', en: 'The feather floats away.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ohne Luftwiderstand fallen alle Körper gleich schnell, unabhängig von ihrer Masse. Das hat der Astronaut David Scott 1971 auf dem Mond genau so vorgeführt. Die Feder fällt auch – der Mond zieht sie an.', zh: '没有空气阻力时，所有物体下落得一样快，与质量无关。宇航员大卫·斯科特 1971 年在月球上正是这样演示的。羽毛也会下落——月球吸引它。', en: 'Without air resistance all bodies fall equally fast, whatever their mass. Astronaut David Scott demonstrated exactly this on the Moon in 1971. The feather falls too – the Moon attracts it.' }
         }
       ]
     }

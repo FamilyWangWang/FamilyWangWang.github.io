@@ -208,17 +208,20 @@ Lab.lesson({
         {
           q: { de: 'Was ist schwerer: 1 kg Federn oder 1 kg Eisen?', zh: '哪个更重：1 kg 羽毛还是 1 kg 铁？', en: 'Which is heavier: 1 kg of feathers or 1 kg of iron?' },
           options: [{ de: 'Beide gleich – aber die Federn brauchen viel mehr Platz.', zh: '一样重——但羽毛占的体积大得多。', en: 'Both the same – but the feathers take up much more space.' }, { de: 'Das Eisen', zh: '铁', en: 'The iron' }, { de: 'Die Federn', zh: '羽毛', en: 'The feathers' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 kg ist 1 kg. Federn haben aber eine viel kleinere Dichte als Eisen, deshalb nimmt 1 kg Federn ein viel größeres Volumen ein.', zh: '1 kg 就是 1 kg。但羽毛的密度比铁小得多，所以 1 kg 羽毛的体积要大得多。', en: '1 kg is 1 kg. But feathers have a much smaller density than iron, so 1 kg of feathers takes up a much larger volume.' }
         },
         {
           q: { de: 'Ein „Goldring“ hat 2 cm³ und 21 g. Ist er aus reinem Gold?', zh: '一枚“金戒指”的体积是 2 cm³，质量是 21 g。它是纯金的吗？', en: 'A "gold ring" has 2 cm³ and 21 g. Is it pure gold?' },
           options: [{ de: 'Nein: ρ = 10,5 g/cm³, Gold hätte 19,3 g/cm³.', zh: '不是：ρ = 10.5 g/cm³，金应该是 19.3 g/cm³。', en: 'No: ρ = 10.5 g/cm³, gold would have 19.3 g/cm³.' }, { de: 'Ja, denn er glänzt golden.', zh: '是的，因为它闪着金光。', en: 'Yes, because it shines like gold.' }, { de: 'Das kann man nicht herausfinden.', zh: '这没办法知道。', en: 'There is no way to find out.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'ρ = m / V = 21 g : 2 cm³ = 10,5 g/cm³. Reines Gold hätte 19,3 g/cm³ – der Ring müsste dann fast 39 g wiegen. Am Glanz erkennt man das nicht.', zh: 'ρ = m / V = 21 g ÷ 2 cm³ = 10.5 g/cm³。纯金的密度是 19.3 g/cm³——那样戒指应重将近 39 g。光看光泽是判断不出来的。', en: 'ρ = m / V = 21 g ÷ 2 cm³ = 10.5 g/cm³. Pure gold would have 19.3 g/cm³ – the ring would then have to weigh almost 39 g. You cannot tell from the shine.' }
         },
         {
           q: { de: 'Welcher Körper schwimmt in Wasser?', zh: '哪个物体会浮在水面上？', en: 'Which body floats in water?' },
           options: [{ de: 'Eine Kerze aus Wachs (ρ = 0,9 g/cm³)', zh: '一根蜡烛（ρ = 0.9 g/cm³）', en: 'A wax candle (ρ = 0.9 g/cm³)' }, { de: 'Ein Glasstopfen (ρ = 2,5 g/cm³)', zh: '一个玻璃瓶塞（ρ = 2.5 g/cm³）', en: 'A glass stopper (ρ = 2.5 g/cm³)' }, { de: 'Eine Eisenschraube (ρ = 7,9 g/cm³)', zh: '一颗铁螺丝（ρ = 7.9 g/cm³）', en: 'An iron screw (ρ = 7.9 g/cm³)' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein massiver Körper schwimmt, wenn seine Dichte kleiner ist als die von Wasser (1,0 g/cm³). Das trifft nur auf Wachs (0,9 g/cm³) zu.', zh: '实心物体的密度小于水的密度（1.0 g/cm³）时会浮起来。只有蜡（0.9 g/cm³）满足这个条件。', en: 'A solid body floats if its density is smaller than that of water (1.0 g/cm³). That is only true for wax (0.9 g/cm³).' }
         }
       ]
     }

@@ -118,22 +118,26 @@ Lab.lesson({
         {
           q: { de: 'Wie viel Gramm sind 2,5 kg?', zh: '2.5 kg 是多少克？', en: 'How many grams are 2.5 kg?' },
           options: [{ de: '2500 g', zh: '2500 g', en: '2500 g' }, { de: '250 g', zh: '250 g', en: '250 g' }, { de: '25 g', zh: '25 g', en: '25 g' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 kg = 1000 g, also 2,5 kg = 2,5 · 1000 g = 2500 g.', zh: '1 kg = 1000 g，所以 2.5 kg = 2.5 × 1000 g = 2500 g。', en: '1 kg = 1000 g, so 2.5 kg = 2.5 × 1000 g = 2500 g.' }
         },
         {
           q: { de: 'Auf der rechten Schale liegen 50 g, 20 g und 5 g, die Waage ist im Gleichgewicht. Welche Masse hat der Gegenstand?', zh: '右盘上放着 50 g、20 g 和 5 g 的砝码，天平平衡。物体的质量是多少？', en: 'The right pan holds 50 g, 20 g and 5 g and the balance is level. What is the mass of the object?' },
           options: [{ de: '75 g', zh: '75 g', en: '75 g' }, { de: '50 g', zh: '50 g', en: '50 g' }, { de: '25 g', zh: '25 g', en: '25 g' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Im Gleichgewicht ist links genauso viel Masse wie rechts: 50 g + 20 g + 5 g = 75 g.', zh: '平衡时左右两边质量相等：50 g + 20 g + 5 g = 75 g。', en: 'In balance there is as much mass on the left as on the right: 50 g + 20 g + 5 g = 75 g.' }
         },
         {
           q: { de: 'Die linke Schale sinkt nach unten. Was musst du tun?', zh: '左盘下沉了。你应该怎么做？', en: 'The left pan sinks. What do you have to do?' },
           options: [{ de: 'Rechts mehr Wägestücke auflegen', zh: '在右盘上再加砝码', en: 'Put more weights on the right' }, { de: 'Rechts Wägestücke wegnehmen', zh: '从右盘拿走砝码', en: 'Take weights off the right' }, { de: 'Nichts – es ist schon im Gleichgewicht', zh: '什么也不用做——已经平衡了', en: 'Nothing – it is already level' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die schwerere Seite sinkt. Links ist also mehr Masse als rechts – man muss rechts Wägestücke dazulegen, bis der Zeiger in der Mitte steht.', zh: '较重的一边会下沉。左边的质量比右边大——所以要在右边加砝码，直到指针指在中间。', en: 'The heavier side sinks. So there is more mass on the left than on the right – you must add weights on the right until the pointer is in the middle.' }
         },
         {
           q: { de: 'Wie schwer ist ein Liter Wasser ungefähr?', zh: '一升水大约有多重？', en: 'Roughly how heavy is one litre of water?' },
           options: [{ de: '1 kg', zh: '1 kg', en: '1 kg' }, { de: '100 g', zh: '100 g', en: '100 g' }, { de: '10 kg', zh: '10 kg', en: '10 kg' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 l = 1000 cm³, und 1 cm³ Wasser hat die Masse 1 g. Also hat 1 l Wasser etwa 1000 g = 1 kg.', zh: '1 L = 1000 cm³，1 cm³ 水的质量是 1 g。所以 1 L 水大约是 1000 g = 1 kg。', en: '1 l = 1000 cm³, and 1 cm³ of water has a mass of 1 g. So 1 l of water is about 1000 g = 1 kg.' }
         }
       ]
     }

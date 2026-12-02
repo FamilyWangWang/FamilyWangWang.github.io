@@ -121,22 +121,26 @@ Lab.lesson({
         {
           q: { de: 'Welchen Impuls hat ein Ball (0,5 kg) mit 4 m/s?', zh: '一个以 4 m/s 运动的球（0.5 kg）的动量是多少？', en: 'What is the momentum of a ball (0.5 kg) moving at 4 m/s?' },
           options: [{ de: '2 kg·m/s', zh: '2 kg·m/s', en: '2 kg·m/s' }, { de: '8 kg·m/s', zh: '8 kg·m/s', en: '8 kg·m/s' }, { de: '4 J', zh: '4 J', en: '4 J' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'p = m · v = 0,5 kg · 4 m/s = 2 kg·m/s. (Joule ist die Einheit der Energie, nicht des Impulses.)', zh: 'p = m · v = 0.5 kg × 4 m/s = 2 kg·m/s。（焦耳是能量的单位，不是动量的单位。）', en: 'p = m · v = 0.5 kg × 4 m/s = 2 kg·m/s. (The joule is the unit of energy, not of momentum.)' }
         },
         {
           q: { de: 'Ein Wagen (1 kg, 3 m/s) stößt auf einen ruhenden Wagen (2 kg); beide bleiben aneinander hängen. Wie schnell sind sie danach?', zh: '一辆小车（1 kg，3 m/s）撞上一辆静止的小车（2 kg），两车粘在一起。碰后它们的速度是多少？', en: 'A cart (1 kg, 3 m/s) hits a resting cart (2 kg); they stick together. How fast are they afterwards?' },
           options: [{ de: '1 m/s', zh: '1 m/s', en: '1 m/s' }, { de: '1,5 m/s', zh: '1.5 m/s', en: '1.5 m/s' }, { de: '3 m/s', zh: '3 m/s', en: '3 m/s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Impulserhaltung: vorher 1 kg · 3 m/s = 3 kg·m/s. Danach bewegen sich 3 kg gemeinsam: v = 3 kg·m/s : 3 kg = 1 m/s.', zh: '动量守恒：碰撞前 1 kg × 3 m/s = 3 kg·m/s。碰撞后 3 kg 一起运动：v = 3 kg·m/s ÷ 3 kg = 1 m/s。', en: 'Conservation of momentum: before, 1 kg × 3 m/s = 3 kg·m/s. Afterwards 3 kg move together: v = 3 kg·m/s ÷ 3 kg = 1 m/s.' }
         },
         {
           q: { de: 'Was bleibt bei einem unelastischen Stoß erhalten?', zh: '完全非弹性碰撞中什么守恒？', en: 'What is conserved in an inelastic collision?' },
           options: [{ de: 'Nur der Impuls', zh: '只有动量', en: 'Only the momentum' }, { de: 'Nur die Bewegungsenergie', zh: '只有动能', en: 'Only the kinetic energy' }, { de: 'Impuls und Bewegungsenergie', zh: '动量和动能', en: 'Momentum and kinetic energy' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Impuls bleibt bei jedem Stoß erhalten. Beim unelastischen Stoß wird aber ein Teil der Bewegungsenergie in Verformung und Wärme umgewandelt. Im Beispiel: vorher 4,5 J, nachher nur noch 1,5 J.', zh: '任何碰撞中动量都守恒。但在非弹性碰撞中，一部分动能转化为形变和热。在上题的例子中：碰撞前 4.5 J，碰撞后只剩 1.5 J。', en: 'Momentum is conserved in every collision. In an inelastic collision, however, part of the kinetic energy is converted into deformation and heat. In the example: 4.5 J before, only 1.5 J afterwards.' }
         },
         {
           q: { de: 'Warum kann eine Rakete im leeren Weltraum beschleunigen?', zh: '火箭为什么能在真空的太空中加速？', en: 'Why can a rocket accelerate in empty space?' },
           options: [{ de: 'Sie stößt Gas nach hinten aus und erhält den gleichen Impuls nach vorn.', zh: '它向后喷出燃气，自身获得向前的等大动量。', en: 'It pushes gas out backwards and gets the same momentum forwards.' }, { de: 'Das Gas drückt gegen die Luft hinter der Rakete.', zh: '燃气推动火箭后面的空气。', en: 'The gas pushes against the air behind the rocket.' }, { de: 'Im Weltraum gibt es keine Trägheit.', zh: '太空中没有惯性。', en: 'There is no inertia in space.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Rakete und Gas zusammen haben vorher den Gesamtimpuls null. Stößt die Rakete Gas mit Impuls nach hinten aus, bekommt sie einen gleich großen Impuls nach vorn. Dazu braucht sie keine Luft, gegen die sie sich abstößt.', zh: '火箭和燃气在开始时总动量为零。火箭向后喷出带有动量的燃气，自己就获得大小相等、方向向前的动量。为此它不需要空气来“蹬”。', en: 'Rocket and gas together start with a total momentum of zero. If the rocket throws gas out backwards with some momentum, it gets an equal momentum forwards. It needs no air to push against.' }
         }
       ]
     }

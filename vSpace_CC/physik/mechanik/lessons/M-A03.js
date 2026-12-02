@@ -111,22 +111,26 @@ Lab.lesson({
         {
           q: { de: 'Im Messzylinder sind 40 ml Wasser. Nach dem Eintauchen eines Steins zeigt er 58 ml. Welches Volumen hat der Stein?', zh: '量筒中有 40 ml 水。放入一块石头后示数为 58 ml。石块的体积是多少？', en: 'The cylinder holds 40 ml of water. After a stone is dipped in it shows 58 ml. What is the stone\'s volume?' },
           options: [{ de: '18 cm³', zh: '18 cm³', en: '18 cm³' }, { de: '58 cm³', zh: '58 cm³', en: '58 cm³' }, { de: '98 cm³', zh: '98 cm³', en: '98 cm³' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Stein verdrängt so viel Wasser, wie er selbst Raum einnimmt: 58 ml − 40 ml = 18 ml = 18 cm³.', zh: '石块排开的水的体积等于它自身的体积：58 mL − 40 mL = 18 mL = 18 cm³。', en: 'The stone displaces as much water as the space it takes up itself: 58 ml − 40 ml = 18 ml = 18 cm³.' }
         },
         {
           q: { de: 'Wie viele Milliliter passen in eine 1,5-l-Flasche?', zh: '一个 1.5 l 的瓶子能装多少毫升？', en: 'How many millilitres fit into a 1.5 l bottle?' },
           options: [{ de: '1500 ml', zh: '1500 ml', en: '1500 ml' }, { de: '150 ml', zh: '150 ml', en: '150 ml' }, { de: '15 ml', zh: '15 ml', en: '15 ml' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 l = 1000 ml, also 1,5 l = 1500 ml.', zh: '1 L = 1000 mL，所以 1.5 L = 1500 mL。', en: '1 l = 1000 ml, so 1.5 l = 1500 ml.' }
         },
         {
           q: { de: 'Welches Volumen hat ein Quader mit 5 cm × 4 cm × 2 cm?', zh: '一个 5 cm × 4 cm × 2 cm 的长方体体积是多少？', en: 'What is the volume of a box of 5 cm × 4 cm × 2 cm?' },
           options: [{ de: '40 cm³', zh: '40 cm³', en: '40 cm³' }, { de: '11 cm³', zh: '11 cm³', en: '11 cm³' }, { de: '20 cm³', zh: '20 cm³', en: '20 cm³' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Quader multipliziert man die drei Kantenlängen: V = 5 cm · 4 cm · 2 cm = 40 cm³. (11 cm wäre nur die Summe der Kanten.)', zh: '长方体的体积是三条棱长相乘：V = 5 cm × 4 cm × 2 cm = 40 cm³。（11 cm 只是三条棱长之和。）', en: 'For a cuboid you multiply the three edge lengths: V = 5 cm × 4 cm × 2 cm = 40 cm³. (11 cm would just be the sum of the edges.)' }
         },
         {
           q: { de: 'Wie liest man einen Messzylinder richtig ab?', zh: '怎样正确读取量筒的示数？', en: 'How do you read a measuring cylinder correctly?' },
           options: [{ de: 'Auf Augenhöhe, am tiefsten Punkt der Wasseroberfläche', zh: '视线与液面相平，读凹液面最低处', en: 'At eye level, at the lowest point of the water surface' }, { de: 'Von schräg oben', zh: '从斜上方看', en: 'From diagonally above' }, { de: 'Am Rand, wo das Wasser hochsteigt', zh: '读边缘处水往上爬的地方', en: 'At the edge where the water creeps up' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Am Glasrand zieht sich das Wasser etwas hoch; die Oberfläche ist in der Mitte am tiefsten. Man liest dort ab, mit den Augen auf gleicher Höhe – von schräg oben würde man einen falschen Wert sehen.', zh: '水在玻璃壁处会稍微向上爬；液面在中间最低。读数时视线要与液面最低处相平——从斜上方看会读错。', en: 'At the glass wall the water creeps up a little; the surface is lowest in the middle. You read it there, with your eyes at the same height – from above at an angle you would see a wrong value.' }
         }
       ]
     }

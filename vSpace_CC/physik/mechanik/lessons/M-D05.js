@@ -106,7 +106,8 @@ Lab.lesson({
         {
           q: { de: 'Wann ist die Erde am schnellsten auf ihrer Bahn?', zh: '地球在轨道上什么时候运动得最快？', en: 'When is the Earth fastest on its orbit?' },
           options: [{ de: 'Anfang Januar, wenn sie der Sonne am nächsten ist', zh: '一月初，离太阳最近的时候', en: 'In early January, when it is closest to the Sun' }, { de: 'Anfang Juli', zh: '七月初', en: 'In early July' }, { de: 'Sie ist immer gleich schnell.', zh: '速度始终相同。', en: 'It is always equally fast.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Zweites Keplersches Gesetz: Die Verbindungslinie Sonne–Planet überstreicht in gleichen Zeiten gleiche Flächen. Nahe der Sonne muss die Erde deshalb schneller sein. Am nächsten ist sie Anfang Januar.', zh: '开普勒第二定律：太阳与行星的连线在相等的时间内扫过相等的面积。所以地球离太阳近时必须更快。地球在一月初离太阳最近。', en: 'Kepler\'s second law: the line from the Sun to the planet sweeps out equal areas in equal times. Near the Sun the Earth must therefore move faster. It is closest at the beginning of January.' }
         },
         {
           q: { de: 'Ein Planet hat a = 4 AU. Wie lange dauert sein Jahr?', zh: '一颗行星的 a = 4 AU。它的一年有多长？', en: 'A planet has a = 4 AU. How long is its year?' },
@@ -117,12 +118,14 @@ Lab.lesson({
         {
           q: { de: 'Wo steht die Sonne bei einer elliptischen Planetenbahn?', zh: '对于椭圆形的行星轨道，太阳在哪里？', en: 'Where is the Sun for an elliptical planetary orbit?' },
           options: [{ de: 'In einem Brennpunkt der Ellipse', zh: '在椭圆的一个焦点上', en: 'At one focus of the ellipse' }, { de: 'Genau im Mittelpunkt der Ellipse', zh: '正好在椭圆的中心', en: 'Exactly at the centre of the ellipse' }, { de: 'Auf der Ellipse selbst', zh: '在椭圆上', en: 'On the ellipse itself' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Erstes Keplersches Gesetz: Die Planeten bewegen sich auf Ellipsen, in deren einem Brennpunkt die Sonne steht – nicht in der Mitte. Darum ändert sich der Abstand zur Sonne im Lauf eines Umlaufs.', zh: '开普勒第一定律：行星沿椭圆轨道运行，太阳位于椭圆的一个焦点上——而不是中心。所以行星绕行一周时，与太阳的距离会变化。', en: 'Kepler\'s first law: the planets move on ellipses with the Sun at one focus – not at the centre. That is why the distance to the Sun changes during an orbit.' }
         },
         {
           q: { de: 'Warum ist ein Komet in Sonnennähe viel schneller als weit draußen?', zh: '为什么彗星在太阳附近比在远处快得多？', en: 'Why is a comet much faster near the Sun than far out?' },
           options: [{ de: 'Die Gravitation hat ihn auf dem Weg nach innen beschleunigt.', zh: '它向内运动时被万有引力加速了。', en: 'Gravity has sped it up on its way in.' }, { de: 'Der Sonnenwind schiebt ihn an.', zh: '太阳风推动了它。', en: 'The solar wind pushes it.' }, { de: 'Er hat in Sonnennähe weniger Masse.', zh: '它在太阳附近质量变小。', en: 'It has less mass near the Sun.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Auf dem Weg zur Sonne zieht die Gravitation den Kometen in Bewegungsrichtung: Lageenergie wird in Bewegungsenergie umgewandelt, er wird schneller. Auf dem Rückweg bremst sie ihn wieder. Das ist dasselbe wie der Flächensatz.', zh: '在飞向太阳的途中，引力沿运动方向拉彗星：势能转化为动能，它越来越快。返回时引力又使它减速。这和开普勒第二定律（面积定律）说的是同一回事。', en: 'On the way towards the Sun, gravity pulls the comet in its direction of motion: potential energy is converted into kinetic energy, and it speeds up. On the way back gravity slows it down again. This is the same as the law of equal areas.' }
         }
       ]
     }

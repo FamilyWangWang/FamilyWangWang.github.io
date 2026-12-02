@@ -181,22 +181,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Stein fällt aus 5 m Höhe (ohne Luftwiderstand). Wie schnell ist er unten?', zh: '一块石头从 5 m 高处落下（不计空气阻力）。它到达地面时的速度是多少？', en: 'A stone falls from a height of 5 m (no air resistance). How fast is it at the bottom?' },
           options: [{ de: 'etwa 9,9 m/s', zh: '约 9.9 m/s', en: 'about 9.9 m/s' }, { de: 'etwa 49 m/s', zh: '约 49 m/s', en: 'about 49 m/s' }, { de: 'etwa 98 m/s', zh: '约 98 m/s', en: 'about 98 m/s' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'E<sub>pot</sub> oben = E<sub>kin</sub> unten: m · g · h = ½ · m · v², also v = √(2 · g · h) = √(2 · 9,81 m/s² · 5 m) ≈ 9,9 m/s. Die Masse kürzt sich heraus.', zh: '顶端的 E<sub>pot</sub> = 底端的 E<sub>kin</sub>：m · g · h = ½ · m · v²，所以 v = √(2 · g · h) = √(2 × 9.81 m/s² × 5 m) ≈ 9.9 m/s。质量约掉了。', en: 'E<sub>pot</sub> at the top = E<sub>kin</sub> at the bottom: m · g · h = ½ · m · v², so v = √(2 · g · h) = √(2 × 9.81 m/s² × 5 m) ≈ 9.9 m/s. The mass cancels.' }
         },
         {
           q: { de: 'Wo hat ein schwingendes Pendel die größte Bewegungsenergie?', zh: '摆动的单摆在哪里动能最大？', en: 'Where does a swinging pendulum have the greatest kinetic energy?' },
           options: [{ de: 'Am tiefsten Punkt', zh: '在最低点', en: 'At the lowest point' }, { de: 'An den Umkehrpunkten', zh: '在最高点（转折点）', en: 'At the turning points' }, { de: 'Überall gleich', zh: '处处一样', en: 'The same everywhere' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Am tiefsten Punkt ist die Lageenergie am kleinsten, also ist dort am meisten in Bewegungsenergie umgewandelt – das Pendel ist am schnellsten. An den Umkehrpunkten steht es kurz still: E<sub>kin</sub> = 0.', zh: '在最低点重力势能最小，所以那里转化成的动能最多——摆动得最快。在转折点摆球短暂静止：E<sub>kin</sub> = 0。', en: 'At the lowest point the potential energy is smallest, so the most has been converted into kinetic energy there – the pendulum is fastest. At the turning points it stops briefly: E<sub>kin</sub> = 0.' }
         },
         {
           q: { de: 'Ein Auto fährt doppelt so schnell. Wie ändert sich seine Bewegungsenergie?', zh: '一辆汽车的速度变成原来的两倍。它的动能怎样变化？', en: 'A car goes twice as fast. How does its kinetic energy change?' },
           options: [{ de: 'Sie wird viermal so groß.', zh: '变成四倍。', en: 'It becomes four times as large.' }, { de: 'Sie wird doppelt so groß.', zh: '变成两倍。', en: 'It becomes twice as large.' }, { de: 'Sie bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'E<sub>kin</sub> = ½ · m · v²: Die Geschwindigkeit geht im Quadrat ein. Doppelte Geschwindigkeit → 2² = 4-fache Bewegungsenergie. Deshalb ist auch der Bremsweg viermal so lang.', zh: 'E<sub>kin</sub> = ½ · m · v²：速度是平方关系。速度加倍 → 动能变为 2² = 4 倍。所以刹车距离也变为四倍。', en: 'E<sub>kin</sub> = ½ · m · v²: the speed enters squared. Double the speed → 2² = 4 times the kinetic energy. That is why the braking distance is four times as long too.' }
         },
         {
           q: { de: 'Ein Pendel mit Reibung kommt nach einiger Zeit zur Ruhe. Wo ist seine Energie geblieben?', zh: '有摩擦的单摆过一段时间后会停下来。它的能量到哪里去了？', en: 'A pendulum with friction comes to rest after a while. Where has its energy gone?' },
           options: [{ de: 'Sie ist zu innerer Energie der Umgebung geworden – Luft und Aufhängung sind ein wenig wärmer.', zh: '变成了周围环境的内能——空气和悬挂点变得稍微热了一点。', en: 'It has become internal energy of the surroundings – the air and the support are a little warmer.' }, { de: 'Sie ist verschwunden.', zh: '消失了。', en: 'It has disappeared.' }, { de: 'Sie steckt noch als Lageenergie in der Kugel.', zh: '仍以势能的形式储存在小球里。', en: 'It is still stored in the ball as potential energy.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Energie geht nicht verloren. Durch Luftwiderstand und Reibung in der Aufhängung wird sie nach und nach in innere Energie umgewandelt: Luft und Aufhängung werden ein klein wenig wärmer. Am tiefsten Punkt hat die ruhende Kugel keine nutzbare Lageenergie mehr.', zh: '能量不会消失。通过空气阻力和悬挂点的摩擦，它逐渐转化为内能：空气和悬挂点会稍微变热。静止在最低点的摆球已经没有可利用的重力势能了。', en: 'Energy is not lost. Through air resistance and friction at the pivot it is gradually converted into internal energy: the air and the pivot get a tiny bit warmer. The ball at rest at the lowest point has no usable potential energy left.' }
         }
       ]
     }

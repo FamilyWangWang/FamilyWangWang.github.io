@@ -152,22 +152,26 @@ Lab.lesson({
         {
           q: { de: 'Eine Kiste (G = 600 N) wird über eine 3 m lange Rampe auf eine 1 m hohe Ladefläche geschoben. Welche Kraft braucht man ohne Reibung?', zh: '把一个箱子（G = 600 N）沿 3 m 长的斜板推上 1 m 高的车厢。不计摩擦，需要多大的力？', en: 'A crate (G = 600 N) is pushed up a 3 m long ramp onto a 1 m high truck bed. What force is needed without friction?' },
           options: [{ de: '200 N', zh: '200 N', en: '200 N' }, { de: '600 N', zh: '600 N', en: '600 N' }, { de: '1800 N', zh: '1800 N', en: '1800 N' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'F<sub>H</sub> = G · h / l = 600 N · 1 m / 3 m = 200 N. Man braucht ein Drittel der Kraft, schiebt dafür aber 3 m statt 1 m.', zh: 'F<sub>H</sub> = G · h / l = 600 N × 1 m ÷ 3 m = 200 N。只需要三分之一的力，但要推 3 m 而不是 1 m。', en: 'F<sub>H</sub> = G · h / l = 600 N × 1 m ÷ 3 m = 200 N. You need a third of the force, but push 3 m instead of 1 m.' }
         },
         {
           q: { de: 'Warum führen Straßen im Gebirge in Serpentinen den Berg hinauf?', zh: '山区的公路为什么修成盘山公路？', en: 'Why do mountain roads climb in hairpin bends?' },
           options: [{ de: 'Der Weg wird länger, dafür ist die Steigung kleiner – Autos brauchen weniger Kraft.', zh: '路变长了，但坡度变小了——汽车需要的力更小。', en: 'The road gets longer but the gradient smaller – cars need less force.' }, { de: 'Der Weg wird kürzer.', zh: '路变短了。', en: 'The road gets shorter.' }, { de: 'Die Autos werden leichter.', zh: '汽车变轻了。', en: 'The cars get lighter.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Serpentinen sind eine schiefe Ebene: Bei gleicher Höhe ist der Weg länger und die Steigung kleiner, also auch die Hangabtriebskraft. Die Autos brauchen weniger Kraft, fahren aber weiter.', zh: '盘山公路就是斜面：高度相同时路程更长、坡度更小，下滑力也更小。汽车需要的力更小，但要开更远。', en: 'Hairpin roads are an inclined plane: for the same height the road is longer and less steep, so the downhill force is smaller too. Cars need less force but drive further.' }
         },
         {
           q: { de: 'Ein Wagen steht auf einer schiefen Ebene. Man macht die Ebene steiler. Was passiert?', zh: '小车停在斜面上。把斜面调得更陡，会怎样？', en: 'A cart stands on an inclined plane. The plane is made steeper. What happens?' },
           options: [{ de: 'Die Hangabtriebskraft wird größer, die Normalkraft kleiner.', zh: '下滑分力变大，垂直分力变小。', en: 'The downhill force gets larger, the normal force smaller.' }, { de: 'Beide werden größer.', zh: '两个分力都变大。', en: 'Both get larger.' }, { de: 'Die Gewichtskraft wird größer.', zh: '重力变大。', en: 'The weight gets larger.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Gewichtskraft bleibt gleich. Sie wird nur anders aufgeteilt: Je steiler, desto mehr wirkt hangabwärts (F<sub>H</sub> steigt) und desto weniger drückt der Wagen auf die Ebene (F<sub>N</sub> sinkt).', zh: '重力不变，只是分解方式不同：坡越陡，沿斜面向下的分力越大（F<sub>H</sub> 增大），压在斜面上的力越小（F<sub>N</sub> 减小）。', en: 'The weight stays the same. It is just split differently: the steeper, the more acts down the slope (F<sub>H</sub> rises) and the less the cart presses on the plane (F<sub>N</sub> falls).' }
         },
         {
           q: { de: 'Spart man mit einer schiefen Ebene Arbeit, also „Kraft mal Weg“?', zh: '用斜面能节省“力 × 距离”（也就是功）吗？', en: 'Does an inclined plane save "force times distance" (work)?' },
           options: [{ de: 'Nein, die kleinere Kraft wirkt auf einem längeren Weg: F · l = G · h.', zh: '不能，力变小了，但路程变长了：F · l = G · h。', en: 'No, the smaller force acts over a longer path: F · l = G · h.' }, { de: 'Ja, man spart Kraft und Weg.', zh: '能，既省力又省距离。', en: 'Yes, you save force and distance.' }, { de: 'Ja, aber nur bei steilen Ebenen.', zh: '能，但只有很陡的斜面才行。', en: 'Yes, but only on steep planes.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Nein: Die kleinere Kraft F<sub>H</sub> wirkt auf dem längeren Weg l. Weil F<sub>H</sub> = G · h / l, ist F<sub>H</sub> · l = G · h – genau die Arbeit, die man auch beim senkrechten Heben braucht. Das ist die Goldene Regel der Mechanik.', zh: '不省：较小的力 F<sub>H</sub> 作用在较长的路程 l 上。因为 F<sub>H</sub> = G · h / l，所以 F<sub>H</sub> · l = G · h——正好等于竖直提升所做的功。这就是机械的“黄金法则”。', en: 'No: the smaller force F<sub>H</sub> acts over the longer distance l. Since F<sub>H</sub> = G · h / l, F<sub>H</sub> · l = G · h – exactly the work needed to lift straight up. That is the golden rule of mechanics.' }
         }
       ]
     }

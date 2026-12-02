@@ -103,17 +103,20 @@ Lab.lesson({
         {
           q: { de: 'Bei welchem Vorgang ist **keine** Kraftwirkung zu erkennen?', zh: '下列哪个过程中**看不出**力的作用效果？', en: 'In which process can you see **no** effect of a force?' },
           options: [{ de: 'Ein Ball rollt mit gleichbleibender Geschwindigkeit geradeaus.', zh: '一个球以不变的速度沿直线滚动。', en: 'A ball rolls straight on at a constant speed.' }, { de: 'Der Torwart hält einen Ball fest.', zh: '守门员把球接住。', en: 'The goalkeeper catches a ball and holds it.' }, { de: 'Ein Magnet lenkt eine rollende Stahlkugel ab.', zh: '磁铁使滚动的钢球偏离原来的方向。', en: 'A magnet deflects a rolling steel ball.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Kraft erkennt man an ihrer Wirkung: Ein Körper wird schneller, langsamer, ändert seine Richtung oder wird verformt. Ein Ball, der gleich schnell geradeaus rollt, zeigt nichts davon. Der Torwart bremst den Ball, der Magnet lenkt die Kugel ab.', zh: '力可以从它的作用效果看出来：物体变快、变慢、改变方向或发生形变。匀速直线滚动的球没有任何这些变化。守门员让球停下，磁铁让钢球改变方向。', en: 'A force shows itself by its effect: a body speeds up, slows down, changes direction or is deformed. A ball rolling straight ahead at constant speed shows none of these. The goalkeeper stops the ball, and the magnet changes the steel ball\'s direction.' }
         },
         {
           q: { de: 'Du drückst eine Kugel aus Knete flach. Nachdem du loslässt, bleibt sie flach. Wie nennt man diese Verformung?', zh: '你把一个橡皮泥球压扁，松手后它仍然是扁的。这种形变叫什么？', en: 'You squash a ball of clay flat. After you let go, it stays flat. What is this kind of deformation called?' },
           options: [{ de: 'plastisch', zh: '塑性形变', en: 'plastic' }, { de: 'elastisch', zh: '弹性形变', en: 'elastic' }, { de: 'magnetisch', zh: '磁性形变', en: 'magnetic' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bleibt die Verformung nach dem Loslassen bestehen, heißt sie plastisch. Elastisch wäre sie, wenn der Körper wieder in seine alte Form zurückginge – wie eine Feder oder ein Gummiball.', zh: '松手后形变仍然保留，叫作塑性形变。如果物体能恢复原来的形状，就是弹性形变——比如弹簧或橡皮球。', en: 'If the deformation remains after letting go, it is called plastic. It would be elastic if the body went back to its old shape – like a spring or a rubber ball.' }
         },
         {
           q: { de: 'Welche drei Angaben braucht man, um eine Kraft vollständig zu beschreiben?', zh: '要完整地描述一个力，需要哪三个要素？', en: 'Which three things do you need to describe a force completely?' },
           options: [{ de: 'Betrag, Richtung und Angriffspunkt', zh: '大小、方向和作用点', en: 'size, direction and point of application' }, { de: 'Farbe, Form und Größe', zh: '颜色、形状和尺寸', en: 'colour, shape and size' }, { de: 'Masse, Volumen und Dichte', zh: '质量、体积和密度', en: 'mass, volume and density' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Wirkung einer Kraft hängt davon ab, wie groß sie ist (Betrag), wohin sie zeigt (Richtung) und wo sie angreift (Angriffspunkt). Deshalb zeichnet man Kräfte als Pfeile: Länge, Richtung und Anfangspunkt.', zh: '力的作用效果取决于它的大小、方向和作用点。所以用箭头来画力：长度、方向和起点。', en: 'The effect of a force depends on how large it is (magnitude), where it points (direction) and where it acts (point of application). That is why forces are drawn as arrows: length, direction and starting point.' }
         }
       ]
     }
