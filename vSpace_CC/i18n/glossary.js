@@ -584,5 +584,16 @@ window.GLOSSARY = {
   halbaequivalenzpunkt: { de: 'Halbäquivalenzpunkt', zh: '半计量点',   en: 'half-equivalence point' },
   pks_wert:        { de: 'pKs-Wert',              zh: 'pKa 值',       en: 'pKa' },
   puffer:          { de: 'Puffer',                zh: '缓冲溶液',     en: 'buffer' },
-  pufferkapazitaet: { de: 'Pufferkapazität',      zh: '缓冲容量',     en: 'buffer capacity' }
+  pufferkapazitaet: { de: 'Pufferkapazität',      zh: '缓冲容量',     en: 'buffer capacity' },
+  stoffeigenschaft: { de: 'Stoffeigenschaft',     zh: '物质的性质',   en: 'property of a substance' },
+  filtrat:         { de: 'Filtrat',               zh: '滤液',         en: 'filtrate' },
+  destillat:       { de: 'Destillat',             zh: '蒸馏液',       en: 'distillate' },
+  destillation:    { de: 'Destillation',          zh: '蒸馏',         en: 'distillation' },
+  reinstoff:       { de: 'Reinstoff',             zh: '纯净物',       en: 'pure substance' },
+  gemisch:         { de: 'Gemisch',               zh: '混合物',       en: 'mixture' },
+  loesungsmittel:  { de: 'Lösungsmittel',         zh: '溶剂',         en: 'solvent' },
+  loesung:         { de: 'Lösung',                zh: '溶液',         en: 'solution' },
+  gesaettigt:      { de: 'gesättigt',             zh: '饱和',         en: 'saturated' },
+  loeslichkeit:    { de: 'Löslichkeit',           zh: '溶解度',       en: 'solubility' },
+  umkristallisieren: { de: 'Umkristallisieren',   zh: '重结晶',       en: 'recrystallisation' }
 };

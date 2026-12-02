@@ -14,10 +14,10 @@
               zh: '辨认、分离和溶解物质——想一想粒子在其中做了什么。',
               en: 'Identify, separate and dissolve substances – and picture what the particles do.' },
       lessons: [
-        ['A01', 'Stoffeigenschaften: Dichte und Schmelzpunkt', '物质的性质：密度和熔点', 'Properties: density and melting point', {}],
-        ['A02', 'Trennverfahren', '分离方法', 'Separation methods', {}],
-        ['B01', 'Reinstoffe, Gemische und das Teilchenmodell', '纯净物、混合物和粒子模型', 'Pure substances, mixtures and the particle model', {}],
-        ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', {}]
+        ['A01', 'Stoffeigenschaften: die Dichte', '物质的性质：密度', 'Properties of substances: density', { status: 'ready' }],
+        ['A02', 'Trennverfahren', '分离方法', 'Separation methods', { status: 'ready', pre: ['T-A01'] }],
+        ['B01', 'Reinstoffe, Gemische und das Teilchenmodell', '纯净物、混合物和粒子模型', 'Pure substances, mixtures and the particle model', { status: 'ready', pre: ['T-A02'] }],
+        ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', { status: 'ready', pre: ['T-B01'] }]
       ]
     },
     {
