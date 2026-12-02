@@ -97,17 +97,20 @@ Lab.lesson({
         {
           q: { de: 'Warum kannst du dieses Buch sehen?', zh: '你为什么能看见这本书？', en: 'Why can you see this book?' },
           options: [{ de: 'Licht fällt auf das Buch und wird von dort in mein Auge gestreut.', zh: '光照到书上，又从书散射进我的眼睛。', en: 'Light falls on the book and is scattered from it into my eye.' }, { de: 'Meine Augen senden Sehstrahlen zum Buch.', zh: '我的眼睛向书发出视线。', en: 'My eyes send vision rays to the book.' }, { de: 'Das Buch leuchtet selbst.', zh: '书自己会发光。', en: 'The book glows by itself.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Buch ist keine Lichtquelle. Licht von einer Lampe oder der Sonne fällt darauf und wird in alle Richtungen gestreut – ein Teil davon gelangt in dein Auge. Augen senden keine Strahlen aus.', zh: '书不是光源。灯或太阳的光照到书上，向各个方向散射——其中一部分进入你的眼睛。眼睛并不发出光线。', en: 'The book is not a light source. Light from a lamp or the Sun falls on it and is scattered in all directions – part of it reaches your eye. Eyes do not send out rays.' }
         },
         {
           q: { de: 'Welcher Lichtweg ist richtig?', zh: '哪条光路是正确的？', en: 'Which light path is correct?' },
           options: [{ de: 'Sonne → Baum → Auge', zh: '太阳 → 树 → 眼睛', en: 'Sun → tree → eye' }, { de: 'Auge → Baum → Sonne', zh: '眼睛 → 树 → 太阳', en: 'eye → tree → Sun' }, { de: 'Baum → Sonne → Auge', zh: '树 → 太阳 → 眼睛', en: 'tree → Sun → eye' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Licht kommt immer von der Lichtquelle: Lichtquelle → Gegenstand → Auge. Die Sonne beleuchtet den Baum, der Baum streut das Licht in dein Auge.', zh: '光总是从光源出发：光源 → 物体 → 眼睛。太阳照亮树，树把光散射进你的眼睛。', en: 'Light always starts at the light source: light source → object → eye. The Sun lights up the tree, and the tree scatters the light into your eye.' }
         },
         {
           q: { de: 'Warum siehst du im Kino den Lichtkegel des Projektors manchmal in der Luft?', zh: '为什么在电影院里有时能看到放映机射出的光柱？', en: 'Why can you sometimes see the projector beam in the air at the cinema?' },
           options: [{ de: 'Staub in der Luft streut Licht in die Augen.', zh: '空气中的灰尘把光散射进眼睛。', en: 'Dust in the air scatters light into the eyes.' }, { de: 'Licht ist immer von der Seite sichtbar.', zh: '光从侧面看总是看得见的。', en: 'Light is always visible from the side.' }, { de: 'Der Projektor sendet gelbe Strahlen.', zh: '放映机发出黄色的光线。', en: 'The projector sends out yellow rays.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Lichtbündel selbst sieht man von der Seite nicht – nur, wenn etwas Licht in die Augen lenkt. Staubteilchen in der Luft streuen ein wenig Licht zur Seite; in sauberer Luft wäre der Kegel unsichtbar.', zh: '从侧面是看不见光束本身的——只有当某种东西把光送进眼睛时才能看见。空气中的灰尘颗粒把一点光散射到侧面；在干净的空气里，这个光锥是看不见的。', en: 'A beam of light itself cannot be seen from the side – only when something sends light into the eyes. Dust particles in the air scatter a little light sideways; in clean air the cone would be invisible.' }
         }
       ]
     }

@@ -107,7 +107,8 @@ Lab.lesson({
             { de: 'Von Luft nach Glas bei großem Einfallswinkel', zh: '从空气射向玻璃，且入射角很大', en: 'From air to glass at a large angle of incidence' },
             { de: 'Immer, wenn Licht auf Glas trifft', zh: '只要光照到玻璃上就会发生', en: 'Whenever light hits glass' }
           ],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Totalreflexion gibt es nur beim Übergang vom optisch dichteren in den dünneren Stoff (z. B. Glas → Luft), weil das Licht dort vom Lot weg gebrochen wird. Ist α größer als der Grenzwinkel, kommt gar kein Licht mehr hinaus. Von Luft nach Glas wird das Licht zum Lot hin gebrochen und kann immer eintreten.', zh: '只有从光密介质射向光疏介质（如玻璃 → 空气）时才会发生全反射，因为这时光线偏离法线折射。α 大于临界角时，就没有光能射出去了。从空气射入玻璃时光线向法线偏折，总能进入玻璃。', en: 'Total internal reflection only happens going from the optically denser to the less dense material (e.g. glass → air), because the light is bent away from the normal there. If α is larger than the critical angle, no light gets out at all. From air into glass the light is bent towards the normal and can always enter.' }
         },
         {
           q: { de: 'Plexiglas hat gegen Luft den Grenzwinkel 42°. Ein Strahl trifft im Plexiglas unter α = 60° auf die Grenzfläche. Was passiert?', zh: '有机玻璃对空气的临界角是 42°。在有机玻璃中，一束光以 α = 60° 射到分界面上。会怎样？', en: 'Acrylic has a critical angle of 42° against air. Inside the acrylic, a ray hits the boundary at α = 60°. What happens?' },
@@ -118,7 +119,8 @@ Lab.lesson({
         {
           q: { de: 'Warum kann Licht in einer gebogenen Glasfaser weitergeleitet werden?', zh: '为什么光能在弯曲的玻璃纤维中传播？', en: 'Why can light travel along a bent glass fibre?' },
           options: [{ de: 'Durch Totalreflexion an der Innenwand', zh: '因为在内壁上发生全反射', en: 'Because of total internal reflection at the inner wall' }, { de: 'Weil Glas Licht anzieht', zh: '因为玻璃会吸引光', en: 'Because glass attracts light' }, { de: 'Weil die Faser innen verspiegelt ist', zh: '因为纤维内部镀了一层镜面', en: 'Because the fibre is mirror-coated inside' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Licht trifft immer wieder sehr flach auf die Wand der Faser, also mit einem Einfallswinkel über dem Grenzwinkel. Dort wird es vollständig reflektiert und läuft so im Zickzack weiter – auch um Kurven, solange sie nicht zu eng sind.', zh: '光一次次以很小的掠射角打到光纤壁上，也就是入射角大于临界角。在那里它被完全反射，就这样呈锯齿形向前传播——即使光纤弯曲，只要弯得不太急也可以。', en: 'The light keeps hitting the wall of the fibre at a very shallow angle, i.e. with an angle of incidence above the critical angle. There it is reflected completely and travels on in a zigzag – round bends as well, as long as they are not too tight.' }
         }
       ]
     }

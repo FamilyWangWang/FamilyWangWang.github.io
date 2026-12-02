@@ -119,7 +119,8 @@ Lab.lesson({
         {
           q: { de: 'Von wo aus misst man Einfalls- und Reflexionswinkel?', zh: '入射角和反射角从哪里量起？', en: 'From where are the angles of incidence and reflection measured?' },
           options: [{ de: 'Vom Lot aus', zh: '从法线量起', en: 'From the normal' }, { de: 'Von der Spiegelfläche aus', zh: '从镜面量起', en: 'From the mirror surface' }, { de: 'Vom anderen Strahl aus', zh: '从另一条光线量起', en: 'From the other ray' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beide Winkel misst man zum Lot, der Senkrechten auf dem Spiegel im Auftreffpunkt. Nur so gilt einfach α′ = α – auch bei gekrümmten Spiegeln.', zh: '两个角都从法线量起，法线是入射点处垂直于镜面的直线。只有这样才有简单的 α′ = α——对弯曲的镜子也成立。', en: 'Both angles are measured from the normal, the perpendicular to the mirror at the point where the ray hits. Only then does the simple rule α′ = α hold – for curved mirrors too.' }
         }
       ]
     }

@@ -110,22 +110,26 @@
           {
             q: { de: 'Was ist der Kernschatten?', zh: '什么是本影？', en: 'What is the umbra?' },
             options: [{ de: 'Der Bereich, in den von keiner Lichtquelle Licht fällt', zh: '任何光源的光都照不到的区域', en: 'The region that receives light from no light source' }, { de: 'Der Bereich, in den von einer Lichtquelle Licht fällt', zh: '只有一个光源能照到的区域', en: 'The region that receives light from one light source' }, { de: 'Der Schatten in der Mitte eines Gegenstands', zh: '物体中间部分的影子', en: 'The shadow in the middle of an object' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'In den Kernschatten fällt von keiner der Lichtquellen Licht – er ist ganz dunkel. In den Halbschatten fällt Licht von einem Teil der Quellen.', zh: '本影区里，任何一个光源的光都照不到——它是全黑的。半影区里能照到一部分光源的光。', en: 'No light from any of the light sources reaches the umbra – it is completely dark. The penumbra receives light from some of the sources.' }
           },
           {
             q: { de: 'Bei einer Mondfinsternis steht …', zh: '发生月食时……', en: 'During a lunar eclipse …' },
             options: [{ de: '… die Erde zwischen Sonne und Mond.', zh: '……地球在太阳和月球之间。', en: '… the Earth is between the Sun and the Moon.' }, { de: '… der Mond zwischen Sonne und Erde.', zh: '……月球在太阳和地球之间。', en: '… the Moon is between the Sun and the Earth.' }, { de: '… die Sonne zwischen Erde und Mond.', zh: '……太阳在地球和月球之间。', en: '… the Sun is between the Earth and the Moon.' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'Bei einer Mondfinsternis wandert der Mond durch den Schatten der Erde. Dazu muss die Erde zwischen Sonne und Mond stehen. Steht der Mond zwischen Sonne und Erde, gibt es eine Sonnenfinsternis.', zh: '月食时，月亮穿过地球的影子。为此地球必须位于太阳和月亮之间。如果月亮位于太阳和地球之间，就是日食。', en: 'In a lunar eclipse the Moon moves through the Earth\'s shadow. For that the Earth must be between the Sun and the Moon. If the Moon is between the Sun and the Earth, there is a solar eclipse.' }
           },
           {
             q: { de: 'Warum sieht man eine totale Sonnenfinsternis nur in einem schmalen Streifen auf der Erde?', zh: '为什么日全食只在地球上很窄的一条带里才能看到？', en: 'Why is a total solar eclipse only visible in a narrow strip on the Earth?' },
             options: [{ de: 'Weil nur der kleine Kernschatten des Mondes die Erde trifft', zh: '因为只有月球小小的本影落到了地球上', en: 'Because only the Moon\'s small umbra reaches the Earth' }, { de: 'Weil die Sonne nur dort scheint', zh: '因为太阳只照那里', en: 'Because the Sun only shines there' }, { de: 'Weil dort die Wolken fehlen', zh: '因为那里没有云', en: 'Because there are no clouds there' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'Total ist die Finsternis nur im Kernschatten des Mondes. Der Mond ist viel kleiner als die Sonne, darum ist sein Kernschatten auf der Erde nur ein kleiner Fleck (höchstens rund 270 km breit). Er wandert über die Erde und bildet einen schmalen Streifen. Ringsum im Halbschatten ist die Finsternis nur partiell.', zh: '只有在月亮的本影里才是日全食。月亮比太阳小得多，所以它在地球上的本影只是一个小斑（宽度最多约 270 km）。这个斑在地球上移动，形成一条狭窄的带。周围的半影区里只能看到日偏食。', en: 'The eclipse is total only in the Moon\'s umbra. The Moon is much smaller than the Sun, so its umbra on the Earth is only a small spot (at most about 270 km wide). It moves across the Earth and forms a narrow strip. In the penumbra around it the eclipse is only partial.' }
           },
           {
             q: { de: 'Zwei Lampen beleuchten einen Ball. Wie bekommst du einen größeren Kernschatten auf dem Schirm?', zh: '两盏灯照着一个球。怎样让光屏上的本影变大？', en: 'Two lamps light up a ball. How do you get a larger umbra on the screen?' },
             options: [{ de: 'Lampen näher zusammenrücken', zh: '把两盏灯靠拢', en: 'Move the lamps closer together' }, { de: 'Lampen weiter auseinanderstellen', zh: '把两盏灯分得更开', en: 'Move the lamps further apart' }, { de: 'Eine dritte Lampe danebenstellen', zh: '旁边再放第三盏灯', en: 'Add a third lamp next to them' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'Der Kernschatten ist dort, wo die Schatten beider Lampen sich überlappen. Rücken die Lampen zusammen, decken sich die beiden Schatten besser – der Kernschatten wird größer. Eine dritte Lampe daneben würde ihn eher verkleinern.', zh: '本影是两盏灯的影子重叠的地方。两盏灯靠得越近，两个影子重合得越多——本影就越大。在旁边再放一盏灯反而会使本影变小。', en: 'The umbra is where the shadows of both lamps overlap. If the lamps move closer together, the two shadows overlap more – the umbra grows. A third lamp beside them would rather make it smaller.' }
           }
         ]
       }

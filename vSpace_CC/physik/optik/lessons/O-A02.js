@@ -88,12 +88,14 @@ Lab.lesson({
         {
           q: { de: 'Warum entsteht hinter einem Ball ein Schatten?', zh: '为什么球后面会有影子？', en: 'Why is there a shadow behind a ball?' },
           options: [{ de: 'Licht breitet sich geradlinig aus und kommt nicht um den Ball herum.', zh: '光沿直线传播，绕不过球。', en: 'Light travels in straight lines and cannot get around the ball.' }, { de: 'Der Ball saugt das Licht hinter sich auf.', zh: '球把后面的光吸走了。', en: 'The ball sucks up the light behind it.' }, { de: 'Der Ball sendet Dunkelheit aus.', zh: '球会发出“黑暗”。', en: 'The ball sends out darkness.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Licht geht geradlinig. Der Ball hält das Licht auf, das auf ihn trifft, und um ihn herum biegt es nicht. Hinter ihm bleibt deshalb ein Bereich ohne Licht.', zh: '光沿直线传播。球挡住了照到它上面的光，光也不会绕过它拐弯。所以球后面留下一个没有光的区域。', en: 'Light travels in straight lines. The ball stops the light that hits it, and the light does not bend round it. So behind it there is a region without light.' }
         },
         {
           q: { de: 'Beim Schattenspiel soll die Figur an der Wand riesig werden. Was machst du?', zh: '玩手影游戏时，想让墙上的影子变得很大。该怎么做？', en: 'In a shadow play the figure on the wall should become huge. What do you do?' },
           options: [{ de: 'Die Hand nah an die Lampe halten', zh: '把手靠近灯', en: 'Hold your hand close to the lamp' }, { de: 'Die Hand nah an die Wand halten', zh: '把手靠近墙', en: 'Hold your hand close to the wall' }, { de: 'Eine dunklere Lampe nehmen', zh: '换一盏暗一点的灯', en: 'Use a dimmer lamp' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Je näher die Hand an der Lampe ist, desto stärker laufen die Randstrahlen hinter ihr auseinander – der Schatten an der Wand wird groß. Nah an der Wand ist er etwa so groß wie die Hand. Eine dunklere Lampe ändert die Größe nicht.', zh: '手离灯越近，经过手边缘的光线在手后面散开得越厉害——墙上的影子就越大。手贴近墙时，影子差不多和手一样大。换一盏暗一些的灯不会改变影子的大小。', en: 'The closer the hand is to the lamp, the more the edge rays spread out behind it – the shadow on the wall becomes large. Close to the wall it is about as big as the hand. A dimmer lamp does not change the size.' }
         },
         {
           q: { de: 'Ein 8 cm großer Ball steht in der Mitte zwischen Lampe und Schirm. Wie groß ist sein Schatten?', zh: '一个 8 cm 的球正好放在灯和光屏的中间。它的影子有多大？', en: 'An 8 cm ball stands exactly halfway between lamp and screen. How big is its shadow?' },

@@ -104,17 +104,20 @@ Lab.lesson({
         {
           q: { de: 'Objektiv 40×, Okular 10×. Wie groß ist die Gesamtvergrößerung?', zh: '物镜 40×，目镜 10×。总放大倍数是多少？', en: 'Objective 40×, eyepiece 10×. What is the total magnification?' },
           options: [{ de: '400×', zh: '400×', en: '400×' }, { de: '50×', zh: '50×', en: '50×' }, { de: '4×', zh: '4×', en: '4×' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Okular vergrößert das Zwischenbild des Objektivs noch einmal. Die Vergrößerungen multiplizieren sich: 40 · 10 = 400.', zh: '目镜把物镜所成的中间像再放大一次。放大倍数相乘：40 × 10 = 400。', en: 'The eyepiece magnifies the objective\'s intermediate image once more. The magnifications multiply: 40 × 10 = 400.' }
         },
         {
           q: { de: 'Warum steht das Bild im Mikroskop auf dem Kopf?', zh: '为什么显微镜里的像是倒立的？', en: 'Why is the image in a microscope upside down?' },
           options: [{ de: 'Das Objektiv erzeugt ein umgekehrtes reelles Zwischenbild; das Okular dreht es nicht zurück.', zh: '物镜成的是倒立的实像，目镜不会把它再倒回来。', en: 'The objective makes an upside-down real intermediate image; the eyepiece does not turn it back.' }, { de: 'Weil das Okular eine Zerstreuungslinse ist.', zh: '因为目镜是凹透镜。', en: 'Because the eyepiece is a diverging lens.' }, { de: 'Weil das Licht im Tubus gespiegelt wird.', zh: '因为光在镜筒里被反射了。', en: 'Because the light is mirrored inside the tube.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Gegenstand liegt knapp außerhalb der Brennweite des Objektivs, daher erzeugt es ein umgekehrtes, vergrößertes reelles Zwischenbild. Das Okular wirkt wie eine Lupe: Es vergrößert dieses Bild, ohne es umzudrehen.', zh: '物体位于物镜焦距稍外一点的地方，所以物镜形成一个倒立、放大的实像（中间像）。目镜的作用像放大镜：它把这个像放大，但不把它倒过来。', en: 'The object is just outside the focal length of the objective, so it forms an inverted, enlarged real intermediate image. The eyepiece works like a magnifier: it enlarges this image without turning it round.' }
         },
         {
           q: { de: 'Wo muss der Gegenstand bei einer Lupe stehen?', zh: '用放大镜时，物体应放在哪里？', en: 'Where must the object be for a magnifier?' },
           options: [{ de: 'Im Brennpunkt oder knapp innerhalb', zh: '在焦点上或焦点以内一点', en: 'At or just inside the focal point' }, { de: 'Zwischen f und 2f', zh: '在 f 和 2f 之间', en: 'Between f and 2f' }, { de: 'Weiter als 2f', zh: '在 2f 以外', en: 'Beyond 2f' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Nur wenn der Gegenstand im Brennpunkt oder knapp innerhalb liegt, sieht man ein aufrechtes, vergrößertes virtuelles Bild. Im Brennpunkt kommen die Strahlen parallel ins Auge, das entspannt bleiben kann. Zwischen f und 2f oder weiter weg entsteht ein umgekehrtes reelles Bild.', zh: '只有物体位于焦点上或焦点稍内时，才能看到正立、放大的虚像。物体在焦点上时，光线平行射入眼睛，眼睛可以保持放松。物体在 f 和 2f 之间或更远时，形成的是倒立的实像。', en: 'Only if the object is at the focal point or just inside it do you see an upright, enlarged virtual image. At the focal point the rays reach the eye parallel, so the eye can stay relaxed. Between f and 2f or further away an inverted real image forms.' }
         }
       ]
     }

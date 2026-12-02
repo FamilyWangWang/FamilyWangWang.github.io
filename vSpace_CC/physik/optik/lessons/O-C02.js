@@ -128,7 +128,8 @@ Lab.lesson({
         {
           q: { de: 'Welches Bild erzeugt eine Zerstreuungslinse von einer Kerze?', zh: '凹透镜成的蜡烛的像是怎样的？', en: 'What image of a candle does a diverging lens produce?' },
           options: [{ de: 'virtuell, aufrecht, verkleinert', zh: '正立、缩小的虚像', en: 'virtual, upright, smaller' }, { de: 'reell, umgekehrt, verkleinert', zh: '倒立、缩小的实像', en: 'real, upside down, smaller' }, { de: 'virtuell, aufrecht, vergrößert', zh: '正立、放大的虚像', en: 'virtual, upright, larger' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Hinter einer Zerstreuungslinse laufen die Strahlen auseinander; sie scheinen von einem Punkt vor der Linse zu kommen. Das Bild ist deshalb immer virtuell, aufrecht und kleiner als der Gegenstand – egal, wo die Kerze steht.', zh: '光线经过凹透镜后发散，看起来像从透镜前面的某一点发出的。所以像总是正立、缩小的虚像——无论蜡烛放在哪里。', en: 'Behind a diverging lens the rays spread apart; they seem to come from a point in front of the lens. The image is therefore always virtual, upright and smaller than the object – wherever the candle stands.' }
         },
         {
           q: { de: 'Welche Brechkraft hat eine Linse mit f = −25 cm?', zh: 'f = −25 cm 的透镜，光焦度是多少？', en: 'What is the refractive power of a lens with f = −25 cm?' },
@@ -139,12 +140,14 @@ Lab.lesson({
         {
           q: { de: 'Eine Linse mit +8 dpt und eine mit −3 dpt liegen aneinander. Wie groß ist die gesamte Brechkraft?', zh: '+8 dpt 和 −3 dpt 的两块透镜紧贴在一起。总光焦度是多少？', en: 'A +8 dpt lens and a −3 dpt lens touch each other. What is the total refractive power?' },
           options: [{ de: '+5 dpt', zh: '+5 dpt', en: '+5 dpt' }, { de: '+11 dpt', zh: '+11 dpt', en: '+11 dpt' }, { de: '−24 dpt', zh: '−24 dpt', en: '−24 dpt' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei dünnen Linsen, die direkt aneinanderliegen, addieren sich die Brechkräfte: +8 dpt + (−3 dpt) = +5 dpt. Das Paar wirkt wie eine schwächere Sammellinse.', zh: '紧贴在一起的薄透镜，光焦度相加：+8 dpt + (−3 dpt) = +5 dpt。这一对透镜相当于一个较弱的凸透镜。', en: 'For thin lenses placed right against each other the powers add up: +8 dpt + (−3 dpt) = +5 dpt. The pair acts like a weaker converging lens.' }
         },
         {
           q: { de: 'Wie erkennt man eine Zerstreuungslinse, wenn man sie in die Hand nimmt?', zh: '拿在手里时，怎样认出凹透镜？', en: 'How can you recognise a diverging lens when you hold it?' },
           options: [{ de: 'Sie ist am Rand dicker als in der Mitte; Schrift dahinter wirkt kleiner.', zh: '边缘比中间厚；透过它看文字会变小。', en: 'It is thicker at the edge than in the middle; writing behind it looks smaller.' }, { de: 'Sie ist in der Mitte dicker; Schrift wirkt größer.', zh: '中间比边缘厚；文字看起来变大。', en: 'It is thicker in the middle; writing looks bigger.' }, { de: 'Sie ist immer blau gefärbt.', zh: '它总是蓝色的。', en: 'It is always tinted blue.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Zerstreuungslinsen sind am Rand dicker als in der Mitte (konkav). Was man durch sie sieht, wirkt kleiner. Eine Sammellinse ist in der Mitte dicker und wirkt als Lupe.', zh: '凹透镜边缘比中间厚。透过它看东西会显得更小。凸透镜中间厚，可以当放大镜用。', en: 'Diverging lenses are thicker at the edge than in the middle (concave). Things seen through them look smaller. A converging lens is thicker in the middle and acts as a magnifier.' }
         }
       ]
     }

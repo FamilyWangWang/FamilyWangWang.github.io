@@ -118,7 +118,8 @@ Lab.lesson({
         {
           q: { de: 'Kann man Schallwellen in Luft polarisieren?', zh: '空气中的声波能偏振吗？', en: 'Can sound waves in air be polarised?' },
           options: [{ de: 'Nein – Schall in Luft ist eine Longitudinalwelle.', zh: '不能——空气中的声波是纵波。', en: 'No – sound in air is a longitudinal wave.' }, { de: 'Ja, mit einem dicken Filter.', zh: '能，用很厚的偏振片。', en: 'Yes, with a thick filter.' }, { de: 'Ja, aber nur hohe Töne.', zh: '能，但只有高音可以。', en: 'Yes, but only high notes.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Polarisieren kann man nur Transversalwellen, die quer zur Ausbreitungsrichtung schwingen. Schall in Luft ist eine Longitudinalwelle: Die Luft schwingt in Ausbreitungsrichtung hin und her, eine Querrichtung gibt es nicht.', zh: '只有横波（振动方向与传播方向垂直）才能被偏振。空气中的声波是纵波：空气沿传播方向来回振动，不存在横向的振动方向。', en: 'Only transverse waves, which oscillate across the direction of travel, can be polarised. Sound in air is a longitudinal wave: the air oscillates back and forth along the direction of travel, so there is no transverse direction.' }
         },
         {
           q: { de: 'Unpolarisiertes Licht (100 %) geht durch zwei ideale Polarisationsfilter, deren Achsen 60° gegeneinander verdreht sind. Wie viel kommt hinter dem zweiten an?', zh: '非偏振光（100 %）通过两个理想偏振片，两者透振方向的夹角为 60°。通过第二个偏振片后剩下多少？', en: 'Unpolarised light (100 %) passes through two ideal polarising filters whose axes are at 60° to each other. How much arrives behind the second?' },
@@ -129,7 +130,8 @@ Lab.lesson({
         {
           q: { de: 'Warum mindern polarisierende Sonnenbrillen die Blendung durch eine nasse Straße stärker als gewöhnliche, gleich dunkle Sonnenbrillen?', zh: '为什么偏振太阳镜比同样深色的普通太阳镜更能减弱湿路面的眩光？', en: 'Why do polarising sunglasses reduce the glare from a wet road more than ordinary sunglasses of the same darkness?' },
           options: [{ de: 'Das gespiegelte Licht ist weitgehend waagerecht polarisiert; die Brille lässt nur senkrecht schwingendes Licht durch.', zh: '反射光大部分是水平偏振的；眼镜只让竖直方向振动的光通过。', en: 'The reflected light is largely horizontally polarised; the glasses let through only vertically oscillating light.' }, { de: 'Sie lassen weniger Licht aller Richtungen durch.', zh: '它们让各个方向振动的光都少通过一些。', en: 'They let through less light of all directions.' }, { de: 'Die Brille spiegelt das ganze Licht zurück.', zh: '眼镜把所有的光都反射回去。', en: 'The glasses reflect all the light back.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Licht, das an Wasser oder einer nassen Straße gespiegelt wird, schwingt weitgehend waagerecht. Die Polarisationsfilter der Brille lassen nur senkrecht schwingendes Licht durch und halten den Großteil des Spiegellichts zurück. Eine gewöhnliche Sonnenbrille dunkelt alles gleich stark ab.', zh: '从水面或潮湿路面反射的光大部分沿水平方向振动。偏光眼镜的偏振片只让竖直方向振动的光通过，挡住了大部分反射光。普通墨镜只是让所有的光同样变暗。', en: 'Light reflected from water or a wet road oscillates largely horizontally. The polarising filters of the glasses only let through light oscillating vertically and hold back most of the reflected light. Ordinary sunglasses darken everything equally.' }
         }
       ]
     }

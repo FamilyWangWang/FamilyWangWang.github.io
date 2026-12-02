@@ -145,7 +145,8 @@ Lab.lesson({
         {
           q: { de: 'Bei gleichem Einfallswinkel ist β in Plexiglas kleiner als in Wasser. Was folgt daraus?', zh: '入射角相同时，有机玻璃中的 β 比水中的小。这说明什么？', en: 'For the same angle of incidence, β is smaller in acrylic than in water. What follows?' },
           options: [{ de: 'Plexiglas ist optisch dichter als Wasser.', zh: '有机玻璃比水更光密。', en: 'Acrylic is optically denser than water.' }, { de: 'Wasser ist optisch dichter als Plexiglas.', zh: '水比有机玻璃更光密。', en: 'Water is optically denser than acrylic.' }, { de: 'Beide sind gleich dicht.', zh: '两者一样光密。', en: 'Both are equally dense.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Je stärker das Licht zum Lot hin gebrochen wird, desto kleiner ist β – und desto optisch dichter ist der Stoff. Plexiglas bricht stärker als Wasser, ist also optisch dichter.', zh: '光越向法线偏折，β 就越小——这种物质的光密程度也就越大。有机玻璃比水折射得更厉害，所以它是光密程度更大的介质。', en: 'The more strongly the light is bent towards the normal, the smaller β is – and the optically denser the material. Perspex refracts more strongly than water, so it is optically denser.' }
         }
       ]
     }

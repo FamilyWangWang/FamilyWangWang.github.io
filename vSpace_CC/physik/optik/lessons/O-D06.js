@@ -142,17 +142,20 @@ Lab.lesson({
         {
           q: { de: 'Die Kathode einer Fotozelle wird mit Licht über ihrer Grenzfrequenz beleuchtet. Man macht das Licht doppelt so hell (gleiche Farbe). Was ändert sich?', zh: '用高于截止频率的光照射光电管的阴极。把光的亮度加倍（颜色不变）。什么会改变？', en: 'The cathode of a photocell is lit with light above its threshold frequency. The light is made twice as bright (same colour). What changes?' },
           options: [{ de: 'Es werden mehr Elektronen herausgelöst, ihre größte Bewegungsenergie bleibt gleich.', zh: '打出的电子变多了，但它们的最大动能不变。', en: 'More electrons are knocked out; their greatest kinetic energy stays the same.' }, { de: 'Die Elektronen werden schneller, ihre Anzahl bleibt gleich.', zh: '电子变快了，但数目不变。', en: 'The electrons get faster; their number stays the same.' }, { de: 'Nichts ändert sich.', zh: '什么都不变。', en: 'Nothing changes.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Doppelt so helles Licht gleicher Farbe heißt: doppelt so viele Photonen, jedes mit derselben Energie h · f. Es werden also mehr Elektronen herausgelöst, aber jedes bekommt höchstens h · f − W_A – genau wie vorher.', zh: '同样颜色、亮度加倍的光意味着：光子数加倍，每个光子的能量 h · f 不变。所以逸出的电子更多，但每个电子获得的能量最多仍是 h · f − W_A——和原来一样。', en: 'Light of the same colour but twice as bright means twice as many photons, each with the same energy h · f. So more electrons are released, but each gets at most h · f − W_A – exactly as before.' }
         },
         {
           q: { de: 'Eine Metallplatte hat die Austrittsarbeit 2,0 eV. Licht mit Photonenenergie 3,0 eV fällt darauf. Welche größte Bewegungsenergie haben die herausgelösten Elektronen?', zh: '某金属板的逸出功为 2.0 eV。光子能量为 3.0 eV 的光照射到它上面。打出的电子的最大动能是多少？', en: 'A metal plate has a work function of 2.0 eV. Light with a photon energy of 3.0 eV falls on it. What greatest kinetic energy do the electrons knocked out have?' },
           options: [{ de: '1,0 eV', zh: '1.0 eV', en: '1.0 eV' }, { de: '5,0 eV', zh: '5.0 eV', en: '5.0 eV' }, { de: '3,0 eV', zh: '3.0 eV', en: '3.0 eV' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Einstein: E_kin,max = h · f − W_A = 3,0 eV − 2,0 eV = 1,0 eV. Vom Photon bleibt nach dem Herauslösen nur der Rest als Bewegungsenergie.', zh: '爱因斯坦光电方程：E_kin,max = h · f − W_A = 3.0 eV − 2.0 eV = 1.0 eV。光子的能量用于使电子逸出后，只有剩下的部分成为动能。', en: 'Einstein: E_kin,max = h · f − W_A = 3.0 eV − 2.0 eV = 1.0 eV. After the electron has been released, only the rest of the photon energy is left as kinetic energy.' }
         },
         {
           q: { de: 'Warum löst auch sehr helles rotes Licht aus Zink keine Elektronen heraus?', zh: '为什么即使是很亮的红光也不能从锌中打出电子？', en: 'Why does even very bright red light knock no electrons out of zinc?' },
           options: [{ de: 'Jedes einzelne Photon hat zu wenig Energie für die Austrittsarbeit.', zh: '每一个光子的能量都不够逸出功。', en: 'Each single photon has too little energy for the work function.' }, { de: 'Rotes Licht ist zu schwach – mit noch mehr Helligkeit klappt es.', zh: '红光太弱——再亮一些就可以了。', en: 'Red light is too weak – with even more brightness it works.' }, { de: 'Rotes Licht wird von Zink vollständig reflektiert.', zh: '红光被锌全部反射了。', en: 'Red light is completely reflected by zinc.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Photon gibt seine Energie an ein einzelnes Elektron ab. Ein rotes Photon hat knapp 2 eV, Zink braucht aber etwa 4,3 eV pro Elektron. Mehr Helligkeit bedeutet nur mehr solcher zu schwachen Photonen – es bleibt dabei.', zh: '一个光子把能量交给单个电子。一个红光光子的能量不到 2 eV，而锌每释放一个电子大约需要 4.3 eV。再亮也只是多了这种能量不够的光子——结果还是一样。', en: 'A photon gives its energy to a single electron. A red photon has just under 2 eV, but zinc needs about 4.3 eV per electron. More brightness only means more of these too-weak photons – nothing changes.' }
         }
       ]
     }

@@ -141,7 +141,8 @@ Lab.lesson({
         {
           q: { de: 'Welcher Teil des Auges entspricht dem Schirm auf der optischen Bank?', zh: '眼睛的哪个部分相当于光具座上的光屏？', en: 'Which part of the eye corresponds to the screen on the optical bench?' },
           options: [{ de: 'die Netzhaut', zh: '视网膜', en: 'the retina' }, { de: 'die Pupille', zh: '瞳孔', en: 'the pupil' }, { de: 'die Hornhaut', zh: '角膜', en: 'the cornea' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Auf der Netzhaut entsteht das scharfe, umgekehrte Bild, wie auf dem Schirm. Die Hornhaut und die Augenlinse wirken zusammen wie die Sammellinse, die Pupille wie eine Blende.', zh: '视网膜上形成清晰、倒立的像，就像光屏上一样。角膜和晶状体合起来相当于凸透镜，瞳孔相当于光阑。', en: 'The sharp, inverted image forms on the retina, as on the screen. The cornea and the eye lens together act like the converging lens, the pupil like an aperture.' }
         },
         {
           q: { de: 'Du schaust vom Fernseher auf dein Handy in der Hand. Was macht deine Augenlinse?', zh: '你的视线从电视转到手里的手机上。你的晶状体会怎样？', en: 'You look from the TV to the phone in your hand. What does your eye lens do?' },
@@ -152,12 +153,14 @@ Lab.lesson({
         {
           q: { de: 'Auf einem Brillenpass steht −2,5 dpt. Was bedeutet das?', zh: '验光单上写着 −2.5 dpt。这说明什么？', en: 'A prescription says −2.5 dpt. What does that mean?' },
           options: [{ de: 'Zerstreuungslinse, die Person ist kurzsichtig', zh: '凹透镜，这个人近视', en: 'Diverging lens, the person is short-sighted' }, { de: 'Sammellinse, die Person ist weitsichtig', zh: '凸透镜，这个人远视', en: 'Converging lens, the person is long-sighted' }, { de: 'Die Person sieht 2,5-mal schlechter.', zh: '这个人的视力差 2.5 倍。', en: 'The person sees 2.5 times worse.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Minuszeichen bedeutet eine Zerstreuungslinse (f = 1 / (−2,5 dpt) = −0,4 m). Sie hilft Kurzsichtigen, bei denen das Bild ferner Gegenstände vor der Netzhaut entsteht. Weitsichtige brauchen Sammellinsen mit + dpt.', zh: '负号表示凹透镜（f = 1 ÷ (−2.5 dpt) = −0.4 m）。它帮助近视的人——他们看远处物体时，像成在视网膜前面。远视的人需要正度数（+ dpt）的凸透镜。', en: 'The minus sign means a diverging lens (f = 1 ÷ (−2.5 dpt) = −0.4 m). It helps short-sighted people, in whom the image of distant objects forms in front of the retina. Long-sighted people need converging lenses with + dpt.' }
         },
         {
           q: { de: 'Bei einem kurzsichtigen Auge entsteht das Bild eines fernen Baums …', zh: '近视眼看远处的树，像成在……', en: 'In a short-sighted eye, the image of a distant tree forms …' },
           options: [{ de: 'vor der Netzhaut', zh: '视网膜前', en: 'in front of the retina' }, { de: 'hinter der Netzhaut', zh: '视网膜后', en: 'behind the retina' }, { de: 'genau auf der Netzhaut', zh: '正好在视网膜上', en: 'exactly on the retina' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim kurzsichtigen Auge ist der Augapfel etwas zu lang (oder die Linse bricht zu stark): Die Strahlen eines fernen Gegenstands treffen sich schon vor der Netzhaut. Eine Zerstreuungslinse verschiebt das Bild nach hinten.', zh: '近视眼的眼球稍微长了一些（或晶状体折光太强）：远处物体发出的光线在到达视网膜之前就已经会聚了。凹透镜能把像向后移。', en: 'In a short-sighted eye the eyeball is a little too long (or the lens refracts too strongly): the rays from a distant object meet in front of the retina. A diverging lens moves the image back.' }
         }
       ]
     }

@@ -180,7 +180,8 @@ Lab.lesson({
             { de: 'weiter als 2f entfernt', zh: '在 2f 以外', en: 'further than 2f' },
             { de: 'näher als f', zh: '在 f 以内', en: 'closer than f' }
           ],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Liegt der Gegenstand zwischen f und 2f, entsteht hinter 2f ein umgekehrtes, vergrößertes reelles Bild – genau das braucht ein Projektor. Darum steckt man das Dia auch verkehrt herum hinein. Weiter als 2f gäbe ein verkleinertes Bild, näher als f gar keines auf der Wand.', zh: '物体位于 f 和 2f 之间时，在 2f 以外形成倒立、放大的实像——这正是投影仪需要的。所以幻灯片要倒着插。物距大于 2f 时得到缩小的像，小于 f 时墙上根本没有像。', en: 'If the object is between f and 2f, an inverted, enlarged real image forms beyond 2f – exactly what a projector needs. That is why the slide is put in upside down. Beyond 2f would give a reduced image, closer than f no image on the wall at all.' }
         },
         {
           q: { de: 'Das Bild auf dem Schirm ist unscharf. Was hilft?', zh: '光屏上的像是模糊的。怎么办？', en: 'The image on the screen is blurred. What helps?' },
@@ -189,7 +190,8 @@ Lab.lesson({
             { de: 'Eine hellere Kerze nehmen', zh: '换一支更亮的蜡烛', en: 'Use a brighter candle' },
             { de: 'Den Raum heller machen', zh: '把房间弄亮一些', en: 'Make the room brighter' }
           ],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Scharf ist das Bild nur dort, wo sich die Strahlen von jedem Gegenstandspunkt wieder in einem Punkt treffen. Steht der Schirm davor oder dahinter, wird jeder Punkt zu einem Fleck. Helligkeit ändert daran nichts.', zh: '只有在物体每一点发出的光线重新会聚于一点的地方，像才清晰。屏放在这个位置之前或之后，每个点都会变成一个光斑。亮度对此没有影响。', en: 'The image is sharp only where the rays from each point of the object meet again in one point. If the screen is in front of or behind that place, each point becomes a blur. Brightness does not change that.' }
         },
         {
           q: { de: 'Beim Betrachten durch die Lupe liegt der Gegenstand näher als f an der Linse. Warum entsteht dann kein Bild auf einem Schirm?', zh: '用放大镜看东西时，物体到透镜的距离小于 f。为什么这时光屏上接收不到像？', en: 'When you look through a magnifier, the object is closer to the lens than f. Why does no image form on a screen then?' },
@@ -198,7 +200,8 @@ Lab.lesson({
             { de: 'Weil die Lupe zu klein ist', zh: '因为放大镜太小了', en: 'Because the magnifier is too small' },
             { de: 'Weil eine Lupe eine Zerstreuungslinse ist', zh: '因为放大镜是凹透镜', en: 'Because a magnifier is a diverging lens' }
           ],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Liegt der Gegenstand näher als f, laufen die Strahlen hinter der Linse auseinander und treffen sich nie. Sie scheinen nur von einem vergrößerten Bild vor der Linse zu kommen – einem virtuellen Bild, das man durch die Lupe sieht, aber nicht auffangen kann. Eine Lupe ist eine Sammellinse.', zh: '物体比 f 更靠近透镜时，光线在透镜后面散开，永远不会相交。它们只是看起来像从透镜前面一个放大的像发出的——这是虚像，透过放大镜能看到，但用屏接收不到。放大镜是凸透镜。', en: 'If the object is closer than f, the rays spread apart behind the lens and never meet. They only seem to come from an enlarged image in front of the lens – a virtual image, which you see through the magnifier but cannot catch on a screen. A magnifier is a converging lens.' }
         }
       ]
     }

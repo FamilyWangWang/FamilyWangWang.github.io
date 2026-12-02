@@ -73,17 +73,20 @@ Lab.lesson({
         {
           q: { de: 'Welcher Gangunterschied führt zu einem dunklen Streifen?', zh: '光程差为多少时出现暗纹？', en: 'Which path difference gives a dark fringe?' },
           options: [{ de: 'λ/2', zh: 'λ/2', en: 'λ/2' }, { de: 'λ', zh: 'λ', en: 'λ' }, { de: '2λ', zh: '2λ', en: '2λ' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei Δs = λ/2 trifft ein Wellenberg der einen Welle auf ein Wellental der anderen: Sie löschen sich aus. Bei λ und 2λ treffen Berg auf Berg – das gibt helle Streifen.', zh: 'Δs = λ/2 时，一列波的波峰与另一列波的波谷相遇：两者相互抵消。Δs = λ 和 2λ 时波峰与波峰相遇——形成亮纹。', en: 'At Δs = λ/2 a crest of one wave meets a trough of the other: they cancel. At λ and 2λ crest meets crest – that gives bright fringes.' }
         },
         {
           q: { de: 'Der Schirm wird doppelt so weit weggerückt. Was passiert mit dem Streifenabstand?', zh: '把光屏移到原来两倍远的地方。条纹间距会怎样？', en: 'The screen is moved twice as far away. What happens to the fringe spacing?' },
           options: [{ de: 'Er verdoppelt sich.', zh: '加倍。', en: 'It doubles.' }, { de: 'Er halbiert sich.', zh: '减半。', en: 'It halves.' }, { de: 'Er bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Streifenabstand Δx = λ · a / g: Er ist proportional zum Schirmabstand a. Doppelter Abstand, doppelter Streifenabstand – die Streifen laufen wie Strahlen von den Spalten aus auseinander.', zh: '条纹间距 Δx = λ · a / g：它与屏的距离 a 成正比。距离加倍，条纹间距也加倍——条纹像光线一样从双缝处向外散开。', en: 'Fringe spacing Δx = λ · a / g: it is proportional to the screen distance a. Double the distance, double the fringe spacing – the fringes spread out from the slits like rays.' }
         },
         {
           q: { de: 'Warum sieht man mit zwei Taschenlampen kein Interferenzmuster?', zh: '为什么用两个手电筒看不到干涉条纹？', en: 'Why do two torches not produce an interference pattern?' },
           options: [{ de: 'Ihr Licht ist nicht kohärent.', zh: '它们的光不是相干光。', en: 'Their light is not coherent.' }, { de: 'Sie sind zu hell.', zh: '它们太亮了。', en: 'They are too bright.' }, { de: 'Taschenlampenlicht ist keine Welle.', zh: '手电筒的光不是波。', en: 'Torch light is not a wave.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Für ein stehendes Interferenzmuster müssen die Wellen in einer festen Phasenbeziehung zueinander schwingen (kohärent sein). Zwei Taschenlampen senden unabhängig voneinander ständig wechselnde Wellenzüge aus; Hell und Dunkel wechseln viel zu schnell und mitteln sich weg. Beim Doppelspalt stammt das Licht beider Spalte aus derselben Quelle.', zh: '要得到稳定的干涉图样，两列波必须保持固定的相位关系（相干）。两只手电筒彼此独立地发出不断变化的波列，明暗变化太快，平均起来就看不出来了。在双缝实验中，两条缝的光来自同一个光源。', en: 'For a steady interference pattern the waves must keep a fixed phase relation (be coherent). Two torches send out constantly changing wave trains independently of each other; bright and dark change far too quickly and average out. In the double slit, the light of both slits comes from the same source.' }
         }
       ]
     }

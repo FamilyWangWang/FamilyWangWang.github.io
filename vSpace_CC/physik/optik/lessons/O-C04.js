@@ -113,22 +113,26 @@ Lab.lesson({
         {
           q: { de: 'Objektiv f₁ = 100 cm, Okular f₂ = 2 cm. Wie groß ist die Vergrößerung?', zh: '物镜 f₁ = 100 cm，目镜 f₂ = 2 cm。放大倍数是多少？', en: 'Objective f₁ = 100 cm, eyepiece f₂ = 2 cm. What is the magnification?' },
           options: [{ de: '50', zh: '50', en: '50' }, { de: '200', zh: '200', en: '200' }, { de: '98', zh: '98', en: '98' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Fernrohr ist die Vergrößerung V = f₁ / f₂ = 100 cm / 2 cm = 50.', zh: '望远镜的放大倍数 V = f₁ / f₂ = 100 cm ÷ 2 cm = 50。', en: 'For a telescope the magnification is V = f₁ / f₂ = 100 cm ÷ 2 cm = 50.' }
         },
         {
           q: { de: 'Wie lang ist ein Keplersches Fernrohr mit f₁ = 60 cm und f₂ = 3 cm (Linsenabstand)?', zh: 'f₁ = 60 cm、f₂ = 3 cm 的开普勒望远镜，两镜间距是多少？', en: 'How long is a Keplerian telescope with f₁ = 60 cm and f₂ = 3 cm (lens distance)?' },
           options: [{ de: '63 cm', zh: '63 cm', en: '63 cm' }, { de: '57 cm', zh: '57 cm', en: '57 cm' }, { de: '20 cm', zh: '20 cm', en: '20 cm' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Zwischenbild liegt in der gemeinsamen Brennebene beider Linsen. Der Linsenabstand ist darum f₁ + f₂ = 60 cm + 3 cm = 63 cm.', zh: '中间像位于两个透镜共同的焦平面上。所以两透镜间距为 f₁ + f₂ = 60 cm + 3 cm = 63 cm。', en: 'The intermediate image lies in the common focal plane of both lenses. The distance between the lenses is therefore f₁ + f₂ = 60 cm + 3 cm = 63 cm.' }
         },
         {
           q: { de: 'Welches Fernrohr zeigt ein aufrechtes Bild, ohne dass man Prismen braucht?', zh: '哪种望远镜不用棱镜就能看到正立的像？', en: 'Which telescope shows an upright image without needing prisms?' },
           options: [{ de: 'Das Galileische (mit Zerstreuungslinse als Okular)', zh: '伽利略望远镜（目镜是凹透镜）', en: 'The Galilean one (diverging lens as eyepiece)' }, { de: 'Das Keplersche', zh: '开普勒望远镜', en: 'The Keplerian one' }, { de: 'Keines', zh: '都不能', en: 'Neither' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Galileischen Fernrohr fängt die Zerstreuungslinse die Strahlen ab, bevor das umgekehrte Zwischenbild entsteht – das Bild bleibt aufrecht. Das Keplersche Fernrohr mit zwei Sammellinsen zeigt es umgekehrt; dafür braucht man Prismen (wie im Fernglas).', zh: '伽利略望远镜中，凹透镜在倒立的中间像形成之前就截住了光线——所以像保持正立。用两个凸透镜的开普勒望远镜成倒立的像；要把它正过来需要棱镜（就像双筒望远镜里那样）。', en: 'In the Galilean telescope the diverging lens intercepts the rays before the inverted intermediate image forms – the image stays upright. The Keplerian telescope with two converging lenses shows it upside down; correcting that needs prisms (as in binoculars).' }
         },
         {
           q: { de: 'Wo entsteht das Bild eines sehr weit entfernten Gegenstands hinter einer Sammellinse?', zh: '很远的物体经过凸透镜后，像成在哪里？', en: 'Where does the image of a very distant object form behind a converging lens?' },
           options: [{ de: 'In der Brennebene (b = f)', zh: '在焦平面上（b = f）', en: 'In the focal plane (b = f)' }, { de: 'Bei 2f', zh: '在 2f 处', en: 'At 2f' }, { de: 'Direkt an der Linse', zh: '就在透镜上', en: 'Right at the lens' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Von einem sehr fernen Gegenstand kommen die Strahlen praktisch parallel an. Parallele Strahlen treffen sich in der Brennebene: b = f. Das folgt auch aus 1/f = 1/g + 1/b mit 1/g ≈ 0.', zh: '从极远的物体射来的光线几乎是平行的。平行光会聚在焦平面上：b = f。由 1/f = 1/g + 1/b 且 1/g ≈ 0 也能得出这个结论。', en: 'From a very distant object the rays arrive practically parallel. Parallel rays meet in the focal plane: b = f. This also follows from 1/f = 1/g + 1/b with 1/g ≈ 0.' }
         }
       ]
     }

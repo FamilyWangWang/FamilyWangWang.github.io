@@ -95,17 +95,20 @@ Lab.lesson({
         {
           q: { de: 'Welches davon ist eine Lichtquelle?', zh: '下面哪个是光源？', en: 'Which of these is a light source?' },
           options: [{ de: 'eine brennende Kerze', zh: '点燃的蜡烛', en: 'a burning candle' }, { de: 'ein Spiegel', zh: '镜子', en: 'a mirror' }, { de: 'der Mond', zh: '月亮', en: 'the Moon' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Kerzenflamme erzeugt ihr Licht selbst. Spiegel und Mond leuchten nicht selbst – sie werfen nur Licht zurück, das auf sie fällt (der Mond das Sonnenlicht).', zh: '烛焰自己发光。镜子和月亮自己不发光——它们只是把照到它们上面的光反射回来（月亮反射的是太阳光）。', en: 'A candle flame produces its own light. Mirrors and the Moon do not shine by themselves – they only send back light that falls on them (the Moon reflects sunlight).' }
         },
         {
           q: { de: 'Wie breitet sich Licht aus?', zh: '光是怎样传播的？', en: 'How does light travel?' },
           options: [{ de: 'geradlinig, nach allen Seiten', zh: '沿直线，向四面八方', en: 'in straight lines, in all directions' }, { de: 'in Wellenlinien um Hindernisse herum', zh: '绕着障碍物弯弯曲曲地走', en: 'in curvy lines around obstacles' }, { de: 'nur nach oben', zh: '只向上', en: 'only upwards' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Von einer Lichtquelle geht Licht geradlinig in alle Richtungen aus. Darum gibt es scharfe Schatten, und man kann nicht um die Ecke sehen.', zh: '光从光源出发，沿直线向各个方向传播。所以才会有清晰的影子，人也不能看到拐角后面。', en: 'Light travels from a light source in straight lines in all directions. That is why there are sharp shadows and why you cannot see round corners.' }
         },
         {
           q: { de: 'Was ist ein Lichtstrahl?', zh: '什么是光线？', en: 'What is a light ray?' },
           options: [{ de: 'ein Modell: ein unendlich dünnes Lichtbündel, gezeichnet als Linie mit Pfeil', zh: '一个模型：无限细的光束，画成带箭头的直线', en: 'a model: an infinitely thin beam, drawn as a line with an arrow' }, { de: 'ein Stab aus Licht, den man anfassen kann', zh: '一根能摸得到的光棒', en: 'a rod of light you can touch' }, { de: 'das Licht, das aus den Augen kommt', zh: '从眼睛里发出的光', en: 'the light that comes out of the eyes' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Lichtstrahl ist ein Modell: Man zeichnet ein sehr schmales Lichtbündel als Linie, der Pfeil zeigt die Richtung. Anfassen kann man Licht nicht, und es kommt nicht aus den Augen, sondern fällt in sie hinein.', zh: '光线是一种模型：把很细的光束画成一条线，箭头表示方向。光是摸不到的，它也不是从眼睛里发出的，而是射进眼睛里的。', en: 'A light ray is a model: a very narrow beam of light is drawn as a line, and the arrow shows the direction. Light cannot be touched, and it does not come out of the eyes but falls into them.' }
         }
       ]
     }

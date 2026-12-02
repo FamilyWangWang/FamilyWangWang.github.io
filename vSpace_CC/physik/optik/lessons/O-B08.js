@@ -166,7 +166,8 @@ Lab.lesson({
         {
           q: { de: 'Welche Farbe wird von einem Prisma am stärksten gebrochen?', zh: '经过棱镜时，哪种颜色偏折得最厉害？', en: 'Which colour is bent most strongly by a prism?' },
           options: [{ de: 'Violett', zh: '紫色', en: 'violet' }, { de: 'Rot', zh: '红色', en: 'red' }, { de: 'Gelb', zh: '黄色', en: 'yellow' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Glas bricht kurzwelliges Licht stärker als langwelliges. Violett wird also am stärksten abgelenkt, Rot am schwächsten – so entsteht die Farbfolge im Spektrum.', zh: '玻璃对短波光的折射比对长波光强。所以紫光偏折最大，红光偏折最小——这样就形成了光谱的颜色顺序。', en: 'Glass refracts short-wavelength light more strongly than long-wavelength light. Violet is therefore deflected most, red least – that produces the order of colours in the spectrum.' }
         },
         {
           q: { de: 'Eine rote Tomate liegt im rein grünen Licht. Wie sieht sie aus?', zh: '一个红番茄放在纯绿光下。它看起来是什么颜色？', en: 'A red tomato lies in pure green light. What does it look like?' },
@@ -177,12 +178,14 @@ Lab.lesson({
         {
           q: { de: 'Ein Bildschirmpunkt soll gelb leuchten. Welche Lämpchen leuchten?', zh: '屏幕上的一个点要显示黄色。哪些小灯要亮？', en: 'A screen pixel should glow yellow. Which tiny lights are on?' },
           options: [{ de: 'rot und grün', zh: '红和绿', en: 'red and green' }, { de: 'nur gelb', zh: '只有黄', en: 'only yellow' }, { de: 'grün und blau', zh: '绿和蓝', en: 'green and blue' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Bildschirm hat nur rote, grüne und blaue Lämpchen. Rot und Grün zusammen ergeben für unser Auge Gelb (additive Farbmischung). Grün und Blau ergäben Cyan.', zh: '屏幕上只有红、绿、蓝三种小灯。红光和绿光混合，在我们眼里就是黄色（加色混合）。绿光和蓝光混合则是青色。', en: 'A screen only has red, green and blue lamps. Red and green together look yellow to our eye (additive colour mixing). Green and blue would give cyan.' }
         },
         {
           q: { de: 'Was macht ein blauer Farbfilter mit weißem Licht?', zh: '蓝色滤色片对白光起什么作用？', en: 'What does a blue colour filter do to white light?' },
           options: [{ de: 'Er lässt nur das Blau durch und schluckt die anderen Farben.', zh: '只让蓝光通过，吸收其他颜色。', en: 'It only lets blue through and swallows the other colours.' }, { de: 'Er färbt alle Farben blau.', zh: '把所有颜色都染成蓝色。', en: 'It dyes all colours blue.' }, { de: 'Er macht das Licht heller.', zh: '让光变得更亮。', en: 'It makes the light brighter.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Filter färbt nichts, er nimmt nur weg: Von den Farben im weißen Licht lässt er nur das Blau durch und verschluckt den Rest. Das Licht dahinter ist deshalb dunkler, nicht heller.', zh: '滤色片不会给光“染色”，它只会去掉一部分：在白光的各种颜色中，它只让蓝光通过，把其余的吸收掉。所以透过它的光更暗，而不是更亮。', en: 'A filter does not colour anything, it only takes away: of the colours in white light it lets only the blue through and absorbs the rest. The light behind it is therefore darker, not brighter.' }
         }
       ]
     }

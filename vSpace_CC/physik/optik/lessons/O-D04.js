@@ -94,12 +94,14 @@ Lab.lesson({
         {
           q: { de: 'Welche Farbe wird von einem Gitter am stärksten abgelenkt?', zh: '光栅对哪种颜色的光偏折最大？', en: 'Which colour is deflected most by a grating?' },
           options: [{ de: 'Rot', zh: '红色', en: 'Red' }, { de: 'Violett', zh: '紫色', en: 'Violet' }, { de: 'Alle gleich', zh: '都一样', en: 'All the same' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Gitter gilt sin α = k · λ / g: Je größer die Wellenlänge, desto größer der Winkel. Rot (langwellig) wird am stärksten abgelenkt – umgekehrt wie beim Prisma.', zh: '对光栅有 sin α = k · λ / g：波长越长，角度越大。红光（波长长）偏折最大——和棱镜正好相反。', en: 'For a grating sin α = k · λ / g: the longer the wavelength, the larger the angle. Red (long wavelength) is deflected most – the opposite of a prism.' }
         },
         {
           q: { de: 'Warum sind die Maxima eines Gitters viel schärfer als beim Doppelspalt?', zh: '为什么光栅的极大比双缝的窄得多？', en: 'Why are the maxima of a grating much sharper than with a double slit?' },
           options: [{ de: 'Viele Spalte verstärken sich nur in genau den Richtungen g · sin α = k · λ.', zh: '许多条缝只有在 g · sin α = k · λ 这几个方向上才相互加强。', en: 'Many slits reinforce each other only in exactly the directions g · sin α = k · λ.' }, { de: 'Das Gitter ist aus Glas.', zh: '因为光栅是玻璃做的。', en: 'The grating is made of glass.' }, { de: 'Das Licht ist heller.', zh: '因为光更亮。', en: 'The light is brighter.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beim Doppelspalt verstärken sich zwei Wellen auch noch etwas neben der genauen Richtung. Beim Gitter überlagern sich Hunderte von Wellen: Schon eine kleine Abweichung von g · sin α = k · λ bringt so viele Wellen gegeneinander, dass sie sich auslöschen. Übrig bleiben scharfe, helle Linien.', zh: '双缝时，两列波在偏离准确方向一点的地方仍然有些加强。光栅时，几百列波相互叠加：只要稍微偏离 g · sin α = k · λ，就有很多波彼此抵消。剩下的是又细又亮的谱线。', en: 'With a double slit two waves still reinforce each other somewhat beside the exact direction. With a grating hundreds of waves overlap: even a small deviation from g · sin α = k · λ puts so many waves out of step that they cancel. What remains are sharp, bright lines.' }
         }
       ]
     }

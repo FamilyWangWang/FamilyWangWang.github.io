@@ -107,7 +107,8 @@ Lab.lesson({
         {
           q: { de: 'Hinter welcher Öffnung werden Wasserwellen mit λ = 4 cm am stärksten gebeugt?', zh: '波长 λ = 4 cm 的水波通过哪个开口后衍射最明显？', en: 'Behind which opening are water waves with λ = 4 cm diffracted most strongly?' },
           options: [{ de: '3 cm breit', zh: '宽 3 cm', en: '3 cm wide' }, { de: '20 cm breit', zh: '宽 20 cm', en: '20 cm wide' }, { de: '50 cm breit', zh: '宽 50 cm', en: '50 cm wide' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Beugung ist am stärksten, wenn die Öffnung nicht größer ist als die Wellenlänge. Die 3 cm breite Öffnung ist kleiner als λ = 4 cm; dahinter breitet sich die Welle fast als Kreiswelle aus. Hinter 50 cm geht sie fast geradeaus weiter.', zh: '开口不比波长大时，衍射最明显。3 cm 宽的开口比 λ = 4 cm 还小，波在开口后面几乎以圆形波的形式传开。经过 50 cm 宽的开口后，波几乎沿直线继续传播。', en: 'Diffraction is strongest when the opening is not larger than the wavelength. The 3 cm opening is smaller than λ = 4 cm; behind it the wave spreads out almost as a circular wave. Behind 50 cm it carries on almost straight.' }
         },
         {
           q: { de: 'Zwei Quellen schwingen im gleichen Takt, λ = 4 cm. An einem Punkt ist Δs = 6 cm. Was beobachtet man dort?', zh: '两个波源同步振动，λ = 4 cm。某点的 Δs = 6 cm。那里会观察到什么？', en: 'Two sources oscillate in step, λ = 4 cm. At a point Δs = 6 cm. What is observed there?' },
@@ -118,7 +119,8 @@ Lab.lesson({
         {
           q: { de: 'Warum sieht man die Beugung von Licht im Alltag kaum?', zh: '为什么日常生活中很难看到光的衍射？', en: 'Why do we hardly notice the diffraction of light in everyday life?' },
           options: [{ de: 'Seine Wellenlänge ist winzig im Vergleich zu Fenstern und Türen.', zh: '与门窗相比，光的波长极小。', en: 'Its wavelength is tiny compared with windows and doors.' }, { de: 'Licht ist zu schnell.', zh: '光太快了。', en: 'Light is too fast.' }, { de: 'Licht wird nie gebeugt.', zh: '光从不发生衍射。', en: 'Light is never diffracted.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Licht hat eine Wellenlänge von nur 0,4 bis 0,8 µm. Fenster und Türen sind über eine Million Mal breiter – dahinter geht Licht praktisch geradeaus. Beugung sieht man erst an sehr feinen Spalten, Gittern oder Haaren.', zh: '光的波长只有 0.4 到 0.8 µm。窗户和门的宽度是它的一百万倍以上——光经过后几乎沿直线传播。只有在很细的狭缝、光栅或头发处才能看到光的衍射。', en: 'Light has a wavelength of only 0.4 to 0.8 µm. Windows and doors are more than a million times wider – behind them light goes practically straight on. Diffraction only shows up at very fine slits, gratings or hairs.' }
         }
       ]
     }

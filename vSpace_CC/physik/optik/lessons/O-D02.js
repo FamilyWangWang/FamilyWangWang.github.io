@@ -88,7 +88,8 @@ Lab.lesson({
         {
           q: { de: 'Wie ändert sich das Beugungsbild eines Einzelspalts mit violettem statt rotem Licht?', zh: '用紫光代替红光时，单缝衍射图样会怎样变化？', en: 'How does the single-slit pattern change with violet instead of red light?' },
           options: [{ de: 'Es wird schmaler.', zh: '变窄。', en: 'It gets narrower.' }, { de: 'Es wird breiter.', zh: '变宽。', en: 'It gets wider.' }, { de: 'Es verschwindet.', zh: '消失。', en: 'It disappears.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das erste Minimum liegt bei sin α = λ / b. Violettes Licht hat eine kleinere Wellenlänge als rotes (etwa 400 statt 650 nm), also liegen die Minima näher an der Mitte – das Bild wird schmaler.', zh: '第一级暗纹位于 sin α = λ / b 处。紫光波长比红光短（约 400 nm 而不是 650 nm），所以暗纹更靠近中央——衍射图样变窄。', en: 'The first minimum lies at sin α = λ / b. Violet light has a shorter wavelength than red (about 400 instead of 650 nm), so the minima lie closer to the centre – the pattern becomes narrower.' }
         },
         {
           q: { de: 'Spalt 0,1 mm, Schirm 1 m entfernt, erstes Minimum bei 6,0 mm. Welche Wellenlänge?', zh: '缝宽 0.1 mm，光屏距离 1 m，第一个极小在 6.0 mm 处。波长是多少？', en: 'Slit 0.1 mm, screen 1 m away, first minimum at 6.0 mm. Which wavelength?' },
@@ -99,7 +100,8 @@ Lab.lesson({
         {
           q: { de: 'Warum hört man jemanden um die Ecke, sieht ihn aber nicht?', zh: '为什么能听到拐角处的人说话，却看不见他？', en: 'Why can you hear someone round a corner but not see them?' },
           options: [{ de: 'Schallwellen sind viel länger als Lichtwellen und werden stärker gebeugt.', zh: '声波的波长比光波长得多，衍射更明显。', en: 'Sound waves are much longer than light waves and are diffracted more strongly.' }, { de: 'Schall ist schneller als Licht.', zh: '声音比光快。', en: 'Sound is faster than light.' }, { de: 'Licht ist keine Welle.', zh: '光不是波。', en: 'Light is not a wave.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Schall in der Luft hat Wellenlängen von einigen Zentimetern bis Metern – ähnlich groß wie Türen und Hausecken. Er wird dort stark gebeugt. Licht ist mit unter 1 µm viel zu kurzwellig dafür. (Schall ist übrigens viel langsamer als Licht.)', zh: '空气中声波的波长从几厘米到几米——和门、墙角差不多大。所以声波在那里会发生明显的衍射。光的波长不到 1 µm，太短了。（顺便说一句，声音比光慢得多。）', en: 'Sound in air has wavelengths from a few centimetres to metres – similar in size to doors and corners of houses. It is strongly diffracted there. Light, at less than 1 µm, has far too short a wavelength for that. (Sound, by the way, is much slower than light.)' }
         }
       ]
     }

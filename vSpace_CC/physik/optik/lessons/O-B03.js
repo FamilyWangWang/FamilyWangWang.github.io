@@ -103,12 +103,14 @@ Lab.lesson({
         {
           q: { de: 'Warum kann man das Bild in einem ebenen Spiegel nicht auf einem Schirm auffangen?', zh: '为什么平面镜成的像不能用光屏接收？', en: 'Why can the image in a plane mirror not be caught on a screen?' },
           options: [{ de: 'Hinter dem Spiegel kommt gar kein Licht an – das Bild ist virtuell.', zh: '镜子后面根本没有光——这是虚像。', en: 'No light at all arrives behind the mirror – the image is virtual.' }, { de: 'Weil das Bild zu klein ist', zh: '因为像太小了', en: 'Because the image is too small' }, { de: 'Weil das Bild zu schwach leuchtet', zh: '因为像太暗了', en: 'Because the image is too faint' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Lichtstrahlen werden am Spiegel zurückgeworfen; hinter dem Spiegel kommt kein Licht an. Sie scheinen nur von einem Punkt hinter dem Spiegel zu kommen. So ein Bild heißt virtuell, und ein Schirm dort bliebe dunkel.', zh: '光线在镜面上被反射回来，镜子后面根本没有光到达。光线只是看起来像从镜子后面的某一点发出的。这样的像叫虚像，在那里放一块屏，屏上是暗的。', en: 'The light rays are reflected at the mirror; no light arrives behind it. They only seem to come from a point behind the mirror. Such an image is called virtual, and a screen there would stay dark.' }
         },
         {
           q: { de: 'Du gehst 1 m auf den Spiegel zu. Was macht dein Spiegelbild?', zh: '你朝镜子走近 1 m。镜子里的像会怎样？', en: 'You walk 1 m towards the mirror. What does your mirror image do?' },
           options: [{ de: 'Es kommt auch 1 m näher an den Spiegel.', zh: '它也向镜子靠近 1 m。', en: 'It also comes 1 m closer to the mirror.' }, { de: 'Es bleibt stehen.', zh: '它不动。', en: 'It stays where it is.' }, { de: 'Es entfernt sich 1 m.', zh: '它后退 1 m。', en: 'It moves 1 m away.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Spiegelbild ist immer genauso weit hinter dem Spiegel wie du davor. Gehst du 1 m näher heran, ist auch dein Bild 1 m näher am Spiegel – der Abstand zwischen dir und dem Bild schrumpft um 2 m.', zh: '镜中的像总是和你在镜前一样，离镜子同样远。你向前走 1 m，像也离镜子近 1 m——你和像之间的距离缩短 2 m。', en: 'The mirror image is always as far behind the mirror as you are in front of it. If you move 1 m closer, your image is also 1 m closer to the mirror – the distance between you and the image shrinks by 2 m.' }
         }
       ]
     }
