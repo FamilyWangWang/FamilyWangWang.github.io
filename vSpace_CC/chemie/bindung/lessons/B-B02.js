@@ -76,9 +76,9 @@ Lab.lesson({
       type: 'explain',
       sim: { prop: 'en', props: ['rcov', 'ie', 'en'], pick: null, locked: ['prop', 'pick'] },
       text: {
-        de: 'Die [[elektronegativitaet]] (EN) gibt an, wie stark ein Atom in einer Bindung die Bindungselektronen zu sich zieht. Die übliche Skala stammt von Linus Pauling und geht bis 4. Edelgase haben keinen Wert, weil sie kaum Bindungen eingehen.',
-        zh: '[[elektronegativitaet]]（EN）表示一个原子在化学键中把成键电子拉向自己的能力有多强。常用的标度是鲍林提出的，最大约为 4。稀有气体没有数值，因为它们几乎不成键。',
-        en: 'The [[elektronegativitaet]] (EN) tells how strongly an atom pulls the bonding electrons towards itself in a bond. The usual scale is Linus Pauling\'s and goes up to 4. Noble gases have no value because they hardly form bonds.'
+        de: 'Die [[elektronegativitaet]] (EN) gibt an, wie stark ein Atom in einer Bindung die Bindungselektronen zu sich zieht. Die übliche Skala stammt von Linus Pauling und geht bis 4. Die Edelgase bis Z = 20 (He, Ne, Ar) haben keinen Wert, weil sie praktisch keine Bindungen eingehen.',
+        zh: '[[elektronegativitaet]]（EN）表示一个原子在化学键中把成键电子拉向自己的能力有多强。常用的标度是鲍林提出的，最大约为 4。原子序数 20 以内的稀有气体（He、Ne、Ar）没有数值，因为它们几乎不成键。',
+        en: 'The [[elektronegativitaet]] (EN) tells how strongly an atom pulls the bonding electrons towards itself in a bond. The usual scale is Linus Pauling\'s and goes up to 4. The noble gases up to Z = 20 (He, Ne, Ar) have no value because they practically form no bonds.'
       }
     },
     {

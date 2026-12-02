@@ -31,7 +31,7 @@ Lab.lesson({
       type: 'task',
       sim: { locked: [] },
       text: {
-        de: 'Probiere die Verfahren aus. Ziel des ersten Schritts: Eines der beiden Stoffe soll sich vom anderen unterscheiden lassen.',
+        de: 'Probiere die Verfahren aus. Ziel des ersten Schritts: Einer der beiden Stoffe soll sich vom anderen unterscheiden lassen.',
         zh: '试试各种方法。第一步的目标：让两种物质中的一种和另一种区分开。',
         en: 'Try the methods. The aim of the first step: one of the two substances should become distinguishable from the other.'
       },
