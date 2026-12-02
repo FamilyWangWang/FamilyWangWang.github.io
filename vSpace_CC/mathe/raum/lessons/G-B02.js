@@ -47,9 +47,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'net', h: 6, t: 0, reset: true, locked: LOCK_ALL },
       text: {
-        de: 'Jetzt geht es um die [[oberflaeche]], also um Pappe statt Wasser. Das Prisma aus Pappe liegt auf seiner Seitenfläche 3 cm × 6 cm.\n\nEs hat fünf Flächen: zwei Dreiecke (je 6 cm²) und drei Rechtecke, alle 6 cm hoch und 3 cm, 4 cm und 5 cm breit. Die drei Rechtecke zusammen heißen [[mantel_prisma]] M.',
-        zh: '现在要算的是[[oberflaeche]]，也就是用纸板而不是水。纸板做的棱柱躺在它 3 cm × 6 cm 的那个侧面上。\n\n它有五个面：两个三角形（各 6 cm²）和三个长方形，都是 6 cm 高，宽分别是 3 cm、4 cm 和 5 cm。三个长方形合起来叫[[mantel_prisma]] M。',
-        en: 'Now it is about the [[oberflaeche]], so cardboard instead of water. The cardboard prism lies on its 3 cm × 6 cm side face.\n\nIt has five faces: two triangles (6 cm² each) and three rectangles, all 6 cm high and 3 cm, 4 cm and 5 cm wide. The three rectangles together are called the [[mantel_prisma]] M.'
+        de: 'Jetzt geht es um die [[oberflaeche]], also darum, wie viel Pappe man braucht. Das Prisma aus Pappe liegt auf seiner Seitenfläche 3 cm × 6 cm.\n\nEs hat fünf Flächen: zwei Dreiecke (je 6 cm²) und drei Rechtecke, alle 6 cm hoch und 3 cm, 4 cm und 5 cm breit. Die drei Rechtecke zusammen heißen [[mantel_prisma]] M.',
+        zh: '现在要算的是[[oberflaeche]]，也就是需要多少纸板。纸板做的棱柱躺在它 3 cm × 6 cm 的那个侧面上。\n\n它有五个面：两个三角形（各 6 cm²）和三个长方形，都是 6 cm 高，宽分别是 3 cm、4 cm 和 5 cm。三个长方形合起来叫[[mantel_prisma]] M。',
+        en: 'Now it is about the [[oberflaeche]], that is, how much cardboard you need. The cardboard prism lies on its 3 cm × 6 cm side face.\n\nIt has five faces: two triangles (6 cm² each) and three rectangles, all 6 cm high and 3 cm, 4 cm and 5 cm wide. The three rectangles together are called the [[mantel_prisma]] M.'
       }
     },
     {

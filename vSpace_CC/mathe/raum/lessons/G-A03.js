@@ -109,7 +109,7 @@ Lab.lesson({
           q: { de: 'Ein Quader ist 5 cm lang, 4 cm breit und 3 cm hoch. Wie groß ist sein Volumen?', zh: '一个长方体长 5 cm、宽 4 cm、高 3 cm。它的体积是多少？', en: 'A cuboid is 5 cm long, 4 cm wide and 3 cm high. What is its volume?' },
           options: [{ de: '12 cm³', zh: '12 cm³', en: '12 cm³' }, { de: '60 cm³', zh: '60 cm³', en: '60 cm³' }, { de: '94 cm³', zh: '94 cm³', en: '94 cm³' }],
           answer: 1,
-          explain: { de: 'V = 5 · 4 · 3 = 60 cm³. (12 wäre die Summe der Kanten a + b + c, 94 die Oberfläche in cm².)', zh: 'V = 5 × 4 × 3 = 60 cm³。（12 是 a + b + c 的和，94 是以 cm² 为单位的表面积。）', en: 'V = 5 · 4 · 3 = 60 cm³. (12 would be the sum a + b + c, 94 the surface area in cm².)' }
+          explain: { de: 'V = 5 · 4 · 3 = 60 cm³. (12 wäre die Summe a + b + c, 94 die Oberfläche in cm².)', zh: 'V = 5 × 4 × 3 = 60 cm³。（12 是 a + b + c 的和，94 是以 cm² 为单位的表面积。）', en: 'V = 5 · 4 · 3 = 60 cm³. (12 would be the sum a + b + c, 94 the surface area in cm².)' }
         },
         {
           q: { de: 'Ein Würfel hat die Kantenlänge 3 cm. Wie groß ist seine Oberfläche?', zh: '一个正方体的棱长是 3 cm。它的表面积是多少？', en: 'A cube has edges of 3 cm. What is its surface area?' },
