@@ -55,9 +55,9 @@ Lab.lesson({
     {
       type: 'predict',
       text: {
-        de: 'Das Mikrofon wird von 0,5 m auf **1 m** vom Lautsprecher weggerückt. Was passiert mit der Amplitude am Schirm?',
-        zh: '把话筒从距扬声器 0.5 m 处移到 **1 m** 处。屏幕上的振幅会怎样？',
-        en: 'The microphone is moved from 0.5 m to **1 m** away from the loudspeaker. What happens to the amplitude on the screen?'
+        de: 'Das Mikrofon wird von 0,5 m auf **1 m** vom Lautsprecher weggerückt. In der Nähe sind keine Wände, die den Schall zurückwerfen. Was passiert mit der Amplitude am Schirm?',
+        zh: '把话筒从距扬声器 0.5 m 处移到 **1 m** 处。附近没有会反射声音的墙。屏幕上的振幅会怎样？',
+        en: 'The microphone is moved from 0.5 m to **1 m** away from the loudspeaker. There are no walls nearby that reflect the sound. What happens to the amplitude on the screen?'
       },
       options: [
         { de: 'Sie wird halb so groß.', zh: '变为一半。', en: 'It halves.' },

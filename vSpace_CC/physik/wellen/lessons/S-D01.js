@@ -38,7 +38,7 @@ Lab.lesson({
       },
       goal: s => [100, 200, 400].every(m => s.records.some(r => r.D === 10 && r.m === m)),
       done: {
-        de: '100 g: 0,628 s · 200 g: 0,889 s · 400 g: 1,257 s. Vierfache Masse – doppelte Periodendauer: **T ~ √m**. Eine schwerere Masse ist träger und wird langsamer beschleunigt.',
+        de: '100 g: 0,628 s · 200 g: 0,889 s · 400 g: 1,257 s. Vierfache Masse – doppelte Periodendauer: **T ~ √m**. Ein schwererer Körper ist träger und wird langsamer beschleunigt.',
         zh: '100 g：0.628 s · 200 g：0.889 s · 400 g：1.257 s。质量变为 4 倍，周期变为 2 倍：**T ∝ √m**。质量越大，惯性越大，加速越慢。',
         en: '100 g: 0.628 s · 200 g: 0.889 s · 400 g: 1.257 s. Four times the mass – twice the period: **T ∝ √m**. A heavier body has more inertia and is accelerated more slowly.'
       }

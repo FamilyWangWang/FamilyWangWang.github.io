@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'predict',
       sim: { r: 1, locked: ['n', 'r', 'prot', 'record'] },
       text: {
-        de: 'Jetzt wird ein **zweiter, gleicher** Lautsprecher dicht neben den ersten gestellt; beide laufen gleichzeitig. Welchen Pegel misst man in 1 m Abstand?',
-        zh: '现在在第一个扬声器旁边紧挨着放**第二个相同的**扬声器，两个同时播放。在 1 m 处测得的声级是多少？',
-        en: 'Now a **second, identical** loudspeaker is put right next to the first; both play at the same time. What level do you measure at 1 m?'
+        de: 'Jetzt wird ein **zweiter, gleicher** Lautsprecher dicht neben den ersten gestellt; beide rauschen gleichzeitig gleich laut, aber unabhängig voneinander (wie zwei Maschinen). Welchen Pegel misst man in 1 m Abstand?',
+        zh: '现在在第一个扬声器旁边紧挨着放**第二个相同的**扬声器，两个同时发出同样响的噪声，但彼此独立（就像两台机器）。在 1 m 处测得的声级是多少？',
+        en: 'Now a **second, identical** loudspeaker is put right next to the first; both give off equally loud noise at the same time, but independently of each other (like two machines). What level do you measure at 1 m?'
       },
       options: [
         { de: 'etwa 93 dB', zh: '约 93 dB', en: 'about 93 dB' },

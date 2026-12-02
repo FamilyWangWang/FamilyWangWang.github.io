@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => [0.5, 1.6, 3.0].every(f => s.records.some(r => r.f === f && r.damp === 'weak')),
       done: {
-        de: '0,5 Hz: 0,6 cm – der Körper geht einfach mit dem Motor mit. 1,6 Hz: **9,7 cm** – fast 20-mal so viel wie der Motorhub! 3,0 Hz: 0,2 cm – der Körper kommt kaum mit. Stimmt die Erregerfrequenz mit der Eigenfrequenz überein, wird die Amplitude riesig: [[resonanz]].',
-        zh: '0.5 Hz：0.6 cm——物体只是跟着电动机一起动。1.6 Hz：**9.7 cm**——几乎是电动机行程的 20 倍！3.0 Hz：0.2 cm——物体几乎跟不上。驱动频率等于固有频率时，振幅变得非常大：这就是[[resonanz]]。',
-        en: '0.5 Hz: 0.6 cm – the body simply moves along with the motor. 1.6 Hz: **9.7 cm** – almost 20 times the motor stroke! 3.0 Hz: 0.2 cm – the body hardly follows. When the driving frequency matches the natural frequency, the amplitude becomes huge: [[resonanz]].'
+        de: '0,5 Hz: 0,6 cm – der Körper geht einfach mit dem Motor mit. 1,6 Hz: **9,7 cm** – fast 20-mal so viel wie der Ausschlag des Aufhängepunkts (0,5 cm)! 3,0 Hz: 0,2 cm – der Körper kommt kaum mit. Stimmt die Erregerfrequenz mit der Eigenfrequenz überein, wird die Amplitude riesig: [[resonanz]].',
+        zh: '0.5 Hz：0.6 cm——物体只是跟着电动机一起动。1.6 Hz：**9.7 cm**——几乎是悬挂点振幅（0.5 cm）的 20 倍！3.0 Hz：0.2 cm——物体几乎跟不上。驱动频率等于固有频率时，振幅变得非常大：这就是[[resonanz]]。',
+        en: '0.5 Hz: 0.6 cm – the body simply moves along with the motor. 1.6 Hz: **9.7 cm** – almost 20 times the amplitude of the suspension point (0.5 cm)! 3.0 Hz: 0.2 cm – the body hardly follows. When the driving frequency matches the natural frequency, the amplitude becomes huge: [[resonanz]].'
       }
     },
     {
@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode', 'record'] },
       text: {
-        de: '**Resonanz im Alltag**\n\n<ul><li>Nützlich: Auf der Schaukel schwingt man im richtigen Takt immer höher. Ein Radio wählt einen Sender, indem ein Schwingkreis auf dessen Frequenz abgestimmt wird. Musikinstrumente verstärken ihre Töne mit Resonanzkörpern.</li><li>Gefährlich: 1831 stürzte bei Manchester die Broughton-Hängebrücke ein, als Soldaten im Gleichschritt darüber marschierten – ihr Schritt traf die Eigenfrequenz der Brücke (eine **Resonanzkatastrophe**). Seitdem sollen Soldaten auf Brücken nicht im Gleichschritt gehen. Maschinen brauchen Schwingungsdämpfer.</li><li>Die Stoßdämpfer im Auto dämpfen die Schwingungen auf den Federn, damit das Auto auf welliger Straße nicht ins Schaukeln gerät.</li></ul>',
-        zh: '**生活中的共振**\n\n<ul><li>有用的：荡秋千时按正确的节拍用力，就会越荡越高。收音机通过把振荡电路调到电台的频率来选台。乐器用共鸣箱放大声音。</li><li>危险的：1831 年，英国曼彻斯特附近的布劳顿吊桥在一队士兵齐步走过时倒塌了——他们的步伐节奏正好等于桥的固有频率（**共振灾难**）。从那以后，士兵过桥时不再齐步走。机器需要减振器。</li><li>汽车上的减振器能衰减弹簧上的振动，使汽车在起伏的路面上不会剧烈摇晃。</li></ul>',
-        en: '**Resonance in everyday life**\n\n<ul><li>Useful: on a swing you go higher and higher if you push in the right rhythm. A radio picks a station by tuning an oscillating circuit to its frequency. Musical instruments amplify their notes with sound boxes.</li><li>Dangerous: in 1831 the Broughton suspension bridge near Manchester collapsed while soldiers marched across it in step – their rhythm matched the natural frequency of the bridge (a **resonance catastrophe**). Since then soldiers break step on bridges. Machines need vibration dampers.</li><li>The shock absorbers in a car damp the oscillations on the springs so the car does not rock on a bumpy road.</li></ul>'
+        de: '**Resonanz im Alltag**\n\n<ul><li>Nützlich: Auf der Schaukel schwingt man im richtigen Takt immer höher. Ein Radio wählt einen Sender, indem ein Schwingkreis auf dessen Frequenz abgestimmt wird. Musikinstrumente verstärken ihre Töne mit Resonanzkörpern.</li><li>Gefährlich: 1831 stürzte bei Manchester die Broughton-Hängebrücke ein, als Soldaten im Gleichschritt darüber marschierten. Die Brücke schwang im Takt der Schritte immer stärker mit, bis ein Bolzen brach – eine **Resonanzkatastrophe**. Seitdem sollen Soldaten auf Brücken nicht im Gleichschritt gehen. Maschinen brauchen Schwingungsdämpfer.</li><li>Die Stoßdämpfer im Auto dämpfen die Schwingungen auf den Federn, damit das Auto auf welliger Straße nicht ins Schaukeln gerät.</li></ul>',
+        zh: '**生活中的共振**\n\n<ul><li>有用的：荡秋千时按正确的节拍用力，就会越荡越高。收音机通过把振荡电路调到电台的频率来选台。乐器用共鸣箱放大声音。</li><li>危险的：1831 年，英国曼彻斯特附近的布劳顿吊桥在一队士兵齐步走过时倒塌了——桥随着步伐的节奏摆动得越来越厉害，直到一个螺栓断裂——这就是**共振灾难**。从那以后，士兵过桥时不再齐步走。机器需要减振器。</li><li>汽车上的减振器能衰减弹簧上的振动，使汽车在起伏的路面上不会剧烈摇晃。</li></ul>',
+        en: '**Resonance in everyday life**\n\n<ul><li>Useful: on a swing you go higher and higher if you push in the right rhythm. A radio picks a station by tuning an oscillating circuit to its frequency. Musical instruments amplify their notes with sound boxes.</li><li>Dangerous: in 1831 the Broughton suspension bridge near Manchester collapsed while soldiers marched across it in step. The bridge swung more and more strongly in time with their steps until a bolt broke – a **resonance catastrophe**. Since then soldiers break step on bridges. Machines need vibration dampers.</li><li>The shock absorbers in a car damp the oscillations on the springs so the car does not rock on a bumpy road.</li></ul>'
       }
     },
     {
