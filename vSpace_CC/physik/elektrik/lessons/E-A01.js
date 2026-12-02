@@ -85,9 +85,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode', 'meters'] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Ein einfacher [[stromkreis]] besteht aus Spannungsquelle, Schalter, Lampe und den Kabeln dazwischen; jedes davon ist eine [[leitung]].</li><li>Die Lampe leuchtet nur, wenn der Stromkreis **geschlossen** ist: ein lückenloser Weg vom [[pluspol]] zum [[minuspol]].</li><li>Ist der Weg irgendwo unterbrochen (offener Schalter, herausgedrehte Lampe), fließt kein Strom.</li><li>Nie an der Steckdose experimentieren!</li></ul>\n\nDu kannst jetzt auch eine zweite oder dritte Lampe dazunehmen.',
+        de: '**Zusammenfassung**\n\n<ul><li>Ein einfacher [[stromkreis]] besteht aus Spannungsquelle, Schalter, Lampe und den Kabeln dazwischen; jedes Kabel ist eine [[leitung]].</li><li>Die Lampe leuchtet nur, wenn der Stromkreis **geschlossen** ist: ein lückenloser Weg vom [[pluspol]] zum [[minuspol]].</li><li>Ist der Weg irgendwo unterbrochen (offener Schalter, herausgedrehte Lampe), fließt kein Strom.</li><li>Nie an der Steckdose experimentieren!</li></ul>\n\nDu kannst jetzt auch eine zweite oder dritte Lampe dazunehmen.',
         zh: '**小结**\n\n<ul><li>简单的[[stromkreis]]由电源、开关、灯泡和连接它们的[[leitung]]组成。</li><li>只有电路**闭合**时灯泡才亮：从[[pluspol]]到[[minuspol]]有一条没有断开的通路。</li><li>只要通路在某处断开（开关断开、灯泡被拧下），就没有电流。</li><li>绝对不要用插座做实验！</li></ul>\n\n现在你也可以再加上第二个或第三个灯泡试试。',
-        en: '**Summary**\n\n<ul><li>A simple [[stromkreis]] consists of a power source, a switch, a bulb and the connecting wires; each of them is a [[leitung]].</li><li>The bulb only shines when the circuit is **closed**: an unbroken path from the [[pluspol]] to the [[minuspol]].</li><li>If the path is broken anywhere (open switch, unscrewed bulb), no current flows.</li><li>Never experiment with the mains socket!</li></ul>\n\nYou can now add a second or third bulb, too.'
+        en: '**Summary**\n\n<ul><li>A simple [[stromkreis]] consists of a power source, a switch, a bulb and the connecting wires; each wire is a [[leitung]].</li><li>The bulb only shines when the circuit is **closed**: an unbroken path from the [[pluspol]] to the [[minuspol]].</li><li>If the path is broken anywhere (open switch, unscrewed bulb), no current flows.</li><li>Never experiment with the mains socket!</li></ul>\n\nYou can now add a second or third bulb, too.'
       }
     },
     {

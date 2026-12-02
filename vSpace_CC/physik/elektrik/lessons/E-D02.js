@@ -107,9 +107,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'rc', modes: ['rc'], R: 10, tc: 0, t: 0, records: [], locked: ['R', 'run', 'tc', 'record'] },
       text: {
-        de: 'Kondensatoren speichern Ladung und geben sie wieder ab. Auf der Platine ist ein Kondensator mit C = 100 µF (das ist 10⁶-mal mehr als vorhin), aufgeladen auf U₀ = 10 V. Legt man den Schalter um, entlädt er sich über den Widerstand R. Ein Messwerterfassungssystem zeichnet die Spannung am Kondensator auf.',
-        zh: '电容器可以储存电荷，也可以把电荷释放出来。电路板上有一个 C = 100 µF 的电容器（比刚才大 10⁶ 倍），已充电到 U₀ = 10 V。拨动开关后，它通过电阻 R 放电。数据采集系统记录电容器两端的电压。',
-        en: 'Capacitors store charge and release it again. On the board there is a capacitor with C = 100 µF (that is 10⁶ times more than before), charged to U₀ = 10 V. When you flip the switch, it discharges through the resistor R. A data logger records the voltage across the capacitor.'
+        de: 'Kondensatoren speichern Ladung und geben sie wieder ab. Auf der Platine ist ein Kondensator mit C = 100 µF (rund eine Million Mal mehr als vorhin), aufgeladen auf U₀ = 10 V. Legt man den Schalter um, entlädt er sich über den Widerstand R. Ein Messwerterfassungssystem zeichnet die Spannung am Kondensator auf.',
+        zh: '电容器可以储存电荷，也可以把电荷释放出来。电路板上有一个 C = 100 µF 的电容器（大约是刚才的一百万倍），已充电到 U₀ = 10 V。拨动开关后，它通过电阻 R 放电。数据采集系统记录电容器两端的电压。',
+        en: 'Capacitors store charge and release it again. On the board there is a capacitor with C = 100 µF (roughly a million times more than before), charged to U₀ = 10 V. When you flip the switch, it discharges through the resistor R. A data logger records the voltage across the capacitor.'
       }
     },
     {

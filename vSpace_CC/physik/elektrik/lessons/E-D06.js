@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { N: 300, A: 8, locked: ['N', 'A', 'tr', 'wave', 'record'] },
+      sim: { N: 300, A: 4, locked: ['N', 'A', 'tr', 'wave', 'record'] },
       text: {
         de: 'N = 300, Anstiegszeit 0,1 s. Statt der Spule mit A = 4 cm² Querschnitt nimmt man eine mit dreifacher Fläche, A = 12 cm². Beide liegen ganz im homogenen Feld. Wie ändert sich die Spannung?',
         zh: 'N = 300，上升时间 0.1 s。把横截面积 A = 4 cm² 的线圈换成面积为它三倍的线圈，A = 12 cm²。两个线圈都完全处在匀强磁场中。电压怎样变化？',
