@@ -251,7 +251,10 @@
         if (a.correct) {
           block.append(el('div', { class: 'feedback is-ok', html: `<strong>${U('correct')}</strong> ` + (q.explain ? R(q.explain).replace(/^<p>|<\/p>$/g, '') : '') }));
         } else if (lastTry != null) {
-          block.append(el('div', { class: 'feedback is-bad', text: U('wrong') }));
+          // After two wrong tries the explanation is shown as help; the right answer still has to be picked.
+          const help = a.tried.length >= 2 && q.explain;
+          block.append(el('div', { class: 'feedback is-bad', text: U(help ? 'wrongTwice' : 'wrong') }));
+          if (help) block.append(el('div', { class: 'feedback is-info', html: `<strong>${U('explanation')}</strong> ` + R(q.explain).replace(/^<p>|<\/p>$/g, '') }));
         }
         body.append(block);
       });

@@ -52,6 +52,8 @@
     quiz:         { de: 'Teste dich', zh: '小测验', en: 'Check yourself' },
     correct:      { de: 'Richtig!', zh: '正确！', en: 'Correct!' },
     wrong:        { de: 'Noch nicht. Versuch es noch einmal.', zh: '还不对，再试一次。', en: 'Not yet. Try again.' },
+    wrongTwice:   { de: 'Noch nicht. Lies die Erklärung und wähle dann die richtige Antwort.', zh: '还不对。读一读下面的解析，再选出正确答案。', en: 'Not yet. Read the explanation, then pick the right answer.' },
+    explanation:  { de: 'Erklärung:', zh: '解析：', en: 'Explanation:' },
     lessonDone:   { de: 'Lektion abgeschlossen!', zh: '本课完成！', en: 'Lesson complete!' },
     prereq:       { de: 'Vorwissen', zh: '前置知识', en: 'Prerequisites' },
     summary:      { de: 'Zusammenfassung', zh: '小结', en: 'Summary' },
