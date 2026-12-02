@@ -46,15 +46,15 @@ Lab.lesson({
       type: 'task',
       sim: { mode: 'brown', tempB: 10, molecules: false, locked: ['mode'] },
       text: {
-        de: 'Ein Blick durchs Mikroskop: Ein Pollenkorn schwimmt in Wasser. Starte und beobachte es. Stelle dann **70 °C** ein und beobachte mindestens 15 Sekunden. Mit dem Schalter kannst du die (in Wirklichkeit unsichtbaren) Wasserteilchen einblenden.',
-        zh: '用显微镜观察：一颗花粉粒浮在水中。开始并观察它。然后调到 **70 °C**，至少观察 15 秒。打开开关，可以显示水分子（实际上是看不见的）。',
-        en: 'A look through the microscope: a pollen grain floats in water. Start and watch it. Then set **70 °C** and watch for at least 15 seconds. The switch shows the water particles (invisible in reality).'
+        de: 'Ein Blick durchs Mikroskop: Ein winziges Körnchen aus dem Inneren eines Pollenkorns schwimmt in Wasser. Starte und beobachte es. Stelle dann **70 °C** ein und beobachte mindestens 15 Sekunden. Mit dem Schalter kannst du die (in Wirklichkeit unsichtbaren) Wasserteilchen einblenden.',
+        zh: '用显微镜观察：一颗从花粉粒里释放出来的微小颗粒浮在水中。开始并观察它。然后调到 **70 °C**，至少观察 15 秒。打开开关，可以显示水分子（实际上是看不见的）。',
+        en: 'A look through the microscope: a tiny particle from inside a pollen grain floats in water. Start and watch it. Then set **70 °C** and watch for at least 15 seconds. The switch shows the water particles (invisible in reality).'
       },
       goal: s => s.mode === 'brown' && s.tempB === 70 && s.t >= 15,
       done: {
-        de: 'Das Pollenkorn zittert unregelmäßig hin und her, im heißen Wasser heftiger. Robert Brown sah das 1827 zum ersten Mal ([[brownsche_bewegung]]). Erklärt hat es Albert Einstein 1905: Das Korn wird von allen Seiten von den unsichtbaren Wasserteilchen angestoßen – mal mehr von links, mal mehr von rechts.',
-        zh: '花粉粒不规则地来回颤动，在热水中更剧烈。罗伯特·布朗在 1827 年第一次看到这种现象（[[brownsche_bewegung]]）。爱因斯坦在 1905 年解释了它：花粉粒从各个方向受到看不见的水分子的撞击——有时左边撞得多，有时右边撞得多。',
-        en: 'The pollen grain jiggles irregularly to and fro, more violently in hot water. Robert Brown first saw this in 1827 ([[brownsche_bewegung]]). Albert Einstein explained it in 1905: the grain is bumped from all sides by the invisible water particles – sometimes more from the left, sometimes more from the right.'
+        de: 'Das Körnchen zittert unregelmäßig hin und her, im heißen Wasser heftiger. Robert Brown sah das 1827 zum ersten Mal ([[brownsche_bewegung]]). Erklärt hat es Albert Einstein 1905: Das Korn wird von allen Seiten von den unsichtbaren Wasserteilchen angestoßen – mal mehr von links, mal mehr von rechts.',
+        zh: '这颗微粒不规则地来回颤动，在热水中更剧烈。罗伯特·布朗在 1827 年第一次看到这种现象（[[brownsche_bewegung]]）。爱因斯坦在 1905 年解释了它：微粒从各个方向受到看不见的水分子的撞击——有时左边撞得多，有时右边撞得多。',
+        en: 'The particle jiggles irregularly to and fro, more violently in hot water. Robert Brown first saw this in 1827 ([[brownsche_bewegung]]). Albert Einstein explained it in 1905: the grain is bumped from all sides by the invisible water particles – sometimes more from the left, sometimes more from the right.'
       }
     },
     {

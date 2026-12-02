@@ -7,7 +7,8 @@
           top, the warm water stays up and hardly anything moves.
    'rad'  Radiation: a 100 W infrared lamp shines on three cans (black, white, shiny) with 200 ml water and a
           thermometer each; or the cans start hot (70 °C) with the lamp off and cool down.
-          dT/dt = a · I · k − b · (T − 20 °C) with absorptance = emittance a (black 0.95, white 0.35, shiny 0.1),
+          dT/dt = a · I · k − b · (T − 20 °C) with absorptance a for the lamp light (black 0.95, white 0.35, shiny 0.1);
+          cooling uses the emittance e for the long-wave infrared of a 70 °C can (black 0.95, white 0.9, shiny 0.1),
           I ∝ 1 / d², b chosen so that the black can heats about 14 K in 10 min at 20 cm.
    Time-lapse ×10 (cond, rad) – the clock shows lab time. This file holds the physics, the controls and the 2D view;
    sims/transfer3d.js renders 3D.
@@ -28,9 +29,9 @@
   };
   const BEADS = [2, 4, 6, 8, 10, 12, 14, 16, 18];   // cm
   const CANS = {
-    black: { a: 0.95, color: '#222222', name: { de: 'schwarz', zh: '黑色', en: 'black' } },
-    white: { a: 0.35, color: '#f2f2ee', name: { de: 'weiß', zh: '白色', en: 'white' } },
-    shiny: { a: 0.10, color: '#c3c8ce', name: { de: 'blank (glänzend)', zh: '光亮（银色）', en: 'shiny (silver)' } }
+    black: { a: 0.95, e: 0.95, color: '#222222', name: { de: 'schwarz', zh: '黑色', en: 'black' } },
+    white: { a: 0.35, e: 0.9, color: '#f2f2ee', name: { de: 'weiß', zh: '白色', en: 'white' } },
+    shiny: { a: 0.10, e: 0.10, color: '#c3c8ce', name: { de: 'blank (glänzend)', zh: '光亮（银色）', en: 'shiny (silver)' } }
   };
   const SPEED = { cond: 10, conv: 1, rad: 10 };
   const T_MAX = { cond: 600, conv: 120, rad: 900 };
@@ -40,7 +41,7 @@
   // radiation: closed form for constant lamp
   const B = 1 / 900;                 // 1/s
   const canT = (key, d, t, start) => {
-    if (start === 'hot') return 20 + 50 * Math.exp(-B * CANS[key].a * 1.6 * t - B * 0.6 * t);   // cooling: emission ∝ a plus convection
+    if (start === 'hot') return 20 + 50 * Math.exp(-B * CANS[key].e * 1.6 * t - B * 0.6 * t);   // cooling: emission ∝ e plus convection
     const Tinf = 20 + 22 * CANS[key].a * Math.pow(0.2 / d, 2) / 1.0;
     return Tinf - (Tinf - 20) * Math.exp(-B * 1.2 * t);
   };

@@ -17,9 +17,9 @@ Lab.lesson({
       type: 'task',
       sim: { bath: 'ice', locked: ['mode'] },
       text: {
-        de: 'Anders Celsius wählte zwei **Fixpunkte**: schmelzendes Eis (**0 °C**) und siedendes Wasser (**100 °C**). Stecke das Thermometer in **Eiswasser** und in **siedendes Wasser** (Klick auf das Gefäß) und trage jedes Mal die Länge der Säule ein.',
-        zh: '摄尔修斯选了两个**定点**：正在熔化的冰（**0 °C**）和沸腾的水（**100 °C**）。把温度计分别插入**冰水混合物**和**沸水**中（点击容器），每次都记录液柱的长度。',
-        en: 'Anders Celsius chose two **fixed points**: melting ice (**0 °C**) and boiling water (**100 °C**). Put the thermometer into **ice water** and into **boiling water** (click the vessel) and record the length of the column each time.'
+        de: 'Die Celsius-Skala (nach Anders Celsius) hat zwei **Fixpunkte**: schmelzendes Eis (**0 °C**) und siedendes Wasser bei normalem Luftdruck (**100 °C**). Stecke das Thermometer in **Eiswasser** und in **siedendes Wasser** (Klick auf das Gefäß) und trage jedes Mal die Länge der Säule ein.',
+        zh: '摄氏温标（以摄尔修斯命名）有两个**定点**：正在熔化的冰（**0 °C**）和标准大气压下沸腾的水（**100 °C**）。把温度计分别插入**冰水混合物**和**沸水**中（点击容器），每次都记录液柱的长度。',
+        en: 'The Celsius scale (named after Anders Celsius) has two **fixed points**: melting ice (**0 °C**) and water boiling at normal air pressure (**100 °C**). Put the thermometer into **ice water** and into **boiling water** (click the vessel) and record the length of the column each time.'
       },
       goal: s => ['ice', 'boil'].every(b => s.records.some(r => r.bath === b)),
       done: {

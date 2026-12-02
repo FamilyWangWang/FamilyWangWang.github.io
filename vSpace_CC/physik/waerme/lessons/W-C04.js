@@ -97,27 +97,27 @@ Lab.lesson({
       },
       goal: s => s.records.some(r => r.mode === 'rad' && r.start === 'hot' && r.t >= 900),
       done: {
-        de: 'Schwarz **26,0 °C**, weiß **35,7 °C**, blank **43,4 °C**. Ein guter Absorber ist auch ein guter **Strahler**: Die schwarze Dose gibt ihre Wärme am schnellsten ab, die blanke hält sie am längsten.',
-        zh: '黑色 **26.0 °C**，白色 **35.7 °C**，光亮 **43.4 °C**。善于吸收辐射的物体也善于**向外辐射**：黑色罐子散热最快，光亮的罐子保温最久。',
-        en: 'Black **26.0 °C**, white **35.7 °C**, shiny **43.4 °C**. A good absorber is also a good **emitter**: the black can loses its heat fastest, the shiny one keeps it longest.'
+        de: 'Schwarz **26,0 °C**, weiß **26,5 °C**, blank **43,4 °C**. Ein guter Absorber ist auch ein guter **Strahler**: Die schwarze Dose gibt ihre Wärme am schnellsten ab, die blanke hält sie am längsten. Überraschend: Die weiße Dose kühlt fast so schnell ab wie die schwarze. Eine 70 °C warme Dose sendet nur unsichtbare, langwellige Infrarotstrahlung aus – und die absorbiert und sendet weiße Farbe fast so gut wie schwarze. Weiß ist sie nur für Licht.',
+        zh: '黑色 **26.0 °C**，白色 **26.5 °C**，光亮 **43.4 °C**。善于吸收辐射的物体也善于**向外辐射**：黑色罐子散热最快，光亮的罐子保温最久。出人意料的是：白色罐子几乎和黑色罐子冷却得一样快。70 °C 的罐子只发出看不见的长波红外线——白色涂料吸收和发出这种红外线的本领几乎和黑色涂料一样强。它只是对可见光来说是白色的。',
+        en: 'Black **26.0 °C**, white **26.5 °C**, shiny **43.4 °C**. A good absorber is also a good **emitter**: the black can loses its heat fastest, the shiny one keeps it longest. Surprisingly, the white can cools almost as fast as the black one. A can at 70 °C gives off only invisible long-wave infrared – and white paint absorbs and emits that almost as well as black paint. It is white only for light.'
       }
     },
     {
       type: 'explain',
       sim: { locked: ['mode', 'record'] },
       text: {
-        de: '**Anwendungen**\n\n<ul><li>**Thermoskanne**: Vakuum zwischen zwei Glaswänden verhindert Leitung und Strömung; die verspiegelten Wände verhindern Strahlung.</li><li>**Rettungsdecke**: glänzende Folie wirft die Körperwärme zurück.</li><li>**Sonnenkollektoren** sind schwarz, **Häuser im Süden** oft weiß gestrichen.</li><li>Im Sommer ist ein schwarzes Auto viel heißer als ein weißes.</li></ul>',
-        zh: '**应用**\n\n<ul><li>**保温瓶**：两层玻璃之间是真空，可以防止传导和对流；镀银的瓶壁可以防止辐射。</li><li>**急救毯**：光亮的薄膜把人体的热量反射回去。</li><li>**太阳能集热器**是黑色的，**南方的房子**常常刷成白色。</li><li>夏天，黑色的汽车比白色的热得多。</li></ul>',
-        en: '**Applications**\n\n<ul><li>**Vacuum flask**: a vacuum between two glass walls stops conduction and convection; the mirrored walls stop radiation.</li><li>**Rescue blanket**: shiny foil reflects body heat back.</li><li>**Solar collectors** are black, **houses in the south** are often painted white.</li><li>In summer a black car gets much hotter than a white one.</li></ul>'
+        de: '**Anwendungen**\n\n<ul><li>**Thermoskanne**: Vakuum zwischen zwei Glaswänden unterbindet Leitung und Strömung fast ganz; die verspiegelten Wände werfen die Wärmestrahlung zurück.</li><li>**Rettungsdecke**: glänzende Folie wirft die Körperwärme zurück.</li><li>**Sonnenkollektoren** sind schwarz, **Häuser im Süden** oft weiß gestrichen.</li><li>Im Sommer ist ein schwarzes Auto viel heißer als ein weißes.</li></ul>',
+        zh: '**应用**\n\n<ul><li>**保温瓶**：两层玻璃之间是真空，几乎完全阻断了传导和对流；镀银的瓶壁把热辐射反射回去。</li><li>**急救毯**：光亮的薄膜把人体的热量反射回去。</li><li>**太阳能集热器**是黑色的，**南方的房子**常常刷成白色。</li><li>夏天，黑色的汽车比白色的热得多。</li></ul>',
+        en: '**Applications**\n\n<ul><li>**Vacuum flask**: a vacuum between two glass walls almost completely stops conduction and convection; the mirrored walls reflect the thermal radiation back.</li><li>**Rescue blanket**: shiny foil reflects body heat back.</li><li>**Solar collectors** are black, **houses in the south** are often painted white.</li><li>In summer a black car gets much hotter than a white one.</li></ul>'
       }
     },
     {
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>[[waermestrahlung]] braucht keinen Stoff, sie geht auch durch das Vakuum.</li><li>Dunkle, matte Flächen absorbieren Strahlung gut, helle und blanke reflektieren sie.</li><li>Gute Absorber sind auch gute Strahler.</li><li>Doppelter Abstand – nur ein Viertel der Strahlung.</li><li>Drei Arten des Wärmetransports: [[waermeleitung]], [[waermestroemung]], [[waermestrahlung]].</li></ul>',
-        zh: '**小结**\n\n<ul><li>[[waermestrahlung]]不需要物质，在真空中也能传播。</li><li>深色、粗糙的表面善于吸收辐射，浅色和光亮的表面会反射辐射。</li><li>善于吸收的物体也善于辐射。</li><li>距离加倍，辐射只剩四分之一。</li><li>热传递的三种方式：[[waermeleitung]]、[[waermestroemung]]、[[waermestrahlung]]。</li></ul>',
-        en: '**Summary**\n\n<ul><li>[[waermestrahlung]] needs no material; it even passes through a vacuum.</li><li>Dark, matt surfaces absorb radiation well; light and shiny ones reflect it.</li><li>Good absorbers are also good emitters.</li><li>Twice the distance – only a quarter of the radiation.</li><li>Three ways heat travels: [[waermeleitung]], [[waermestroemung]], [[waermestrahlung]].</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>[[waermestrahlung]] braucht keinen Stoff, sie geht auch durch das Vakuum.</li><li>Dunkle, matte Flächen absorbieren Strahlung gut, blanke reflektieren sie. Weiße Flächen reflektieren Licht, die Wärmestrahlung warmer Körper aber kaum.</li><li>Gute Absorber sind auch gute Strahler.</li><li>Doppelter Abstand – nur ein Viertel der Strahlung.</li><li>Drei Arten des Wärmetransports: [[waermeleitung]], [[waermestroemung]], [[waermestrahlung]].</li></ul>',
+        zh: '**小结**\n\n<ul><li>[[waermestrahlung]]不需要物质，在真空中也能传播。</li><li>深色、粗糙的表面善于吸收辐射，光亮的表面会反射辐射。白色表面能反射光，却几乎不反射温热物体发出的热辐射。</li><li>善于吸收的物体也善于辐射。</li><li>距离加倍，辐射只剩四分之一。</li><li>热传递的三种方式：[[waermeleitung]]、[[waermestroemung]]、[[waermestrahlung]]。</li></ul>',
+        en: '**Summary**\n\n<ul><li>[[waermestrahlung]] needs no material; it even passes through a vacuum.</li><li>Dark, matt surfaces absorb radiation well; shiny ones reflect it. White surfaces reflect light but hardly reflect the thermal radiation of warm bodies.</li><li>Good absorbers are also good emitters.</li><li>Twice the distance – only a quarter of the radiation.</li><li>Three ways heat travels: [[waermeleitung]], [[waermestroemung]], [[waermestrahlung]].</li></ul>'
       }
     },
     {
