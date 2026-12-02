@@ -88,7 +88,8 @@ Lab.lesson({
         {
           q: { de: 'Welcher Anteil einer radioaktiven Probe ist nach drei Halbwertszeiten noch nicht zerfallen?', zh: '经过三个半衰期后，放射性样品中还有多少比例没有衰变？', en: 'What fraction of a radioactive sample has not yet decayed after three half-lives?' },
           options: [{ de: 'ein Achtel', zh: '八分之一', en: 'one eighth' }, { de: 'ein Drittel', zh: '三分之一', en: 'one third' }, { de: 'ein Sechstel', zh: '六分之一', en: 'one sixth' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Jede Halbwertszeit halbiert den Rest: ½ · ½ · ½ = ⅛.', zh: '每过一个半衰期，剩下的就减半：½ × ½ × ½ = ⅛。', en: 'Each half-life halves what is left: ½ × ½ × ½ = ⅛.' }
         },
         {
           q: { de: 'In einem Holzfund ist nur noch ein Viertel des ursprünglichen C-14 enthalten (T½ = 5730 Jahre). Wie alt ist er ungefähr?', zh: '一块出土木头中只剩下原来四分之一的 C-14（T½ = 5730 年）。它大约有多少年了？', en: 'A piece of ancient wood contains only a quarter of its original C-14 (T½ = 5730 years). Roughly how old is it?' },
@@ -99,7 +100,8 @@ Lab.lesson({
         {
           q: { de: 'Ein Kern der Sorte Ba-137m existiert schon seit 10 Minuten. Was gilt für ihn?', zh: '一个 Ba-137m 原子核已经存在了 10 分钟。关于它，下面哪项正确？', en: 'A Ba-137m nucleus has already existed for 10 minutes. What is true of it?' },
           options: [{ de: 'Er zerfällt in der nächsten Sekunde mit derselben Wahrscheinlichkeit wie ein ganz frischer Kern.', zh: '它在下一秒衰变的概率与一个刚产生的原子核相同。', en: 'It decays in the next second with the same probability as a brand-new nucleus.' }, { de: 'Er muss jetzt sofort zerfallen, seine Zeit ist abgelaufen.', zh: '它现在必须立刻衰变，它的时间到了。', en: 'It must decay right now, its time is up.' }, { de: 'Er kann nicht mehr zerfallen.', zh: '它不会再衰变了。', en: 'It can no longer decay.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Kern altert nicht: Seine Wahrscheinlichkeit, in der nächsten Sekunde zu zerfallen, ist immer gleich, egal wie lange er schon existiert. Die Halbwertszeit beschreibt nur, wie sich viele Kerne verhalten – für einen einzelnen sagt sie nicht, wann er zerfällt.', zh: '原子核不会“变老”：无论它已经存在了多久，它在下一秒衰变的概率始终相同。半衰期只描述大量原子核的行为——对单个原子核来说，它不能说明何时衰变。', en: 'A nucleus does not age: its probability of decaying in the next second is always the same, however long it has existed. The half-life only describes how many nuclei behave – for a single one it does not say when it will decay.' }
         }
       ]
     }

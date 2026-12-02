@@ -103,17 +103,20 @@ Lab.lesson({
         {
           q: { de: 'Ein Zählrohr misst ohne Präparat etwa 20 Impulse pro Minute. Woher kommen sie?', zh: '计数管在没有放射源时每分钟测到约 20 个脉冲。它们来自哪里？', en: 'Without a source a counter tube registers about 20 counts per minute. Where do they come from?' },
           options: [{ de: 'aus natürlicher Strahlung der Umgebung (Weltraum, Gestein, Radon)', zh: '来自周围环境的天然辐射（宇宙、岩石、氡）', en: 'from natural radiation in the surroundings (space, rocks, radon)' }, { de: 'Das Zählrohr ist kaputt.', zh: '计数管坏了。', en: 'The tube is broken.' }, { de: 'aus dem Stromnetz', zh: '来自电网', en: 'from the mains supply' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das ist der Nulleffekt: Strahlung aus dem Weltraum, aus Gesteinen und Baustoffen und vom Edelgas Radon in der Luft. Man zieht ihn von jeder Messung ab.', zh: '这就是本底计数：来自宇宙、岩石和建筑材料以及空气中稀有气体氡的辐射。每次测量都要把它减掉。', en: 'That is the background count: radiation from space, from rocks and building materials, and from the noble gas radon in the air. It is subtracted from every measurement.' }
         },
         {
           q: { de: 'Bei einem der drei Präparate aus dem Versuch misst man hinter 5 mm Aluminium deutlich mehr als den Nulleffekt. Welche Strahlung kommt durch?', zh: '用实验中三个放射源中的某一个时，在 5 mm 铝板后面测得的计数明显高于本底计数。哪种射线穿过了铝板？', en: 'With one of the three sources from the experiment you measure clearly more than the background behind 5 mm of aluminium. Which radiation gets through?' },
           options: [{ de: 'γ-Strahlung', zh: 'γ 射线', en: 'γ radiation' }, { de: 'α-Strahlung', zh: 'α 射线', en: 'α radiation' }, { de: 'β-Strahlung (Sr-90)', zh: 'β 射线（Sr-90）', en: 'β radiation (Sr-90)' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'α-Strahlung wird schon von Papier gestoppt, β-Strahlung (Sr-90) von 5 mm Aluminium – im Versuch blieb dahinter nur der Nulleffekt. γ-Strahlung (Co-60) durchdringt das Aluminium fast ungeschwächt.', zh: 'α 射线一张纸就能挡住，β 射线（Sr-90）会被 5 mm 铝挡住——实验中铝板后面只剩下本底计数。γ 射线（Co-60）几乎不减弱地穿过铝板。', en: 'α radiation is stopped by paper already, β radiation (Sr-90) by 5 mm of aluminium – in the experiment only the background count was left behind it. γ radiation (Co-60) passes through the aluminium almost unweakened.' }
         },
         {
           q: { de: 'Welche Strahlung wird im Magnetfeld **nicht** abgelenkt?', zh: '哪种射线在磁场中**不**偏转？', en: 'Which radiation is **not** deflected in a magnetic field?' },
           options: [{ de: 'γ-Strahlung', zh: 'γ 射线', en: 'γ radiation' }, { de: 'α-Strahlung', zh: 'α 射线', en: 'α radiation' }, { de: 'β-Strahlung', zh: 'β 射线', en: 'β radiation' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Magnetfeld lenkt nur geladene Teilchen ab. α-Teilchen (+2e) und β-Teilchen (−e) sind geladen und werden in entgegengesetzte Richtungen abgelenkt; γ-Strahlung besteht aus ungeladenen Photonen.', zh: '磁场只能使带电粒子偏转。α 粒子（+2e）和 β 粒子（−e）带电，会向相反方向偏转；γ 射线由不带电的光子组成。', en: 'A magnetic field only deflects charged particles. α particles (+2e) and β particles (−e) are charged and are deflected in opposite directions; γ radiation consists of uncharged photons.' }
         }
       ]
     }

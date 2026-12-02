@@ -82,12 +82,14 @@ Lab.lesson({
         {
           q: { de: 'Warum sendet Wasserstoffgas nur Licht bestimmter Wellenlängen aus?', zh: '为什么氢气只发出某些特定波长的光？', en: 'Why does hydrogen gas send out light of only particular wavelengths?' },
           options: [{ de: 'Das Elektron kann nur bestimmte Energien haben; Photonen tragen genau die Differenz zweier Niveaus.', zh: '电子只能具有某些特定的能量；光子携带的正好是两个能级之差。', en: 'The electron can have only particular energies; photons carry exactly the difference between two levels.' }, { de: 'Das Gas filtert alle anderen Farben heraus.', zh: '气体把其他颜色都滤掉了。', en: 'The gas filters out all the other colours.' }, { de: 'Das Spektroskop ist zu ungenau.', zh: '分光镜不够精确。', en: 'The spectroscope is not accurate enough.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Nach Bohr hat das Elektron nur bestimmte Energien E_n = −13,6 eV / n². Ein Photon trägt genau die Differenz zweier Niveaus, h · f = E_m − E_n – deshalb nur bestimmte Wellenlängen, zum Beispiel 656 nm beim Sprung von n = 3 auf n = 2.', zh: '根据玻尔理论，电子只能具有特定的能量 E_n = −13.6 eV / n²。光子恰好带走两个能级之差 h · f = E_m − E_n——所以只有特定的波长，例如从 n = 3 跃迁到 n = 2 时的 656 nm。', en: 'According to Bohr, the electron can only have certain energies E_n = −13.6 eV / n². A photon carries exactly the difference between two levels, h · f = E_m − E_n – hence only certain wavelengths, for example 656 nm for the jump from n = 3 to n = 2.' }
         },
         {
           q: { de: 'Welches Spektrum liefert der glühende Draht einer Glühlampe?', zh: '白炽灯中炽热的灯丝发出什么样的光谱？', en: 'What spectrum does the glowing filament of a light bulb give?' },
           options: [{ de: 'ein kontinuierliches Spektrum', zh: '连续光谱', en: 'a continuous spectrum' }, { de: 'ein Linienspektrum', zh: '线状光谱', en: 'a line spectrum' }, { de: 'gar kein sichtbares Licht', zh: '根本没有可见光', en: 'no visible light at all' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Glühdraht ist ein heißer fester Körper: Er sendet alle Farben ohne Lücke aus. Linienspektren kommen von leuchtenden Gasen.', zh: '灯丝是炽热的固体：它发出所有颜色的光，中间没有间断。线状光谱来自发光的气体。', en: 'The filament is a hot solid: it emits all colours without gaps. Line spectra come from glowing gases.' }
         }
       ]
     }

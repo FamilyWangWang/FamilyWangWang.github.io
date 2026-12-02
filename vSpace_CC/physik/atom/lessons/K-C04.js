@@ -88,17 +88,20 @@ Lab.lesson({
         {
           q: { de: 'Du stehst 1 m von einer kleinen γ-Quelle entfernt und gehst auf 3 m Abstand. Wie ändert sich die Strahlung, die dich trifft (Abschwächung in der Luft vernachlässigt)?', zh: '你站在离一个小 γ 放射源 1 m 处，然后退到 3 m 处。射到你身上的辐射怎样变化（忽略空气的吸收）？', en: 'You stand 1 m from a small γ source and move back to 3 m. How does the radiation hitting you change (absorption in the air neglected)?' },
           options: [{ de: 'Sie sinkt auf ein Neuntel.', zh: '减小到九分之一。', en: 'It falls to one ninth.' }, { de: 'Sie sinkt auf ein Drittel.', zh: '减小到三分之一。', en: 'It falls to one third.' }, { de: 'Sie bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Strahlung verteilt sich auf eine Kugelfläche, die mit r² wächst: dreifacher Abstand → 1/3² = 1/9.', zh: '辐射分布在一个球面上，球面面积随 r² 增大：距离变为三倍 → 1/3² = 1/9。', en: 'The radiation spreads over a sphere whose area grows with r²: three times the distance → 1/3² = 1/9.' }
         },
         {
           q: { de: 'Die Halbwertsdicke von Blei für eine γ-Strahlung beträgt 1,2 cm. Welcher Anteil kommt durch 3,6 cm Blei?', zh: '某种 γ 射线在铅中的半值层为 1.2 cm。它通过 3.6 cm 铅后还剩多少？', en: 'The half-value thickness of lead for a γ radiation is 1.2 cm. What fraction gets through 3.6 cm of lead?' },
           options: [{ de: 'ein Achtel', zh: '八分之一', en: 'one eighth' }, { de: 'ein Drittel', zh: '三分之一', en: 'one third' }, { de: 'nichts', zh: '一点也不剩', en: 'nothing' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '3,6 cm = 3 · 1,2 cm, also drei Halbwertsdicken: ½ · ½ · ½ = ⅛. Ganz auf null bringt man γ-Strahlung mit Blei nie.', zh: '3.6 cm = 3 × 1.2 cm，即三个半值层：½ × ½ × ½ = ⅛。铅永远不能把 γ 射线完全减到零。', en: '3.6 cm = 3 × 1.2 cm, so three half-value thicknesses: ½ × ½ × ½ = ⅛. Lead never brings γ radiation down to exactly zero.' }
         },
         {
           q: { de: 'Warum ist Radon in der Atemluft gefährlich, obwohl seine α-Strahlung schon von der Haut gestoppt wird?', zh: '为什么空气中的氡是危险的，尽管它的 α 射线已经能被皮肤挡住？', en: 'Why is radon in the air we breathe dangerous, although its α radiation is stopped by the skin?' },
           options: [{ de: 'Es wird eingeatmet und bestrahlt die Lunge von innen, wo keine schützende Hautschicht ist.', zh: '它被吸入体内，从内部照射肺部，而那里没有起保护作用的皮肤层。', en: 'It is breathed in and irradiates the lungs from inside, where there is no protective layer of skin.' }, { de: 'Radon sendet besonders starke γ-Strahlung aus.', zh: '氡发出特别强的 γ 射线。', en: 'Radon emits especially strong γ radiation.' }, { de: 'Radon ist giftig wie Kohlenmonoxid.', zh: '氡像一氧化碳一样有毒。', en: 'Radon is poisonous like carbon monoxide.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In der Lunge gibt es keine schützende Hautschicht. Radon und seine Zerfallsprodukte, die sich dort festsetzen, bestrahlen das Gewebe direkt mit α-Strahlung. Chemisch ist das Edelgas Radon nicht giftig.', zh: '肺里没有起保护作用的皮肤层。氡及其沉积在肺里的衰变产物会用 α 射线直接照射组织。氡是稀有气体，在化学上并没有毒性。', en: 'In the lungs there is no protective layer of skin. Radon and its decay products that settle there irradiate the tissue directly with α radiation. Chemically, the noble gas radon is not poisonous.' }
         }
       ]
     }

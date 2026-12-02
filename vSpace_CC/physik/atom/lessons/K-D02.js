@@ -94,12 +94,14 @@ Lab.lesson({
         {
           q: { de: 'Warum ist ein Atomkern leichter als die Summe seiner Protonen und Neutronen?', zh: '为什么原子核比组成它的质子和中子的质量之和要轻？', en: 'Why is a nucleus lighter than the sum of its protons and neutrons?' },
           options: [{ de: 'Beim Zusammenbau wurde die Bindungsenergie abgegeben, und mit ihr die Masse Δm = E_B / c².', zh: '结合时放出了结合能，同时也带走了质量 Δm = E_B / c²。', en: 'When it was put together, the binding energy was given off, and with it the mass Δm = E_B / c².' }, { de: 'Im Kern gehen einige Nukleonen verloren.', zh: '原子核中丢失了一些核子。', en: 'Some nucleons get lost in the nucleus.' }, { de: 'Die Waage misst Kerne ungenau.', zh: '天平称原子核时不准确。', en: 'The balance weighs nuclei inaccurately.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Wenn sich die Nukleonen zu einem Kern verbinden, wird die Bindungsenergie E_B frei. Nach E = m · c² nimmt sie die Masse Δm = E_B / c² mit. Alle Nukleonen sind noch da.', zh: '核子结合成原子核时会放出结合能 E_B。根据 E = m · c²，这部分能量带走了质量 Δm = E_B / c²。所有核子都还在。', en: 'When the nucleons join to form a nucleus, the binding energy E_B is released. By E = m · c² it carries away the mass Δm = E_B / c². All the nucleons are still there.' }
         },
         {
           q: { de: 'Welcher dieser Kerne hat die größte Bindungsenergie pro Nukleon?', zh: '下列原子核中，哪一个的比结合能最大？', en: 'Which of these nuclei has the largest binding energy per nucleon?' },
           options: [{ de: 'Fe-56', zh: 'Fe-56', en: 'Fe-56' }, { de: 'U-235', zh: 'U-235', en: 'U-235' }, { de: 'He-4', zh: 'He-4', en: 'He-4' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Fe-56: 8,79 MeV, U-235: 7,59 MeV, He-4: 7,07 MeV pro Nukleon. Mittelschwere Kerne sind am festesten gebunden.', zh: 'Fe-56：每个核子 8.79 MeV，U-235：7.59 MeV，He-4：7.07 MeV。中等质量的原子核结合得最牢固。', en: 'Fe-56: 8.79 MeV, U-235: 7.59 MeV, He-4: 7.07 MeV per nucleon. Medium-heavy nuclei are the most tightly bound.' }
         }
       ]
     }

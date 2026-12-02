@@ -103,17 +103,20 @@ Lab.lesson({
         {
           q: { de: 'Ein Reaktor soll mit konstanter Leistung laufen. Welcher Multiplikationsfaktor ist nötig?', zh: '要使反应堆以恒定功率运行，增殖系数应为多少？', en: 'A reactor is to run at constant power. Which multiplication factor is needed?' },
           options: [{ de: 'k = 1', zh: 'k = 1', en: 'k = 1' }, { de: 'k = 2', zh: 'k = 2', en: 'k = 2' }, { de: 'k = 0', zh: 'k = 0', en: 'k = 0' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei k = 1 löst jede Spaltung im Mittel genau eine neue aus: Die Zahl der Spaltungen pro Sekunde und damit die Leistung bleibt gleich. Bei k = 2 wüchse sie lawinenartig, bei k = 0 bräche die Kettenreaktion sofort ab.', zh: 'k = 1 时，每次裂变平均恰好引发一次新的裂变：每秒的裂变次数不变，功率也就不变。k = 2 时会雪崩式增长，k = 0 时链式反应会立即停止。', en: 'With k = 1 each fission triggers on average exactly one new one: the number of fissions per second, and so the power, stays the same. With k = 2 it would grow like an avalanche, with k = 0 the chain reaction would stop at once.' }
         },
         {
           q: { de: 'Was tun die Steuerstäbe in einem Kernreaktor?', zh: '核反应堆中的控制棒起什么作用？', en: 'What do the control rods in a nuclear reactor do?' },
           options: [{ de: 'Sie fangen Neutronen ein und verringern so k.', zh: '它们吸收中子，从而减小 k。', en: 'They capture neutrons and so reduce k.' }, { de: 'Sie liefern zusätzliche Neutronen.', zh: '它们提供额外的中子。', en: 'They supply extra neutrons.' }, { de: 'Sie kühlen den Reaktor mit Wasser.', zh: '它们用水冷却反应堆。', en: 'They cool the reactor with water.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Steuerstäbe aus Bor oder Cadmium fangen Neutronen ein. Je weiter sie eingefahren sind, desto kleiner ist k. Neue Neutronen liefern sie nicht, und gekühlt wird der Reaktor durch das Kühlwasser.', zh: '硼或镉制成的控制棒会俘获中子。插得越深，k 就越小。它们不会提供新的中子，反应堆是靠冷却水冷却的。', en: 'Control rods made of boron or cadmium capture neutrons. The further they are pushed in, the smaller k becomes. They do not supply neutrons, and the reactor is cooled by the cooling water.' }
         },
         {
           q: { de: 'Warum kann man aus Eisenkernen weder durch Spaltung noch durch Fusion Energie gewinnen?', zh: '为什么铁原子核无论裂变还是聚变都不能释放能量？', en: 'Why can no energy be gained from iron nuclei by either fission or fusion?' },
           options: [{ de: 'Eisen liegt nahe am Maximum der Bindungsenergie pro Nukleon.', zh: '铁的比结合能接近最大值。', en: 'Iron lies near the maximum of the binding energy per nucleon.' }, { de: 'Eisen ist nicht radioaktiv.', zh: '铁没有放射性。', en: 'Iron is not radioactive.' }, { de: 'Eisenkerne sind zu klein.', zh: '铁原子核太小了。', en: 'Iron nuclei are too small.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Energie wird nur frei, wenn die Produkte fester gebunden sind als die Ausgangskerne. Eisen (8,79 MeV pro Nukleon) liegt fast ganz oben auf der Kurve: Bruchstücke von Eisen und verschmolzene Eisenkerne wären beide weniger fest gebunden.', zh: '只有当产物比原来的原子核结合得更牢固时才会释放能量。铁（每个核子 8.79 MeV）几乎位于曲线的最高处：铁裂变成的碎片和铁聚变成的原子核，结合得都不如铁牢固。', en: 'Energy is only released if the products are more tightly bound than the starting nuclei. Iron (8.79 MeV per nucleon) is almost at the top of the curve: fragments of iron and fused iron nuclei would both be less tightly bound.' }
         }
       ]
     }

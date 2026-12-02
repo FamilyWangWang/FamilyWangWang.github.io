@@ -103,17 +103,20 @@ Lab.lesson({
         {
           q: { de: 'Was gibt |ψ|² an einer Stelle des Schirms an?', zh: '屏上某一点的 |ψ|² 表示什么？', en: 'What does |ψ|² at a point of the screen tell you?' },
           options: [{ de: 'die Wahrscheinlichkeit, dass ein Elektron dort registriert wird', zh: '电子在那里被探测到的概率', en: 'the probability that an electron is registered there' }, { de: 'wie viel Ladung ein Elektron dort hat', zh: '电子在那里带有多少电荷', en: 'how much charge an electron has there' }, { de: 'die genaue Stelle, an der das nächste Elektron ankommt', zh: '下一个电子到达的确切位置', en: 'the exact place where the next electron arrives' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Nach Max Born gibt |ψ|² die Wahrscheinlichkeit an, das Elektron an dieser Stelle zu finden. Wo das nächste Elektron landet, lässt sich nicht vorhersagen; erst viele Elektronen zeigen die Verteilung |ψ|².', zh: '根据玻恩的解释，|ψ|² 表示在该处找到电子的概率。下一个电子落在哪里无法预言；只有大量电子才显示出 |ψ|² 的分布。', en: 'According to Max Born, |ψ|² gives the probability of finding the electron at that place. Where the next electron lands cannot be predicted; only many electrons show the distribution |ψ|².' }
         },
         {
           q: { de: 'Die Elektronen kommen einzeln an. Trotzdem entstehen Interferenzstreifen. Was folgt daraus?', zh: '电子是一个一个到达的，但仍然形成了干涉条纹。由此可以得出什么结论？', en: 'The electrons arrive one at a time, and yet interference stripes appear. What follows from this?' },
           options: [{ de: 'Jedes einzelne Elektron verhält sich auf dem Weg wie eine Welle, die durch beide Spalte geht.', zh: '每一个电子在途中都表现得像一列通过两条缝的波。', en: 'Each single electron behaves on its way like a wave that goes through both slits.' }, { de: 'Die Elektronen stoßen sich gegenseitig an.', zh: '电子之间相互碰撞。', en: 'The electrons bump into each other.' }, { de: 'Der Schirm ist ungleichmäßig empfindlich.', zh: '屏幕各处的灵敏度不均匀。', en: 'The screen is unevenly sensitive.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Weil immer nur ein Elektron unterwegs ist, kann es nicht mit anderen zusammenstoßen. Die Streifen entstehen, weil jedes Elektron auf dem Weg als Welle durch beide Spalte geht und mit sich selbst interferiert. Erst am Schirm wird es als Punkt registriert.', zh: '因为每次只有一个电子在飞行，它不可能和别的电子相撞。条纹的产生是因为每个电子在途中都像波一样同时穿过两条缝，并与自身发生干涉。直到落到屏上，它才被记录为一个点。', en: 'Because only one electron is on its way at a time, it cannot collide with others. The stripes appear because each electron passes through both slits as a wave on its way and interferes with itself. Only at the screen is it registered as a dot.' }
         },
         {
           q: { de: 'Was passiert mit dem Interferenzmuster, wenn man misst, durch welchen Spalt jedes Elektron fliegt?', zh: '如果测量每个电子通过的是哪条缝，干涉图样会怎样？', en: 'What happens to the interference pattern if you measure which slit each electron flies through?' },
           options: [{ de: 'Es verschwindet.', zh: '消失。', en: 'It disappears.' }, { de: 'Es bleibt gleich.', zh: '保持不变。', en: 'It stays the same.' }, { de: 'Es wird doppelt so hell.', zh: '亮度加倍。', en: 'It becomes twice as bright.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Sobald man weiß, durch welchen Spalt ein Elektron ging, gibt es keine Interferenz mehr: Übrig bleibt ein breiter Buckel ohne Streifen. Die Messung verändert den Zustand.', zh: '一旦知道电子是从哪条缝通过的，就不再有干涉：只剩下一个没有条纹的宽峰。测量改变了状态。', en: 'As soon as you know which slit an electron went through, there is no more interference: only a broad hump without stripes is left. The measurement changes the state.' }
         }
       ]
     }

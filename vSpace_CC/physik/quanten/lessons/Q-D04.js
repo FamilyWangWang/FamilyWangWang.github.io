@@ -58,17 +58,20 @@ Lab.lesson({
         {
           q: { de: 'Man macht den Spalt viermal so breit (dieselben Elektronen, derselbe Schirmabstand). Wie ändert sich die Breite des Hauptmaximums auf dem Schirm?', zh: '把缝宽变为四倍（电子相同，屏的距离相同）。屏上中央极大的宽度怎样变化？', en: 'The slit is made four times as wide (same electrons, same screen distance). How does the width of the central maximum on the screen change?' },
           options: [{ de: 'Sie sinkt auf ein Viertel.', zh: '减小到四分之一。', en: 'It falls to a quarter.' }, { de: 'Sie wird viermal so groß.', zh: '变为四倍。', en: 'It becomes four times as large.' }, { de: 'Sie halbiert sich.', zh: '减半。', en: 'It halves.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Δx · Δp_x ≈ h: Vierfache Ortsunschärfe b → ein Viertel der Impulsunschärfe → ein Viertel so breites Hauptmaximum. Im Versuch: b = 0,5 µm ergab x₁ = 50 µm, b = 2 µm nur 12,5 µm.', zh: 'Δx · Δp_x ≈ h：位置不确定度 b 变为四倍 → 动量不确定度变为四分之一 → 中央亮斑宽度也变为四分之一。实验中：b = 0.5 µm 时 x₁ = 50 µm，b = 2 µm 时只有 12.5 µm。', en: 'Δx · Δp_x ≈ h: four times the position uncertainty b → a quarter of the momentum uncertainty → a central maximum a quarter as wide. In the experiment: b = 0.5 µm gave x₁ = 50 µm, b = 2 µm only 12.5 µm.' }
         },
         {
           q: { de: 'Was sagt die Unschärferelation aus?', zh: '不确定性原理说的是什么？', en: 'What does the uncertainty principle say?' },
           options: [{ de: 'Ort und Impuls eines Teilchens können nicht gleichzeitig beliebig genau festgelegt sein.', zh: '粒子的位置和动量不能同时被确定到任意精确的程度。', en: 'The position and momentum of a particle cannot both be fixed as precisely as you like.' }, { de: 'Messgeräte sind immer etwas ungenau.', zh: '测量仪器总是有些不准确。', en: 'Measuring instruments are always a little inaccurate.' }, { de: 'Der Ort eines Teilchens kann nie gemessen werden.', zh: '粒子的位置永远测不出来。', en: 'The position of a particle can never be measured.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Je genauer der Ort festliegt, desto unschärfer ist der Impuls, und umgekehrt: Δx · Δp_x ≥ h / (4π). Das liegt nicht an schlechten Messgeräten, sondern an der Natur. Den Ort allein kann man durchaus messen – zum Beispiel mit dem Spalt.', zh: '位置确定得越精确，动量就越不确定，反之亦然：Δx · Δp_x ≥ h / (4π)。这不是测量仪器不好造成的，而是自然本身的性质。单独测量位置是完全可以的——比如用狭缝。', en: 'The more precisely the position is fixed, the less precise the momentum, and vice versa: Δx · Δp_x ≥ h / (4π). This is not due to poor instruments but to nature itself. The position alone can certainly be measured – with the slit, for example.' }
         },
         {
           q: { de: 'Warum merkt man bei einem rollenden Ball nichts von der Unschärferelation?', zh: '为什么在滚动的球上察觉不到不确定性原理？', en: 'Why do you notice nothing of the uncertainty principle with a rolling ball?' },
           options: [{ de: 'Weil h so winzig ist, sind die Unschärfen weit unter jeder Messgenauigkeit.', zh: '因为 h 非常小，不确定量远远小于任何测量精度。', en: 'Because h is so tiny, the uncertainties are far below any measuring accuracy.' }, { de: 'Für große Körper gilt die Physik nicht.', zh: '物理定律对大物体不适用。', en: 'Physics does not apply to large bodies.' }, { de: 'Bälle haben keinen Impuls.', zh: '球没有动量。', en: 'Balls have no momentum.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'h = 6,63 · 10⁻³⁴ J·s ist winzig. Kennt man den Ort eines 0,4-kg-Balls auf 1 µm genau, ist seine Geschwindigkeit nur um etwa 10⁻²⁸ m/s unscharf – viel weniger, als man je messen könnte. Die Unschärferelation gilt auch für große Körper.', zh: 'h = 6.63 × 10⁻³⁴ J·s 非常小。如果一个 0.4 kg 的球的位置精确到 1 µm，它的速度不确定度只有约 10⁻²⁸ m/s——远远低于任何测量精度。不确定关系对大物体同样成立。', en: 'h = 6.63 × 10⁻³⁴ J·s is tiny. If the position of a 0.4 kg ball is known to within 1 µm, its velocity is uncertain by only about 10⁻²⁸ m/s – far less than could ever be measured. The uncertainty principle holds for large bodies too.' }
         }
       ]
     }

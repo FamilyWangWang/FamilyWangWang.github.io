@@ -73,17 +73,20 @@ Lab.lesson({
         {
           q: { de: 'Warum fliegen fast alle α-Teilchen ungestört durch die Goldfolie?', zh: '为什么几乎所有 α 粒子都能不受干扰地穿过金箔？', en: 'Why do almost all α particles fly through the gold foil undisturbed?' },
           options: [{ de: 'Ein Atom besteht fast nur aus leerem Raum; die Kerne sind winzig.', zh: '原子里几乎全是空的；原子核极小。', en: 'An atom is almost entirely empty space; the nuclei are tiny.' }, { de: 'Die Goldfolie hat Löcher.', zh: '金箔上有洞。', en: 'The gold foil has holes.' }, { de: 'α-Teilchen sind ungeladen.', zh: 'α 粒子不带电。', en: 'α particles have no charge.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Kern ist rund 10 000-mal kleiner als das Atom. Fast alle α-Teilchen fliegen weit an den Kernen vorbei, und die leichten Elektronen können sie kaum ablenken. Löcher hat die Folie nicht, und α-Teilchen sind positiv geladen.', zh: '原子核比原子小约 10 000 倍。几乎所有 α 粒子都从离原子核很远的地方飞过，而很轻的电子几乎不能使它们偏转。金箔上没有洞，α 粒子也是带正电的。', en: 'The nucleus is about 10 000 times smaller than the atom. Almost all α particles pass far away from any nucleus, and the light electrons can hardly deflect them. The foil has no holes, and α particles are positively charged.' }
         },
         {
           q: { de: 'Wie viel kleiner ist der Durchmesser eines Atomkerns ungefähr als der des ganzen Atoms?', zh: '原子核的直径大约比整个原子的直径小多少倍？', en: 'Roughly how much smaller is the diameter of a nucleus than that of the whole atom?' },
           options: [{ de: 'etwa 10 000-mal', zh: '约 10 000 倍', en: 'about 10 000 times' }, { de: 'etwa 10-mal', zh: '约 10 倍', en: 'about 10 times' }, { de: 'etwa 2-mal', zh: '约 2 倍', en: 'about 2 times' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Atom etwa 10⁻¹⁰ m, Kern etwa 10⁻¹⁴ m: 10⁻¹⁰ : 10⁻¹⁴ = 10⁴ = 10 000. Wie eine Erbse in der Mitte eines Fußballstadions.', zh: '原子约 10⁻¹⁰ m，原子核约 10⁻¹⁴ m：10⁻¹⁰ ÷ 10⁻¹⁴ = 10⁴ = 10 000。就像足球场中央的一颗豌豆。', en: 'Atom about 10⁻¹⁰ m, nucleus about 10⁻¹⁴ m: 10⁻¹⁰ ÷ 10⁻¹⁴ = 10⁴ = 10 000. Like a pea in the middle of a football stadium.' }
         },
         {
           q: { de: 'Was haben zwei Isotope desselben Elements gemeinsam?', zh: '同一种元素的两种同位素有什么相同之处？', en: 'What do two isotopes of the same element have in common?' },
           options: [{ de: 'die Zahl der Protonen im Kern', zh: '原子核中的质子数', en: 'the number of protons in the nucleus' }, { de: 'die Zahl der Neutronen im Kern', zh: '原子核中的中子数', en: 'the number of neutrons in the nucleus' }, { de: 'die Masse des Kerns', zh: '原子核的质量', en: 'the mass of the nucleus' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Zahl der Protonen legt das Element fest. Isotope desselben Elements unterscheiden sich in der Zahl der Neutronen – und deshalb auch in der Masse des Kerns.', zh: '质子数决定是哪种元素。同一元素的同位素中子数不同——因此原子核的质量也不同。', en: 'The number of protons decides the element. Isotopes of the same element differ in the number of neutrons – and therefore also in the mass of the nucleus.' }
         }
       ]
     }

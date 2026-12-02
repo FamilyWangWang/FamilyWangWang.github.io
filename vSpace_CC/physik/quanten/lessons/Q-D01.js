@@ -100,7 +100,8 @@ Lab.lesson({
         {
           q: { de: 'Ein Detektor zählt bei sehr schwachem Licht im Mittel 4 Photonen pro Sekunde. Was kann man über die nächste Sekunde sicher sagen?', zh: '在非常弱的光照下，探测器平均每秒数到 4 个光子。关于下一秒，可以肯定地说什么？', en: 'In very weak light a detector counts 4 photons per second on average. What can you say for certain about the next second?' },
           options: [{ de: 'Nur, dass im Mittel 4 kommen – die genaue Zahl ist zufällig.', zh: '只能说平均来 4 个——确切的数目是随机的。', en: 'Only that 4 come on average – the exact number is random.' }, { de: 'Es kommen genau 4 Photonen.', zh: '正好来 4 个光子。', en: 'Exactly 4 photons come.' }, { de: 'Es kommen genau 4 Photonen, in gleichen Abständen.', zh: '正好来 4 个光子，而且间隔相等。', en: 'Exactly 4 photons come, evenly spaced.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Photonen kommen zufällig an. Man kennt nur die mittlere Rate; in einer bestimmten Sekunde können es auch 2 oder 7 sein, und die Abstände sind unregelmäßig.', zh: '光子到达是随机的。我们只知道平均速率；在某一秒里也可能是 2 个或 7 个，时间间隔也不规则。', en: 'The photons arrive at random. Only the mean rate is known; in a particular second there may also be 2 or 7, and the gaps are irregular.' }
         }
       ]
     }

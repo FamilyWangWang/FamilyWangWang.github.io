@@ -79,12 +79,14 @@ Lab.lesson({
         {
           q: { de: 'Warum zeigt ein fliegender Fußball keine Beugung an einem Tor?', zh: '为什么飞行的足球在球门处不会表现出衍射？', en: 'Why does a flying football show no diffraction at a goal?' },
           options: [{ de: 'Seine De-Broglie-Wellenlänge ist unvorstellbar viel kleiner als das Tor.', zh: '它的德布罗意波长比球门小得难以想象。', en: 'Its de Broglie wavelength is unimaginably smaller than the goal.' }, { de: 'Ein Fußball hat gar keine Wellenlänge.', zh: '足球根本没有波长。', en: 'A football has no wavelength at all.' }, { de: 'Der Fußball ist zu langsam.', zh: '足球太慢了。', en: 'The football is too slow.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'λ = h / p = 6,63 · 10⁻³⁴ J·s : (0,4 kg · 10 m/s) ≈ 1,7 · 10⁻³⁴ m. Beugung bemerkt man nur, wenn die Öffnung nicht viel größer ist als die Wellenlänge – das Tor ist mehr als 10³⁴-mal größer.', zh: 'λ = h / p = 6.63 × 10⁻³⁴ J·s ÷ (0.4 kg × 10 m/s) ≈ 1.7 × 10⁻³⁴ m。只有当开口不比波长大很多时才能察觉到衍射——球门比它大 10³⁴ 倍以上。', en: 'λ = h / p = 6.63 × 10⁻³⁴ J·s ÷ (0.4 kg × 10 m/s) ≈ 1.7 × 10⁻³⁴ m. Diffraction is only noticeable if the opening is not much larger than the wavelength – the goal is more than 10³⁴ times larger.' }
         },
         {
           q: { de: 'Welche Formel beschreibt die De-Broglie-Wellenlänge?', zh: '哪个公式描述德布罗意波长？', en: 'Which formula gives the de Broglie wavelength?' },
           options: [{ de: 'λ = h / p', zh: 'λ = h / p', en: 'λ = h / p' }, { de: 'λ = h · p', zh: 'λ = h · p', en: 'λ = h · p' }, { de: 'λ = p / h', zh: 'λ = p / h', en: 'λ = p / h' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'De Broglie: λ = h / p. Größerer Impuls bedeutet kleinere Wellenlänge – das passt nur, wenn p im Nenner steht. Auch die Einheit stimmt: J·s : (kg·m/s) = m.', zh: '德布罗意：λ = h / p。动量越大，波长越小——只有 p 在分母上才符合。单位也对：J·s ÷ (kg·m/s) = m。', en: 'De Broglie: λ = h / p. A larger momentum means a smaller wavelength – that only works if p is in the denominator. The unit fits too: J·s ÷ (kg·m/s) = m.' }
         }
       ]
     }
