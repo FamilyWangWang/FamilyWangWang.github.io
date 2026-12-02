@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['m', 'parts'] },
       text: {
-        de: 'Die Kraft, mit der der Wagen das Brett hinunter will, heißt [[hangabtriebskraft]] F<sub>H</sub>. Um den Wagen zu halten oder langsam hochzuziehen, musst du genau so stark ziehen:\n\n<span class="formula">F = G · h / l</span>\n\nDabei ist h die Höhe und l die Länge der schiefen Ebene. Das Verhältnis h / l gibt an, wie steil die Ebene ist. Auf Verkehrsschildern steht es oft in Prozent: 10 % Steigung heißt 10 m Höhe auf 100 m Weg.',
-        zh: '小车沿木板往下滑的那个力叫做[[hangabtriebskraft]] F<sub>H</sub>。要拉住小车或者把它慢慢拉上去，你的拉力必须正好这么大：\n\n<span class="formula">F = G · h / l</span>\n\n其中 h 是斜面的高度，l 是斜面的长度。比值 h / l 表示斜面有多陡。交通标志上常用百分数表示坡度：10 % 的坡度表示每走 100 m 的路，升高 10 m。',
-        en: 'The force with which the cart wants to roll down the board is called the [[hangabtriebskraft]] F<sub>H</sub>. To hold the cart or pull it up slowly, you must pull exactly this hard:\n\n<span class="formula">F = G · h / l</span>\n\nHere h is the height and l the length of the inclined plane. The ratio h / l tells you how steep the plane is. Road signs often give it in per cent: a 10 % gradient means 10 m of height for 100 m of road.'
+        de: 'Die Kraft, mit der der Wagen das Brett hinunter will, heißt [[hangabtriebskraft]] F<sub>H</sub>. Um den Wagen zu halten oder langsam hochzuziehen, musst du genau so stark ziehen:\n\n<span class="formula">F = G · h / l</span>\n\nDabei ist h die Höhe und l die Länge der schiefen Ebene. Das Verhältnis h / l gibt an, wie steil die Ebene ist. Auf Verkehrsschildern steht es oft in Prozent: 10 % Steigung heißt 10 m Höhe auf 100 m waagerechte Strecke. Bei so flachen Steigungen ist das fast dasselbe wie h / l.',
+        zh: '小车沿木板往下滑的那个力叫做[[hangabtriebskraft]] F<sub>H</sub>。要拉住小车或者把它慢慢拉上去，你的拉力必须正好这么大：\n\n<span class="formula">F = G · h / l</span>\n\n其中 h 是斜面的高度，l 是斜面的长度。比值 h / l 表示斜面有多陡。交通标志上常用百分数表示坡度：10 % 的坡度表示水平方向每前进 100 m，升高 10 m。坡度这么小时，它和 h / l 几乎一样。',
+        en: 'The force with which the cart wants to roll down the board is called the [[hangabtriebskraft]] F<sub>H</sub>. To hold the cart or pull it up slowly, you must pull exactly this hard:\n\n<span class="formula">F = G · h / l</span>\n\nHere h is the height and l the length of the inclined plane. The ratio h / l tells you how steep the plane is. Road signs often give it in per cent: a 10 % gradient means 10 m of height for 100 m of horizontal distance. For such gentle slopes this is almost the same as h / l.'
       }
     },
     {

@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.records.some(r => r.place === 'mars') && s.records.some(r => r.place === 'jupiter'),
       done: {
-        de: 'Mars: **1,11 N** (g = 3,71 N/kg). Jupiter: **7,44 N** (g = 24,79 N/kg) – dort wärst du zweieinhalbmal so schwer wie auf der Erde! In der Zeile F / m steht jeweils der Ortsfaktor dieses Himmelskörpers.',
-        zh: '火星：**1.11 N**（g = 3.71 N/kg）。木星：**7.44 N**（g = 24.79 N/kg）——在那里你会比在地球上重两倍半！F / m 那一行显示的就是各个天体的 g 值。',
-        en: 'Mars: **1.11 N** (g = 3.71 N/kg). Jupiter: **7.44 N** (g = 24.79 N/kg) – there you would be two and a half times as heavy as on the Earth! The row F / m shows the g of each body.'
+        de: 'Mars: **1,11 N** (g = 3,71 N/kg). Jupiter: **7,44 N** (g = 24,79 N/kg) – dort wäre deine Gewichtskraft zweieinhalbmal so groß wie auf der Erde! In der Zeile F / m steht jeweils der Ortsfaktor dieses Himmelskörpers.',
+        zh: '火星：**1.11 N**（g = 3.71 N/kg）。木星：**7.44 N**（g = 24.79 N/kg）——在那里你受到的重力是在地球上的两倍半！F / m 那一行显示的就是各个天体的 g 值。',
+        en: 'Mars: **1.11 N** (g = 3.71 N/kg). Jupiter: **7.44 N** (g = 24.79 N/kg) – there your weight would be two and a half times as large as on the Earth! The row F / m shows the g of each body.'
       }
     },
     {

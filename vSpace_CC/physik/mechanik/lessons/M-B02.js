@@ -92,9 +92,9 @@ Lab.lesson({
       },
       goal: s => s.records.filter(r => r.spring === 'rubber' && r.m > 0).length >= 4,
       done: {
-        de: 'Die grünen Punkte liegen **nicht** auf einer Geraden: Beim Gummiband ist die Verlängerung nicht proportional zur Kraft – je stärker es gedehnt ist, desto schwerer lässt es sich weiter dehnen. Auch die Zeile D = F / s ist nicht konstant, sondern wird immer größer. Das hookesche Gesetz gilt **nur für Federn** (und nur, solange man sie nicht überdehnt).',
-        zh: '绿色的点**不在**一条直线上：橡皮筋的伸长量和力不成正比——拉得越长，就越难再拉长。表格里 D = F / s 那一行也不是常数，而是越来越大。胡克定律**只适用于弹簧**（而且只在没有拉过头的时候成立）。',
-        en: 'The green points do **not** lie on a straight line: for a rubber band the extension is not proportional to the force – the more it is stretched, the harder it is to stretch further. The row D = F / s is not constant either but keeps growing. Hooke\'s law applies **only to springs** (and only as long as they are not overstretched).'
+        de: 'Die grünen Punkte liegen **nicht** auf einer Geraden: Beim Gummiband ist die Verlängerung nicht proportional zur Kraft – je stärker es gedehnt ist, desto schwerer lässt es sich weiter dehnen. Auch die Zeile D = F / s ist nicht konstant, sondern wird immer größer. Das hookesche Gesetz gilt also **nicht für jeden Körper**. Für Schraubenfedern gilt es sehr gut – aber nur, solange man sie nicht überdehnt.',
+        zh: '绿色的点**不在**一条直线上：橡皮筋的伸长量和力不成正比——拉得越长，就越难再拉长。表格里 D = F / s 那一行也不是常数，而是越来越大。可见胡克定律**并不适用于所有物体**。对螺旋弹簧它非常适用——但只在没有拉过头的时候成立。',
+        en: 'The green points do **not** lie on a straight line: for a rubber band the extension is not proportional to the force – the more it is stretched, the harder it is to stretch further. The row D = F / s is not constant either but keeps growing. So Hooke\'s law does **not apply to every body**. It works very well for coil springs – but only as long as they are not overstretched.'
       }
     },
     {

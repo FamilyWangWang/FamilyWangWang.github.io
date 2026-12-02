@@ -128,7 +128,7 @@ Lab.lesson({
       },
       goal: s => ['sand', 'plastic'].every(k => s.records.some(r => r.surf === k && r.face === 'large' && r.nW === 0 && !r.roll)),
       done: {
-        de: 'Auf Schmirgelpapier gleitet der Klotz erst bei 1,28 N, auf Kunststoff schon bei 0,39 N. Je rauer die Oberflächen, desto größer die Reibung.',
+        de: 'Beim Gleiten zeigt der Kraftmesser auf Schmirgelpapier 1,28 N, auf Kunststoff nur 0,39 N. Je rauer die Oberflächen, desto größer die Reibung.',
         zh: '在砂纸上，滑动摩擦力是 1.28 N；在塑料板上只有 0.39 N。接触面越粗糙，摩擦力越大。',
         en: 'On sandpaper the sliding friction is 1.28 N, on plastic only 0.39 N. The rougher the surfaces, the larger the friction.'
       }
