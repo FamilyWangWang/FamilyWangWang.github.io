@@ -112,22 +112,26 @@ Lab.lesson({
         {
           q: { de: 'An einem Bauteil liegen 6 V, es fließen 0,3 A. Wie groß ist sein Widerstand?', zh: '某元件两端电压为 6 V，通过的电流为 0.3 A。它的电阻是多少？', en: 'A component has 6 V across it and 0.3 A flowing through it. What is its resistance?' },
           options: [{ de: '20 Ω', zh: '20 Ω', en: '20 Ω' }, { de: '1,8 Ω', zh: '1.8 Ω', en: '1.8 Ω' }, { de: '0,05 Ω', zh: '0.05 Ω', en: '0.05 Ω' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'R = U / I = 6 V : 0,3 A = 20 Ω.', zh: 'R = U / I = 6 V ÷ 0.3 A = 20 Ω。', en: 'R = U / I = 6 V ÷ 0.3 A = 20 Ω.' }
         },
         {
           q: { de: 'Welcher Strom fließt durch einen Widerstand von 1 kΩ bei 9 V?', zh: '1 kΩ 的电阻接在 9 V 电压上，通过的电流是多少？', en: 'What current flows through a 1 kΩ resistor at 9 V?' },
           options: [{ de: '9 mA', zh: '9 mA', en: '9 mA' }, { de: '9 A', zh: '9 A', en: '9 A' }, { de: '0,9 mA', zh: '0.9 mA', en: '0.9 mA' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'I = U / R = 9 V : 1000 Ω = 0,009 A = 9 mA.', zh: 'I = U / R = 9 V ÷ 1000 Ω = 0.009 A = 9 mA。', en: 'I = U / R = 9 V ÷ 1000 Ω = 0.009 A = 9 mA.' }
         },
         {
           q: { de: 'Wie wird ein Voltmeter angeschlossen?', zh: '电压表应该怎样连接？', en: 'How is a voltmeter connected?' },
           options: [{ de: 'Parallel zum Bauteil', zh: '与元件并联', en: 'In parallel with the component' }, { de: 'In Reihe mit dem Bauteil', zh: '与元件串联', en: 'In series with the component' }, { de: 'Direkt an die Steckdose', zh: '直接接到插座上', en: 'Straight into the mains socket' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Parallel zum Bauteil: Das Voltmeter vergleicht die beiden Anschlüsse des Bauteils. In Reihe eingebaut würde es den Stromkreis praktisch unterbrechen, weil es einen sehr großen Widerstand hat.', zh: '与元件并联：电压表比较的是元件两端。如果串联接入，因为它的电阻很大，电路几乎就被断开了。', en: 'In parallel with the component: the voltmeter compares the two terminals of the component. Built in series it would practically break the circuit, because it has a very large resistance.' }
         },
         {
           q: { de: 'Die Kennlinie eines Bauteils ist eine Gerade durch den Ursprung. Was bedeutet das?', zh: '某元件的伏安特性曲线是一条过原点的直线。这说明什么？', en: 'The characteristic curve of a component is a straight line through the origin. What does that mean?' },
           options: [{ de: 'Sein Widerstand ist konstant – es gilt das ohmsche Gesetz.', zh: '它的电阻不变——遵从欧姆定律。', en: 'Its resistance is constant – Ohm\'s law holds.' }, { de: 'Sein Widerstand wächst mit der Spannung.', zh: '它的电阻随电压增大。', en: 'Its resistance grows with the voltage.' }, { de: 'Es fließt kein Strom.', zh: '没有电流通过。', en: 'No current flows.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Ursprungsgerade heißt I ∝ U: Doppelte Spannung, doppelter Strom. Der Quotient R = U / I bleibt also gleich – das ist das ohmsche Gesetz. Bei einer Glühlampe wird die Kennlinie dagegen flacher, weil ihr Widerstand mit der Temperatur steigt.', zh: '过原点的直线表示 I ∝ U：电压加倍，电流也加倍。所以比值 R = U / I 不变——这就是欧姆定律。而白炽灯的特性曲线会越来越平，因为它的电阻随温度升高而增大。', en: 'A straight line through the origin means I ∝ U: double the voltage, double the current. So the ratio R = U / I stays the same – that is Ohm\'s law. For a filament lamp, by contrast, the curve flattens, because its resistance rises with temperature.' }
         }
       ]
     }

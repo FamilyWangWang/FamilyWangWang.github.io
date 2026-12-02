@@ -118,12 +118,14 @@ Lab.lesson({
         {
           q: { de: 'Warum funktioniert ein Transformator nicht mit Gleichspannung?', zh: '为什么变压器不能用于直流电压？', en: 'Why does a transformer not work with direct voltage?' },
           options: [{ de: 'Das Magnetfeld ändert sich nicht, also wird nichts induziert.', zh: '磁场不变化，所以不会感应出电压。', en: 'The magnetic field does not change, so nothing is induced.' }, { de: 'Gleichspannung ist zu schwach.', zh: '直流电压太弱。', en: 'Direct voltage is too weak.' }, { de: 'Der Eisenkern schmilzt.', zh: '铁芯会熔化。', en: 'The iron core melts.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Sekundärspule bekommt nur eine Spannung, wenn sich das Magnetfeld im Eisenkern ändert. Gleichstrom erzeugt nach dem Einschalten ein konstantes Feld – es wird nichts mehr induziert.', zh: '只有铁芯中的磁场发生变化时，副线圈才会产生电压。直流电接通后产生的是恒定磁场——不再有感应电压。', en: 'The secondary coil only gets a voltage when the magnetic field in the iron core changes. Direct current produces a constant field once switched on – nothing more is induced.' }
         },
         {
           q: { de: 'Die Spannung wird hochtransformiert. Was passiert mit der Stromstärke auf der Sekundärseite?', zh: '电压被升高了。副线圈一侧的电流会怎样？', en: 'The voltage is stepped up. What happens to the current on the secondary side?' },
           options: [{ de: 'Sie wird kleiner als auf der Primärseite.', zh: '比原线圈一侧小。', en: 'It is smaller than on the primary side.' }, { de: 'Sie wird größer.', zh: '变大。', en: 'It gets larger.' }, { de: 'Sie bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Leistung bleibt (fast) gleich: U₁ · I₁ ≈ U₂ · I₂. Höhere Spannung heißt kleinerer Strom: I₁ / I₂ = N₂ / N₁. Im Versuch: N₁ = 300, N₂ = 600 – doppelte Spannung, halber Strom.', zh: '功率（几乎）不变：U₁ · I₁ ≈ U₂ · I₂。电压升高意味着电流减小：I₁ / I₂ = N₂ / N₁。实验中：N₁ = 300，N₂ = 600——电压加倍，电流减半。', en: 'The power stays (almost) the same: U₁ · I₁ ≈ U₂ · I₂. Higher voltage means smaller current: I₁ / I₂ = N₂ / N₁. In the experiment: N₁ = 300, N₂ = 600 – double the voltage, half the current.' }
         }
       ]
     }

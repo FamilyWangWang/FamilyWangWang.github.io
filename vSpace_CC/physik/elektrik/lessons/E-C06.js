@@ -97,7 +97,8 @@ Lab.lesson({
         {
           q: { de: 'Ein Generator wird doppelt so schnell gedreht. Was ändert sich?', zh: '发电机转速加倍。什么会改变？', en: 'A generator is turned twice as fast. What changes?' },
           options: [{ de: 'Scheitelwert doppelt so groß, Periodendauer halb so lang', zh: '峰值变为两倍，周期减半', en: 'Peak value twice as large, period half as long' }, { de: 'Nur die Periodendauer', zh: '只有周期', en: 'Only the period' }, { de: 'Nichts', zh: '什么都不变', en: 'Nothing' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Doppelte Drehzahl: Das Magnetfeld in der Spule ändert sich doppelt so schnell, also doppelter Scheitelwert. Und eine Umdrehung dauert nur halb so lang, also halbe Periodendauer (doppelte Frequenz).', zh: '转速加倍：线圈中磁场变化快一倍，所以峰值加倍。转一圈只需一半时间，所以周期减半（频率加倍）。', en: 'Double the speed: the magnetic field in the coil changes twice as fast, so the peak value doubles. And one turn takes only half as long, so the period halves (double the frequency).' }
         },
         {
           q: { de: 'Wie groß ist der Scheitelwert einer Wechselspannung mit U_eff = 12 V?', zh: '有效值 U_eff = 12 V 的交流电压，峰值是多少？', en: 'What is the peak value of an alternating voltage with U_eff = 12 V?' },
@@ -108,7 +109,8 @@ Lab.lesson({
         {
           q: { de: 'Wozu dient der Kommutator?', zh: '换向器有什么作用？', en: 'What is the commutator for?' },
           options: [{ de: 'Er vertauscht die Anschlüsse jede halbe Umdrehung, sodass die Spannung ihre Richtung behält.', zh: '每转半圈把接线对调一次，使电压方向保持不变。', en: 'It swaps the connections every half turn so the voltage keeps its direction.' }, { de: 'Er verstärkt das Magnetfeld.', zh: '它增强磁场。', en: 'It strengthens the magnetic field.' }, { de: 'Er bremst die Spule.', zh: '它使线圈减速。', en: 'It slows the coil down.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Im Generator kehrt die induzierte Spannung in der Spule jede halbe Umdrehung ihre Richtung um. Der Kommutator vertauscht genau dann die Anschlüsse – außen kommt eine pulsierende Spannung mit gleichbleibender Richtung an.', zh: '发电机中，线圈里的感应电压每转半圈改变一次方向。换向器恰好在这时交换接线——外电路得到的是方向不变的脉动电压。', en: 'In the generator the induced voltage in the coil reverses its direction every half turn. The commutator swaps the connections at exactly that moment – outside you get a pulsating voltage that keeps its direction.' }
         }
       ]
     }

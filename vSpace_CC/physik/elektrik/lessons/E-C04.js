@@ -103,17 +103,20 @@ Lab.lesson({
         {
           q: { de: 'Wozu braucht ein Gleichstrommotor den Kommutator?', zh: '直流电动机为什么需要换向器？', en: 'What does a DC motor need the commutator for?' },
           options: [{ de: 'Er kehrt die Stromrichtung in der Spule jede halbe Umdrehung um.', zh: '每转半圈改变一次线圈中的电流方向。', en: 'It reverses the current in the coil every half turn.' }, { de: 'Er verstärkt das Magnetfeld.', zh: '它增强磁场。', en: 'It strengthens the magnetic field.' }, { de: 'Er macht aus Gleichstrom Wechselstrom für das Netz.', zh: '它把直流电变成供电网用的交流电。', en: 'It turns DC into AC for the mains.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ohne Kommutator bliebe die Spule nach einer halben Umdrehung quer zu den Feldlinien stehen. Der Kommutator polt den Strom in der Spule genau dann um, sodass sie weiterdreht. Mit dem Stromnetz hat er nichts zu tun.', zh: '没有换向器，线圈转半圈后就会停在与磁感线垂直的位置。换向器恰好在这时改变线圈中的电流方向，使线圈继续转动。它与电网无关。', en: 'Without a commutator the coil would stop after half a turn, across the field lines. The commutator reverses the current in the coil at exactly that moment, so it keeps turning. It has nothing to do with the mains.' }
         },
         {
           q: { de: 'Wie kehrt man die Drehrichtung eines Gleichstrommotors um?', zh: '怎样改变直流电动机的转动方向？', en: 'How do you reverse the direction of a DC motor?' },
           options: [{ de: 'Pole der Spannungsquelle tauschen', zh: '对调电源的正负极', en: 'Swap the terminals of the supply' }, { de: 'Spannung erhöhen', zh: '提高电压', en: 'Increase the voltage' }, { de: 'Den Kommutator entfernen', zh: '去掉换向器', en: 'Remove the commutator' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Vertauscht man die Pole der Spannungsquelle, fließt der Strom in der Spule andersherum; die Kräfte im Magnetfeld kehren sich um, und der Motor dreht rückwärts. Mehr Spannung macht ihn nur schneller.', zh: '把电源正负极对调，线圈中的电流方向反过来；磁场中的受力方向也反过来，电动机就反转。提高电压只会让它转得更快。', en: 'If you swap the terminals of the voltage source, the current in the coil flows the other way; the forces in the magnetic field reverse and the motor turns backwards. More voltage only makes it faster.' }
         },
         {
           q: { de: 'In welcher Stellung bleibt eine Spule mit Schleifringen an Gleichspannung stehen?', zh: '用滑环连接直流电源的线圈会停在什么位置？', en: 'In which position does a coil with slip rings on DC come to rest?' },
           options: [{ de: 'Spulenfläche quer zu den Feldlinien', zh: '线圈平面与磁感线垂直', en: 'Coil face across the field lines' }, { de: 'Spulenfläche parallel zu den Feldlinien', zh: '线圈平面与磁感线平行', en: 'Coil face parallel to the field lines' }, { de: 'Sie bleibt nie stehen.', zh: '它永远不会停下。', en: 'It never comes to rest.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Mit Schleifringen polt nichts um. Die Spule dreht sich wie eine Kompassnadel in die Gleichgewichtslage: Ihr Magnetfeld zeigt in Richtung des äußeren Feldes, die Spulenfläche steht quer zu den Feldlinien. Dort pendelt sie aus und bleibt stehen.', zh: '用滑环时电流方向不会改变。线圈像小磁针一样转到平衡位置：它的磁场与外磁场方向一致，线圈平面与磁感线垂直。它在那里来回摆动后停下。', en: 'With slip rings nothing reverses the current. The coil turns like a compass needle into its equilibrium position: its magnetic field points along the external field, and the coil face is across the field lines. There it swings to and fro and comes to rest.' }
         }
       ]
     }

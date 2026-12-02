@@ -96,17 +96,20 @@ Lab.lesson({
         {
           q: { de: 'Warum hängen Heizkörper meist unter dem Fenster, nahe am Boden?', zh: '为什么暖气片通常装在窗户下面、靠近地面的地方？', en: 'Why are radiators usually fitted under the window, near the floor?' },
           options: [{ de: 'Die warme Luft steigt auf und setzt einen Luftkreislauf im Zimmer in Gang.', zh: '热空气上升，使房间里的空气循环起来。', en: 'The warm air rises and starts the air circulating in the room.' }, { de: 'Weil dort mehr Platz ist.', zh: '因为那里地方大。', en: 'Because there is more room there.' }, { de: 'Weil warme Luft nach unten sinkt.', zh: '因为热空气会下沉。', en: 'Because warm air sinks.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Am Heizkörper erwärmte Luft steigt auf, verteilt sich unter der Decke, kühlt ab und sinkt auf der anderen Seite wieder nach unten. Unten am Boden strömt sie zurück zum Heizkörper. Unter dem Fenster fängt die warme Luft außerdem die kalte Luft ab, die am Glas herabsinkt.', zh: '暖气片旁被加热的空气上升，在天花板下散开，冷却后在房间另一侧下沉，再沿地面流回暖气片。装在窗下还能截住沿玻璃下沉的冷空气。', en: 'Air warmed at the radiator rises, spreads out under the ceiling, cools and sinks again on the other side. Along the floor it flows back to the radiator. Under the window the warm air also catches the cold air sinking down the glass.' }
         },
         {
           q: { de: 'In welchen Stoffen gibt es Wärmeströmung?', zh: '在哪些物质中存在热对流？', en: 'In which materials does convection occur?' },
           options: [{ de: 'In Flüssigkeiten und Gasen', zh: '液体和气体', en: 'In liquids and gases' }, { de: 'Nur in Metallen', zh: '只在金属中', en: 'Only in metals' }, { de: 'Im Vakuum', zh: '真空中', en: 'In a vacuum' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei der Wärmeströmung wandert der warme Stoff selbst mit. Das geht nur in Flüssigkeiten und Gasen, deren Teilchen sich frei verschieben können. In Festkörpern wie Metallen gibt es nur Leitung, im Vakuum nur Strahlung.', zh: '热对流时，热的物质本身在流动。这只能发生在粒子可以自由移动的液体和气体中。金属等固体中只有热传导，真空中只有热辐射。', en: 'In convection the warm material itself moves along. That only works in liquids and gases, whose particles can move freely. In solids such as metals there is only conduction, in a vacuum only radiation.' }
         },
         {
           q: { de: 'Warum steigt warme Luft nach oben?', zh: '为什么热空气会上升？', en: 'Why does warm air rise?' },
           options: [{ de: 'Sie hat eine kleinere Dichte als die kalte Luft um sie herum.', zh: '它的密度比周围的冷空气小。', en: 'It has a lower density than the cold air around it.' }, { de: 'Wärme ist leichter als Kälte.', zh: '热比冷轻。', en: 'Heat is lighter than cold.' }, { de: 'Sie wird von der Sonne angezogen.', zh: '它被太阳吸引。', en: 'It is attracted by the Sun.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Warme Luft dehnt sich aus, hat also bei gleicher Masse ein größeres Volumen – ihre Dichte ist kleiner. Die dichtere kalte Luft drängt sich darunter und schiebt sie nach oben, wie Holz im Wasser. „Wärme“ und „Kälte“ haben selbst kein Gewicht.', zh: '暖空气膨胀，同样质量的空气体积更大——密度更小。较密的冷空气挤到下面，把它向上推，就像木头在水中上浮一样。“热”和“冷”本身没有重量。', en: 'Warm air expands, so for the same mass it has a larger volume – its density is smaller. The denser cold air pushes underneath and lifts it up, like wood in water. “Warmth” and “cold” themselves have no weight.' }
         }
       ]
     }

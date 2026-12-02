@@ -145,22 +145,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Föhn nimmt an 230 V einen Strom von 5 A auf. Welche Leistung hat er?', zh: '电吹风接在 230 V 上，电流为 5 A。它的功率是多少？', en: 'A hairdryer takes a current of 5 A at 230 V. What is its power?' },
           options: [{ de: '1150 W', zh: '1150 W', en: '1150 W' }, { de: '46 W', zh: '46 W', en: '46 W' }, { de: '235 W', zh: '235 W', en: '235 W' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'P = U · I = 230 V · 5 A = 1150 W.', zh: 'P = U · I = 230 V × 5 A = 1150 W。', en: 'P = U · I = 230 V × 5 A = 1150 W.' }
         },
         {
           q: { de: 'Welcher Strom fließt durch eine Lampe 12 V / 6 W, wenn sie richtig leuchtet?', zh: '12 V / 6 W 的灯泡正常发光时，通过它的电流是多少？', en: 'What current flows through a 12 V / 6 W bulb when it glows properly?' },
           options: [{ de: '0,5 A', zh: '0.5 A', en: '0.5 A' }, { de: '2 A', zh: '2 A', en: '2 A' }, { de: '72 A', zh: '72 A', en: '72 A' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'I = P / U = 6 W : 12 V = 0,5 A.', zh: 'I = P / U = 6 W ÷ 12 V = 0.5 A。', en: 'I = P / U = 6 W ÷ 12 V = 0.5 A.' }
         },
         {
           q: { de: 'Ein Fernseher mit 100 W läuft 5 Stunden. Wie viel Energie braucht er?', zh: '100 W 的电视机开了 5 小时。它消耗了多少电能？', en: 'A 100 W TV runs for 5 hours. How much energy does it use?' },
           options: [{ de: '0,5 kWh', zh: '0.5 kWh', en: '0.5 kWh' }, { de: '500 kWh', zh: '500 kWh', en: '500 kWh' }, { de: '20 kWh', zh: '20 kWh', en: '20 kWh' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'E = P · t = 0,1 kW · 5 h = 0,5 kWh.', zh: 'E = P · t = 0.1 kW × 5 h = 0.5 kWh。', en: 'E = P · t = 0.1 kW × 5 h = 0.5 kWh.' }
         },
         {
           q: { de: 'Wie viel Joule sind 1 kWh?', zh: '1 kWh 等于多少焦耳？', en: 'How many joules are 1 kWh?' },
           options: [{ de: '3 600 000 J', zh: '3 600 000 J', en: '3,600,000 J' }, { de: '1000 J', zh: '1000 J', en: '1,000 J' }, { de: '3600 J', zh: '3600 J', en: '3,600 J' }],
-          answer: 0
+          answer: 0,
+          explain: { de: '1 kWh = 1000 W · 3600 s = 3 600 000 Ws = 3 600 000 J.', zh: '1 kWh = 1000 W × 3600 s = 3 600 000 Ws = 3 600 000 J。', en: '1 kWh = 1000 W × 3600 s = 3 600 000 Ws = 3 600 000 J.' }
         }
       ]
     }

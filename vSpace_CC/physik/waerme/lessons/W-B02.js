@@ -126,22 +126,26 @@ Lab.lesson({
         {
           q: { de: 'Ein Eisenrohr verlängert sich bei 50 K Erwärmung um 0,6 mm. Wie viel bei 100 K?', zh: '一根铁管温度升高 50 K 时伸长 0.6 mm。升高 100 K 时伸长多少？', en: 'An iron tube extends by 0.6 mm when warmed by 50 K. How much for 100 K?' },
           options: [{ de: '1,2 mm', zh: '1.2 mm', en: '1.2 mm' }, { de: '0,6 mm', zh: '0.6 mm', en: '0.6 mm' }, { de: '0,3 mm', zh: '0.3 mm', en: '0.3 mm' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Längenänderung ist proportional zur Temperaturänderung: doppelte Erwärmung, doppelte Verlängerung. 2 · 0,6 mm = 1,2 mm.', zh: '长度变化与温度变化成正比：升温加倍，伸长量也加倍。2 × 0.6 mm = 1.2 mm。', en: 'The change in length is proportional to the change in temperature: double the heating, double the extension. 2 × 0.6 mm = 1.2 mm.' }
         },
         {
           q: { de: 'Wie viel länger wird eine 30 m lange Stahlschiene, wenn sie sich um 50 K erwärmt? (α = 0,012 mm/(m·K))', zh: '一根 30 m 长的钢轨温度升高 50 K 时会伸长多少？（α = 0.012 mm/(m·K)）', en: 'How much longer does a 30 m steel rail get when it warms by 50 K? (α = 0.012 mm/(m·K))' },
           options: [{ de: '18 mm', zh: '18 mm', en: '18 mm' }, { de: '1,8 mm', zh: '1.8 mm', en: '1.8 mm' }, { de: '180 mm', zh: '180 mm', en: '180 mm' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Δl = α · l · ΔT = 0,012 mm/(m·K) · 30 m · 50 K = 18 mm. Darum lässt man zwischen Schienen kleine Lücken oder verlegt sie unter Spannung.', zh: 'Δl = α · l · ΔT = 0.012 mm/(m·K) × 30 m × 50 K = 18 mm。所以铁轨之间要留小缝，或者在预加张力的状态下铺设。', en: 'Δl = α · l · ΔT = 0.012 mm/(m·K) × 30 m × 50 K = 18 mm. That is why rails are laid with small gaps or under tension.' }
         },
         {
           q: { de: 'Warum hängen Stromleitungen im Sommer tiefer durch als im Winter?', zh: '为什么夏天电线比冬天下垂得更低？', en: 'Why do power lines sag lower in summer than in winter?' },
           options: [{ de: 'Die Drähte sind bei Wärme länger.', zh: '电线受热后变长了。', en: 'The wires are longer when warm.' }, { de: 'Im Sommer fließt mehr Strom.', zh: '夏天电流更大。', en: 'More current flows in summer.' }, { de: 'Die Masten sinken in den weichen Boden.', zh: '电线杆陷进了松软的土里。', en: 'The pylons sink into the soft ground.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Metall dehnt sich bei Wärme aus. Der Draht zwischen zwei Masten ist im Sommer etwas länger und hängt deshalb tiefer durch. Im Winter zieht er sich zusammen – darum spannt man ihn nicht straff.', zh: '金属受热膨胀。夏天两根电线杆之间的导线稍微长一些，所以下垂得更低。冬天导线会收缩——所以架设时不能拉得太紧。', en: 'Metal expands when warm. The wire between two masts is a little longer in summer and therefore sags lower. In winter it contracts – that is why it is not strung tight.' }
         },
         {
           q: { de: 'Ein Bimetall aus Aluminium (oben) und Eisen (unten) wird erwärmt. Wohin biegt es sich?', zh: '一个由铝（上层）和铁（下层）组成的双金属片被加热。它向哪边弯曲？', en: 'A bimetal of aluminium (top) and iron (bottom) is heated. Which way does it bend?' },
           options: [{ de: 'Nach unten, zum Eisen hin', zh: '向下，朝铁的一侧', en: 'Downwards, towards the iron' }, { de: 'Nach oben, zum Aluminium hin', zh: '向上，朝铝的一侧', en: 'Upwards, towards the aluminium' }, { de: 'Gar nicht', zh: '不弯曲', en: 'Not at all' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Aluminium dehnt sich etwa doppelt so stark aus wie Eisen (0,024 gegen 0,012 mm pro m und K). Weil beide Streifen fest verbunden sind, krümmt sich das Bimetall so, dass das Aluminium außen liegt – es biegt sich also nach unten, zum Eisen hin.', zh: '铝的膨胀程度约为铁的两倍（每米每开 0.024 mm 对 0.012 mm）。由于两条金属片牢牢连在一起，双金属片会弯曲，使铝位于外侧——也就是向下、向铁的一侧弯曲。', en: 'Aluminium expands about twice as much as iron (0.024 versus 0.012 mm per m and K). Because the two strips are firmly joined, the bimetal bends so that the aluminium is on the outside – so it bends downwards, towards the iron.' }
         }
       ]
     }

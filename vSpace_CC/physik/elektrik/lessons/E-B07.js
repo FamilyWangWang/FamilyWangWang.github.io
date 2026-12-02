@@ -91,17 +91,20 @@ Lab.lesson({
         {
           q: { de: 'Wo muss eine Sicherung eingebaut werden?', zh: '保险丝应该接在哪里？', en: 'Where must a fuse be fitted?' },
           options: [{ de: 'In die Hauptleitung, damit der ganze Strom durch sie fließt', zh: '接在干路上，让全部电流都流过它', en: 'In the main line, so that all the current flows through it' }, { de: 'Parallel zu einer Lampe', zh: '与某个灯泡并联', en: 'In parallel with a bulb' }, { de: 'Irgendwo, das ist egal', zh: '接在哪里都行', en: 'Anywhere, it does not matter' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Sicherung soll den gesamten Strom überwachen, darum gehört sie in die Hauptleitung, in Reihe mit allem, was sie schützt. Parallel zu einer Lampe würde sie nur einen Teil des Stroms sehen – oder die Lampe kurzschließen.', zh: '保险丝要监控全部电流，所以必须串联在干路上，和它所保护的所有用电器串联。如果并联在灯泡两端，它只会通过一部分电流——或者把灯泡短路。', en: 'The fuse must monitor the total current, so it belongs in the main line, in series with everything it protects. In parallel with a lamp it would only see part of the current – or short-circuit the lamp.' }
         },
         {
           q: { de: 'Wasserkocher (9 A), Föhn (8 A) und Heizlüfter (9 A) hängen an einem 16-A-Stromkreis. Was passiert?', zh: '电水壶（9 A）、电吹风（8 A）和暖风机（9 A）接在同一条 16 A 的电路上。会发生什么？', en: 'A kettle (9 A), a hairdryer (8 A) and a fan heater (9 A) are on one 16 A circuit. What happens?' },
           options: [{ de: 'Überlastung – der Sicherungsautomat schaltet ab.', zh: '过载——空气开关跳闸。', en: 'Overload – the circuit breaker trips.' }, { de: 'Nichts, jedes Gerät braucht weniger als 16 A.', zh: '什么也不发生，每个用电器都不到 16 A。', en: 'Nothing, each appliance needs less than 16 A.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Geräte sind parallel geschaltet, ihre Ströme addieren sich: 9 A + 8 A + 9 A = 26 A. Das ist viel mehr als 16 A – der Sicherungsautomat schaltet ab, bevor die Leitung zu heiß wird.', zh: '这些电器是并联的，电流相加：9 A + 8 A + 9 A = 26 A。远大于 16 A——空气开关会在导线过热之前跳闸。', en: 'The appliances are in parallel, so their currents add up: 9 A + 8 A + 9 A = 26 A. That is far more than 16 A – the circuit breaker trips before the wire gets too hot.' }
         },
         {
           q: { de: 'Die Sicherung ist durchgebrannt. Was tust du zuerst?', zh: '保险丝熔断了。你首先应该做什么？', en: 'The fuse has blown. What do you do first?' },
           options: [{ de: 'Die Ursache suchen und beseitigen', zh: '找出并排除故障原因', en: 'Find and remove the cause' }, { de: 'Die Sicherung durch einen Draht ersetzen', zh: '用一根铁丝代替保险丝', en: 'Replace the fuse with a piece of wire' }, { de: 'Eine stärkere Sicherung einsetzen', zh: '换一个更大的保险丝', en: 'Fit a stronger fuse' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Sicherung hat einen Fehler (Kurzschluss oder Überlastung) angezeigt. Erst muss die Ursache weg. Ein Draht oder eine stärkere Sicherung würde den Schutz aufheben – die Leitung könnte heiß werden und einen Brand auslösen.', zh: '保险丝熔断说明出了故障（短路或过载）。首先要排除原因。用铁丝代替或换更大的保险丝会使保护失效——导线可能过热并引起火灾。', en: 'The fuse has signalled a fault (short circuit or overload). First the cause must be removed. A wire or a stronger fuse would cancel the protection – the wiring could overheat and start a fire.' }
         }
       ]
     }

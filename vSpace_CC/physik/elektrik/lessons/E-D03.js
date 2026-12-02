@@ -109,12 +109,14 @@ Lab.lesson({
         {
           q: { de: 'Warum ist die Bahn der Elektronen zwischen den Ablenkplatten eine Parabel?', zh: '为什么电子在偏转板之间的轨迹是抛物线？', en: 'Why is the path of the electrons between the deflecting plates a parabola?' },
           options: [{ de: 'Quer zur Flugrichtung wirkt eine konstante Kraft, in Flugrichtung keine.', zh: '垂直于飞行方向有恒力作用，沿飞行方向不受力。', en: 'A constant force acts across the direction of flight, none along it.' }, { de: 'Die Gewichtskraft zieht die Elektronen nach unten.', zh: '重力把电子向下拉。', en: 'Their weight pulls the electrons down.' }, { de: 'Die Elektronen werden zwischen den Platten immer langsamer.', zh: '电子在两板之间越来越慢。', en: 'The electrons keep slowing down between the plates.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In Flugrichtung fliegt das Elektron gleichförmig weiter, quer dazu wird es durch die konstante elektrische Kraft gleichmäßig beschleunigt – wie ein waagerecht geworfener Ball. Das ergibt eine Parabel. Die Gewichtskraft ist rund 10¹⁴-mal kleiner und spielt keine Rolle.', zh: '沿飞行方向电子匀速前进，垂直方向上受恒定电场力作用而匀加速——就像水平抛出的球。所以轨迹是抛物线。重力约小 10¹⁴ 倍，可以忽略。', en: 'Along its direction of flight the electron moves uniformly; across it, the constant electric force accelerates it uniformly – like a ball thrown horizontally. That gives a parabola. The weight is about 10¹⁴ times smaller and plays no part.' }
         },
         {
           q: { de: 'Die Beschleunigungsspannung bleibt gleich. Wie kann man die Ablenkung auf dem Schirm verdoppeln?', zh: '加速电压不变。怎样使屏上的偏移加倍？', en: 'The accelerating voltage stays the same. How can you double the deflection on the screen?' },
           options: [{ de: 'die Ablenkspannung verdoppeln', zh: '使偏转电压加倍', en: 'double the deflecting voltage' }, { de: 'den Plattenabstand verdoppeln', zh: '使偏转板间距加倍', en: 'double the plate distance' }, { de: 'die Ablenkspannung halbieren', zh: '使偏转电压减半', en: 'halve the deflecting voltage' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Ablenkung ist proportional zur Feldstärke E = U_y / d zwischen den Platten: Y ∝ U_y. Doppelte Ablenkspannung – doppelte Ablenkung. Doppelter Plattenabstand würde E und damit Y halbieren.', zh: '偏移量与两板间的电场强度 E = U_y / d 成正比：Y ∝ U_y。偏转电压加倍——偏移量加倍。板间距离加倍会使 E 减半，Y 也减半。', en: 'The deflection is proportional to the field strength E = U_y / d between the plates: Y ∝ U_y. Double the deflecting voltage – double the deflection. Doubling the plate separation would halve E and so halve Y.' }
         }
       ]
     }

@@ -68,17 +68,20 @@ Lab.lesson({
         {
           q: { de: 'Welcher Stoff ist ein guter Leiter?', zh: '哪种物质是良导体？', en: 'Which substance is a good conductor?' },
           options: [{ de: 'Aluminium', zh: '铝', en: 'Aluminium' }, { de: 'Porzellan', zh: '陶瓷', en: 'Porcelain' }, { de: 'Gummi', zh: '橡胶', en: 'Rubber' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Metalle wie Aluminium, Kupfer und Eisen leiten den Strom gut. Porzellan und Gummi sind Isolatoren – deshalb nimmt man sie zum Isolieren von Leitungen.', zh: '铝、铜、铁等金属是良好的导体。陶瓷和橡胶是绝缘体——所以用它们来做导线的绝缘层。', en: 'Metals such as aluminium, copper and iron conduct current well. Porcelain and rubber are insulators – that is why they are used to insulate wires.' }
         },
         {
           q: { de: 'Warum haben Schraubenzieher für Elektriker Griffe aus Kunststoff?', zh: '为什么电工用的螺丝刀手柄是塑料的？', en: 'Why do electricians\' screwdrivers have plastic handles?' },
           options: [{ de: 'Kunststoff ist ein Isolator und schützt die Hand.', zh: '塑料是绝缘体，可以保护手。', en: 'Plastic is an insulator and protects the hand.' }, { de: 'Kunststoff ist leichter.', zh: '塑料更轻。', en: 'Plastic is lighter.' }, { de: 'Kunststoff leitet besser.', zh: '塑料导电更好。', en: 'Plastic conducts better.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Kunststoff ist ein Isolator: Selbst wenn die Metallspitze ein spannungsführendes Teil berührt, fließt kein Strom durch den Griff in die Hand.', zh: '塑料是绝缘体：即使金属头碰到了带电的部件，也不会有电流经过手柄流到手上。', en: 'Plastic is an insulator: even if the metal tip touches a live part, no current flows through the handle into the hand.' }
         },
         {
           q: { de: 'Die Lampe der Prüfstrecke bleibt dunkel. Heißt das sicher, dass gar kein Strom fließt?', zh: '检测电路中的灯泡不亮。这是否一定说明没有电流？', en: 'The test circuit\'s bulb stays dark. Does that certainly mean no current flows at all?' },
           options: [{ de: 'Nein – ein kleiner Strom (wie bei Salzwasser) reicht nur nicht zum Leuchten.', zh: '不一定——电流很小时（例如盐水）灯泡也不会亮。', en: 'No – a small current (as with salt water) is just not enough to light it.' }, { de: 'Ja, immer.', zh: '是的，一定没有电流。', en: 'Yes, always.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Lampe braucht einen gewissen Strom, um zu leuchten. Bei Salzwasser blieb sie dunkel, aber das Amperemeter zeigte 30 mA. Ein schlechter Leiter lässt also durchaus Strom fließen – nur zu wenig für die Lampe.', zh: '灯泡需要一定大小的电流才能发光。接入盐水时灯泡不亮，但电流表显示 30 mA。所以不良导体中确实有电流——只是太小，不足以让灯泡发光。', en: 'A lamp needs a certain current to light up. With salt water it stayed dark, but the ammeter showed 30 mA. So a poor conductor does let current flow – just too little for the lamp.' }
         }
       ]
     }

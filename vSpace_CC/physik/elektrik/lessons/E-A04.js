@@ -82,17 +82,20 @@ Lab.lesson({
         {
           q: { de: 'In welche Richtung verlaufen die Feldlinien außerhalb eines Stabmagneten?', zh: '在条形磁铁外部，磁感线是什么方向？', en: 'Which way do the field lines run outside a bar magnet?' },
           options: [{ de: 'Vom Nordpol zum Südpol', zh: '从北极到南极', en: 'From the north pole to the south pole' }, { de: 'Vom Südpol zum Nordpol', zh: '从南极到北极', en: 'From the south pole to the north pole' }, { de: 'Im Kreis um die Mitte', zh: '绕着中间转圈', en: 'In circles round the middle' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Man hat festgelegt: Außerhalb des Magneten laufen die Feldlinien vom Nordpol zum Südpol – in die Richtung, in die der Nordpol einer Kompassnadel zeigt.', zh: '规定：在磁铁外部，磁感线从北极出发指向南极——也就是小磁针北极所指的方向。', en: 'By convention, outside the magnet the field lines run from the north pole to the south pole – in the direction the north pole of a compass needle points.' }
         },
         {
           q: { de: 'Wo ist das Feld eines Stabmagneten am stärksten?', zh: '条形磁铁的磁场在哪里最强？', en: 'Where is a bar magnet\'s field strongest?' },
           options: [{ de: 'An den Polen', zh: '在两极', en: 'At the poles' }, { de: 'In der Mitte', zh: '在中间', en: 'In the middle' }, { de: 'Überall gleich', zh: '各处一样', en: 'The same everywhere' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'An den Polen liegen die Feldlinien am dichtesten – dort ist das Feld am stärksten, und dort bleiben auch die meisten Eisenfeilspäne hängen. In der Mitte zieht ein Stabmagnet kaum.', zh: '磁极处的磁感线最密——那里磁场最强，铁屑也大多吸附在那里。条形磁铁的中间几乎没有吸引力。', en: 'At the poles the field lines are densest – the field is strongest there, and that is where most iron filings stick. In the middle a bar magnet hardly attracts at all.' }
         },
         {
           q: { de: 'Was für ein magnetischer Pol liegt in der Nähe des geografischen Nordpols?', zh: '地理北极附近是哪种磁极？', en: 'What kind of magnetic pole lies near the geographic North Pole?' },
           options: [{ de: 'Ein magnetischer Südpol', zh: '地磁南极', en: 'A magnetic south pole' }, { de: 'Ein magnetischer Nordpol', zh: '地磁北极', en: 'A magnetic north pole' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der Nordpol der Kompassnadel zeigt nach Norden. Weil sich ungleichnamige Pole anziehen, muss dort ein magnetischer Südpol liegen.', zh: '指南针的北极指向北方。由于异名磁极相互吸引，地理北极附近必定是一个磁南极。', en: 'The north pole of the compass needle points north. Because unlike poles attract, there must be a magnetic south pole there.' }
         }
       ]
     }

@@ -97,17 +97,20 @@ Lab.lesson({
         {
           q: { de: 'Wie kann man einen Elektromagneten stärker machen?', zh: '怎样使电磁铁更强？', en: 'How can you make an electromagnet stronger?' },
           options: [{ de: 'Mehr Windungen oder mehr Strom', zh: '增加匝数或增大电流', en: 'More turns or more current' }, { de: 'Den Eisenkern entfernen', zh: '取出铁芯', en: 'Remove the iron core' }, { de: 'Die Stromrichtung umkehren', zh: '改变电流方向', en: 'Reverse the current' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Magnetfeld einer Spule wächst mit der Stromstärke und mit der Windungszahl; ein Eisenkern verstärkt es zusätzlich stark. Ohne Kern wird der Magnet schwächer, und Umpolen tauscht nur die Pole.', zh: '线圈的磁场随电流和匝数增大而增强；铁芯能使磁场大大增强。去掉铁芯磁性会变弱，改变电流方向只会使磁极互换。', en: 'The magnetic field of a coil grows with the current and with the number of turns; an iron core strengthens it a lot more. Without a core the magnet becomes weaker, and reversing the current only swaps the poles.' }
         },
         {
           q: { de: 'Was passiert, wenn man die Stromrichtung in der Spule umkehrt?', zh: '改变线圈中的电流方向会怎样？', en: 'What happens when the current in the coil is reversed?' },
           options: [{ de: 'Nord- und Südpol tauschen.', zh: '北极和南极互换。', en: 'North and south poles swap.' }, { de: 'Der Magnet wird ausgeschaltet.', zh: '磁性消失。', en: 'The magnet switches off.' }, { de: 'Er zieht kein Eisen mehr an.', zh: '不再吸引铁了。', en: 'It no longer attracts iron.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Lage der Pole hängt von der Stromrichtung ab. Umgekehrter Strom – vertauschte Pole. Eisen wird trotzdem angezogen, denn Eisen wird von jedem Pol angezogen.', zh: '磁极的位置取决于电流方向。电流反向——磁极互换。铁仍然会被吸引，因为铁被任何一个磁极都吸引。', en: 'Where the poles are depends on the direction of the current. Reversed current – swapped poles. Iron is still attracted, because iron is attracted by either pole.' }
         },
         {
           q: { de: 'Warum benutzt man auf dem Schrottplatz einen Elektromagneten und keinen Dauermagneten?', zh: '为什么废料场用电磁铁而不用永磁铁？', en: 'Why does a scrapyard use an electromagnet rather than a permanent magnet?' },
           options: [{ de: 'Man kann ihn abschalten, um das Eisen wieder loszulassen.', zh: '可以断电，把铁放下来。', en: 'It can be switched off to drop the iron again.' }, { de: 'Er zieht auch Aluminium an.', zh: '它也能吸引铝。', en: 'It attracts aluminium too.' }, { de: 'Er braucht keinen Strom.', zh: '它不需要电。', en: 'It needs no electricity.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Elektromagnet ist nur magnetisch, solange Strom fließt. Schaltet man ab, fällt der Schrott herunter. Einen Dauermagneten kann man nicht abschalten. Aluminium zieht übrigens keiner der beiden an.', zh: '电磁铁只有在通电时才有磁性。断电后废铁就会掉下来。永磁铁是关不掉的。另外，两者都不吸引铝。', en: 'An electromagnet is only magnetic while current flows. Switch off, and the scrap drops. A permanent magnet cannot be switched off. Neither of them attracts aluminium, by the way.' }
         }
       ]
     }

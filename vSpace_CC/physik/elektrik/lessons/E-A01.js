@@ -96,17 +96,20 @@ Lab.lesson({
         {
           q: { de: 'Wann leuchtet eine Lampe im Stromkreis?', zh: '电路中的灯泡什么时候会亮？', en: 'When does a bulb in a circuit light up?' },
           options: [{ de: 'Wenn der Stromkreis geschlossen ist', zh: '电路闭合时', en: 'When the circuit is closed' }, { de: 'Wenn der Schalter offen ist', zh: '开关断开时', en: 'When the switch is open' }, { de: 'Immer, wenn eine Batterie in der Nähe ist', zh: '只要附近有电池就亮', en: 'Whenever a battery is nearby' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Strom fließt nur, wenn ein lückenloser Weg vom Pluspol durch die Lampe zurück zum Minuspol führt – der Stromkreis muss geschlossen sein. Ein offener Schalter unterbricht ihn, und eine Batterie „in der Nähe“ reicht nicht.', zh: '只有从正极经过灯泡回到负极有一条完整无断开的通路时，才有电流——电路必须是闭合的。断开的开关会切断电路，电池只是“放在旁边”也不行。', en: 'Current only flows if there is an unbroken path from the positive terminal through the lamp back to the negative terminal – the circuit must be closed. An open switch breaks it, and a battery that is merely “nearby” is not enough.' }
         },
         {
           q: { de: 'Was macht ein Schalter?', zh: '开关的作用是什么？', en: 'What does a switch do?' },
           options: [{ de: 'Er schließt oder unterbricht den Stromkreis.', zh: '接通或断开电路。', en: 'It closes or breaks the circuit.' }, { de: 'Er erzeugt den Strom.', zh: '产生电流。', en: 'It makes the current.' }, { de: 'Er macht die Lampe heller.', zh: '让灯泡更亮。', en: 'It makes the bulb brighter.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Schalter ist eine Lücke im Stromkreis, die man schließen oder öffnen kann. Er erzeugt keinen Strom und ändert nicht die Helligkeit – er schaltet nur ein oder aus.', zh: '开关是电路中一个可以接通或断开的缺口。它不产生电流，也不改变亮度——只负责接通或断开。', en: 'A switch is a gap in the circuit that can be closed or opened. It does not produce current and does not change the brightness – it only turns things on or off.' }
         },
         {
           q: { de: 'Womit darfst du nicht experimentieren?', zh: '不能用什么做实验？', en: 'What must you not experiment with?' },
           options: [{ de: 'Mit der Steckdose (230 V)', zh: '插座（230 V）', en: 'The mains socket (230 V)' }, { de: 'Mit einer 4,5-V-Batterie', zh: '4.5 V 的电池', en: 'A 4.5 V battery' }, { de: 'Mit einem Netzgerät 6 V', zh: '6 V 的学生电源', en: 'A 6 V power supply' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Steckdose liefert 230 V – das kann tödlich sein. Experimentiert wird nur mit ungefährlichen Spannungsquellen wie Batterien (4,5 V) oder Schul-Netzgeräten mit Kleinspannung.', zh: '插座的电压是 230 V——可能致命。做实验只能使用安全的电源，比如电池（4.5 V）或学校里提供低电压的学生电源。', en: 'The socket supplies 230 V – that can kill. Experiments are only done with harmless voltage sources such as batteries (4.5 V) or school power supplies with low voltage.' }
         }
       ]
     }

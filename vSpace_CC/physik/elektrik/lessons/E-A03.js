@@ -90,17 +90,20 @@ Lab.lesson({
         {
           q: { de: 'Welcher Gegenstand wird von einem Magneten angezogen?', zh: '哪样东西会被磁铁吸引？', en: 'Which object is attracted by a magnet?' },
           options: [{ de: 'Ein Stahlnagel', zh: '钢钉', en: 'A steel nail' }, { de: 'Eine Aluminiumdose', zh: '铝罐', en: 'An aluminium can' }, { de: 'Ein Kupferkabel', zh: '铜线', en: 'A copper cable' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Magnete ziehen nur Eisen (und Stahl), Nickel und Cobalt an. Ein Stahlnagel besteht vor allem aus Eisen. Aluminium und Kupfer werden nicht angezogen.', zh: '磁铁只吸引铁（和钢）、镍和钴。钢钉的主要成分是铁。铝和铜不会被吸引。', en: 'Magnets only attract iron (and steel), nickel and cobalt. A steel nail is mostly iron. Aluminium and copper are not attracted.' }
         },
         {
           q: { de: 'Zwei Südpole werden einander genähert. Was passiert?', zh: '把两个南极靠近。会发生什么？', en: 'Two south poles are brought close together. What happens?' },
           options: [{ de: 'Sie stoßen sich ab.', zh: '相互排斥。', en: 'They repel.' }, { de: 'Sie ziehen sich an.', zh: '相互吸引。', en: 'They attract.' }, { de: 'Nichts.', zh: '没有反应。', en: 'Nothing.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Gleichnamige Pole stoßen sich ab, ungleichnamige ziehen sich an. Zwei Südpole sind gleichnamig.', zh: '同名磁极相互排斥，异名磁极相互吸引。两个南极是同名磁极。', en: 'Like poles repel, unlike poles attract. Two south poles are like poles.' }
         },
         {
           q: { de: 'Ein Stabmagnet zerbricht in zwei Stücke. Was stimmt?', zh: '一根条形磁铁断成两截。哪种说法正确？', en: 'A bar magnet breaks into two pieces. Which is true?' },
           options: [{ de: 'Jedes Stück hat einen Nord- und einen Südpol.', zh: '每一截都有一个北极和一个南极。', en: 'Each piece has a north and a south pole.' }, { de: 'Ein Stück ist nur Nordpol, das andere nur Südpol.', zh: '一截只有北极，另一截只有南极。', en: 'One piece is only north, the other only south.' }, { de: 'Die Stücke sind nicht mehr magnetisch.', zh: '两截都不再有磁性了。', en: 'The pieces are no longer magnetic.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Einzelne Pole gibt es nicht: Jedes Bruchstück wird wieder ein vollständiger Magnet mit Nord- und Südpol. Man kann sich einen Magneten aus vielen kleinen Elementarmagneten vorstellen, die alle in dieselbe Richtung zeigen.', zh: '不存在单独的磁极：每一段碎片都会成为一个完整的磁铁，有北极也有南极。可以把磁铁想象成由许多指向同一方向的小“元磁铁”组成。', en: 'Single poles do not exist: each piece becomes a complete magnet again with a north and a south pole. You can picture a magnet as many tiny elementary magnets all pointing the same way.' }
         }
       ]
     }

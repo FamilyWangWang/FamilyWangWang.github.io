@@ -88,17 +88,20 @@ Lab.lesson({
         {
           q: { de: 'Eine Maschine soll nur laufen, wenn die Schutztür geschlossen **und** der Startknopf gedrückt ist. Wie schaltet man die beiden Schalter?', zh: '一台机器只有在防护门关好**并且**启动按钮被按下时才能运转。两个开关应该怎样连接？', en: 'A machine should run only when the safety door is shut **and** the start button is pressed. How do you connect the two switches?' },
           options: [{ de: 'in Reihe (UND-Schaltung)', zh: '串联（与电路）', en: 'in series (AND circuit)' }, { de: 'parallel (ODER-Schaltung)', zh: '并联（或电路）', en: 'in parallel (OR circuit)' }, { de: 'als Wechselschaltung', zh: '双控电路', en: 'as two-way switching' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In Reihe fließt der Strom nur, wenn S1 **und** S2 geschlossen sind – ist einer offen, ist der Kreis unterbrochen. Bei einer Parallelschaltung würde schon ein einziger Schalter die Maschine starten.', zh: '串联时，只有 S1 **和** S2 都闭合才有电流——任何一个断开，电路就断了。如果并联，只要一个开关闭合机器就会启动。', en: 'In series, current only flows if S1 **and** S2 are closed – if either is open, the circuit is broken. In parallel, a single switch would already start the machine.' }
         },
         {
           q: { de: 'In einer ODER-Schaltung ist S1 offen und S2 geschlossen. Was macht die Lampe?', zh: '在或电路中，S1 断开，S2 闭合。灯怎样？', en: 'In an OR circuit, S1 is open and S2 is closed. What does the lamp do?' },
           options: [{ de: 'Sie leuchtet.', zh: '亮。', en: 'It lights.' }, { de: 'Sie bleibt aus.', zh: '不亮。', en: 'It stays off.' }, { de: 'Sie blinkt.', zh: '闪烁。', en: 'It flashes.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei der ODER-Schaltung liegen die Schalter parallel. Über den geschlossenen Schalter S2 gibt es einen geschlossenen Weg – die Lampe leuchtet, egal was S1 macht.', zh: '“或”电路中开关是并联的。经过闭合的 S2 有一条通路——灯泡会亮，不管 S1 怎样。', en: 'In the OR circuit the switches are in parallel. There is a closed path through the closed switch S2 – the lamp lights, whatever S1 does.' }
         },
         {
           q: { de: 'In einer UND-Schaltung ist S1 offen und S2 geschlossen. Was macht die Lampe?', zh: '在与电路中，S1 断开，S2 闭合。灯怎样？', en: 'In an AND circuit, S1 is open and S2 is closed. What does the lamp do?' },
           options: [{ de: 'Sie bleibt aus.', zh: '不亮。', en: 'It stays off.' }, { de: 'Sie leuchtet.', zh: '亮。', en: 'It lights.' }, { de: 'Sie leuchtet nur halb so hell.', zh: '只有一半亮度。', en: 'It lights at half brightness.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Bei der UND-Schaltung liegen die Schalter in Reihe. Der offene Schalter S1 unterbricht den einzigen Weg – es fließt gar kein Strom, die Lampe bleibt ganz aus.', zh: '“与”电路中开关是串联的。断开的 S1 切断了唯一的通路——完全没有电流，灯泡不亮。', en: 'In the AND circuit the switches are in series. The open switch S1 breaks the only path – no current flows at all, and the lamp stays off.' }
         }
       ]
     }

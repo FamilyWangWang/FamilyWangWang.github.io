@@ -101,17 +101,20 @@
           {
             q: { de: 'Was bedeutet ein Kreis mit einem Kreuz darin?', zh: '圆圈里画一个叉表示什么？', en: 'What does a circle with a cross in it mean?' },
             options: [{ de: 'Glühlampe', zh: '灯泡', en: 'Bulb' }, { de: 'Amperemeter', zh: '电流表', en: 'Ammeter' }, { de: 'Schalter', zh: '开关', en: 'Switch' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'Das ist das Schaltzeichen der Glühlampe (Lampe). Ein Amperemeter ist ein Kreis mit „A“, ein Schalter eine Linie mit einer schrägen Unterbrechung.', zh: '这是灯泡的电路符号。电流表是圆圈里写“A”，开关是一段线上有一个斜着断开的缺口。', en: 'That is the circuit symbol for a lamp. An ammeter is a circle with an “A”, a switch a line with a slanted gap.' }
           },
           {
             q: { de: 'Was bedeutet ein dicker Punkt auf einer Leitung im Schaltplan?', zh: '电路图中导线上的粗圆点表示什么？', en: 'What does a thick dot on a wire in a diagram mean?' },
             options: [{ de: 'Hier verzweigen sich die Leitungen.', zh: '导线在这里分支相连。', en: 'The wires branch here.' }, { de: 'Hier ist eine Lampe.', zh: '这里有一个灯泡。', en: 'There is a bulb here.' }, { de: 'Hier endet der Stromkreis.', zh: '电路在这里结束。', en: 'The circuit ends here.' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'Ein dicker Punkt ist ein Knoten: Dort sind Leitungen leitend verbunden und der Strom verzweigt sich. Kreuzen sich Leitungen ohne Punkt, sind sie nicht verbunden.', zh: '粗点表示节点：导线在那里相连，电流在那里分支。导线交叉处如果没有点，表示它们不相连。', en: 'A thick dot is a junction: the wires are connected there and the current branches. Wires that cross without a dot are not connected.' }
           },
           {
             q: { de: 'Beim Schaltzeichen der Spannungsquelle: Welcher Strich ist der Pluspol?', zh: '在电源符号中，哪一条线表示正极？', en: 'In the symbol for the power source, which line is the positive terminal?' },
             options: [{ de: 'Der lange, dünne Strich', zh: '长而细的那条线', en: 'The long thin line' }, { de: 'Der kurze, dicke Strich', zh: '短而粗的那条线', en: 'The short thick line' }],
-            answer: 0
+            answer: 0,
+            explain: { de: 'Beim Schaltzeichen einer Spannungsquelle ist der lange, dünne Strich der Pluspol und der kurze, dicke Strich der Minuspol.', zh: '在电源的电路符号中，长而细的线表示正极，短而粗的线表示负极。', en: 'In the symbol for a voltage source, the long thin line is the positive terminal and the short thick line the negative terminal.' }
           }
         ]
       }

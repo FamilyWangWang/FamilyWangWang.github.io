@@ -81,17 +81,20 @@ Lab.lesson({
         {
           q: { de: 'Warum riecht man Parfüm nach kurzer Zeit im ganzen Zimmer?', zh: '为什么香水的气味很快就充满整个房间？', en: 'Why can you soon smell perfume all over the room?' },
           options: [{ de: 'Die Duftteilchen bewegen sich und verteilen sich durch Diffusion.', zh: '香味粒子在运动，通过扩散散布开来。', en: 'The scent particles move and spread out by diffusion.' }, { de: 'Der Duft ist schwerer als Luft.', zh: '香味比空气重。', en: 'The scent is heavier than air.' }, { de: 'Das Parfüm verdampft nicht.', zh: '香水不会汽化。', en: 'The perfume does not evaporate.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Das Parfüm verdunstet, und seine Duftteilchen werden von den sich ständig bewegenden Luftteilchen hin und her gestoßen. So verteilen sie sich von selbst im ganzen Raum: Diffusion.', zh: '香水挥发后，香味粒子被不停运动的空气粒子撞来撞去。这样它们会自动分布到整个房间：这就是扩散。', en: 'The perfume evaporates, and its scent particles are knocked back and forth by the constantly moving air particles. So they spread through the whole room by themselves: diffusion.' }
         },
         {
           q: { de: 'Was bedeutet es im Teilchenmodell, wenn ein Stoff wärmer wird?', zh: '用粒子模型解释，物质变热意味着什么？', en: 'In the particle model, what does it mean when a substance gets warmer?' },
           options: [{ de: 'Seine Teilchen bewegen sich schneller.', zh: '它的粒子运动得更快。', en: 'Its particles move faster.' }, { de: 'Seine Teilchen werden größer.', zh: '它的粒子变大了。', en: 'Its particles get bigger.' }, { de: 'Es kommen neue Teilchen dazu.', zh: '增加了新的粒子。', en: 'New particles are added.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Temperatur ist ein Maß für die Bewegung der Teilchen: Je wärmer, desto schneller bewegen sie sich. Größer werden die Teilchen nicht, und es kommen keine neuen dazu – sie brauchen nur etwas mehr Platz.', zh: '温度是粒子运动剧烈程度的量度：温度越高，粒子运动越快。粒子本身不会变大，也不会多出新的粒子——它们只是需要多一点空间。', en: 'Temperature is a measure of how the particles move: the warmer, the faster they move. The particles do not get bigger, and no new ones are added – they just need a little more room.' }
         },
         {
           q: { de: 'Wer erklärte die brownsche Bewegung mit Teilchenstößen?', zh: '谁用粒子的撞击解释了布朗运动？', en: 'Who explained Brownian motion with particle collisions?' },
           options: [{ de: 'Albert Einstein', zh: '爱因斯坦', en: 'Albert Einstein' }, { de: 'Isaac Newton', zh: '牛顿', en: 'Isaac Newton' }, { de: 'Robert Brown selbst', zh: '布朗本人', en: 'Robert Brown himself' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Robert Brown beobachtete das Zittern 1827, konnte es aber nicht erklären. Albert Einstein deutete es 1905: Das Körnchen wird von den unsichtbaren Wasserteilchen von allen Seiten unregelmäßig angestoßen.', zh: '罗伯特·布朗在 1827 年观察到这种颤动，但无法解释。爱因斯坦在 1905 年给出了解释：微粒被看不见的水分子从四面八方不规则地撞击。', en: 'Robert Brown observed the jiggling in 1827 but could not explain it. Albert Einstein explained it in 1905: the particle is knocked irregularly from all sides by the invisible water particles.' }
         }
       ]
     }

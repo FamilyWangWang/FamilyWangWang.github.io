@@ -161,12 +161,14 @@ Lab.lesson({
         {
           q: { de: 'Eine **negative** Probeladung befindet sich im Feld einer positiven Punktladung. Wohin wirkt die Kraft auf sie?', zh: '一个**负的**试探电荷位于正点电荷的电场中。它受到的力指向哪里？', en: 'A **negative** test charge is in the field of a positive point charge. Where does the force on it point?' },
           options: [{ de: 'zur positiven Ladung hin, also entgegen der Feldlinienrichtung', zh: '指向正电荷，即与电场线方向相反', en: 'towards the positive charge, i.e. against the direction of the field lines' }, { de: 'von der positiven Ladung weg, in Feldlinienrichtung', zh: '背离正电荷，沿电场线方向', en: 'away from the positive charge, along the field lines' }, { de: 'Auf negative Ladungen wirkt im elektrischen Feld keine Kraft.', zh: '负电荷在电场中不受力。', en: 'No force acts on negative charges in an electric field.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Feldlinien zeigen die Kraftrichtung auf eine positive Probeladung: von der positiven Ladung weg. Auf eine negative Ladung wirkt die Kraft genau entgegengesetzt – sie wird von der positiven Ladung angezogen.', zh: '电场线表示正试探电荷受力的方向：背离正电荷。负电荷受力方向正好相反——它被正电荷吸引。', en: 'The field lines show the direction of the force on a positive test charge: away from the positive charge. On a negative charge the force acts in exactly the opposite direction – it is attracted by the positive charge.' }
         },
         {
           q: { de: 'Können sich zwei elektrische Feldlinien an einer Stelle kreuzen, an der ein Feld herrscht (E ≠ 0)?', zh: '在有电场的地方（E ≠ 0），两条电场线能相交吗？', en: 'Can two electric field lines cross at a point where there is a field (E ≠ 0)?' },
           options: [{ de: 'Nein – die Feldstärke hat an jeder Stelle nur eine Richtung.', zh: '不能——每一点的电场强度只有一个方向。', en: 'No – at every point the field strength has only one direction.' }, { de: 'Ja, wenn das Feld dort sehr stark ist.', zh: '能，如果那里的电场很强。', en: 'Yes, if the field is very strong there.' }, { de: 'Ja, wenn zwei gleichnamige Ladungen beteiligt sind.', zh: '能，如果涉及两个同种电荷。', en: 'Yes, if two like charges are involved.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Eine Feldlinie zeigt an jeder Stelle die Richtung der Feldstärke E. An einer Kreuzung hätte E zwei Richtungen zugleich – das ist unmöglich. Die Felder mehrerer Ladungen überlagern sich zu einer einzigen Richtung.', zh: '电场线在每一点都表示电场强度 E 的方向。如果两条电场线相交，E 在那一点就会同时有两个方向——这是不可能的。多个电荷的电场叠加后只有一个方向。', en: 'A field line shows the direction of the field strength E at every point. At a crossing E would have two directions at once – which is impossible. The fields of several charges add up to a single direction.' }
         }
       ]
     }

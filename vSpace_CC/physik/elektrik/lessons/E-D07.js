@@ -109,7 +109,8 @@ Lab.lesson({
         {
           q: { de: 'In einem Schwingkreis (Widerstand vernachlässigt) ist die Spannung am Kondensator gerade null. Wo steckt in diesem Augenblick die Energie?', zh: '在一个振荡电路中（忽略电阻），电容器两端的电压此刻恰好为零。这时能量在哪里？', en: 'In an LC circuit (resistance neglected) the voltage across the capacitor is zero at this moment. Where is the energy at this moment?' },
           options: [{ de: 'im Magnetfeld der Spule – der Strom ist gerade am größten', zh: '在线圈的磁场中——此时电流最大', en: 'in the magnetic field of the coil – the current is largest right now' }, { de: 'im elektrischen Feld des Kondensators', zh: '在电容器的电场中', en: 'in the electric field of the capacitor' }, { de: 'nirgends – sie ist verloren gegangen', zh: '哪里都没有——能量已经损失掉了', en: 'nowhere – it has been lost' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ohne Widerstand bleibt die Gesamtenergie erhalten; sie pendelt zwischen dem elektrischen Feld des Kondensators und dem Magnetfeld der Spule. Ist die Kondensatorspannung null, ist der Kondensator leer – die ganze Energie steckt im Magnetfeld, und der Strom ist gerade am größten.', zh: '没有电阻时总能量守恒；它在电容器的电场和线圈的磁场之间来回转换。电容器电压为零时，电容器没有储能——全部能量都在磁场中，此时电流正好最大。', en: 'Without resistance the total energy is conserved; it swings between the electric field of the capacitor and the magnetic field of the coil. When the capacitor voltage is zero the capacitor is empty – all the energy is in the magnetic field, and the current is at its maximum.' }
         },
         {
           q: { de: 'L bleibt gleich. Wie muss man C ändern, damit sich die Frequenz verdoppelt?', zh: 'L 不变。要使频率加倍，C 应怎样改变？', en: 'L stays the same. How must C be changed to double the frequency?' },

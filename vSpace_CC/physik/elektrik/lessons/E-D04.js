@@ -88,12 +88,14 @@ Lab.lesson({
         {
           q: { de: 'Was passiert, wenn man Strom und Magnetfeld gleichzeitig umkehrt?', zh: '同时改变电流方向和磁场方向，会怎样？', en: 'What happens if you reverse both the current and the field?' },
           options: [{ de: 'Die Kraft zeigt in dieselbe Richtung wie vorher.', zh: '力的方向和原来相同。', en: 'The force points the same way as before.' }, { de: 'Die Kraft kehrt sich um.', zh: '力反向。', en: 'The force reverses.' }, { de: 'Die Kraft wird null.', zh: '力变为零。', en: 'The force becomes zero.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Kehrt man nur eine der beiden Größen um, kehrt sich die Kraft um. Kehrt man beide um, hebt sich das auf: Die Kraft zeigt wieder in die alte Richtung (F = I · l · B, zweimal Vorzeichen gewechselt).', zh: '只改变其中一个量的方向，力就反向。两个同时反向，效果相互抵消：力又指向原来的方向（F = I · l · B，符号变了两次）。', en: 'Reversing only one of the two quantities reverses the force. Reversing both cancels out: the force points the old way again (F = I · l · B, sign changed twice).' }
         },
         {
           q: { de: 'Wann wirkt auf einen stromdurchflossenen Leiter im Magnetfeld keine Kraft?', zh: '磁场中的通电导线在什么情况下不受力？', en: 'When does a current-carrying conductor in a magnetic field feel no force?' },
           options: [{ de: 'Wenn er parallel zu den Feldlinien liegt', zh: '导线与磁感线平行时', en: 'When it lies parallel to the field lines' }, { de: 'Wenn er senkrecht zu den Feldlinien liegt', zh: '导线与磁感线垂直时', en: 'When it is at right angles to the field lines' }, { de: 'Nie', zh: '任何时候都受力', en: 'Never' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Kraft hängt vom Winkel zwischen Leiter und Feld ab: F = I · l · B · sin α. Liegt der Leiter parallel zu den Feldlinien (α = 0°), ist sie null; senkrecht ist sie am größten.', zh: '力的大小与导线和磁场之间的夹角有关：F = I · l · B · sin α。导线与磁感线平行时（α = 0°）力为零；垂直时力最大。', en: 'The force depends on the angle between conductor and field: F = I · l · B · sin α. If the conductor is parallel to the field lines (α = 0°), it is zero; perpendicular, it is greatest.' }
         }
       ]
     }

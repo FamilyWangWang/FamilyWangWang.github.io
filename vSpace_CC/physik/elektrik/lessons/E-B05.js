@@ -157,22 +157,26 @@ Lab.lesson({
         {
           q: { de: 'Drei gleiche Lampen sind in Reihe an 9 V angeschlossen. Welche Spannung liegt an jeder Lampe?', zh: '三个相同的灯泡串联接在 9 V 电源上。每个灯泡两端的电压是多少？', en: 'Three identical bulbs are connected in series to 9 V. What is the voltage across each bulb?' },
           options: [{ de: '3 V', zh: '3 V', en: '3 V' }, { de: '9 V', zh: '9 V', en: '9 V' }, { de: '27 V', zh: '27 V', en: '27 V' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In der Reihenschaltung teilt sich die Spannung auf: U = U₁ + U₂ + U₃. Bei drei gleichen Lampen bekommt jede ein Drittel: 9 V : 3 = 3 V.', zh: '串联电路中电压被分配：U = U₁ + U₂ + U₃。三盏相同的灯各分到三分之一：9 V ÷ 3 = 3 V。', en: 'In a series circuit the voltage is shared: U = U₁ + U₂ + U₃. With three identical lamps each gets a third: 9 V ÷ 3 = 3 V.' }
         },
         {
           q: { de: 'Zwei Lampen sind parallel an eine 4,5-V-Batterie angeschlossen. Wie groß ist die Spannung an jeder Lampe?', zh: '两个灯泡并联接在 4.5 V 电池上。每个灯泡两端的电压是多少？', en: 'Two bulbs are connected in parallel to a 4.5 V battery. What is the voltage across each bulb?' },
           options: [{ de: '4,5 V', zh: '4.5 V', en: '4.5 V' }, { de: '2,25 V', zh: '2.25 V', en: '2.25 V' }, { de: '9 V', zh: '9 V', en: '9 V' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In der Parallelschaltung liegt jedes Bauteil direkt an der Spannungsquelle: Jede Lampe bekommt die vollen 4,5 V.', zh: '并联电路中每个元件都直接接在电源两端：每盏灯都得到完整的 4.5 V。', en: 'In a parallel circuit each component is connected directly across the source: each lamp gets the full 4.5 V.' }
         },
         {
           q: { de: 'In einer Reihenschaltung an 12 V misst du an der ersten Lampe 8 V. Wie groß ist die Spannung an der zweiten?', zh: '在接在 12 V 上的串联电路中，第一个灯泡两端测得 8 V。第二个灯泡两端的电压是多少？', en: 'In a series circuit on 12 V you measure 8 V across the first bulb. What is the voltage across the second?' },
           options: [{ de: '4 V', zh: '4 V', en: '4 V' }, { de: '8 V', zh: '8 V', en: '8 V' }, { de: '20 V', zh: '20 V', en: '20 V' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Teilspannungen addieren sich zur Gesamtspannung: 12 V − 8 V = 4 V.', zh: '各部分电压之和等于总电压：12 V − 8 V = 4 V。', en: 'The partial voltages add up to the total voltage: 12 V − 8 V = 4 V.' }
         },
         {
           q: { de: 'Wie wird ein Voltmeter richtig angeschlossen?', zh: '电压表应该怎样正确连接？', en: 'How is a voltmeter connected correctly?' },
           options: [{ de: 'Parallel zu dem Bauteil, dessen Spannung man messen will', zh: '与要测电压的元件并联', en: 'In parallel with the part whose voltage you want' }, { de: 'In Reihe mit dem Bauteil', zh: '与元件串联', en: 'In series with the part' }, { de: 'Nur an den Pluspol', zh: '只接在正极上', en: 'Only to the positive terminal' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Ein Voltmeter misst den Unterschied zwischen zwei Punkten. Darum klemmt man es mit seinen zwei Kabeln parallel an die beiden Anschlüsse des Bauteils – es wird nicht in den Stromkreis eingebaut.', zh: '电压表测量的是两点之间的电压。所以要用它的两根导线并联在元件的两个接线端上——而不是串联接入电路。', en: 'A voltmeter measures the difference between two points. So it is clipped with its two leads in parallel across the two terminals of the component – it is not built into the circuit.' }
         }
       ]
     }

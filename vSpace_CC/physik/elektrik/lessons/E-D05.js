@@ -103,7 +103,8 @@ Lab.lesson({
         {
           q: { de: 'Warum ändert ein Magnetfeld den Betrag der Geschwindigkeit eines Elektrons nicht?', zh: '为什么磁场不会改变电子速度的大小？', en: 'Why does a magnetic field not change the speed of an electron?' },
           options: [{ de: 'Die Lorentzkraft steht immer senkrecht zur Bewegung und verrichtet keine Arbeit.', zh: '洛伦兹力总是垂直于运动方向，不做功。', en: 'The Lorentz force is always at right angles to the motion and does no work.' }, { de: 'Elektronen haben keine Masse.', zh: '电子没有质量。', en: 'Electrons have no mass.' }, { de: 'Die Lorentzkraft ist zu klein.', zh: '洛伦兹力太小。', en: 'The Lorentz force is too small.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Lorentzkraft steht immer senkrecht zur Bewegungsrichtung. Eine Kraft senkrecht zum Weg verrichtet keine Arbeit – die Bewegungsenergie und damit der Betrag der Geschwindigkeit bleiben gleich. Nur die Richtung ändert sich: Kreisbahn.', zh: '洛伦兹力总是垂直于运动方向。与路径垂直的力不做功——动能不变，速度的大小也就不变。只有方向改变：圆周运动。', en: 'The Lorentz force is always perpendicular to the direction of motion. A force perpendicular to the path does no work – the kinetic energy, and so the speed, stays the same. Only the direction changes: a circular path.' }
         },
         {
           q: { de: 'Ein Proton fliegt mit derselben Geschwindigkeit wie vorher die Elektronen senkrecht in dasselbe Magnetfeld. Was gilt für seine Bahn?', zh: '一个质子以与刚才电子相同的速度垂直射入同一磁场。它的轨迹怎样？', en: 'A proton flies at the same speed as the electrons before, at right angles into the same magnetic field. What is true of its path?' },
@@ -114,7 +115,8 @@ Lab.lesson({
         {
           q: { de: 'Ein Elektron fliegt genau parallel zu den Feldlinien eines homogenen Magnetfelds. Welche Bahn hat es?', zh: '一个电子恰好平行于匀强磁场的磁感线飞行。它的轨迹是什么？', en: 'An electron flies exactly parallel to the field lines of a uniform magnetic field. What is its path?' },
           options: [{ de: 'eine Gerade – es wirkt keine Lorentzkraft', zh: '直线——不受洛伦兹力', en: 'a straight line – no Lorentz force acts' }, { de: 'ein Kreis', zh: '圆', en: 'a circle' }, { de: 'eine Parabel', zh: '抛物线', en: 'a parabola' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Lorentzkraft entsteht nur durch die Bewegung quer zum Magnetfeld. Fliegt das Elektron genau parallel zu den Feldlinien, ist sie null. Das Elektron fliegt geradlinig und gleichförmig weiter.', zh: '洛伦兹力只由垂直于磁场方向的运动产生。电子恰好沿磁感线方向飞行时，洛伦兹力为零。电子沿直线匀速飞行。', en: 'The Lorentz force only arises from motion across the magnetic field. If the electron flies exactly parallel to the field lines, it is zero. The electron flies on in a straight line at constant speed.' }
         }
       ]
     }

@@ -112,17 +112,20 @@ Lab.lesson({
         {
           q: { de: 'Ein Magnet liegt ruhig in einer Spule. Was zeigt der Spannungsmesser?', zh: '磁铁静止在线圈中。电压表的读数是多少？', en: 'A magnet lies still in a coil. What does the voltmeter show?' },
           options: [{ de: '0 V', zh: '0 V', en: '0 V' }, { de: 'Eine konstante Spannung', zh: '一个恒定的电压', en: 'A constant voltage' }, { de: 'Die größte Spannung', zh: '最大的电压', en: 'The largest voltage' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Induziert wird nur, wenn sich das Magnetfeld in der Spule ändert. Ein ruhender Magnet erzeugt ein konstantes Feld – die Spannung ist null, egal wie stark der Magnet ist.', zh: '只有当线圈中的磁场发生变化时才会产生感应电压。静止的磁铁产生的磁场不变——无论磁铁多强，电压都是零。', en: 'A voltage is only induced when the magnetic field in the coil changes. A magnet at rest produces a constant field – the voltage is zero, however strong the magnet.' }
         },
         {
           q: { de: 'Wie kann man die Induktionsspannung vergrößern?', zh: '怎样增大感应电压？', en: 'How can you increase the induced voltage?' },
           options: [{ de: 'Magnet schneller bewegen und mehr Windungen verwenden', zh: '磁铁移动得更快，并使用更多匝数', en: 'Move the magnet faster and use more turns' }, { de: 'Magnet langsamer bewegen', zh: '磁铁移动得更慢', en: 'Move the magnet more slowly' }, { de: 'Eine Spule mit weniger Windungen nehmen', zh: '用匝数更少的线圈', en: 'Use a coil with fewer turns' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Je schneller sich das Magnetfeld ändert, desto größer die Spannung – also den Magneten schneller bewegen. Jede Windung liefert ihren Anteil, darum steigt die Spannung auch mit der Windungszahl.', zh: '磁场变化得越快，电压越大——所以要更快地移动磁铁。每一匝都贡献一部分电压，所以匝数越多电压也越大。', en: 'The faster the magnetic field changes, the larger the voltage – so move the magnet faster. Every turn contributes its share, so the voltage also rises with the number of turns.' }
         },
         {
           q: { de: 'Ein Nordpol wird auf eine geschlossene Spule zubewegt. Welcher Pol entsteht am nahen Spulenende?', zh: '把 N 极移向一个闭合线圈。线圈靠近的一端出现什么磁极？', en: 'A north pole moves towards a closed coil. Which pole appears at the near end of the coil?' },
           options: [{ de: 'Ein Nordpol – er bremst den Magneten.', zh: 'N 极——它阻碍磁铁靠近。', en: 'A north pole – it slows the magnet down.' }, { de: 'Ein Südpol – er zieht den Magneten an.', zh: 'S 极——它吸引磁铁。', en: 'A south pole – it attracts the magnet.' }, { de: 'Gar keiner', zh: '没有磁极', en: 'None at all' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Lenzsche Regel: Der Induktionsstrom ist so gerichtet, dass er seiner Ursache entgegenwirkt. Am nahen Ende entsteht ein Nordpol, der den heranrückenden Nordpol abstößt und bremst. Würde er ihn anziehen, bekäme man Energie aus dem Nichts.', zh: '楞次定律：感应电流的方向总是要阻碍引起它的原因。靠近磁铁的一端形成北极，排斥并阻碍正在靠近的北极。如果它吸引磁铁，就会凭空得到能量。', en: 'Lenz\'s law: the induced current flows so as to oppose its cause. At the near end a north pole forms, which repels and brakes the approaching north pole. If it attracted it, energy would come from nothing.' }
         }
       ]
     }

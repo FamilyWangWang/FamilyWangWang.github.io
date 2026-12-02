@@ -190,7 +190,8 @@ Lab.lesson({
         {
           q: { de: 'Warum springt der geschlitzte Ring beim Einschalten nicht hoch?', zh: '为什么开口环在接通时不会跳起来？', en: 'Why does the slit ring not jump when the current is switched on?' },
           options: [{ de: 'Es wird zwar eine Spannung induziert, aber es kann kein Ringstrom fließen.', zh: '虽然产生了感应电压，但不能形成环形电流。', en: 'A voltage is induced, but no current can flow round the ring.' }, { de: 'Im geschlitzten Ring wird keine Spannung induziert.', zh: '开口环中不产生感应电压。', en: 'No voltage is induced in the slit ring.' }, { de: 'Der Schlitz macht den Ring magnetisch.', zh: '开口使环具有了磁性。', en: 'The slit makes the ring magnetic.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Die Flussänderung induziert auch im geschlitzten Ring eine Spannung. Durch den Schlitz kann aber kein Strom im Kreis fließen – ohne Ringstrom kein Magnetfeld des Rings und keine abstoßende Kraft.', zh: '磁通量的变化在开口的环中也会产生感应电压。但由于有缺口，环中不能形成环形电流——没有环电流就没有环的磁场，也就没有排斥力。', en: 'The change in flux induces a voltage in the slotted ring too. But because of the slot no current can flow round the ring – without a ring current there is no magnetic field of the ring and no repelling force.' }
         }
       ]
     }

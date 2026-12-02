@@ -126,7 +126,8 @@ Lab.lesson({
         {
           q: { de: 'Welchen Ersatzwiderstand haben 220 Ω und 330 Ω in Reihe?', zh: '220 Ω 和 330 Ω 串联，等效电阻是多少？', en: 'What is the equivalent resistance of 220 Ω and 330 Ω in series?' },
           options: [{ de: '550 Ω', zh: '550 Ω', en: '550 Ω' }, { de: '132 Ω', zh: '132 Ω', en: '132 Ω' }, { de: '110 Ω', zh: '110 Ω', en: '110 Ω' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'In Reihe addieren sich die Widerstände: R = 220 Ω + 330 Ω = 550 Ω. (132 Ω wäre die Parallelschaltung.)', zh: '串联时电阻相加：R = 220 Ω + 330 Ω = 550 Ω。（132 Ω 是并联的结果。）', en: 'In series the resistances add: R = 220 Ω + 330 Ω = 550 Ω. (132 Ω would be the parallel circuit.)' }
         },
         {
           q: { de: 'Welchen Ersatzwiderstand haben 60 Ω und 30 Ω parallel?', zh: '60 Ω 和 30 Ω 并联，等效电阻是多少？', en: 'What is the equivalent resistance of 60 Ω and 30 Ω in parallel?' },
@@ -137,12 +138,14 @@ Lab.lesson({
         {
           q: { de: '30 Ω und 10 Ω sind in Reihe an 12 V angeschlossen. Welche Spannung liegt am 30-Ω-Widerstand?', zh: '30 Ω 和 10 Ω 串联接在 12 V 上。30 Ω 电阻两端的电压是多少？', en: '30 Ω and 10 Ω are connected in series to 12 V. What is the voltage across the 30 Ω resistor?' },
           options: [{ de: '9 V', zh: '9 V', en: '9 V' }, { de: '3 V', zh: '3 V', en: '3 V' }, { de: '6 V', zh: '6 V', en: '6 V' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Gesamtwiderstand 40 Ω, Strom I = 12 V : 40 Ω = 0,3 A. Am 30-Ω-Widerstand: U = 30 Ω · 0,3 A = 9 V. Kürzer mit dem Spannungsteiler: Die Spannungen verhalten sich wie die Widerstände, 3 : 1.', zh: '总电阻 40 Ω，电流 I = 12 V ÷ 40 Ω = 0.3 A。30 Ω 电阻上的电压：U = 30 Ω × 0.3 A = 9 V。用分压规律更快：电压之比等于电阻之比，3 : 1。', en: 'Total resistance 40 Ω, current I = 12 V ÷ 40 Ω = 0.3 A. Across the 30 Ω resistor: U = 30 Ω × 0.3 A = 9 V. Quicker with the voltage divider: the voltages are in the ratio of the resistances, 3 : 1.' }
         },
         {
           q: { de: 'Zu einem Widerstand wird ein zweiter parallel geschaltet. Was passiert mit dem Strom in der Hauptleitung (gleiche Spannung)?', zh: '给一个电阻再并联一个电阻（电压不变）。干路电流会怎样？', en: 'A second resistor is connected in parallel with a first one (same voltage). What happens to the current in the main line?' },
           options: [{ de: 'Er wird größer.', zh: '变大。', en: 'It gets larger.' }, { de: 'Er wird kleiner.', zh: '变小。', en: 'It gets smaller.' }, { de: 'Er bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0
+          answer: 0,
+          explain: { de: 'Der neue Zweig ist ein zusätzlicher Weg für den Strom; der Strom im ersten Zweig bleibt gleich. Die Zweigströme addieren sich, also wird der Strom in der Hauptleitung größer – der Ersatzwiderstand ist kleiner geworden.', zh: '新的支路为电流多提供了一条通路；第一条支路的电流不变。各支路电流相加，所以干路电流变大——等效电阻变小了。', en: 'The new branch is an extra path for the current; the current in the first branch stays the same. The branch currents add, so the current in the main line increases – the equivalent resistance has become smaller.' }
         }
       ]
     }
