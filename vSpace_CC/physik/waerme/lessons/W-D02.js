@@ -82,20 +82,17 @@ Lab.lesson({
         {
           q: { de: 'Die absolute Temperatur eines Gases wird vervierfacht. Wie ändert sich v_rms?', zh: '气体的热力学温度变为四倍。v_rms 怎样变化？', en: 'A gas\'s absolute temperature is quadrupled. How does v_rms change?' },
           options: [{ de: 'Es verdoppelt sich.', zh: '变为两倍。', en: 'It doubles.' }, { de: 'Es vervierfacht sich.', zh: '变为四倍。', en: 'It quadruples.' }, { de: 'Es bleibt gleich.', zh: '不变。', en: 'It stays the same.' }],
-          answer: 0,
-          explain: { de: '½ m v² = ³⁄₂ k T: Das mittlere Geschwindigkeitsquadrat ist proportional zu T, also v_rms ∝ √T. Vierfache Temperatur → √4 = 2 → doppelte v_rms.', zh: '½ m v² = ³⁄₂ k T：速率平方的平均值与 T 成正比，所以 v_rms ∝ √T。温度变为四倍 → √4 = 2 → v_rms 加倍。', en: '½ m v² = ³⁄₂ k T: the mean square speed is proportional to T, so v_rms ∝ √T. Four times the temperature → √4 = 2 → double the v_rms.' }
+          answer: 0
         },
         {
           q: { de: 'Was ist bei gleicher Temperatur für Wasserstoff- und Sauerstoffmoleküle gleich?', zh: '同一温度下，氢分子和氧分子的什么相同？', en: 'At the same temperature, what is the same for hydrogen and oxygen molecules?' },
           options: [{ de: 'Ihre mittlere Bewegungsenergie', zh: '平均动能', en: 'Their mean kinetic energy' }, { de: 'Ihre mittlere Geschwindigkeit', zh: '平均速率', en: 'Their mean speed' }, { de: 'Ihre Masse', zh: '质量', en: 'Their mass' }],
-          answer: 0,
-          explain: { de: 'Die mittlere Bewegungsenergie ³⁄₂ k T hängt nur von der Temperatur ab. Die viel leichteren Wasserstoffmoleküle (2 u statt 32 u) sind dafür im Mittel schneller – √16 = 4-mal so schnell.', zh: '平均动能 ³⁄₂ k T 只取决于温度。轻得多的氢分子（2 u，而氧分子是 32 u）平均速度更快——是氧分子的 √16 = 4 倍。', en: 'The mean kinetic energy ³⁄₂ k T depends only on the temperature. The much lighter hydrogen molecules (2 u instead of 32 u) are therefore faster on average – √16 = 4 times as fast.' }
+          answer: 0
         },
         {
           q: { de: 'Warum steigt der Druck in einem geschlossenen Gefäß beim Erwärmen?', zh: '为什么密闭容器中的气体受热后压强增大？', en: 'Why does the pressure in a closed container rise on heating?' },
           options: [{ de: 'Die Teilchen sind schneller und stoßen öfter und heftiger gegen die Wände.', zh: '分子运动更快，撞击器壁更频繁、更猛烈。', en: 'The particles are faster and hit the walls more often and harder.' }, { de: 'Es entstehen neue Teilchen.', zh: '产生了新的分子。', en: 'New particles appear.' }, { de: 'Die Wände werden schwerer.', zh: '器壁变重了。', en: 'The walls get heavier.' }],
-          answer: 0,
-          explain: { de: 'Der Druck entsteht durch die Stöße der Teilchen gegen die Wände. Wärmere Teilchen sind schneller: Sie treffen öfter auf die Wand und übertragen bei jedem Stoß mehr Impuls. Die Zahl der Teilchen bleibt gleich.', zh: '压强来自粒子对器壁的撞击。温度升高后粒子更快：撞击器壁的次数更多，每次撞击传递的动量也更大。粒子的数目不变。', en: 'Pressure comes from the particles hitting the walls. Warmer particles are faster: they hit the wall more often and transfer more momentum with each collision. The number of particles stays the same.' }
+          answer: 0
         }
       ]
     }

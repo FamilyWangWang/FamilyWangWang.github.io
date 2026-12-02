@@ -109,8 +109,7 @@ Lab.lesson({
         {
           q: { de: 'Warum kann keine Wärmekraftmaschine (mit T_k über 0 K) einen Wirkungsgrad von 100 % erreichen?', zh: '为什么任何热机（T_c 高于 0 K）的效率都不可能达到 100 %？', en: 'Why can no heat engine (with T_c above 0 K) reach an efficiency of 100 %?' },
           options: [{ de: 'Sie muss nach dem zweiten Hauptsatz einen Teil der Wärme an die kalte Seite abgeben.', zh: '按照热力学第二定律，它必须把一部分热量放给冷端。', en: 'By the second law it must give off part of the heat to the cold side.' }, { de: 'Weil bei jeder Maschine Energie vernichtet wird.', zh: '因为每台机器都会消灭能量。', en: 'Because every machine destroys energy.' }, { de: 'Nur wegen der Reibung – ohne Reibung wären 100 % möglich.', zh: '仅仅是因为摩擦——没有摩擦就能达到 100 %。', en: 'Only because of friction – without friction 100 % would be possible.' }],
-          answer: 0,
-          explain: { de: 'Nach dem zweiten Hauptsatz kann Wärme nicht vollständig in Arbeit umgewandelt werden: Ein Teil muss an das kalte Reservoir abgegeben werden. Selbst eine reibungsfreie Maschine erreicht höchstens η = 1 − T_k / T_h < 1. Vernichtet wird dabei keine Energie.', zh: '根据热力学第二定律，热量不能全部转化为功：必须有一部分传给低温热源。即使没有摩擦，热机的效率最多也只有 η = 1 − T_k / T_h < 1。在这个过程中能量并没有消失。', en: 'According to the second law, heat cannot be converted completely into work: part of it must be given off to the cold reservoir. Even a frictionless engine reaches at most η = 1 − T_k / T_h < 1. No energy is destroyed in the process.' }
+          answer: 0
         },
         {
           q: { de: 'Ein Kraftwerk arbeitet mit Dampf von 800 K; das Kühlwasser hat 300 K. Wie groß ist der Carnot-Wirkungsgrad?', zh: '一座发电厂使用 800 K 的蒸汽；冷却水为 300 K。卡诺效率是多少？', en: 'A power station works with steam at 800 K; the cooling water is at 300 K. What is the Carnot efficiency?' },

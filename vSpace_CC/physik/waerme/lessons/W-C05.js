@@ -103,8 +103,7 @@ Lab.lesson({
         {
           q: { de: 'Beim schnellen Aufpumpen eines Fahrradreifens wird die Luftpumpe warm. Wodurch nimmt die innere Energie der Luft in der Pumpe hier vor allem zu?', zh: '快速给自行车打气时，打气筒会变热。这里筒内空气的内能主要是通过什么增加的？', en: 'When you pump up a bicycle tyre quickly, the pump gets warm. What mainly increases the internal energy of the air in the pump here?' },
           options: [{ de: 'durch Arbeit beim Zusammendrücken der Luft', zh: '压缩空气时所做的功', en: 'by the work done in compressing the air' }, { de: 'durch Wärme aus der Umgebung', zh: '从周围环境吸收的热量', en: 'by heat from the surroundings' }, { de: 'Sie nimmt gar nicht zu.', zh: '内能根本没有增加。', en: 'It does not increase at all.' }],
-          answer: 0,
-          explain: { de: 'Beim Zusammendrücken wird Arbeit an der Luft verrichtet. Weil das schnell geht, kann kaum Wärme abfließen: Die innere Energie steigt, die Luft wird heiß. Die Umgebung ist ja kühler als die Pumpe, sie liefert keine Wärme dazu.', zh: '压缩时对空气做了功。因为压得很快，热量几乎来不及散失：内能增加，空气变热。周围环境比打气筒凉，它并没有提供热量。', en: 'Compressing the air does work on it. Because it happens quickly, hardly any heat can flow away: the internal energy rises and the air gets hot. The surroundings are cooler than the pump, so they supply no heat.' }
+          answer: 0
         },
         {
           q: { de: 'Bleischrot (c = 129 J/(kg·K)) fällt im Rohr 200-mal 1,0 m tief. Keine Wärmeverluste. Um wie viel steigt seine Temperatur?', zh: '铅粒（c = 129 J/(kg·K)）在管中下落 200 次，每次 1.0 m。没有热量散失。它的温度升高多少？', en: 'Lead shot (c = 129 J/(kg·K)) falls 1.0 m in the tube 200 times. No heat losses. By how much does its temperature rise?' },

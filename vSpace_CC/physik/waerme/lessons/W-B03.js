@@ -105,26 +105,22 @@ Lab.lesson({
         {
           q: { de: 'Wie heißt der Übergang von gasförmig zu flüssig?', zh: '由气态变为液态叫做什么？', en: 'What is the change from gas to liquid called?' },
           options: [{ de: 'Kondensieren', zh: '液化', en: 'Condensation' }, { de: 'Erstarren', zh: '凝固', en: 'Freezing' }, { de: 'Verdunsten', zh: '蒸发', en: 'Evaporation' }],
-          answer: 0,
-          explain: { de: 'Gasförmig → flüssig heißt Kondensieren (z. B. Tropfen am kalten Spiegel). Erstarren ist flüssig → fest, Verdunsten ist flüssig → gasförmig unterhalb der Siedetemperatur.', zh: '气态 → 液态叫凝结（液化），例如冷镜子上的水珠。凝固是液态 → 固态，蒸发是低于沸点时的液态 → 气态。', en: 'Gas → liquid is called condensing (e.g. droplets on a cold mirror). Freezing is liquid → solid; evaporating is liquid → gas below the boiling point.' }
+          answer: 0
         },
         {
           q: { de: 'Eiswürfel schmelzen in einem Glas Wasser. Welche Temperatur hat das Wasser, solange noch Eis darin ist (gut umgerührt)?', zh: '冰块在一杯水中熔化。只要杯中还有冰（搅拌均匀），水的温度是多少？', en: 'Ice cubes are melting in a glass of water. What is the water temperature as long as there is still ice in it (well stirred)?' },
           options: [{ de: 'etwa 0 °C', zh: '大约 0 °C', en: 'about 0 °C' }, { de: 'etwa 10 °C', zh: '大约 10 °C', en: 'about 10 °C' }, { de: 'unter −10 °C', zh: '低于 −10 °C', en: 'below −10 °C' }],
-          answer: 0,
-          explain: { de: 'Solange Eis schmilzt, bleibt die Temperatur bei 0 °C: Die Wärme wird zum Schmelzen gebraucht, nicht zum Erwärmen. Erst wenn das ganze Eis geschmolzen ist, wird das Wasser wärmer.', zh: '只要冰还在熔化，温度就保持在 0 °C：吸收的热量用来熔化冰，而不是用来升温。冰全部熔化后，水温才会升高。', en: 'As long as ice is melting, the temperature stays at 0 °C: the heat is used for melting, not for warming. Only when all the ice has melted does the water get warmer.' }
+          answer: 0
         },
         {
           q: { de: 'Nudelwasser kocht. Was bewirkt es, die Herdplatte höher zu stellen?', zh: '煮面条的水已经沸腾。把炉子开大会怎样？', en: 'Pasta water is boiling. What does turning the hob up do?' },
           options: [{ de: 'Es verdampft schneller, wird aber nicht heißer als etwa 100 °C.', zh: '水汽化得更快，但温度不会超过大约 100 °C。', en: 'It boils away faster but gets no hotter than about 100 °C.' }, { de: 'Das Wasser wird deutlich heißer als 100 °C.', zh: '水温明显超过 100 °C。', en: 'The water gets well above 100 °C.' }, { de: 'Gar nichts.', zh: '没有任何变化。', en: 'Nothing at all.' }],
-          answer: 0,
-          explain: { de: 'Beim Sieden bleibt die Temperatur bei etwa 100 °C (bei normalem Luftdruck). Mehr Heizleistung lässt nur mehr Wasser pro Minute verdampfen. Für die Nudeln reicht also eine kleinere Stufe – das spart Energie.', zh: '沸腾时温度保持在约 100 °C（标准大气压下）。加大火力只会让每分钟蒸发的水更多。所以煮面用小一点的火就够了——还能节约能源。', en: 'While boiling, the temperature stays at about 100 °C (at normal air pressure). More heating power only makes more water evaporate per minute. A lower setting is enough for the pasta – and saves energy.' }
+          answer: 0
         },
         {
           q: { de: 'Wie bewegen sich die Teilchen in einer Flüssigkeit?', zh: '液体中的粒子是怎样运动的？', en: 'How do the particles in a liquid move?' },
           options: [{ de: 'Sie sind dicht beieinander, können sich aber gegeneinander verschieben.', zh: '它们彼此靠得很近，但可以相互移动。', en: 'They are close together but can slide past each other.' }, { de: 'Sie sitzen auf festen Plätzen.', zh: '它们在固定的位置上。', en: 'They sit in fixed places.' }, { de: 'Sie fliegen weit voneinander entfernt frei herum.', zh: '它们相距很远，自由地飞来飞去。', en: 'They fly around freely, far apart.' }],
-          answer: 0,
-          explain: { de: 'In einer Flüssigkeit liegen die Teilchen dicht beieinander, sind aber nicht an feste Plätze gebunden – darum fließt sie und passt sich jedem Gefäß an. Feste Plätze gibt es im Festkörper, frei fliegende Teilchen im Gas.', zh: '液体中的粒子挨得很近，但不固定在某个位置——所以液体能流动，能适应任何容器的形状。固体中的粒子位置固定，气体中的粒子自由飞行。', en: 'In a liquid the particles are close together but not tied to fixed places – that is why it flows and takes the shape of any container. Fixed places are found in solids, freely flying particles in gases.' }
+          answer: 0
         }
       ]
     }

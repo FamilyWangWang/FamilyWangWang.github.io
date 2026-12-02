@@ -82,20 +82,17 @@ Lab.lesson({
         {
           q: { de: 'Welche beiden Fixpunkte hat die Celsius-Skala?', zh: '摄氏温标的两个定点是什么？', en: 'Which two fixed points does the Celsius scale have?' },
           options: [{ de: 'Schmelzendes Eis und siedendes Wasser', zh: '正在熔化的冰和沸腾的水', en: 'Melting ice and boiling water' }, { de: 'Körpertemperatur und Zimmertemperatur', zh: '体温和室温', en: 'Body temperature and room temperature' }, { de: 'Kühlschrank und Backofen', zh: '冰箱和烤箱', en: 'Fridge and oven' }],
-          answer: 0,
-          explain: { de: 'Schmelzendes Eis (0 °C) und siedendes Wasser bei normalem Luftdruck (100 °C) – beide lassen sich überall genau herstellen. Dazwischen teilt man in 100 gleiche Teile.', zh: '正在熔化的冰（0 °C）和标准大气压下沸腾的水（100 °C）——这两个状态在任何地方都能准确再现。两者之间分成 100 等份。', en: 'Melting ice (0 °C) and water boiling at normal air pressure (100 °C) – both can be reproduced exactly anywhere. The range between them is divided into 100 equal parts.' }
+          answer: 0
         },
         {
           q: { de: 'Warum steigt die Flüssigkeit im Thermometer, wenn es wärmer wird?', zh: '温度升高时，温度计中的液柱为什么会上升？', en: 'Why does the liquid in a thermometer rise when it gets warmer?' },
           options: [{ de: 'Sie dehnt sich beim Erwärmen aus.', zh: '液体受热膨胀。', en: 'It expands when warmed.' }, { de: 'Sie wird leichter und schwimmt nach oben.', zh: '液体变轻浮上去了。', en: 'It gets lighter and floats up.' }, { de: 'Das Glas zieht sich zusammen.', zh: '玻璃收缩了。', en: 'The glass shrinks.' }],
-          answer: 0,
-          explain: { de: 'Die Flüssigkeit dehnt sich beim Erwärmen aus. Weil das dünne Steigrohr nur wenig Platz hat, wird schon eine kleine Volumenänderung zu einem deutlichen Anstieg. Das Glas dehnt sich dabei kaum.', zh: '液体受热会膨胀。细管里空间很小，所以很小的体积变化就会使液柱明显上升。玻璃本身几乎不膨胀。', en: 'The liquid expands when it is heated. Because the thin tube has very little room, even a small change in volume becomes a clear rise. The glass hardly expands at all.' }
+          answer: 0
         },
         {
           q: { de: 'Ein Fieberthermometer zeigt 39,2 °C. Hat die Person Fieber?', zh: '体温计显示 39.2 °C。这个人发烧了吗？', en: 'A clinical thermometer shows 39.2 °C. Does the person have a fever?' },
           options: [{ de: 'Ja (normal sind etwa 37 °C)', zh: '发烧了（正常体温约 37 °C）', en: 'Yes (normal is about 37 °C)' }, { de: 'Nein', zh: '没有', en: 'No' }],
-          answer: 0,
-          explain: { de: 'Die normale Körpertemperatur liegt bei etwa 37 °C. Ab etwa 38 °C spricht man von Fieber – 39,2 °C ist deutlich darüber.', zh: '正常体温约为 37 °C。大约 38 °C 以上就算发烧——39.2 °C 明显高于这个值。', en: 'Normal body temperature is about 37 °C. From about 38 °C we speak of a fever – 39.2 °C is well above that.' }
+          answer: 0
         }
       ]
     }

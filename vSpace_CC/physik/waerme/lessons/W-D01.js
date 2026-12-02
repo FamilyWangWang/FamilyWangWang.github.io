@@ -82,8 +82,7 @@ Lab.lesson({
         {
           q: { de: 'Ein Gas wird bei gleicher Temperatur auf ein Drittel seines Volumens zusammengedrückt. Der Druck …', zh: '温度不变时，把气体压缩到原体积的三分之一。压强……', en: 'A gas is compressed to a third of its volume at the same temperature. The pressure …' },
           options: [{ de: 'verdreifacht sich.', zh: '变为三倍。', en: 'triples.' }, { de: 'drittelt sich.', zh: '变为三分之一。', en: 'drops to a third.' }, { de: 'bleibt gleich.', zh: '不变。', en: 'stays the same.' }],
-          answer: 0,
-          explain: { de: 'Boyle-Mariotte: Bei gleicher Temperatur ist p · V konstant. Ein Drittel des Volumens bedeutet den dreifachen Druck – die Teilchen treffen dreimal so oft auf die Wände.', zh: '玻意耳定律：温度不变时 p · V 为常数。体积变为三分之一，压强就变为三倍——粒子撞击器壁的次数变为三倍。', en: 'Boyle\'s law: at constant temperature p · V is constant. A third of the volume means three times the pressure – the particles hit the walls three times as often.' }
+          answer: 0
         },
         {
           q: { de: 'Eine fest verschlossene Stahlflasche enthält Gas mit dem Druck 2,0 bar bei 7 °C. Wie groß ist der Druck bei 35 °C?', zh: '一个密封的钢瓶里装有气体，7 °C 时压强为 2.0 bar。35 °C 时压强是多少？', en: 'A tightly closed steel bottle holds gas at a pressure of 2.0 bar at 7 °C. What is the pressure at 35 °C?' },
@@ -94,8 +93,7 @@ Lab.lesson({
         {
           q: { de: 'Warum muss man in den Gasgesetzen die Temperatur in Kelvin einsetzen?', zh: '为什么气体定律中的温度必须用开尔文？', en: 'Why must temperature be put in kelvin in the gas laws?' },
           options: [{ de: 'Nur dann ist V bzw. p proportional zur Temperatur.', zh: '只有这样 V 或 p 才与温度成正比。', en: 'Only then are V and p proportional to the temperature.' }, { de: 'Weil Celsius veraltet ist.', zh: '因为摄氏度过时了。', en: 'Because Celsius is outdated.' }, { de: 'Das ist egal.', zh: '无所谓。', en: 'It does not matter.' }],
-          answer: 0,
-          explain: { de: 'Volumen und Druck eines Gases sind proportional zur absoluten Temperatur, die bei 0 K = −273 °C beginnt. In °C gilt das nicht: Von 10 °C auf 20 °C verdoppelt sich der Druck nicht, er steigt nur von 283 K auf 293 K, also um etwa 3,5 %.', zh: '气体的体积和压强与从 0 K = −273 °C 开始计算的绝对温度成正比。用 °C 计算就不成立：从 10 °C 升到 20 °C，压强并没有加倍，温度只是从 283 K 升到 293 K，约增加 3.5%。', en: 'The volume and pressure of a gas are proportional to the absolute temperature, which starts at 0 K = −273 °C. In °C this does not hold: from 10 °C to 20 °C the pressure does not double, the temperature only rises from 283 K to 293 K, about 3.5 %.' }
+          answer: 0
         }
       ]
     }

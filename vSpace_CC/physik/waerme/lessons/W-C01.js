@@ -118,8 +118,7 @@ Lab.lesson({
         {
           q: { de: 'Je 1 kg Kupfer und Aluminium bekommen die gleiche Wärme. Welches wird wärmer?', zh: '1 kg 铜和 1 kg 铝吸收相同的热量。哪个温度升得更高？', en: '1 kg of copper and 1 kg of aluminium receive the same heat. Which gets warmer?' },
           options: [{ de: 'Kupfer (kleineres c)', zh: '铜（c 较小）', en: 'Copper (smaller c)' }, { de: 'Aluminium (größeres c)', zh: '铝（c 较大）', en: 'Aluminium (larger c)' }, { de: 'Beide gleich', zh: '一样', en: 'Both the same' }],
-          answer: 0,
-          explain: { de: 'ΔT = Q / (c · m): Bei gleicher Wärme und Masse wird der Stoff mit der kleineren spezifischen Wärmekapazität wärmer. Kupfer hat c = 385 J/(kg·K), Aluminium etwa 900 J/(kg·K) – Kupfer wird mehr als doppelt so warm.', zh: 'ΔT = Q / (c · m)：热量和质量相同时，比热容较小的物质温度升得更高。铜的 c = 385 J/(kg·K)，铝约 900 J/(kg·K)——铜升温是铝的两倍多。', en: 'ΔT = Q / (c · m): with the same heat and mass, the substance with the smaller specific heat capacity gets warmer. Copper has c = 385 J/(kg·K), aluminium about 900 J/(kg·K) – copper heats up more than twice as much.' }
+          answer: 0
         },
         {
           q: { de: 'Ein 2000-W-Wasserkocher erwärmt 1 kg Wasser um 80 K (ohne Verluste). Wie lange dauert das ungefähr?', zh: '2000 W 的电水壶把 1 kg 水加热 80 K（不计损失）。大约需要多长时间？', en: 'A 2000 W kettle heats 1 kg of water by 80 K (no losses). Roughly how long does that take?' },
@@ -130,8 +129,7 @@ Lab.lesson({
         {
           q: { de: 'Warum bleibt es an der Küste im Herbst länger mild als im Landesinneren?', zh: '为什么秋天沿海地区比内陆暖和得更久？', en: 'Why does the coast stay mild for longer in autumn than inland areas?' },
           options: [{ de: 'Das Meerwasser speichert wegen seiner großen Wärmekapazität viel Wärme und kühlt langsam ab.', zh: '海水的比热容大，储存了很多热量，降温很慢。', en: 'Sea water stores a lot of heat because of its large heat capacity and cools slowly.' }, { de: 'Am Meer scheint die Sonne länger.', zh: '海边日照时间更长。', en: 'The sun shines longer by the sea.' }, { de: 'Wasser hat eine kleine Wärmekapazität.', zh: '水的比热容小。', en: 'Water has a small heat capacity.' }],
-          answer: 0,
-          explain: { de: 'Wasser hat eine sehr große spezifische Wärmekapazität (4,19 kJ/(kg·K)). Das Meer hat im Sommer viel Wärme gespeichert und gibt sie im Herbst nur langsam ab – das Land kühlt viel schneller aus.', zh: '水的比热容很大（4.19 kJ/(kg·K)）。海水在夏天储存了大量热量，秋天只是慢慢地放出——陆地冷却得快得多。', en: 'Water has a very large specific heat capacity (4.19 kJ/(kg·K)). The sea has stored a lot of heat in summer and gives it off only slowly in autumn – the land cools much faster.' }
+          answer: 0
         }
       ]
     }
