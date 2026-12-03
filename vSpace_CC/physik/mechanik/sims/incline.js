@@ -113,7 +113,8 @@
       // height triangle
       S('line', { x1: A.x, y1: A.y, x2: B.x, y2: A.y, stroke: 'var(--muted)', 'stroke-dasharray': '5 4' }, svg);
       S('line', { x1: B.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#7a3fb0', 'stroke-width': 2 }, svg);
-      const hLab = txt(B.x + 8, (A.y + B.y) / 2 + 5, `h = ${cm(st.h)}`, { 'text-anchor': 'start', fill: '#7a3fb0' });
+      // h label low at the right of the h line: F (from the cart near B) always points up and away from there
+      const hLab = txt(B.x + 8, A.y - 8, `h = ${cm(st.h)}`, { 'text-anchor': 'start', fill: '#7a3fb0' });
       const ptLabs = [];
       [[A, 'A'], [B, 'B']].forEach(([p, s]) => {
         S('circle', { cx: p.x, cy: p.y, r: 4, fill: 'var(--text)' }, svg);
@@ -177,7 +178,7 @@
       const fixed = [...svg.querySelectorAll('.incl-sum'), ...sketchLabs, ...ptLabs];
       CC.declutter([gLab], 1, 2, fixed);    // G (end of the weight arrow) can land on A
       CC.declutter([fLab], 1, 3, fixed);
-      CC.declutter([hLab], -1, 3, [...fixed, fLab]);
+      CC.declutter([hLab], 1, 3, [...fixed, fLab, gLab]);
 
       readout.textContent = `${T(STR.weight)} G = ${fmtN(r.G)}  ·  ${T(STR.pull)} F = ${fmtN(r.F)}  ·  h = ${cm(st.h)}, l = 50 cm, α = ${N(r.alpha, 0)}°  ·  s = ${cm(st.s)}`
         + (st.parts ? `  ·  ${T(STR.fh)} ${fmtN(r.FH)}, ${T(STR.fn)} ${fmtN(r.FN)}` : '');

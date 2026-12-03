@@ -258,12 +258,13 @@
       const coil = (x, n, col) => { const k = Math.round(6 + n / 120); for (let i = 0; i < k; i++) S('rect', { x: x - 26, y: cy + 6 + i * (80 / k), width: 52, height: 80 / k - 2, rx: 3, fill: col }, svg); };
       coil(cx - 150, st.N1, '#c0392b'); coil(cx + 150, st.N2, '#1f5fd6');
       txt(cx - 150, cy + 120, `N₁ = ${st.N1}`); txt(cx + 150, cy + 120, `N₂ = ${st.N2}`);
-      txt(cx - 150, cy - 50, `U₁ = 6 V (${T_(STR[st.src])})`);
+      txt(12, cy - 104, 'U₁ = 6 V', { 'text-anchor': 'start' });
+      txt(12, cy - 72, `(${T_(STR[st.src])})`, { 'text-anchor': 'start', class: 'ray-small' });
       txt(cx + 150, cy - 50, `U₂ = ${N_(r.U2, 2)} V`, { class: 'ray-medium', fill: '#1f5fd6' });
       if (st.load) {
         S('circle', { cx: 560, cy: cy + 50, r: 18, fill: r.U2 > 0.5 ? `rgba(255,214,90,${Math.min(1, r.U2 / 6)})` : '#444', stroke: '#888' }, svg);
         txt(560, cy + 96, `I₂ = ${N_(r.I2, 2)} A`);
-        txt(cx - 150, cy - 26, `I₁ = ${N_(r.I1, 2)} A`, { class: 'ray-small' });
+        txt(12, cy - 40, `I₁ = ${N_(r.I1, 2)} A`, { 'text-anchor': 'start', class: 'ray-small' });
       }
     }
 

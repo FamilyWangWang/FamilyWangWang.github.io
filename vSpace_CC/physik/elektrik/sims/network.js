@@ -283,8 +283,9 @@
       const names = [1, 2].map(i => slotNameOf(st, i));
       const lab = (x, y, i) => {
         const k = i === 1 ? st.c1 : st.c2;
-        txt(x, y, names[i - 1] + ': ' + T(PARTS[k].name));
-        if (st.blown[i - 1]) txt(x, y + 20, T(STR.blown), { fill: '#c0392b' });
+        const t = txt(x, y, names[i - 1] + ': ' + T(PARTS[k].name));
+        // line height from the real font (larger on phones)
+        if (st.blown[i - 1]) txt(x, y + Math.max(20, t.getBBox().height * 0.95), T(STR.blown), { fill: '#c0392b' });
       };
       if (topo === 'parallel') {
         const NL = 280, NR = 520, Y1 = 110, Y2 = 210, X = 400;
