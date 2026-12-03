@@ -136,10 +136,13 @@
       // force–distance graph: s / m 0…1.2, F / N 0…5
       const x0 = 70, y0 = 56, w = 520, h = 186, sMax = 1.2, fMax = 5;
       const X = s => x0 + s / sMax * w, Y = f => y0 + h - f / fMax * h;
-      txt(x0 + w / 2, 18, T(STR.diag));
+      // title in two lines: name of the graph, then what the area means
+      const [d1, d2] = T(STR.diag).split(/[:：]\s*/);
+      txt(x0 + w / 2, 16, d1);
+      if (d2) txt(x0 + w / 2, 44, d2, { class: 'ray-small' });
       S('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: 'var(--line)' }, svg);
       for (let s = 0; s <= sMax + 1e-9; s += 0.2) { S('line', { x1: X(s), y1: y0, x2: X(s), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(X(s), y0 + h + 18, N(s, 1)); }
-      for (let f = 0; f <= fMax + 1e-9; f += 1) { S('line', { x1: x0, y1: Y(f), x2: x0 + w, y2: Y(f), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(x0 - 6, Y(f) + 5, N(f, 0), { 'text-anchor': 'end' }); }
+      for (let f = 0; f <= fMax + 1e-9; f += 1) { S('line', { x1: x0, y1: Y(f), x2: x0 + w, y2: Y(f), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if (f > 0) txt(x0 - 6, Y(f) + 5, N(f, 0), { 'text-anchor': 'end' }); }   // the origin shows one 0 (x axis)
       txt(x0 + w, y0 + h + 36, 's / m', { 'text-anchor': 'end' });
       txt(x0 + 4, y0 - 8, 'F / N', { 'text-anchor': 'start' });
       st.records.forEach((p, i) => {

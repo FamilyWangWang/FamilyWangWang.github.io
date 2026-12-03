@@ -424,5 +424,35 @@
     if (svg) [...svg.querySelectorAll('text')].filter(t => +t.getAttribute('y') <= maxY).forEach(t => clearTitle(t));
   }
 
-  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects, declutter, clearTitle, clearTitles };
+  // Safety net for diagram labels: a text that sticks out of the svg (the phone font is about 1.5× larger) is moved
+  // back inside; a text wider than the whole picture is also made smaller. Texts in transformed groups (rotated axis
+  // labels etc.) are left alone. Runs again on every redraw (see lesson.js), so earlier corrections are undone first.
+  function keepInside(svg, pad = 3) {
+    const vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width) return;
+    const sr = svg.getBoundingClientRect();
+    if (!sr.width) return;
+    const k = vb.width / sr.width;
+    for (const t of svg.querySelectorAll('text')) {
+      if (t.hasAttribute('data-fit')) { t.removeAttribute('transform'); t.style.fontSize = ''; t.removeAttribute('data-fit'); }
+      else if (t.closest('[transform]')) continue;
+      if (t.ownerSVGElement !== svg) continue;
+      let r = t.getBoundingClientRect();
+      if (!r.width) continue;
+      let shrunk = false;
+      if (r.width * k > vb.width - 2 * pad) {
+        t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (vb.width - 2 * pad) / (r.width * k)).toFixed(1) + 'px';
+        shrunk = true; r = t.getBoundingClientRect();
+      }
+      const L = (sr.left - r.left) * k, R = (r.right - sr.right) * k, T = (sr.top - r.top) * k, B = (r.bottom - sr.bottom) * k;
+      // the box of a text line includes line spacing above and below the glyphs: vertically only an overshoot of more
+      // than 30 % of the line height is really cut off, and only that much is corrected
+      const tv = 0.3 * r.height * k;
+      const dx = L > 0.5 ? L + pad : R > 0.5 ? -(R + pad) : 0, dy = T > tv ? T - tv : B > tv ? -(B - tv) : 0;
+      if (dx || dy) t.setAttribute('transform', `translate(${dx.toFixed(1)},${dy.toFixed(1)})`);
+      if (dx || dy || shrunk) t.setAttribute('data-fit', '');
+    }
+  }
+
+  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects, declutter, clearTitle, clearTitles, keepInside };
 })();

@@ -32,6 +32,8 @@
     calib: { de: 'Thermometer eichen', zh: '给温度计标刻度', en: 'Calibrating a thermometer' },
     left:  { de: 'Linke Hand', zh: '左手', en: 'Left hand' },
     right: { de: 'Rechte Hand', zh: '右手', en: 'Right hand' },
+    lS:    { de: 'L', zh: '左', en: 'L' },
+    rS:    { de: 'R', zh: '右', en: 'R' },
     cold:  { de: 'kalt (links)', zh: '冷水（左）', en: 'cold (left)' },
     mid:   { de: 'lauwarm (Mitte)', zh: '温水（中）', en: 'lukewarm (middle)' },
     hot:   { de: 'heiß (rechts)', zh: '热水（右）', en: 'hot (right)' },
@@ -135,7 +137,9 @@
           const x = p === 'out' ? (i ? 600 : 40) : 110 + places.indexOf(p) * 210 + (i ? 30 : -30);
           const y = p === 'out' ? 60 : 110;
           S('rect', { x: x - 16, y: y - 50, width: 32, height: 60, rx: 14, fill: '#e8b896', stroke: '#b5835f', 'stroke-width': 2 }, svg);
-          txt(x, y - 60, T_(i ? STR.right : STR.left), { class: 'ray-small' });
+          // L / R on the hand itself (the full names are in the controls and the read-out); the space above the
+          // hands stays free for what they feel
+          txt(x, y - 14, T_(i ? STR.rS : STR.lS), { class: 'ray-small', 'font-weight': 700, fill: '#6b4226' });
           const f = st.res.feel[i];
           if (f) txt(x, 26 + i * 22, T_(STR[f]), { 'font-weight': 700, fill: f === 'warm' ? '#c0392b' : f === 'coldF' ? '#1f5fd6' : 'var(--muted)' });
         });
@@ -151,11 +155,12 @@
         S('rect', { x: x - 4, y: Y(hOf(st.res.T)), width: 8, height: hOf(st.res.T) * mmPx, fill: '#d23a2f' }, svg);
         // ruler (mm)
         for (let h = 0; h <= 190; h += 5) S('line', { x1: x + 30, y1: Y(h), x2: x + 30 + (h % 10 ? 8 : 16), y2: Y(h), stroke: 'var(--muted)', 'stroke-width': h % 10 ? 1 : 2 }, svg);
-        for (let h = 0; h <= 190; h += 20) txt(x + 60, Y(h) + 5, String(h), { 'text-anchor': 'start' });
-        txt(x + 60, Y(190) - 10, 'mm', { 'text-anchor': 'start' });
+        for (let h = 0; h <= 190; h += 20) txt(x + 60, Y(h) + 5, h === 180 ? '180 mm' : String(h), { 'text-anchor': 'start' });   // unit at the top number
         if (st.marked) {
-          for (let T = 0; T <= 100; T += 10) { S('line', { x1: x - 26, y1: Y(hOf(T)), x2: x - 12, y2: Y(hOf(T)), stroke: '#c0392b', 'stroke-width': 2 }, svg); txt(x - 30, Y(hOf(T)) + 5, `${T}`, { 'text-anchor': 'end', fill: '#c0392b' }); }
-          txt(x - 30, Y(hOf(100)) - 16, '°C', { 'text-anchor': 'end', fill: '#c0392b' });
+          const tl = [];
+          for (let T = 0; T <= 100; T += 10) { S('line', { x1: x - 26, y1: Y(hOf(T)), x2: x - 12, y2: Y(hOf(T)), stroke: '#c0392b', 'stroke-width': 2 }, svg); tl.push(txt(x - 30, Y(hOf(T)) + 5, T === 100 ? '100 °C' : `${T}`, { 'text-anchor': 'end', fill: '#c0392b' })); }   // unit at the top number
+          // marks 10 °C apart can be closer than one line of text (phone font): then only every 20 °C gets a number
+          if (tl[0].getBBox().height > Math.abs(Y(hOf(10)) - Y(hOf(0)))) tl.forEach((t, i) => { if (i % 2) t.remove(); });
         }
         // vessel
         S('rect', { x: 400, y: 120, width: 160, height: 120, rx: 8, fill: '#6ab6ea', opacity: 0.35, stroke: 'var(--muted)' }, svg);

@@ -172,7 +172,7 @@
       const lum = p => Math.max(p[1], p[2], p[3]);
       S('polyline', { points: pat.map(p => `${X(p[0]).toFixed(1)},${(gy - lum(p) * gh).toFixed(1)}`).join(' '), fill: 'none', stroke: st.lam === 'white' ? '#999' : `rgb(${lamRGB(st.lam).map(v => Math.round(v * 220)).join(',')})`, 'stroke-width': 2 }, svg);
       const tick = st.mode === 'grating' ? 200 : 10;
-      for (let x = -sp; x <= sp + 1e-9; x += tick) { S('line', { x1: X(x), y1: gy, x2: X(x), y2: gy + 6, stroke: 'var(--muted)' }, svg); txt(X(x), gy + 24, N_(x, 0)); }
+      for (let x = -sp; x <= sp + 1e-9; x += tick) { S('line', { x1: X(x), y1: gy, x2: X(x), y2: gy + 6, stroke: 'var(--muted)' }, svg); if (X(x) < x0 + w - 100) txt(X(x), gy + 24, N_(x, 0)); }   // no number under the axis label at the right end
       txt(x0 + w, gy + 44, 'x / mm', { 'text-anchor': 'end' });
       // cursor
       const cx = X(st.cur);

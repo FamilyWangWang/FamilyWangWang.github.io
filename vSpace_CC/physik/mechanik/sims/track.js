@@ -187,7 +187,7 @@
       const X = t => x0 + t / xMax * w, Y = v => y0 + h - v / yMax * h;
       S('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: 'var(--line)' }, svg);
       for (let t = 0, i = 0; t <= xMax + 1e-9; t += xStep, i++) { S('line', { x1: X(t), y1: y0, x2: X(t), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if (xMax / xStep <= 6 || i % 2 === 0) txt(X(t), y0 + h + 18, N(t, xDec)); }
-      for (let v = 0; v <= yMax + 1e-9; v += yStep) { S('line', { x1: x0, y1: Y(v), x2: x0 + w, y2: Y(v), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(x0 - 6, Y(v) + 5, N(v, 0), { 'text-anchor': 'end' }); }
+      for (let v = 0; v <= yMax + 1e-9; v += yStep) { S('line', { x1: x0, y1: Y(v), x2: x0 + w, y2: Y(v), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if (v > 0) txt(x0 - 6, Y(v) + 5, N(v, 0), { 'text-anchor': 'end' }); }   // the origin shows one 0 (x axis)
       txt(x0 + w, y0 + h + 36, xLab, { 'text-anchor': 'end' });
       txt(x0 + 4, y0 - 10, yLab, { 'text-anchor': 'start' });
       if (title) txt(x0 + w / 2, 16, title);

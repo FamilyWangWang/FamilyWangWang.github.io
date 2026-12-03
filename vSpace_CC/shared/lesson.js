@@ -45,6 +45,14 @@
       this.sim = def.sim();
       window.__player = this; // debugging aid
       this.sim.mount(this.dom.stage, this.dom.controls, { changed: () => this.onSimChange() });
+      // keep diagram labels inside their svg after every redraw (phone font is larger)
+      if (window.MutationObserver && CC.keepInside) {
+        const stage = this.dom.stage;
+        const fit = () => stage.querySelectorAll('svg').forEach(svg => { if (!svg.closest('button')) CC.keepInside(svg); });
+        new MutationObserver(fit).observe(stage, { childList: true, subtree: true, characterData: true });
+        window.addEventListener('resize', fit);
+        fit();
+      }
 
       this.dom.back.addEventListener('click', () => this.go(this.i - 1));
       this.dom.next.addEventListener('click', () => {
