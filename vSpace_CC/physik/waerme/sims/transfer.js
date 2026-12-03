@@ -214,7 +214,9 @@
       readout.textContent = `${T_(STR.time)}: ${fmtT(st.t)}  ·  ` + Object.keys(CANS).map(k => `${T_(CANS[k].name)} ${N(st.res.T[k], 1)} °C`).join(', ');
     }
 
-    function draw() {
+    // after every redraw: chart titles must not cover the axis labels (phone font)
+    function draw() { drawChart(); CC.clearTitles(svg); }
+    function drawChart() {
       svg.innerHTML = '';
       if (st.mode === 'cond') drawCond(); else if (st.mode === 'conv') drawConv(); else drawRad();
       runBtn.textContent = T_(st.run ? STR.stop : st.mode === 'cond' ? STR.start : st.mode === 'rad' && st.start === 'cold' ? STR.lamp : STR.go);

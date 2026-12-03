@@ -176,7 +176,9 @@
     };
     const mJ = E => N(E * 1000, 0);
 
-    function draw() {
+    // after every redraw: chart titles must not cover the axis labels (phone font)
+    function draw() { drawChart(); CC.clearTitles(svg); }
+    function drawChart() {
       svg.innerHTML = '';
       const r = st.res, E0 = r.E0;
       // bars
@@ -185,14 +187,17 @@
       const bw = 44, gap = (260 - keys.length * bw) / (keys.length + 1), base = 250, top = 60;
       S('line', { x1: 20, y1: base, x2: 280, y2: base, stroke: 'var(--line)' }, svg);
       S('line', { x1: 20, y1: top, x2: 280, y2: top, stroke: 'var(--line)', 'stroke-dasharray': '4 4' }, svg);
+      const names = [];
       keys.forEach((k, i) => {
         const E = k === 'Esum' ? r.Epot + r.Ekin + (st.fric ? r.Ein : 0) : r[k];
         const hgt = E0 > 0 ? (E / E0) * (base - top) : 0;
         const x = 20 + gap + i * (bw + gap);
         S('rect', { x, y: base - hgt, width: bw, height: Math.max(0, hgt), fill: COL[k], opacity: k === 'Esum' ? 0.55 : 0.85 }, svg);
         txt(x + bw / 2, base - hgt - 6, mJ(E));
-        txt(x + bw / 2, base + 18, T(STR[k]), { fill: COL[k] });
+        names.push(txt(x + bw / 2, base + 18, T(STR[k]), { fill: COL[k] }));
       });
+      // names wider than a column (phone font): every other name in a second row
+      if (names.some(t => t.getComputedTextLength() > bw + gap - 6)) names.forEach((t, i) => { if (i % 2) t.setAttribute('y', base + 40); });
       // graph: energy against time since release
       const x0 = 360, y0 = 46, w = 250, h = 196;
       const X = t => x0 + t / T_GRAPH * w, Y = E => y0 + h - (E0 > 0 ? E / E0 : 0) * h * 0.9;

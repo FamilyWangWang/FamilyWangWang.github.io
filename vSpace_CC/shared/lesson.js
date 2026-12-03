@@ -60,6 +60,9 @@
       I18N.onChange(() => { this.sim.relabel(); this.renderHeader(); this.render(); });
       this.renderHeader();
       this.go(Math.min(saved.step || 0, this.maxReached), true);
+      // Web fonts change text widths: redraw once they are in, so label placement measured at the first
+      // draw (CC.declutter / CC.clearTitles) is done again with the real font.
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { this.sim.relabel(); } catch (e) { /* ignore */ } });
     },
 
     renderHeader() {

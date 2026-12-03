@@ -155,7 +155,9 @@
 
     const txt = (x, y, s, attrs = {}) => { S('text', Object.assign({ x, y, 'text-anchor': 'middle', class: 'ray-medium ray-small' }, attrs), svg).textContent = s; };
 
-    function draw() {
+    // after every redraw: chart titles must not cover the axis labels (phone font)
+    function draw() { drawChart(); CC.clearTitles(svg); }
+    function drawChart() {
       svg.innerHTML = '';
       const r = st.res;
       // force–distance graph: hand 0…30 cm, F 0…range

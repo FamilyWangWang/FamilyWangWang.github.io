@@ -176,7 +176,9 @@
       return { X, Y };
     }
 
-    function draw() {
+    // after every redraw: chart titles must not cover the axis labels (phone font)
+    function draw() { drawChart(); CC.clearTitles(svg); }
+    function drawChart() {
       svg.innerHTML = '';
       const r = st.res;
       if (st.mode === 'gate') {

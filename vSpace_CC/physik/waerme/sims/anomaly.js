@@ -50,7 +50,7 @@
     const locked = k => st.locked.includes(k);
 
     function build(stage, controls) {
-      svg = S('svg', { viewBox: '0 0 640 270', role: 'img', class: 'ray-svg lens-svg' });
+      svg = S('svg', { viewBox: '0 0 640 280', role: 'img', class: 'ray-svg lens-svg' });
       stage.append(svg);
       ctl.T = Controls.slider({ label: () => T_(STR.T), min: 0, max: 12, step: 1, value: st.T, format: v => `${N(v, 0)} °C`, onChange: v => api_.setT(v) });
       frBtn = el('button', { type: 'button', class: 'btn btn-small', style: 'white-space:nowrap', onclick: () => api_.freeze(!st.frozen) });
@@ -84,7 +84,9 @@
       return t;
     };
 
-    function draw() {
+    // after every redraw: chart titles must not cover the axis labels (phone font)
+    function draw() { drawChart(); CC.clearTitles(svg); }
+    function drawChart() {
       svg.innerHTML = '';
       const x0 = 60, y0 = 58, w = 330, h = 168, hLo = 45, hHi = 90;
       const X = T => x0 + T / 12 * w, Y = v => y0 + h - (v - hLo) / (hHi - hLo) * h;
@@ -92,7 +94,7 @@
       S('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: 'var(--line)' }, svg);
       for (let T = 0; T <= 12; T += 2) { S('line', { x1: X(T), y1: y0, x2: X(T), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': T === 4 ? 1.4 : 0.6 }, svg); txt(X(T), y0 + h + 18, N(T, 0)); }
       for (let v = 50; v <= 90; v += 10) { S('line', { x1: x0, y1: Y(v), x2: x0 + w, y2: Y(v), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(x0 - 6, Y(v) + 5, N(v, 0), { 'text-anchor': 'end' }); }
-      txt(x0 + w, y0 + h + 36, 'ϑ / °C', { 'text-anchor': 'end' });
+      txt(x0 + w, y0 + h + 44, 'ϑ / °C', { 'text-anchor': 'end' });
       txt(x0 + 4, y0 - 8, 'h / mm', { 'text-anchor': 'start' });
       const pts = st.records.slice().sort((a, b) => a.T - b.T);
       if (pts.length > 1) S('polyline', { points: pts.map(p => `${X(p.T)},${Y(p.h)}`).join(' '), fill: 'none', stroke: '#1f5fd6', 'stroke-width': 1.5, opacity: 0.6 }, svg);
@@ -101,16 +103,14 @@
       // lake in winter
       const lx = 430, ly = 46, lw = 190, lh = 180;
       txt(lx + lw / 2, 18, T_(STR.lake));
-      S('rect', { x: lx, y: ly, width: lw, height: 14, fill: '#e8f4ff', stroke: '#9cc' }, svg);
-      txt(lx + lw / 2, ly + 11, T_(STR.ice), { class: 'ray-small', fill: '#336' });
-      const layers = [[0, 1], [1, 2], [2, 3], [3, 4]];
-      layers.forEach(([a], i) => {
-        const y = ly + 14 + i * (lh - 14) / 4;
-        const temp = i === 3 ? 4 : [1, 2, 3][i];
-        S('rect', { x: lx, y, width: lw, height: (lh - 14) / 4, fill: `rgb(${70 - i * 12},${130 - i * 15},${200 - i * 20})`, opacity: 0.85 }, svg);
-        txt(lx + lw / 2, y + (lh - 14) / 8 + 5, `${temp} °C${i === 3 ? ' (ρ max)' : ''}`, { fill: '#fff', class: 'ray-small' });
-        void a;
+      const ib = 28;   // ice band: tall enough for the phone font
+      S('rect', { x: lx, y: ly, width: lw, height: ib, fill: '#e8f4ff', stroke: '#9cc' }, svg);
+      [1, 2, 3, 4].forEach((temp, i) => {
+        const lay = (lh - ib) / 4, y = ly + ib + i * lay;
+        S('rect', { x: lx, y, width: lw, height: lay, fill: `rgb(${70 - i * 12},${130 - i * 15},${200 - i * 20})`, opacity: 0.85 }, svg);
+        txt(lx + lw / 2, y + lay / 2 + 6, `${temp} °C${i === 3 ? ' (ρ max)' : ''}`, { fill: '#fff', class: 'ray-small' });
       });
+      txt(lx + lw / 2, ly + ib / 2 + 6, T_(STR.ice), { class: 'ray-small', fill: '#336' });
       readout.textContent = st.frozen ? T_(STR.ice) : `ϑ = ${N(st.T, 0)} °C  ·  ${T_(STR.level)}: h = ${N(st.res.h, 1)} mm`;
       frBtn.textContent = T_(st.frozen ? STR.thaw : STR.freeze);
       note.textContent = st.frozen ? T_(STR.burst) : '';

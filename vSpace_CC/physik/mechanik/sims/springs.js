@@ -133,9 +133,9 @@
       // F (N, vertical 0…3.2) over s (cm, horizontal 0…32)
       const X = s => 70 + s * 17, Y = F => 260 - F * 72;
       S('rect', { x: 70, y: Y(3.2), width: 32 * 17, height: 3.2 * 72, fill: 'none', stroke: 'var(--line)' }, svg);
-      for (let s = 0; s <= 30; s += 5) { S('line', { x1: X(s), y1: Y(0), x2: X(s), y2: Y(3.2), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(X(s), 282, String(s)); }
+      for (let s = 0; s <= 30; s += 5) { S('line', { x1: X(s), y1: Y(0), x2: X(s), y2: Y(3.2), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if (s < 30) txt(X(s), 282, String(s)); }
       for (let F = 0; F <= 3; F += 0.5) { S('line', { x1: X(0), y1: Y(F), x2: X(32), y2: Y(F), stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(52, Y(F) + 6, N(F, 1)); }
-      txt(X(32) - 6, 298, 's / cm', { 'text-anchor': 'end' });
+      txt(X(32) - 6, 282, 's / cm', { 'text-anchor': 'end' }); // in the tick row, in place of the last tick label (no room below it on a phone)
       txt(40, Y(3.2) - 8, 'F / N', { 'text-anchor': 'start' });
       const colors = { soft: '#1f5fd6', hard: '#d0331f', rubber: '#1a9a4a' };
       Object.keys(SPRINGS).forEach(k => {

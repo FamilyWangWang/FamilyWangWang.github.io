@@ -389,5 +389,40 @@
     }
   }
 
-  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects, declutter };
+  /** A chart title (one SVG <text>) that covers another label of the same SVG – typically the y-axis
+      label at the top left on a phone – is moved sideways just far enough; if there is no room it
+      is set smaller (90 %, then 80 %) and tried again. Call it after the whole chart is drawn. */
+  function clearTitle(title, gap = 6) {
+    const svg = title && title.ownerSVGElement;
+    if (!svg) return;
+    const box = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!box.width || !vb || !vb.width) return;
+    const k = vb.width / box.width;                                   // SVG units per screen pixel
+    const others = [...svg.querySelectorAll('text')].filter(t => t !== title && t.textContent.trim())
+      .map(t => t.getBoundingClientRect()).filter(r => r.width);
+    const hits = r => others.filter(o => o.left < r.right && r.left < o.right
+      && Math.min(o.bottom, r.bottom) - Math.max(o.top, r.top) > 0.3 * Math.min(o.height, r.height));
+    const x0 = +title.getAttribute('x');
+    for (const size of [null, '90%', '80%']) {
+      if (size) title.style.fontSize = size;
+      title.setAttribute('x', x0);
+      const r = title.getBoundingClientRect(), h = hits(r);
+      if (!h.length) return;
+      const right = Math.max(...h.map(o => o.right)) + gap - r.left;   // move right past the labels it covers
+      const left = r.right - Math.min(...h.map(o => o.left)) + gap;    // or left past them
+      for (const dx of [right, -left]) {
+        const nr = { left: r.left + dx, right: r.right + dx, top: r.top, bottom: r.bottom, height: r.height };
+        if (nr.left >= box.left && nr.right <= box.right && !hits(nr).length) { title.setAttribute('x', x0 + dx * k); return; }
+      }
+    }
+    title.style.fontSize = '';
+    title.setAttribute('x', x0);
+  }
+
+  /** clearTitle for every title of a chart SVG (texts at the top, y <= maxY). */
+  function clearTitles(svg, maxY = 22) {
+    if (svg) [...svg.querySelectorAll('text')].filter(t => +t.getAttribute('y') <= maxY).forEach(t => clearTitle(t));
+  }
+
+  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects, declutter, clearTitle, clearTitles };
 })();
