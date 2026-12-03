@@ -119,9 +119,12 @@
       txt(cx + fw / 2 + 24, top + fh + 22, `d = ${fmtD(r.d)}`, { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' });
       // arrow F on top of the stack
       const ytop = top + dpx - st.n * f.h * PX;
-      S('line', { x1: cx, y1: ytop - 46, x2: cx, y2: ytop - 12, stroke: '#1a9a4a', 'stroke-width': 3 }, svg);
+      // a tall stack reaches the title line: shorter arrow, label beside the top block instead of above it
+      const tall = ytop < 96;
+      S('line', { x1: cx, y1: Math.max(ytop - 46, 36), x2: cx, y2: ytop - 12, stroke: '#1a9a4a', 'stroke-width': 3 }, svg);
       S('path', { d: `M${cx - 6},${ytop - 14} L${cx + 6},${ytop - 14} L${cx},${ytop - 3} Z`, fill: '#1a9a4a' }, svg);
-      txt(cx + 10, ytop - 30, `F = ${fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
+      if (tall) txt(cx + half + 10, ytop + 20, `F = ${fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
+      else txt(cx + 10, ytop - 30, `F = ${fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
       txt(cx - fw / 2, top + fh + 42, `A = ${fmtA(r.A)}`, { 'text-anchor': 'start' });
 
       // d–p graph on the right: p 0…2.5 N/cm², d 0…25 mm

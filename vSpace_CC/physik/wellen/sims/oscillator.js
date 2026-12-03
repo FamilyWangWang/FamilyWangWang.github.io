@@ -228,7 +228,7 @@
       const tEnd = Math.max(WIN, st.t), tStart = tEnd - WIN;
       const X = t => x0 + (t - tStart) / WIN * w, Y = s => y0 + h / 2 - s / scaleCm * h / 2;
       S('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: 'var(--line)' }, svg);
-      for (let t = Math.ceil(tStart); t <= tEnd + 1e-9; t++) { S('line', { x1: X(t), y1: y0, x2: X(t), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); txt(X(t), y0 + h + 18, N_(t, 0)); }
+      for (let t = Math.ceil(tStart); t <= tEnd + 1e-9; t++) { S('line', { x1: X(t), y1: y0, x2: X(t), y2: y0 + h, stroke: 'var(--line)', 'stroke-width': 0.6 }, svg); if (X(t) < x0 + w - 76) txt(X(t), y0 + h + 18, N_(t, 0)); }   // the right end belongs to the axis label 't / s'
       for (const s of [-scaleCm, -scaleCm / 2, 0, scaleCm / 2, scaleCm]) { S('line', { x1: x0, y1: Y(s), x2: x0 + w, y2: Y(s), stroke: 'var(--line)', 'stroke-width': s === 0 ? 1.4 : 0.6 }, svg); txt(x0 - 6, Y(s) + 5, N_(s, scaleCm < 4 ? 1 : 0), { 'text-anchor': 'end' }); }
       txt(x0 + w, y0 + h + 36, 't / s', { 'text-anchor': 'end' });
       txt(x0 + 4, y0 - 8, 'x / cm', { 'text-anchor': 'start', fill: '#1f5fd6' });

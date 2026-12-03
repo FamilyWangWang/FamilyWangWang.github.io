@@ -163,7 +163,7 @@
       if (!silent && api) api.changed();
     }
 
-    const txt = (x, y, s, attrs = {}) => { S('text', Object.assign({ x, y, 'text-anchor': 'middle', class: 'ray-medium ray-small' }, attrs), svg).textContent = s; };
+    const txt = (x, y, s, attrs = {}) => { const t = S('text', Object.assign({ x, y, 'text-anchor': 'middle', class: 'ray-medium ray-small' }, attrs), svg); t.textContent = s; return t; };
 
     function graph(x0, y0, w, h, xMax, yMax, xStep, yStep, xLab, yLab, title, xd = 1, yd = 0) {
       const X = t => x0 + t / xMax * w, Y = v => y0 + h - v / yMax * h;
@@ -198,12 +198,21 @@
       } else {
         const tMax = 2.5;
         const g = graph(70, 34, 520, 210, tMax, 100, 0.5, 20, 't / s', 'x / cm', T(STR.tubeG), 1);
+        const labs = {};
+        let yF = 0;
         [['coin', '#c9a04a', 1], ['feather', '#7a3fb0', 2]].forEach(([k, c, i]) => {
           const pts = run.trace.map(p => `${g.X(Math.min(tMax, p[0]))},${g.Y(p[i])}`);
           if (pts.length > 1) S('polyline', { points: pts.join(' '), fill: 'none', stroke: c, 'stroke-width': 2.5 }, svg);
           const last = run.trace[run.trace.length - 1];
-          if (last) { const y = g.Y(last[i]); txt(g.X(Math.min(tMax, last[0])) + 8, y < 60 ? y + 18 : y + (k === 'coin' ? -6 : 16), T(STR[k]), { 'text-anchor': 'start', fill: c }); }
+          if (last) {
+            // coin above its line, feather below it; at the top both below, at the bottom (start) both above
+            const y = g.Y(last[i]), yy = y < 60 ? y + 18 : k === 'coin' || y > 225 ? y - 6 : y + 16;
+            if (k === 'feather') yF = y;
+            labs[k] = txt(g.X(Math.min(tMax, last[0])) + 8, yy, T(STR[k]), { 'text-anchor': 'start', fill: c });
+          }
         });
+        // in vacuum both lines coincide: the feather's name moves one line away from the coin's
+        if (labs.coin && labs.feather) CC.declutter([labs.feather], yF > 225 ? -1 : 1, 3, [labs.coin]);
         const st2 = obj => (r.phase !== 'idle' && r[obj] >= TUBE) ? `${T(STR.arrived)} ${N(r[obj === 'coin' ? 'tCoin' : 'tFeather'], 2)} s` : r.phase === 'idle' ? '–' : T(STR.falling);
         readout.textContent = `${T(st.air ? STR.withAir : STR.vacuum)}  ·  ${T(STR.coin)}: ${st2('coin')}  ·  ${T(STR.feather)}: ${st2('feather')}`;
       }

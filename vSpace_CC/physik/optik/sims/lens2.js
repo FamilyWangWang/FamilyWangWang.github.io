@@ -314,12 +314,14 @@
       // end: screen or eye
       if (st.view === 'screen') {
         S('rect', { x: X(res.xs) - 3, y: AX - 110, width: 6, height: 220, rx: 2, fill: 'var(--mirror)' }, g1);
-        txt(X(res.xs), AX - 116, T(STR.screen));
+        // the screen close behind a lens: its name goes below the screen instead of onto the lens labels
+        const sl = txt(X(res.xs), AX - 116, T(STR.screen)), sb = sl.getBoundingClientRect();
+        if (sb.width && lensLabs.some(l => { const b = l.getBoundingClientRect(); return b.left < sb.right && sb.left < b.right && b.top < sb.bottom && sb.top < b.bottom; })) sl.setAttribute('y', AX + 134);
       } else {
         const ex = X(res.xe);
         S('ellipse', { cx: ex + 8, cy: AX, rx: 9, ry: 14, fill: '#fff', stroke: 'var(--text)', 'stroke-width': 1.5 }, g1);
         S('circle', { cx: ex + 3, cy: AX, r: 4, fill: '#2c5d8a' }, g1);
-        txt(ex + 8, AX - 22, T(STR.eye));
+        lensLabs.push(txt(ex + 8, AX - 22, T(STR.eye)));
       }
       // rays from the tip
       if (st.rays) {
@@ -342,14 +344,15 @@
       // intermediate image (real, after lens 1)
       if (res.mid && !res.mid.inf && !res.mid.virtual && res.mid.x < 100 && Math.abs(res.mid.y) < 16) {
         arrowShape(X(res.mid.x), res.mid.y, { stroke: '#e07b12', 'stroke-dasharray': '4 3', opacity: 0.85 });
-        txt(X(res.mid.x), Y(res.mid.y) + (res.mid.y < 0 ? 22 : -10), T(STR.mid));
+        lensLabs.push(txt(X(res.mid.x), Y(res.mid.y) + (res.mid.y < 0 ? 22 : -10), T(STR.mid)));
       }
       // final image
       const img = res.img;
       if (!img.inf && img.x > -20 && img.x < 110 && Math.abs(img.y) < 16) {
         if (img.virtual) {
           arrowShape(X(img.x), img.y, { stroke: '#e07b12', 'stroke-dasharray': '5 4', opacity: 0.8 });
-          txt(X(img.x), Y(img.y) - (img.y >= 0 ? 10 : -22), T(STR.virt));
+          // keep clear of the eye, the intermediate image and the lens labels
+          CC.declutter([txt(X(img.x), Y(img.y) - (img.y >= 0 ? 10 : -22), T(STR.virt))], img.y >= 0 ? -1 : 1, 3, lensLabs);
         } else if (!res.mid || Math.abs(img.x - res.mid.x) > 1) {
           arrowShape(X(img.x), img.y, { stroke: '#e07b12', opacity: st.view === 'screen' && res.sharp ? 1 : 0.5, 'stroke-dasharray': st.view === 'screen' && res.sharp ? '' : '5 4' });
         }

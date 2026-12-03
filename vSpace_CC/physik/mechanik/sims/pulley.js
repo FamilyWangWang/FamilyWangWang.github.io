@@ -155,7 +155,7 @@
       if (!silent && api) api.changed();
     }
 
-    const txt = (x, y, s, attrs = {}) => { S('text', Object.assign({ x, y, 'text-anchor': 'middle', class: 'ray-medium ray-small' }, attrs), svg).textContent = s; };
+    const txt = (x, y, s, attrs = {}) => { const t = S('text', Object.assign({ x, y, 'text-anchor': 'middle', class: 'ray-medium ray-small' }, attrs), svg); t.textContent = s; return t; };
 
     function draw() {
       svg.innerHTML = '';
@@ -218,8 +218,9 @@
       const a0 = ey + d * 6, a1 = ey + d * 46;
       S('line', { x1: ex + 18, y1: a0, x2: ex + 18, y2: a1 - d * 8, stroke: '#1a9a4a', 'stroke-width': 3 }, svg);
       S('path', { d: `M${ex + 12},${a1 - d * 10} L${ex + 24},${a1 - d * 10} L${ex + 18},${a1} Z`, fill: '#1a9a4a' }, svg);
-      txt(ex + 30, (a0 + a1) / 2, `F = ${fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
-      if (st.s > 0) txt(ex + 30, (a0 + a1) / 2 + 20, `s = ${cm(st.s)}`, { 'text-anchor': 'start' });
+      const fT = txt(ex + 30, (a0 + a1) / 2, `F = ${fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
+      // next line one real line height lower (the font is larger on phones)
+      if (st.s > 0) txt(ex + 30, (a0 + a1) / 2 + Math.max(20, fT.getBBox().height * 0.95), `s = ${cm(st.s)}`, { 'text-anchor': 'start' });
       // right-hand summary
       txt(630, 70, `n = ${r.nS}`, { 'text-anchor': 'end', fill: '#e07a10', class: 'ray-medium' });
       txt(630, 94, `F = G / ${r.nS}`, { 'text-anchor': 'end' });

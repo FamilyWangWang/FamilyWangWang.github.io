@@ -322,7 +322,10 @@
         else { line([a, [a[0], c[1]], [c[0] - 15, c[1]]], dash); line([b, [b[0], c[1]], [c[0] + 15, c[1]]], dash); }
         [a, b].forEach(p => S('circle', { cx: p[0], cy: p[1], r: 4, fill: vCol }, svg));
         meter(c[0], c[1], 'V', vCol);
-        txt(c[0] + (st.vAt === 'src' ? 22 : 0), c[1] + (st.vAt === 'src' ? 6 : -22), `${N(r.shownU, 2)} V`, { fill: vCol, 'text-anchor': st.vAt === 'src' ? 'start' : 'middle', 'font-weight': 600 });
+        // beside the meter for the supply and for the parallel branches (above it would sit on holder 1's name),
+        // past the dashed lead on the right
+        const side = st.vAt === 'src' ? 22 : topo === 'parallel' ? 48 : 0;
+        txt(c[0] + side, c[1] + (side ? 6 : -22), `${N(r.shownU, 2)} V`, { fill: vCol, 'text-anchor': side ? 'start' : 'middle', 'font-weight': 600 });
       }
 
       readout.textContent = `${T(STR.volt)} (${vatLabel(st.vAt)}): U = ${N(r.shownU, 2)} V  ·  ${T(STR.amp)}: I = ${N(r.shownI, 1)} mA`

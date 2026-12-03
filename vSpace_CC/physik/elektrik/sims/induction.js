@@ -279,7 +279,17 @@
       S('circle', { cx, cy, r: 6, fill: '#555' }, svg);
       txt(500, 70, T_(STR.rot) + ':');
       txt(500, 100, Math.abs(st.fRot) < 0.05 ? T_(STR.still) : `${N_(Math.abs(st.fRot), 2)} Hz`, { class: 'ray-medium' });
-      if (Math.abs(st.fRot) >= 0.05) txt(500, 130, T_(st.fRot > 0 ? STR.ccw : STR.cw));
+      if (Math.abs(st.fRot) >= 0.05) {
+        // the column right of the S pole is narrow: smaller font, then two lines, so the text stays off the magnet
+        const s = T_(st.fRot > 0 ? STR.ccw : STR.cw), fits = t => { const b = t.getBBox(); return !b.width || b.width <= 228; };
+        let t = txt(500, 130, s);
+        if (!fits(t)) t.setAttribute('class', 'ray-small');
+        const cut = s.lastIndexOf(' ');
+        if (!fits(t) && cut > 0) {
+          t.textContent = s.slice(0, cut);
+          txt(500, 130 + Math.max(20, t.getBBox().height * 0.95), s.slice(cut + 1), { class: 'ray-small' });
+        }
+      }
       txt(500, 190, `U = ${st.run ? (st.upol > 0 ? '+' : '−') + st.Um : 0} V`);
       txt(500, 220, T_(st.comm ? STR.commS : STR.rings), { class: 'ray-small' });
     }

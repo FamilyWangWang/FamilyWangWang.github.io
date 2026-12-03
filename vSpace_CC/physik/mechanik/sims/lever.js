@@ -136,10 +136,14 @@
       S('rect', { x: cx - 70, y: cy + 176, width: 140, height: 10, rx: 3, fill: '#3b424b' }, svg);
       const g = S('g', { transform: `rotate(${ang} ${cx} ${cy})` }, svg);
       S('rect', { x: X(-43), y: cy - 7, width: 86 * PX, height: 14, rx: 3, fill: '#c9ced4', stroke: '#6b737c' }, g);
+      const ticks = [];
       for (let a = -40; a <= 40; a += 5) {
         if (a === 0) continue;
         S('circle', { cx: X(a), cy, r: 3, fill: '#4a525a' }, g);
-        if (a % 10 === 0) S('text', { x: X(a), y: cy - 12, 'text-anchor': 'middle', class: 'ray-small', 'font-size': 12, fill: 'var(--muted)' }, g).textContent = String(Math.abs(a));
+        if (a % 10 === 0) {
+          const t = S('text', { x: X(a), y: cy - 12, 'text-anchor': 'middle', class: 'ray-small', 'font-size': 12, fill: 'var(--muted)' }, g);
+          t.textContent = String(Math.abs(a)); ticks.push(t);
+        }
       }
       S('circle', { cx, cy, r: 6, fill: '#2b2f34' }, svg);
       // rotate a point of the beam (a cm, 0) into the tilted frame
@@ -179,7 +183,12 @@
       // moments, one per line
       const f = (F, a) => `${fmtN(F)} · ${cm(a)} = ${N(F * a, 1)} N·cm`;
       txt(14, 22, `F₁ · a₁ = ${f(r.F1, r.a1)}`, { fill: '#d0331f', 'text-anchor': 'start' });
-      if (st.mode === 'two' || !r.over) txt(14, 44, `F₂ · a₂ = ${f(r.F2, r.a2)}`, { fill: c2, 'text-anchor': 'start' });
+      const m2 = (st.mode === 'two' || !r.over) && txt(14, 44, `F₂ · a₂ = ${f(r.F2, r.a2)}`, { fill: c2, 'text-anchor': 'start' });
+      // a steeply tilted beam lifts its end numbers into the moment lines: drop those numbers
+      if (m2) {
+        const mb = m2.getBoundingClientRect();
+        ticks.forEach(t => { const b = t.getBoundingClientRect(); if (b.width && b.left < mb.right && b.right > mb.left && b.top < mb.bottom && b.bottom > mb.top) t.remove(); });
+      }
       txt(626, 33, r.balanced ? (st.nL ? '=' : '') : '≠', { class: 'ray-angle', 'text-anchor': 'end' });
 
       status.classList.toggle('is-bad', !r.balanced);
