@@ -1,12 +1,25 @@
 /* Mathematik – Lehrplan / 数学课程表 / maths curriculum.
 
    Only topics that gain from a hands-on 3D bench: solids (fold, fill, cut), chance experiments with real dice,
-   urns and a Galton board, vectors in space. Plane geometry, algebra and functions are left to the family's
-   other maths projects (mathSystem, mathOlymp, virtuellesLabor).
+   urns and a Galton board, vectors in space, and "seeing why" – formulas and limits built from blocks.
+   Whether another family project covers a topic does not matter; what counts is whether 3D helps.
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes G / P / V must not clash with other subjects (physics uses E O M W S K Q). */
+   Lesson-id prefixes G / P / V / I must not clash with other subjects (physics uses E O M W S K Q). */
 (window.CURRICULA = window.CURRICULA || {}).mathe = {
   fields: [
+    {
+      id: 'idee', prefix: 'I', dir: 'idee', color: '#2e8a6e', icon: 'idea',
+      name: { de: 'Mathematische Intuition', zh: '数学直觉', en: 'Mathematical intuition' },
+      desc: { de: 'Formeln, die man sehen kann: Bauklötze, Ringe und Würfel zeigen, warum etwas stimmt.',
+              zh: '看得见的公式：用积木、圆环和方块看懂"为什么"。',
+              en: 'Formulas you can see: blocks, rings and cubes show why something is true.' },
+      lessons: [
+        ['B01', 'Binomische Formeln zum Anfassen', '摸得着的完全平方公式', 'Binomial formulas you can touch', { status: 'ready' }],
+        ['C01', 'Summen aus Bauklötzen', '积木搭出来的求和公式', 'Sums built from blocks', { status: 'ready' }],
+        ['C02', 'Warum die Kreisfläche πr² ist', '圆面积为什么是 πr²', 'Why the area of a circle is πr²', { status: 'ready' }],
+        ['C03', 'Unendlich viele Teile, endliche Summe', '无穷多块，有限的和', 'Infinitely many pieces, a finite sum', { status: 'ready', pre: ['I-C01'] }]
+      ]
+    },
     {
       id: 'raum', prefix: 'G', dir: 'raum', color: '#2f6fae', icon: 'cube',
       name: { de: 'Raumgeometrie', zh: '立体几何', en: 'Solid geometry' },

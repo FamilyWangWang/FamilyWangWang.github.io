@@ -508,6 +508,16 @@ window.GLOSSARY = {
   koordinate:      { de: 'Koordinate',            zh: '坐标',         en: 'coordinate' },
   ursprung:        { de: 'Ursprung',              zh: '原点',         en: 'origin' },
   koordinatenebene: { de: 'Koordinatenebene',     zh: '坐标平面',     en: 'coordinate plane' },
+  // --- Mathematische Intuition ---
+  binomische_formel: { de: 'binomische Formel',   zh: '完全平方/立方公式', en: 'binomial formula' },
+  ungerade_zahl:   { de: 'ungerade Zahl',         zh: '奇数',         en: 'odd number' },
+  quadratzahl:     { de: 'Quadratzahl',           zh: '平方数',       en: 'square number' },
+  dreieckszahl:    { de: 'Dreieckszahl',          zh: '三角形数',     en: 'triangular number' },
+  kreisumfang:     { de: 'Kreisumfang',           zh: '圆的周长',     en: 'circumference' },
+  kreisflaeche:    { de: 'Kreisfläche',           zh: '圆的面积',     en: 'area of a circle' },
+  kreissektor:     { de: 'Kreisausschnitt',       zh: '扇形',         en: 'sector' },
+  unendliche_summe: { de: 'unendliche Summe',     zh: '无穷级数',     en: 'infinite sum' },
+  grenzwert:       { de: 'Grenzwert',             zh: '极限',         en: 'limit' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },
