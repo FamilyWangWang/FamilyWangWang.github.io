@@ -518,6 +518,13 @@ window.GLOSSARY = {
   kreissektor:     { de: 'Kreisausschnitt',       zh: '扇形',         en: 'sector' },
   unendliche_summe: { de: 'unendliche Summe',     zh: '无穷级数',     en: 'infinite sum' },
   grenzwert:       { de: 'Grenzwert',             zh: '极限',         en: 'limit' },
+  moebiusband:     { de: 'Möbiusband',            zh: '莫比乌斯带',   en: 'Möbius strip' },
+  topologie:       { de: 'Topologie',             zh: '拓扑学',       en: 'topology' },
+  eulercharakteristik: { de: 'Euler-Charakteristik', zh: '欧拉示性数', en: 'Euler characteristic' },
+  hyperwuerfel:    { de: 'Hyperwürfel',           zh: '超立方体',     en: 'hypercube' },
+  fraktal:         { de: 'Fraktal',               zh: '分形',         en: 'fractal' },
+  grosskreis:      { de: 'Großkreis',             zh: '大圆',         en: 'great circle' },
+  winkelsumme:     { de: 'Winkelsumme',           zh: '内角和',       en: 'angle sum' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },

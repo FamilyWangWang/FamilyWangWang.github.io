@@ -17,7 +17,11 @@
         ['B01', 'Binomische Formeln zum Anfassen', '摸得着的完全平方公式', 'Binomial formulas you can touch', { status: 'ready' }],
         ['C01', 'Summen aus Bauklötzen', '积木搭出来的求和公式', 'Sums built from blocks', { status: 'ready' }],
         ['C02', 'Warum die Kreisfläche πr² ist', '圆面积为什么是 πr²', 'Why the area of a circle is πr²', { status: 'ready' }],
-        ['C03', 'Unendlich viele Teile, endliche Summe', '无穷多块，有限的和', 'Infinitely many pieces, a finite sum', { status: 'ready', pre: ['I-C01'] }]
+        ['C03', 'Unendlich viele Teile, endliche Summe', '无穷多块，有限的和', 'Infinitely many pieces, a finite sum', { status: 'ready', pre: ['I-C01'] }],
+        ['C04', 'Möbiusband und Torus', '莫比乌斯带与环面', 'Möbius strip and torus', { status: 'ready' }],
+        ['C05', 'Die vierte Dimension', '第四维', 'The fourth dimension', { status: 'ready' }],
+        ['C06', 'Der Menger-Schwamm', '门格海绵', 'The Menger sponge', { status: 'ready', pre: ['I-C03'] }],
+        ['C07', 'Geometrie auf der Kugel', '球面上的几何', 'Geometry on the sphere', { status: 'ready' }]
       ]
     },
     {
