@@ -53,7 +53,7 @@
     const cm = x => `${N(x, 0)} cm`;
 
     function build(stage, controls) {
-      svg = S('svg', { viewBox: '0 0 640 300', role: 'img', class: 'ray-svg lens-svg incl-svg' });
+      svg = S('svg', { viewBox: '0 0 640 392', role: 'img', class: 'ray-svg lens-svg incl-svg' });
       svg.style.cursor = 'default';
       stage.append(svg);
       ctl.m = Controls.slider({ label: () => T(STR.m), min: 100, max: 500, step: 100, value: st.m, format: x => `${N(x, 0)} g`, onChange: v => { st.m = v; update(); } });
@@ -101,8 +101,8 @@
     function draw() {
       svg.innerHTML = '';
       const r = st.res;
-      // board from the hinge (d = 0) to d = 75 cm, 5 px per cm; A at d = 10, B at d = 60
-      const PX = 6.4, H0 = { x: 44, y: 266 };
+      // board from the hinge (d = 0) to d = 68 cm, PX px per cm; A at d = 10, B at d = 60
+      const PX = 5.8, H0 = { x: 44, y: 290 };   // leaves room for the cart at the top (h = 30, s = 50) and a long G arrow below
       const ux = r.cos, uy = -r.sin;                 // along the board (SVG y points down)
       const nx = -r.sin, ny = -r.cos;                // normal, away from the board
       const P = (d, up = 0) => ({ x: H0.x + d * PX * ux + up * nx, y: H0.y + d * PX * uy + up * ny });
@@ -137,13 +137,14 @@
       const c1 = corner(-5, 6), c2 = corner(5, 6), c3 = corner(5, 24), c4 = corner(-5, 24);
       S('polygon', { points: [c1, c2, c3, c4].map(p => `${p.x},${p.y}`).join(' '), fill: '#3b6ea8', stroke: '#1e3f66' }, svg);
       [-3, 3].forEach(dd => { const w = corner(dd, 3); S('circle', { cx: w.x, cy: w.y, r: 4, fill: '#222' }, svg); });
-      // forces at the centre of the cart, 26 px per N
-      const k = 26;
+      // forces at the centre of the cart: G and F on the SAME scale (22 px per N), so F < G is visible;
+      // the picture is 392 high so that even G = 4.9 N (500 g) fits below the cart
+      const k = 22;
       arrow(cc.x, cc.y, cc.x, cc.y + r.G * k, '#c0392b');
-      txt(cc.x - 8, cc.y + r.G * k + 2, 'G', { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' });
+      const gLab = txt(cc.x - 8, cc.y + r.G * k + 2, 'G', { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' });
       const hook = P(dc + 5, 15);
-      arrow(hook.x, hook.y, hook.x + ux * r.F * k * 1.6, hook.y + uy * r.F * k * 1.6, '#1a9a4a');
-      const fLab = txt(hook.x + ux * r.F * k * 1.6 + 6, Math.max(24, hook.y + uy * r.F * k * 1.6 - 8), 'F', { 'text-anchor': 'start', fill: '#1a9a4a', class: 'ray-medium' });
+      arrow(hook.x, hook.y, hook.x + ux * r.F * k, hook.y + uy * r.F * k, '#1a9a4a');
+      const fLab = txt(hook.x + ux * r.F * k + 6, Math.max(24, hook.y + uy * r.F * k - 8), 'F', { 'text-anchor': 'start', fill: '#1a9a4a', class: 'ray-medium' });
       const sketchLabs = [];
       if (st.parts) {
         // force components in a separate sketch on the right (G drawn 88 px long), below the summary lines
@@ -174,6 +175,7 @@
       }
       // at the larger phone font F and h can run into other labels: F moves down, h moves up (room above B)
       const fixed = [...svg.querySelectorAll('.incl-sum'), ...sketchLabs, ...ptLabs];
+      CC.declutter([gLab], 1, 2, fixed);    // G (end of the weight arrow) can land on A
       CC.declutter([fLab], 1, 3, fixed);
       CC.declutter([hLab], -1, 3, [...fixed, fLab]);
 
