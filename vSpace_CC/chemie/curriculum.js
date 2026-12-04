@@ -70,7 +70,8 @@
         ['D01', 'Chiralität: Moleküle und ihr Spiegelbild', '手性：分子和它的镜像', 'Chirality: molecules and their mirror images', { status: 'ready', pre: ['C-C03', 'B-C03'] }],
         ['D02', 'Benzol und die Aromaten', '苯与芳香族化合物', 'Benzene and aromatic compounds', { status: 'ready', pre: ['C-C02'] }],
         ['D03', 'Kunststoffe: vom Monomer zum Polymer', '塑料：从单体到聚合物', 'Plastics: from monomer to polymer', { status: 'ready', pre: ['C-C02'] }],
-        ['D04', 'Seifen und Tenside', '肥皂与表面活性剂', 'Soaps and surfactants', { status: 'ready', pre: ['C-C05'] }]
+        ['D04', 'Seifen und Tenside', '肥皂与表面活性剂', 'Soaps and surfactants', { status: 'ready', pre: ['C-C05'] }],
+        ['D05', 'Aminosäuren und Proteine', '氨基酸与蛋白质', 'Amino acids and proteins', { status: 'ready', pre: ['C-C06', 'C-D01'] }]
       ]
     },
     {
