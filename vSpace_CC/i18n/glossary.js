@@ -659,6 +659,7 @@ window.GLOSSARY = {
   verzinken:       { de: 'Verzinken',             zh: '镀锌',         en: 'galvanising' },
   metallbindung:   { de: 'Metallbindung',         zh: '金属键',       en: 'metallic bonding' },
   elektronengas:   { de: 'Elektronengas',         zh: '电子气',       en: 'electron gas' },
+  elementarzelle:  { de: 'Elementarzelle',        zh: '晶胞',         en: 'unit cell' },
   van_der_waals:   { de: 'Van-der-Waals-Kräfte',  zh: '范德华力',     en: 'van der Waals forces' },
   chem_reaktion:   { de: 'chemische Reaktion',    zh: '化学反应',     en: 'chemical reaction' },
   exotherm:        { de: 'exotherm',              zh: '放热',         en: 'exothermic' },
