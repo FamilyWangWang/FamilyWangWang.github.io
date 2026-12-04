@@ -97,7 +97,8 @@
         ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', pre: ['Z-C01'] }],
         ['C03', 'Die galvanische Zelle: das Daniell-Element', '原电池：丹尼尔电池', 'The galvanic cell: the Daniell cell', { status: 'ready', pre: ['Z-C02'] }],
         ['C04', 'Elektrolyse', '电解', 'Electrolysis', { status: 'ready', pre: ['Z-C03'] }],
-        ['D01', 'Korrosion und Korrosionsschutz', '腐蚀与防腐', 'Corrosion and corrosion protection', { status: 'ready', pre: ['Z-C03'] }]
+        ['D01', 'Korrosion und Korrosionsschutz', '腐蚀与防腐', 'Corrosion and corrosion protection', { status: 'ready', pre: ['Z-C03'] }],
+        ['D02', 'Die Brennstoffzelle', '燃料电池', 'The fuel cell', { status: 'ready', pre: ['Z-C04'] }]
       ]
     }
   ]

@@ -655,6 +655,7 @@ window.GLOSSARY = {
   kathode:         { de: 'Kathode',               zh: '阴极',         en: 'cathode' },
   standardpotential: { de: 'Standardpotential',   zh: '标准电极电势', en: 'standard electrode potential' },
   elektrolyse:     { de: 'Elektrolyse',           zh: '电解',         en: 'electrolysis' },
+  brennstoffzelle: { de: 'Brennstoffzelle',      zh: '燃料电池',     en: 'fuel cell' },
   zersetzungsspannung: { de: 'Zersetzungsspannung', zh: '分解电压',   en: 'decomposition voltage' },
   akkumulator:     { de: 'Akkumulator',           zh: '蓄电池',       en: 'rechargeable battery' },
   korrosion:       { de: 'Korrosion',             zh: '腐蚀',         en: 'corrosion' },
