@@ -622,6 +622,7 @@ window.GLOSSARY = {
   protein:         { de: 'Protein',               zh: '蛋白质',       en: 'protein' },
   kohlenhydrat:    { de: 'Kohlenhydrat',          zh: '碳水化合物',   en: 'carbohydrate' },
   halbacetal:      { de: 'Halbacetal',            zh: '半缩醛',       en: 'hemiacetal' },
+  fett:            { de: 'Fett',                  zh: '油脂',         en: 'fat' },
   fehling_probe:   { de: 'Fehling-Probe',         zh: '斐林试验',     en: 'Fehling test' },
   ester:           { de: 'Ester',                 zh: '酯',           en: 'ester' },
   veresterung:     { de: 'Veresterung',           zh: '酯化反应',     en: 'esterification' },

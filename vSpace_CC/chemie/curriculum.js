@@ -72,7 +72,8 @@
         ['D03', 'Kunststoffe: vom Monomer zum Polymer', '塑料：从单体到聚合物', 'Plastics: from monomer to polymer', { status: 'ready', pre: ['C-C02'] }],
         ['D04', 'Seifen und Tenside', '肥皂与表面活性剂', 'Soaps and surfactants', { status: 'ready', pre: ['C-C05'] }],
         ['D05', 'Aminosäuren und Proteine', '氨基酸与蛋白质', 'Amino acids and proteins', { status: 'ready', pre: ['C-C06', 'C-D01'] }],
-        ['D06', 'Kohlenhydrate: Glucose', '碳水化合物：葡萄糖', 'Carbohydrates: glucose', { status: 'ready', pre: ['C-C04', 'C-D01'] }]
+        ['D06', 'Kohlenhydrate: Glucose', '碳水化合物：葡萄糖', 'Carbohydrates: glucose', { status: 'ready', pre: ['C-C04', 'C-D01'] }],
+        ['D07', 'Fette und Öle', '油脂', 'Fats and oils', { status: 'ready', pre: ['C-C05', 'C-C02'] }]
       ]
     },
     {
