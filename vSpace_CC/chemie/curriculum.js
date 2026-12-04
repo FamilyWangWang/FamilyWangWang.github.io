@@ -3,7 +3,7 @@
    Topics that gain from a 3D bench: glassware experiments (titration, separation, mass balance) and models of the
    particle world (ball-and-stick molecules, electron-pair geometry, ionic lattices).
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes T / R / B / C / H must not clash with other subjects (physics E O M W S K Q, maths G P V).
+   Lesson-id prefixes T / R / B / C / H / Z must not clash with other subjects (physics E O M W S K Q, maths G P V).
    Molecule data shared by several fields lives in chemie/shared/molecules.js. */
 (window.CURRICULA = window.CURRICULA || {}).chemie = {
   fields: [
@@ -80,6 +80,17 @@
         ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready', pre: ['H-C01'] }],
         ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', pre: ['H-C02'] }],
         ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }]
+      ]
+    },
+    {
+      id: 'elektro', prefix: 'Z', dir: 'elektro', color: '#a8731f', icon: 'bolt',
+      name: { de: 'Elektrochemie', zh: '电化学', en: 'Electrochemistry' },
+      desc: { de: 'Elektronen wandern von Teilchen zu Teilchen – vom Kupferüberzug auf dem Eisennagel bis zur Batterie.',
+              zh: '电子从一个粒子转移到另一个粒子——从铁钉上的铜层到电池。',
+              en: 'Electrons move from particle to particle – from the copper coat on an iron nail to the battery.' },
+      lessons: [
+        ['C01', 'Redoxreaktionen: Elektronen wandern', '氧化还原反应：电子的转移', 'Redox reactions: electrons on the move', { status: 'ready', pre: ['B-C01'] }],
+        ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', pre: ['Z-C01'] }]
       ]
     }
   ]

@@ -30,6 +30,7 @@ const STR = {
   elast: L3('Elastomer', '弹性体', 'elastomer'),
   duro: L3('Duroplast', '热固性塑料', 'thermoset'),
   T: L3('Temperatur', '温度', 'Temperature'),
+  roP1: L3('1 Ethen-Molekül angelagert · Kette mit {c} C-Atomen · das Radikal (gelb) sitzt am Kettenende', '已加上 1 个乙烯分子 · 链中有 {c} 个 C 原子 · 自由基（黄色）位于链端', '1 ethene molecule added · chain of {c} C atoms · the radical (yellow) sits at the chain end'),
   roP: L3('{n} Ethen-Moleküle angelagert · Kette mit {c} C-Atomen · das Radikal (gelb) sitzt am Kettenende', '已加上 {n} 个乙烯分子 · 链中有 {c} 个 C 原子 · 自由基（黄色）位于链端', '{n} ethene molecules added · chain of {c} C atoms · the radical (yellow) sits at the chain end'),
   roS: L3('{t} bei {T} °C: {s}', '{t}，{T} °C：{s}', '{t} at {T} °C: {s}'),
   hard: L3('fest', '坚硬', 'solid'),
@@ -168,7 +169,7 @@ function makeFlat(init) {
     row.style.display = P && !locked('add') ? '' : 'none';
     ctl.type.set(st.type); ctl.type.disable(locked('type')); ctl.type.el.style.display = P ? 'none' : '';
     ctl.T.set(st.T); ctl.T.disable(locked('T')); ctl.T.el.style.display = P ? 'none' : '';
-    readout.textContent = P ? T(STR.roP).replace('{n}', st.n).replace('{c}', 2 * st.n + 1)
+    readout.textContent = P ? T(st.n === 1 ? STR.roP1 : STR.roP).replace('{n}', st.n).replace('{c}', 2 * st.n + 1)
       : T(STR.roS).replace('{t}', T(STR[st.type])).replace('{T}', st.T).replace('{s}', T(stateText()));
     draw();
     if (api) api.changed();
