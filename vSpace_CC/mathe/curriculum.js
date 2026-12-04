@@ -92,9 +92,13 @@
         ['B04', 'Urne und Baumdiagramm', '摸球与树状图', 'Urns and tree diagrams', { status: 'ready', pre: ['P-B03'] }],
         ['C01', 'Ziehen ohne Zurücklegen', '不放回地摸球', 'Drawing without replacement', { status: 'ready', pre: ['P-B04'] }],
         ['C02', 'Vierfeldertafel und bedingte Wahrscheinlichkeit', '四格表与条件概率', 'Two-way tables and conditional probability', { status: 'ready', pre: ['P-C01'] }],
+        ['C03', 'Das Ziegenproblem', '三门问题', 'The Monty Hall problem', { status: 'ready', pre: ['P-C02'] }],
+        ['C04', 'Buffons Nadel: π durch Zufall', '蒲丰投针：用随机求 π', "Buffon's needle: π by chance", { status: 'ready', pre: ['P-B02'] }],
         ['D01', 'Das Galtonbrett: Binomialverteilung', '高尔顿板：二项分布', 'The Galton board: binomial distribution', { status: 'ready', pre: ['P-B04'] }],
         ['D02', 'Erwartungswert und Streuung', '期望与离散程度', 'Expected value and spread', { status: 'ready', pre: ['P-D01'] }],
-        ['D03', 'Die Normalverteilung', '正态分布', 'The normal distribution', { status: 'ready', pre: ['P-D02'] }]
+        ['D03', 'Die Normalverteilung', '正态分布', 'The normal distribution', { status: 'ready', pre: ['P-D02'] }],
+        ['D04', 'Die Irrfahrt', '随机游走', 'The random walk', { status: 'ready', pre: ['P-D01'] }],
+        ['D05', 'Der Hypothesentest', '假设检验', 'The hypothesis test', { status: 'ready', pre: ['P-D01'] }]
       ]
     },
     {
