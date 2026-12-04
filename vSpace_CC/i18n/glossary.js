@@ -620,6 +620,8 @@ window.GLOSSARY = {
   aminosaeure:     { de: 'Aminosäure',            zh: '氨基酸',       en: 'amino acid' },
   peptidbindung:   { de: 'Peptidbindung',         zh: '肽键',         en: 'peptide bond' },
   protein:         { de: 'Protein',               zh: '蛋白质',       en: 'protein' },
+  kohlenhydrat:    { de: 'Kohlenhydrat',          zh: '碳水化合物',   en: 'carbohydrate' },
+  halbacetal:      { de: 'Halbacetal',            zh: '半缩醛',       en: 'hemiacetal' },
   fehling_probe:   { de: 'Fehling-Probe',         zh: '斐林试验',     en: 'Fehling test' },
   ester:           { de: 'Ester',                 zh: '酯',           en: 'ester' },
   veresterung:     { de: 'Veresterung',           zh: '酯化反应',     en: 'esterification' },
