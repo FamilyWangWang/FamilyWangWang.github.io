@@ -4,7 +4,7 @@
    urns and a Galton board, vectors in space, and "seeing why" – formulas and limits built from blocks.
    Whether another family project covers a topic does not matter; what counts is whether 3D helps.
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes G / P / V / I must not clash with other subjects (physics uses E O M W S K Q). */
+   Lesson-id prefixes G / P / V / I / F must not clash with other subjects (physics uses E O M W S K Q). */
 (window.CURRICULA = window.CURRICULA || {}).mathe = {
   fields: [
     {
@@ -49,6 +49,17 @@
         ['C09', 'Kürzeste Wege auf Oberflächen', '表面上的最短路径', 'Shortest paths on surfaces', { status: 'ready', pre: ['G-C04'] }],
         ['C10', 'Die Oberfläche der Kugel', '球的表面积', 'The surface of a sphere', { status: 'ready', pre: ['G-C03'] }],
         ['D01', 'Kegelschnitte und Dandelin-Kugeln', '圆锥曲线与丹德林球', 'Conic sections and Dandelin spheres', { status: 'ready', pre: ['G-C02'] }]
+      ]
+    },
+    {
+      id: 'funktion', prefix: 'F', dir: 'funktion', color: '#b8862b', icon: 'graph',
+      name: { de: 'Funktionen', zh: '函数', en: 'Functions' },
+      desc: { de: 'Graphen, die aus Bewegung entstehen: Gefäße füllen sich, Räder drehen sich, Federn schwingen.',
+              zh: '从运动中长出来的图像：容器注水、轮子转动、弹簧振动。',
+              en: 'Graphs that grow out of motion: vessels fill, wheels turn, springs swing.' },
+      lessons: [
+        ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready' }],
+        ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }]
       ]
     },
     {

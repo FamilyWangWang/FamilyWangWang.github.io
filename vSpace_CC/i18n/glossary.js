@@ -531,6 +531,9 @@ window.GLOSSARY = {
   kegelschnitt:    { de: 'Kegelschnitt',          zh: '圆锥曲线',     en: 'conic section' },
   parabel:         { de: 'Parabel',               zh: '抛物线',       en: 'parabola' },
   hyperbel:        { de: 'Hyperbel',              zh: '双曲线',       en: 'hyperbola' },
+  funktion:        { de: 'Funktion',              zh: '函数',         en: 'function' },
+  sinusfunktion:   { de: 'Sinusfunktion',         zh: '正弦函数',     en: 'sine function' },
+  periode:         { de: 'Periode',               zh: '周期',         en: 'period' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },
