@@ -90,7 +90,9 @@
               en: 'Electrons move from particle to particle – from the copper coat on an iron nail to the battery.' },
       lessons: [
         ['C01', 'Redoxreaktionen: Elektronen wandern', '氧化还原反应：电子的转移', 'Redox reactions: electrons on the move', { status: 'ready', pre: ['B-C01'] }],
-        ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', pre: ['Z-C01'] }]
+        ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', pre: ['Z-C01'] }],
+        ['C03', 'Die galvanische Zelle: das Daniell-Element', '原电池：丹尼尔电池', 'The galvanic cell: the Daniell cell', { status: 'ready', pre: ['Z-C02'] }],
+        ['C04', 'Elektrolyse', '电解', 'Electrolysis', { status: 'ready', pre: ['Z-C03'] }]
       ]
     }
   ]

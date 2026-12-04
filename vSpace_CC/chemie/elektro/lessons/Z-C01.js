@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { metal: 'Fe', ion: 'Cu', reset: true, locked: ['metal', 'ion', 'dip'] },
+      sim: { metal: 'Fe', ion: 'Cu', reset: true, done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
         de: 'Ein blanker Eisenstreifen hängt über einem Becherglas mit blauer Kupfersulfatlösung CuSO₄. Die blaue Farbe stammt von den Kupfer-[[ion]]en Cu²⁺ – sie sind zweifach positiv geladen.\n\nRechts siehst du stark vergrößert, wie es an der Oberfläche des Metalls aussieht: Eisenatome dicht gepackt, davor im Wasser einzelne Cu²⁺-Ionen.',
         zh: '一根光亮的铁条悬在一个装有蓝色硫酸铜溶液 CuSO₄ 的烧杯上方。蓝色来自铜[[ion]] Cu²⁺——它们带两个单位的正电荷。\n\n右边是放大了很多倍的金属表面：铁原子紧密排列，前面的水中有一些 Cu²⁺ 离子。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { metal: 'Fe', ion: 'Cu', locked: ['metal', 'ion', 'dip'] },
+      sim: { metal: 'Fe', ion: 'Cu', done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
         de: 'Der Eisenstreifen wird in die Kupfersulfatlösung getaucht und bleibt einige Minuten darin. Was beobachtest du am Streifen?',
         zh: '把铁条浸入硫酸铜溶液中，放置几分钟。你会在铁条上看到什么？',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { metal: 'Fe', ion: 'Cu', locked: ['metal', 'ion'] },
+      sim: { metal: 'Fe', ion: 'Cu', done: false, locked: ['metal', 'ion'] },
       text: {
         de: 'Tauche den Eisenstreifen ein. Beobachte das Becherglas und die vergrößerte Oberfläche rechts.',
         zh: '把铁条浸入溶液。观察烧杯和右边放大的金属表面。',
@@ -63,7 +63,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { metal: 'Cu', ion: 'Ag', locked: ['metal', 'ion', 'dip'] },
+      sim: { metal: 'Cu', ion: 'Ag', done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
         de: 'Jetzt kommt ein Kupferstreifen in Silbernitratlösung AgNO₃. Sie enthält Silber-Ionen Ag⁺ mit nur **einer** positiven Ladung. Angenommen, das Kupfer reagiert: Wie viele Ag⁺-Ionen werden für **ein** Kupferatom zu Silberatomen?',
         zh: '现在把一根铜条放入硝酸银溶液 AgNO₃ 中。溶液中的银离子 Ag⁺ 只带**一个**单位的正电荷。假设铜会发生反应：**一个**铜原子能使几个 Ag⁺ 离子变成银原子？',
@@ -78,7 +78,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { metal: 'Cu', ion: 'Ag', locked: [] },
+      sim: { metal: 'Cu', ion: 'Ag', done: false, locked: [] },
       text: {
         de: 'Tauche den Kupferstreifen in die Silbernitratlösung. Probiere danach auch das Umgekehrte: einen Silberstreifen in Kupfersulfatlösung (Metall „Silber“, Lösung CuSO₄).',
         zh: '把铜条浸入硝酸银溶液。然后再试一试反过来：把银条放入硫酸铜溶液（金属选“银”，溶液选 CuSO₄）。',

@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { metal: 'Zn', ion: 'Cu', reset: true, locked: ['metal', 'ion', 'dip'] },
+      sim: { metal: 'Zn', ion: 'Cu', reset: true, done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
         de: 'Gold und Silber glänzen nach Jahrhunderten noch, Eisen rostet in wenigen Wochen. Man nennt Metalle wie Gold und Silber [[edel]], Metalle wie Eisen und Zink [[unedel]].\n\nIn dieser Lektion ordnest du vier Metalle – Zink, Eisen, Kupfer und Silber – mit einer Versuchsreihe: Jedes Metall kommt in die Lösung jedes anderen Metalls. Die Ergebnisse trägst du in die Tabelle ein (Zeile: Metall, Spalte: Ionen in der Lösung).',
         zh: '金和银几百年后仍然闪闪发光，铁却几周就会生锈。像金和银这样的金属是[[edel]]金属，像铁和锌这样的是[[unedel]]金属。\n\n在这一课中，你要通过一组实验给四种金属——锌、铁、铜和银——排序：把每种金属分别放入其他每种金属的盐溶液中。结果记录在表格里（行：金属，列：溶液中的离子）。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { metal: 'Zn', ion: 'Cu', locked: ['metal', 'ion', 'dip'] },
+      sim: { metal: 'Zn', ion: 'Cu', done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
         de: 'Jeder der vier Streifen kommt nacheinander in die drei Lösungen der anderen Metalle. Welcher Streifen reagiert in den **meisten** Lösungen?',
         zh: '把四种金属条分别依次放入其他三种金属的盐溶液中。哪一种金属条在**最多**的溶液中发生反应？',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { metal: 'Zn', ion: 'Cu', locked: [] },
+      sim: { metal: 'Zn', ion: 'Cu', done: false, locked: [] },
       text: {
         de: 'Fülle die ganze Tabelle aus: Teste jedes Metall in jeder der drei anderen Lösungen (12 Versuche). Nach jedem Versuch: „Neuer Versuch“ oder einfach Metall bzw. Lösung wechseln.',
         zh: '把整个表格填满：把每种金属分别放入其他三种溶液中检验（共 12 个实验）。每做完一个实验：按“重新实验”，或者直接换金属或溶液。',
@@ -54,7 +54,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { metal: 'Zn', ion: 'Fe', locked: ['metal', 'ion', 'dip'] },
+      sim: { metal: 'Zn', ion: 'Fe', done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
         de: 'Magnesium steht in der Redoxreihe noch **links** von Zink: Mg – Zn – Fe – Cu – Ag. Ein Zinkstreifen wird in Magnesiumsulfatlösung (Mg²⁺) gestellt. Was passiert?',
         zh: '在氧化还原顺序中，镁排在锌的**左边**：Mg – Zn – Fe – Cu – Ag。把一根锌条放入硫酸镁溶液（Mg²⁺）中。会发生什么？',
@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'explain',
-      sim: { metal: 'Zn', ion: 'Fe', locked: [] },
+      sim: { metal: 'Zn', ion: 'Fe', done: false, locked: [] },
       text: {
         de: 'Richtig ist: nichts. Magnesium ist unedler als Zink – Mg²⁺-Ionen können einem Zinkatom keine Elektronen entreißen. Umgekehrt würde ein Magnesiumstreifen in Zinksulfatlösung sich mit Zink überziehen.\n\nWeiter rechts als Silber stehen Gold und Platin. Gold ist so edel, dass es in der Natur meist **gediegen** vorkommt, also als Metall – nicht als Erz.\n\nEine alte Anwendung: Aus kupferhaltigem Grubenwasser gewann man früher Kupfer, indem man Eisenschrott hineinlegte („Zementkupfer“) – genau die Reaktion Fe + Cu²⁺ → Fe²⁺ + Cu.',
         zh: '正确答案是：什么也不发生。镁比锌更活泼——Mg²⁺ 离子无法从锌原子夺取电子。反过来，把镁条放入硫酸锌溶液，镁条表面就会覆盖一层锌。\n\n比银更靠右的是金和铂。金非常不活泼，所以在自然界中大多以**游离态**存在，也就是以金属的形式，而不是以矿石的形式。\n\n一个古老的应用：从前人们把废铁放入含铜的矿井水中来获得铜（“置换铜”）——正是 Fe + Cu²⁺ → Fe²⁺ + Cu 这个反应。',
@@ -78,7 +78,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { metal: 'Cu', ion: 'Ag', locked: [] },
+      sim: { metal: 'Cu', ion: 'Ag', done: false, locked: [] },
       text: {
         de: 'Zeige mit **einem** Versuch, dass Zink unedler ist als Eisen.',
         zh: '用**一个**实验证明锌比铁更活泼。',
