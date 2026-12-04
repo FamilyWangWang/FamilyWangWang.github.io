@@ -21,7 +21,9 @@
         ['C04', 'Möbiusband und Torus', '莫比乌斯带与环面', 'Möbius strip and torus', { status: 'ready' }],
         ['C05', 'Die vierte Dimension', '第四维', 'The fourth dimension', { status: 'ready' }],
         ['C06', 'Der Menger-Schwamm', '门格海绵', 'The Menger sponge', { status: 'ready', pre: ['I-C03'] }],
-        ['C07', 'Geometrie auf der Kugel', '球面上的几何', 'Geometry on the sphere', { status: 'ready' }]
+        ['C07', 'Geometrie auf der Kugel', '球面上的几何', 'Geometry on the sphere', { status: 'ready' }],
+        ['C08', 'Gabriels Horn', '加百利号角', 'Gabriel’s horn', { status: 'ready', pre: ['I-C03'] }],
+        ['C09', 'Seifenhäute rechnen mit', '肥皂膜会算数', 'Soap films do the maths', { status: 'ready' }]
       ]
     },
     {

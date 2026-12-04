@@ -525,6 +525,7 @@ window.GLOSSARY = {
   fraktal:         { de: 'Fraktal',               zh: '分形',         en: 'fractal' },
   grosskreis:      { de: 'Großkreis',             zh: '大圆',         en: 'great circle' },
   winkelsumme:     { de: 'Winkelsumme',           zh: '内角和',       en: 'angle sum' },
+  minimalflaeche:  { de: 'Minimalfläche',         zh: '极小曲面',     en: 'minimal surface' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },
