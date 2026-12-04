@@ -47,7 +47,8 @@
         ['C07', 'Das Prinzip von Cavalieri', '祖暅原理', 'Cavalieri’s principle', { status: 'ready', pre: ['G-C02'] }],
         ['C08', 'Die fünf platonischen Körper', '五种正多面体', 'The five Platonic solids', { status: 'ready', pre: ['G-A01'] }],
         ['C09', 'Kürzeste Wege auf Oberflächen', '表面上的最短路径', 'Shortest paths on surfaces', { status: 'ready', pre: ['G-C04'] }],
-        ['C10', 'Die Oberfläche der Kugel', '球的表面积', 'The surface of a sphere', { status: 'ready', pre: ['G-C03'] }]
+        ['C10', 'Die Oberfläche der Kugel', '球的表面积', 'The surface of a sphere', { status: 'ready', pre: ['G-C03'] }],
+        ['D01', 'Kegelschnitte und Dandelin-Kugeln', '圆锥曲线与丹德林球', 'Conic sections and Dandelin spheres', { status: 'ready', pre: ['G-C02'] }]
       ]
     },
     {

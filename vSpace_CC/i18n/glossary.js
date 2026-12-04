@@ -528,6 +528,9 @@ window.GLOSSARY = {
   minimalflaeche:  { de: 'Minimalfläche',         zh: '极小曲面',     en: 'minimal surface' },
   aehnlich:        { de: 'ähnlich',               zh: '相似',         en: 'similar' },
   platonisch:      { de: 'platonischer Körper',   zh: '正多面体',     en: 'Platonic solid' },
+  kegelschnitt:    { de: 'Kegelschnitt',          zh: '圆锥曲线',     en: 'conic section' },
+  parabel:         { de: 'Parabel',               zh: '抛物线',       en: 'parabola' },
+  hyperbel:        { de: 'Hyperbel',              zh: '双曲线',       en: 'hyperbola' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },
