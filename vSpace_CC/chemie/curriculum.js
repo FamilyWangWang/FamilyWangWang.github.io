@@ -48,7 +48,8 @@
         ['C02', 'Elektronenpaarbindung', '共价键', 'Covalent bonding', { status: 'ready', pre: ['B-B01'] }],
         ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready', pre: ['B-C02'] }],
         ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { status: 'ready', pre: ['B-C03', 'B-B02'] }],
-        ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', pre: ['B-C03'] }]
+        ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', pre: ['B-C03'] }],
+        ['D01', 'Metallbindung und dichteste Kugelpackungen', '金属键与最密堆积', 'Metallic bonding and close packing', { status: 'ready', pre: ['B-C01'] }]
       ]
     },
     {

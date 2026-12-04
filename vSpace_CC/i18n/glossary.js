@@ -657,6 +657,8 @@ window.GLOSSARY = {
   lokalelement:    { de: 'Lokalelement',          zh: '局部电池',     en: 'local cell' },
   opferanode:      { de: 'Opferanode',            zh: '牺牲阳极',     en: 'sacrificial anode' },
   verzinken:       { de: 'Verzinken',             zh: '镀锌',         en: 'galvanising' },
+  metallbindung:   { de: 'Metallbindung',         zh: '金属键',       en: 'metallic bonding' },
+  elektronengas:   { de: 'Elektronengas',         zh: '电子气',       en: 'electron gas' },
   van_der_waals:   { de: 'Van-der-Waals-Kräfte',  zh: '范德华力',     en: 'van der Waals forces' },
   chem_reaktion:   { de: 'chemische Reaktion',    zh: '化学反应',     en: 'chemical reaction' },
   exotherm:        { de: 'exotherm',              zh: '放热',         en: 'exothermic' },
