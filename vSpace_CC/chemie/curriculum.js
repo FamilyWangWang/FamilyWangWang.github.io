@@ -60,7 +60,11 @@
       lessons: [
         ['C01', 'Drehen um die Einfachbindung: Konformationen', '绕单键旋转：构象', 'Turning about a single bond: conformations', { status: 'ready', pre: ['B-C05'] }],
         ['C02', 'Alkene: die starre Doppelbindung', '烯烃：不能转动的双键', 'Alkenes: the rigid double bond', { status: 'ready', pre: ['C-C01'] }],
-        ['C03', 'Alkohole', '醇', 'Alcohols', { status: 'ready', pre: ['B-C04', 'B-C05'] }]
+        ['C03', 'Alkohole', '醇', 'Alcohols', { status: 'ready', pre: ['B-C04', 'B-C05'] }],
+        ['C04', 'Oxidation der Alkohole', '醇的氧化', 'Oxidation of alcohols', { status: 'ready', pre: ['C-C03'] }],
+        ['C05', 'Ester', '酯', 'Esters', { status: 'ready', pre: ['C-C04', 'R-D01'] }],
+        ['D01', 'Chiralität: Moleküle und ihr Spiegelbild', '手性：分子和它的镜像', 'Chirality: molecules and their mirror images', { status: 'ready', pre: ['C-C03', 'B-C03'] }],
+        ['D02', 'Benzol und die Aromaten', '苯与芳香族化合物', 'Benzene and aromatic compounds', { status: 'ready', pre: ['C-C02'] }]
       ]
     },
     {
