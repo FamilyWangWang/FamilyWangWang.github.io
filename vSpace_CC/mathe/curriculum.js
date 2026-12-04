@@ -59,7 +59,10 @@
               en: 'Graphs that grow out of motion: vessels fill, wheels turn, springs swing.' },
       lessons: [
         ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready' }],
-        ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }]
+        ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }],
+        ['C02', 'Wasserstrahl und Parabel', '水柱与抛物线', 'Water jet and parabola', { status: 'ready', pre: ['F-B01'] }],
+        ['C03', 'Federschwingung als Funktion', '弹簧振动的函数', 'A spring oscillation as a function', { status: 'ready', pre: ['F-C01'] }],
+        ['C04', 'Würfelzerfall und Exponentialfunktion', '掷骰子“衰变”与指数函数', 'Dice decay and the exponential function', { status: 'ready', pre: ['F-B01'] }]
       ]
     },
     {

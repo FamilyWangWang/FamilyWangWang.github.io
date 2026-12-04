@@ -534,6 +534,7 @@ window.GLOSSARY = {
   funktion:        { de: 'Funktion',              zh: '函数',         en: 'function' },
   sinusfunktion:   { de: 'Sinusfunktion',         zh: '正弦函数',     en: 'sine function' },
   periode:         { de: 'Periode',               zh: '周期',         en: 'period' },
+  exponentialfunktion: { de: 'Exponentialfunktion', zh: '指数函数',   en: 'exponential function' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },
