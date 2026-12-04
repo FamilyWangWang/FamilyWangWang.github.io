@@ -535,6 +535,12 @@ window.GLOSSARY = {
   sinusfunktion:   { de: 'Sinusfunktion',         zh: '正弦函数',     en: 'sine function' },
   periode:         { de: 'Periode',               zh: '周期',         en: 'period' },
   exponentialfunktion: { de: 'Exponentialfunktion', zh: '指数函数',   en: 'exponential function' },
+  steigung:        { de: 'Steigung',              zh: '斜率',         en: 'slope' },
+  sekante:         { de: 'Sekante',               zh: '割线',         en: 'secant' },
+  tangente:        { de: 'Tangente',              zh: '切线',         en: 'tangent' },
+  ableitung:       { de: 'Ableitung',             zh: '导数',         en: 'derivative' },
+  integral:        { de: 'Integral',              zh: '积分',         en: 'integral' },
+  rotationskoerper: { de: 'Rotationskörper',      zh: '旋转体',       en: 'solid of revolution' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },

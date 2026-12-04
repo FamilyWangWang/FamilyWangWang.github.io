@@ -4,7 +4,7 @@
    urns and a Galton board, vectors in space, and "seeing why" – formulas and limits built from blocks.
    Whether another family project covers a topic does not matter; what counts is whether 3D helps.
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes G / P / V / I / F must not clash with other subjects (physics uses E O M W S K Q). */
+   Lesson-id prefixes G / P / V / I / F / A must not clash with other subjects (physics uses E O M W S K Q). */
 (window.CURRICULA = window.CURRICULA || {}).mathe = {
   fields: [
     {
@@ -63,6 +63,19 @@
         ['C02', 'Wasserstrahl und Parabel', '水柱与抛物线', 'Water jet and parabola', { status: 'ready', pre: ['F-B01'] }],
         ['C03', 'Federschwingung als Funktion', '弹簧振动的函数', 'A spring oscillation as a function', { status: 'ready', pre: ['F-C01'] }],
         ['C04', 'Würfelzerfall und Exponentialfunktion', '掷骰子“衰变”与指数函数', 'Dice decay and the exponential function', { status: 'ready', pre: ['F-B01'] }]
+      ]
+    },
+    {
+      id: 'analysis', prefix: 'A', dir: 'analysis', color: '#a0436e', icon: 'graph',
+      name: { de: 'Analysis', zh: '微积分', en: 'Calculus' },
+      desc: { de: 'Steigung und Fläche zum Anfassen: Sekanten werden Tangenten, Klötze füllen Flächen, Flächen drehen sich zu Körpern.',
+              zh: '摸得着的斜率与面积：割线变成切线，方块填满面积，面积转成立体。',
+              en: 'Slope and area you can touch: secants turn into tangents, blocks fill areas, areas spin into solids.' },
+      lessons: [
+        ['D01', 'Von der Sekante zur Tangente', '从割线到切线', 'From secant to tangent', { status: 'ready', pre: ['F-B01'] }],
+        ['D02', 'Die größte Schachtel', '容积最大的纸盒', 'The biggest box', { status: 'ready', pre: ['A-D01'] }],
+        ['D03', 'Flächen aus Streifen: Ober- und Untersumme', '用长条拼面积：上和与下和', 'Areas from strips: upper and lower sums', { status: 'ready', pre: ['I-C01'] }],
+        ['D04', 'Rotationskörper', '旋转体', 'Solids of revolution', { status: 'ready', pre: ['A-D03'] }]
       ]
     },
     {

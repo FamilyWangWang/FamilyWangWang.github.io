@@ -55,9 +55,9 @@ window.VSPACE = {
       },
       figure: { img: 'mathe/img/hero.jpg', lesson: 'G-A02',
                 caption: { de: 'Abb. 1 — Ein Würfelnetz faltet sich', zh: '图 1 — 正方体展开图折起来', en: 'Fig. 1 — A cube net folding up' } },
-      teaser: { de: 'Formeln zum Anfassen · Raumgeometrie und Vektoren in 3D · Funktionen aus Bewegung · Zufallsexperimente mit Würfeln und Urnen',
-                zh: '摸得着的公式 · 3D 空间几何与向量 · 从运动中来的函数 · 用骰子和抽球做概率实验',
-                en: 'Formulas you can touch · solid geometry and vectors in 3D · functions from motion · chance experiments with dice and urns' }
+      teaser: { de: 'Formeln zum Anfassen · Raumgeometrie und Vektoren in 3D · Funktionen aus Bewegung · Steigung und Fläche zum Anfassen · Zufallsexperimente mit Würfeln und Urnen',
+                zh: '摸得着的公式 · 3D 空间几何与向量 · 从运动中来的函数 · 摸得着的斜率与面积 · 用骰子和抽球做概率实验',
+                en: 'Formulas you can touch · solid geometry and vectors in 3D · functions from motion · slope and area you can touch · chance experiments with dice and urns' }
     },
     {
       id: 'chemie', dir: 'chemie', status: 'ready',
