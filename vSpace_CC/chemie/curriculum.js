@@ -50,7 +50,8 @@
         ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { status: 'ready', pre: ['B-C03', 'B-B02'] }],
         ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', pre: ['B-C03'] }],
         ['D01', 'Metallbindung und dichteste Kugelpackungen', '金属键与最密堆积', 'Metallic bonding and close packing', { status: 'ready', pre: ['B-C01'] }],
-        ['D02', 'Elementarzellen: Metall- und Salzkristalle', '晶胞：金属晶体与盐晶体', 'Unit cells: metal and salt crystals', { status: 'ready', pre: ['B-D01'] }]
+        ['D02', 'Elementarzellen: Metall- und Salzkristalle', '晶胞：金属晶体与盐晶体', 'Unit cells: metal and salt crystals', { status: 'ready', pre: ['B-D01'] }],
+        ['D03', 'Orbitalmodell und Hybridisierung', '轨道模型与杂化', 'Orbital model and hybridisation', { status: 'ready', pre: ['B-C03'] }]
       ]
     },
     {
