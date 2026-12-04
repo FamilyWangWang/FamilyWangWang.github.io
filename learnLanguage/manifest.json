@@ -1,20 +1,21 @@
 {
   "project": "learnLanguage",
   "source_repository": "private Markdown source",
-  "source_commit": "0b7b3263f4c370e64896a5c046667d64a72b7660",
-  "source_commit_date": "2026-10-29T08:28:42+01:00",
-  "generated_at": "2026-10-29T08:28:42+01:00",
-  "source_markdown": 1573,
-  "published_documents": 1569,
+  "source_commit": "3c9db420c10936d5d09e393e556450aad3c2aa61",
+  "source_commit_date": "2026-12-04T08:41:28+01:00",
+  "generated_at": "2026-12-04T08:41:28+01:00",
+  "source_markdown": 1581,
+  "published_documents": 1576,
   "search_alias_rows": {
     "en": 60,
     "de": 60
   },
   "search_alias_data_sha256": "3667e12b41ee26c6ae713c824ae8e4e49a70e5c7a2eb1c2ee16f4a7fdf1ad7af",
-  "source_links_checked": 38632,
+  "source_links_checked": 38673,
   "tracks": {
     "de": 610,
     "en": 609,
+    "fr": 7,
     "de_vocab": 175,
     "en_vocab": 175
   },
@@ -1238,6 +1239,13 @@
     "en/whole-text-reading/46-collaboration-feedback-specific.md",
     "en/whole-text-reading/README.md",
     "en/whole-text-reading/sources.md",
+    "fr/curriculum.md",
+    "fr/first-exchange/01-station.md",
+    "fr/first-exchange/02-meeting-camille.md",
+    "fr/first-exchange/03-host-family.md",
+    "fr/first-exchange/04-change-of-plans.md",
+    "fr/first-exchange/05-group-presentation.md",
+    "fr/first-exchange/practice.md",
     "de_vocab/00-howToUse.md",
     "de_vocab/01-body/01-aeussereKoerperteile.md",
     "de_vocab/01-body/02-innereOrgane.md",
@@ -1592,8 +1600,9 @@
   "excluded": [
     "de/README.md",
     "en/README.md",
+    "fr/README.md",
     "de_vocab/README.md",
     "en_vocab/README.md"
   ],
-  "build_fingerprint": "fd2966c09f691724cdd52350ebade5c8aa514ed6322a7469a1e4dc3132eead01"
+  "build_fingerprint": "9d5d2cc90ac52bf5a052a17c8b73909fc5a59136a6898a7f5c91633588e10a43"
 }

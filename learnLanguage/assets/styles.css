@@ -501,7 +501,7 @@ button, input { font: inherit; }
 .directory-kicker { margin: 0 0 18px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .09em; }
 .directory-hero h1 { margin: 0; font: 500 clamp(2.5rem, 5vw, 4.8rem)/1.2 var(--serif); letter-spacing: -.035em; }
 .directory-lede { max-width: 780px; margin: 24px 0 0; font-size: 1rem; line-height: 1.85; color: var(--muted); }
-.language-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 840px; margin-top: 34px; }
+.language-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 40px; max-width: 840px; margin-top: 34px; }
 .language-choice a { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; padding: 20px 0; border-block: 1px solid var(--ink); text-decoration: none; transition: color .2s; }
 .language-choice strong { font: 500 2rem/1.2 var(--serif); }
 .language-choice span { grid-column: 1; color: var(--muted); font-size: .8rem; }
