@@ -3,7 +3,7 @@
    Topics that gain from a 3D bench: glassware experiments (titration, separation, mass balance) and models of the
    particle world (ball-and-stick molecules, electron-pair geometry, ionic lattices).
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes T / R / B / H must not clash with other subjects (physics E O M W S K Q, maths G P V).
+   Lesson-id prefixes T / R / B / C / H must not clash with other subjects (physics E O M W S K Q, maths G P V).
    Molecule data shared by several fields lives in chemie/shared/molecules.js. */
 (window.CURRICULA = window.CURRICULA || {}).chemie = {
   fields: [
@@ -49,6 +49,18 @@
         ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready', pre: ['B-C02'] }],
         ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { status: 'ready', pre: ['B-C03', 'B-B02'] }],
         ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', pre: ['B-C03'] }]
+      ]
+    },
+    {
+      id: 'organik', prefix: 'C', dir: 'organik', color: '#3f7d3a', icon: 'atom',
+      name: { de: 'Organische Chemie', zh: '有机化学', en: 'Organic chemistry' },
+      desc: { de: 'Die Chemie des Kohlenstoffs: Moleküle drehen, Isomere vergleichen und sehen, warum die Form zählt.',
+              zh: '碳的化学：转动分子、比较异构体，看看为什么形状很重要。',
+              en: 'The chemistry of carbon: turn molecules, compare isomers and see why shape matters.' },
+      lessons: [
+        ['C01', 'Drehen um die Einfachbindung: Konformationen', '绕单键旋转：构象', 'Turning about a single bond: conformations', { status: 'ready', pre: ['B-C05'] }],
+        ['C02', 'Alkene: die starre Doppelbindung', '烯烃：不能转动的双键', 'Alkenes: the rigid double bond', { status: 'ready', pre: ['C-C01'] }],
+        ['C03', 'Alkohole', '醇', 'Alcohols', { status: 'ready', pre: ['B-C04', 'B-C05'] }]
       ]
     },
     {
