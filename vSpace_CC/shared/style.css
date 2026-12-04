@@ -365,6 +365,8 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .vec-list { font: 500 13px var(--mono); color: var(--text); display: grid; gap: 2px; }
 .space-eq { font: 600 15px var(--mono); color: var(--text); margin: 2px 0; }
 .space-eq.h { color: #2c63b8; }
+.space-eq.shadow-pt { color: #c44832; }
+.coords-p.ray-behind { color: #8a9590; font-size: 18px; }
 .coords-c { font: 600 18px/1.4 var(--mono); color: #3e7d3a; }
 /* vector arrows drawn by CSS (fonts often lack the combining arrow U+20D7) */
 .vec { position: relative; display: inline-block; padding-top: .18em; }
