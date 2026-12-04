@@ -81,6 +81,7 @@
       lessons: [
         ['C01', 'Indikatoren und der pH-Wert', '指示剂和 pH 值', 'Indicators and pH', { status: 'ready' }],
         ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready', pre: ['H-C01'] }],
+        ['C03', 'Säuren und Basen nach Brønsted', '布朗斯特酸碱理论', 'Brønsted acids and bases', { status: 'ready', pre: ['H-C02', 'B-C04'] }],
         ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', pre: ['H-C02'] }],
         ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }]
       ]
