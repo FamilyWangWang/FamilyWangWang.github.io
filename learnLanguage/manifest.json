@@ -1,21 +1,21 @@
 {
   "project": "learnLanguage",
   "source_repository": "private Markdown source",
-  "source_commit": "0f53c8254900c3dad19b3faec5b3c80df7c8fedc",
-  "source_commit_date": "2026-12-04T22:02:53+01:00",
-  "generated_at": "2026-12-04T22:02:53+01:00",
-  "source_markdown": 1957,
-  "published_documents": 1952,
+  "source_commit": "eda85fdeaf0e80a5f98b9fb28b1304ddab741450",
+  "source_commit_date": "2026-12-04T22:30:55+01:00",
+  "generated_at": "2026-12-04T22:30:55+01:00",
+  "source_markdown": 1968,
+  "published_documents": 1963,
   "search_alias_rows": {
     "en": 60,
     "de": 60
   },
   "search_alias_data_sha256": "3667e12b41ee26c6ae713c824ae8e4e49a70e5c7a2eb1c2ee16f4a7fdf1ad7af",
-  "source_links_checked": 40271,
+  "source_links_checked": 40313,
   "tracks": {
     "de": 610,
     "en": 609,
-    "fr": 383,
+    "fr": 394,
     "de_vocab": 175,
     "en_vocab": 175
   },
@@ -1429,6 +1429,17 @@
     "fr/independent/12-closing-the-week.md",
     "fr/independent/practice.md",
     "fr/independent/README.md",
+    "fr/integrated-check/a-01-sources.md",
+    "fr/integrated-check/a-02-classroom.md",
+    "fr/integrated-check/a-03-before-the-change.md",
+    "fr/integrated-check/a-04-transfer-and-confirmation.md",
+    "fr/integrated-check/a-key.md",
+    "fr/integrated-check/b-01-sources.md",
+    "fr/integrated-check/b-02-classroom.md",
+    "fr/integrated-check/b-03-printing-change.md",
+    "fr/integrated-check/b-04-close-the-loop.md",
+    "fr/integrated-check/b-key.md",
+    "fr/integrated-check/README.md",
     "fr/learning-paths/README.md",
     "fr/life-services/01-sharing-the-laundry-room.md",
     "fr/life-services/02-collecting-a-parcel.md",
@@ -1980,5 +1991,5 @@
     "de_vocab/README.md",
     "en_vocab/README.md"
   ],
-  "build_fingerprint": "cef483adfee218526bacfc4e3b97e4b89b1b04058c2e34263d5c5a459c561538"
+  "build_fingerprint": "d4fb7102f7b74d1cab1af0bf092bdfb5681e6e915279dd311d3eecb764cd3f9a"
 }
