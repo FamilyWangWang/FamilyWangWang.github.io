@@ -26,6 +26,7 @@ export function rotAbout(p, o, axis, phi) {
    spec node: { k: key, e: element, h: 2 | 3 (sp2 / sp3, default 3), o: bond order to the parent (default 1),
                 c: [children], spin (sp3: turns the free directions about the parent bond, radians),
                 zig: ±1 (sp3: the first child goes into the x–y plane, to that side – planar zigzag chains),
+                ghost: true (no atom: only its free direction is returned in ghosts[k] = { at, dir }, e.g. a radical),
                 rz (deg: place this node by turning the parent's back-direction about z – for in-plane O–H) }
    The root sits at the origin; its first child points along root.first (default +y), the sp2 plane is the x–y plane.
    Returns { atoms: [[el, Vector3]], bonds: [[i, j, order]], keys: { key: index } } in ångström. */
@@ -55,7 +56,7 @@ function zigSpin(back, side) {
   return best * Math.PI / 180;
 }
 export function grow(spec) {
-  const atoms = [], bonds = [], keys = {};
+  const atoms = [], bonds = [], keys = {}, ghosts = {};
   function put(node, pos, back, parent, order) {
     const i = atoms.length; atoms.push([node.e, pos]); if (node.k) keys[node.k] = i;
     if (parent != null) bonds.push([parent.i, i, order]);
@@ -69,12 +70,13 @@ export function grow(spec) {
     } else dirs = sp2 ? [120, -120].map(a => back.clone().applyAxisAngle(Z_, a * Math.PI / 180)) : tetraFrom(back, node.zig ? zigSpin(back, node.zig) : node.spin || 0);
     ch.forEach((c, j) => {
       const d = c.rz != null && back ? back.clone().applyAxisAngle(Z_, c.rz * Math.PI / 180) : dirs[j];
+      if (c.ghost) { ghosts[c.k] = { at: pos.clone(), dir: d.clone() }; return; }
       const o = c.o || 1;
       put(c, pos.clone().addScaledVector(d, bondLen(node, c, o)), d.clone().negate(), node, o);
     });
   }
   put(spec, V(0, 0, 0), null, null, 1);
-  return { atoms, bonds, keys };
+  return { atoms, bonds, keys, ghosts };
 }
 const keyOf = m => { const r = []; for (const k in m.keys) r[m.keys[k]] = k; return r; };
 /** blend two grown molecules (same keys = same atom) at t in 0…1: shared atoms move, atoms only in A shrink while
