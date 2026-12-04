@@ -44,7 +44,10 @@
         ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { status: 'ready', pre: ['G-A03'] }],
         ['C05', 'Würfelschnitte', '正方体的截面', 'Cross-sections of a cube', { status: 'ready', pre: ['G-A01'] }],
         ['C06', 'Ähnliche Körper: k, k², k³', '相似立体：k、k²、k³', 'Similar solids: k, k², k³', { status: 'ready', pre: ['G-A03'] }],
-        ['C07', 'Das Prinzip von Cavalieri', '祖暅原理', 'Cavalieri’s principle', { status: 'ready', pre: ['G-C02'] }]
+        ['C07', 'Das Prinzip von Cavalieri', '祖暅原理', 'Cavalieri’s principle', { status: 'ready', pre: ['G-C02'] }],
+        ['C08', 'Die fünf platonischen Körper', '五种正多面体', 'The five Platonic solids', { status: 'ready', pre: ['G-A01'] }],
+        ['C09', 'Kürzeste Wege auf Oberflächen', '表面上的最短路径', 'Shortest paths on surfaces', { status: 'ready', pre: ['G-C04'] }],
+        ['C10', 'Die Oberfläche der Kugel', '球的表面积', 'The surface of a sphere', { status: 'ready', pre: ['G-C03'] }]
       ]
     },
     {

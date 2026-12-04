@@ -268,6 +268,11 @@ path.ang-b { stroke: var(--ang-b); } text.ang-b { fill: var(--ang-b); }
 .bench-label.is-name { padding: 1px 8px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.88); }
 
 /* ---------- responsive ---------- */
+/* 3D stage next to the 360px step panel: below ~1080px the stage is too narrow for schematic + controls side by side */
+@media (min-width: 861px) and (max-width: 1080px) {
+  .stage-foot { grid-template-columns: minmax(0, 1fr); }
+  #stage .stage-foot .schematic svg { max-height: 260px; }
+}
 @media (max-width: 860px) {
   .lesson { grid-template-columns: minmax(0, 1fr); }
   .stage-wrap { position: static; }
