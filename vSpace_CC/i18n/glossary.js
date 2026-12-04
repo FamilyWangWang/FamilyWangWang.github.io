@@ -526,6 +526,7 @@ window.GLOSSARY = {
   grosskreis:      { de: 'Großkreis',             zh: '大圆',         en: 'great circle' },
   winkelsumme:     { de: 'Winkelsumme',           zh: '内角和',       en: 'angle sum' },
   minimalflaeche:  { de: 'Minimalfläche',         zh: '极小曲面',     en: 'minimal surface' },
+  aehnlich:        { de: 'ähnlich',               zh: '相似',         en: 'similar' },
   // Chemie
   atom:            { de: 'Atom',                  zh: '原子',         en: 'atom' },
   molekuel:        { de: 'Molekül',               zh: '分子',         en: 'molecule' },

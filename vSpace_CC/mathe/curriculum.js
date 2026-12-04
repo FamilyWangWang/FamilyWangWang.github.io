@@ -41,7 +41,10 @@
         ['C01', 'Zylinder: Oberfläche und Volumen', '圆柱：表面积和体积', 'Cylinders: surface and volume', { status: 'ready', pre: ['G-B02'] }],
         ['C02', 'Pyramide und Kegel: das Drittel', '棱锥和圆锥：三分之一', 'Pyramid and cone: the one third', { status: 'ready', pre: ['G-B02'] }],
         ['C03', 'Die Kugel', '球', 'The sphere', { status: 'ready', pre: ['G-C02'] }],
-        ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { status: 'ready', pre: ['G-A03'] }]
+        ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { status: 'ready', pre: ['G-A03'] }],
+        ['C05', 'Würfelschnitte', '正方体的截面', 'Cross-sections of a cube', { status: 'ready', pre: ['G-A01'] }],
+        ['C06', 'Ähnliche Körper: k, k², k³', '相似立体：k、k²、k³', 'Similar solids: k, k², k³', { status: 'ready', pre: ['G-A03'] }],
+        ['C07', 'Das Prinzip von Cavalieri', '祖暅原理', 'Cavalieri’s principle', { status: 'ready', pre: ['G-C02'] }]
       ]
     },
     {
