@@ -1,9 +1,9 @@
 {
   "project": "learnLanguage",
   "source_repository": "private Markdown source",
-  "source_commit": "99f57e0fa717d75d0a037212735773ad8dd3cdda",
-  "source_commit_date": "2026-12-05T08:43:44+01:00",
-  "generated_at": "2026-12-05T08:43:44+01:00",
+  "source_commit": "1cc82c35d263fd773dafb9bf1bdaf79c9c921153",
+  "source_commit_date": "2026-12-05T15:06:24+01:00",
+  "generated_at": "2026-12-05T15:06:24+01:00",
   "source_markdown": 2034,
   "published_documents": 2029,
   "search_alias_rows": {
@@ -11,7 +11,7 @@
     "de": 60
   },
   "search_alias_data_sha256": "3667e12b41ee26c6ae713c824ae8e4e49a70e5c7a2eb1c2ee16f4a7fdf1ad7af",
-  "source_links_checked": 40645,
+  "source_links_checked": 40692,
   "tracks": {
     "de": 610,
     "en": 609,
