@@ -9,7 +9,7 @@
   const canRecord = window.isSecureContext && navigator.mediaDevices?.getUserMedia
     && typeof window.MediaRecorder === 'function';
   let activeTake = null;
-  let sampleLabel = '整段对话';
+  let sampleLabel = panel.querySelector('[data-station-sample]').dataset.stationLabel;
 
   function showPlayingSample(playing) {
     sampleButtons.forEach(button => {
