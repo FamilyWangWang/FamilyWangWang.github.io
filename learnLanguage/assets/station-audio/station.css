@@ -56,6 +56,10 @@
   margin-block: -.35rem .65rem;
 }
 
+td > .station-line-controls {
+  margin-block: .45rem 0;
+}
+
 .station-line-controls audio,
 .station-line-status {
   flex-basis: 100%;
