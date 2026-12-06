@@ -1,1 +1,0 @@
-import"./mechanics-BCtqlwtN.js";
