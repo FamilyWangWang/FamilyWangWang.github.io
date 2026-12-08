@@ -19,11 +19,14 @@
   function bindDeck(panel, dialogue) {
     const sample = panel.querySelector('[data-station-player]');
     const status = panel.querySelector('[data-station-status]');
+    const group = panel.closest('[data-station-group]');
+    const dialogueControls = selector => [...dialogue.querySelectorAll(selector)]
+      .filter(control => control.closest('[data-station-group]') === group);
     const sampleButtons = [
       ...panel.querySelectorAll('[data-station-sample]'),
-      ...dialogue.querySelectorAll('[data-station-sample]'),
+      ...dialogueControls('[data-station-sample]'),
     ];
-    const lines = [...dialogue.querySelectorAll('[data-station-line]')];
+    const lines = dialogueControls('[data-station-line]');
     const recordings = [];
     const canRecord = window.isSecureContext && navigator.mediaDevices?.getUserMedia
       && typeof window.MediaRecorder === 'function';
