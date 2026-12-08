@@ -1,8 +1,5 @@
 (() => {
-  const decks = [...document.querySelectorAll('[data-station-group]')];
-  const panels = [...document.querySelectorAll('[data-station-audio]')];
-  const dialogs = [...document.querySelectorAll('[data-station-dialogue]')];
-  const players = [...document.querySelectorAll('[data-station-player], [data-station-take]')];
+  const players = [];
   const refreshers = [];
   let microphoneOwner = null;
 
@@ -18,6 +15,7 @@
 
   function bindDeck(panel, dialogue) {
     const sample = panel.querySelector('[data-station-player]');
+    players.push(sample);
     const status = panel.querySelector('[data-station-status]');
     const group = panel.closest('[data-station-group]');
     const dialogueControls = selector => [...dialogue.querySelectorAll(selector)]
@@ -173,6 +171,7 @@
       feedback.className = 'station-line-status';
       line.append(feedback);
       recordings.push({ button, player, label });
+      players.push(player);
       line.hidden = false;
       button.addEventListener('click', () => record(index));
       player.addEventListener('play', () => {
@@ -187,6 +186,17 @@
     announce(canRecord
       ? '可逐句跟读。录音只保留在当前页面。'
       : '当前浏览器无法在此页面录音，仍可播放示范。');
+
+    group?.addEventListener('station-branch-leave', () => {
+      sample.pause();
+      pauseRecordings();
+      if (activeTake?.recorder?.state === 'recording') {
+        activeTake.recorder.stop();
+        releaseMicrophone(activeTake);
+      } else if (activeTake && !activeTake.recorder) {
+        handleRecordingError(activeTake, '已取消录音。');
+      }
+    });
 
     window.addEventListener('pagehide', () => {
       const take = activeTake;
@@ -211,12 +221,120 @@
     });
   }
 
-  for (const deck of decks) {
-    bindDeck(deck.querySelector('[data-station-audio]'), deck.querySelector('[data-station-dialogue]'));
+  function bindBranch(player) {
+    const scenario = player.closest('[data-branch-scenario]');
+    const source = scenario.querySelector('[data-branch-source]');
+    const content = player.querySelector('.branch-current');
+    const samples = new Map();
+    const sampleUrl = deck => deck.querySelector('[data-station-player]').getAttribute('src');
+    const turns = new Map([...source.querySelectorAll('[data-branch-node]')].map(node => {
+      const urls = [...node.querySelectorAll('[data-station-group]')].map(deck => {
+        const url = sampleUrl(deck);
+        const slot = document.createElement('span');
+        slot.dataset.stationSlot = url;
+        deck.replaceWith(slot);
+        samples.set(url, deck);
+        return url;
+      });
+      return [node.dataset.branchNode, urls];
+    }));
+
+    const controls = document.createElement('div');
+    controls.className = 'station-player station-route';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '播放本轮对话';
+    const audio = document.createElement('audio');
+    audio.preload = 'none';
+    audio.setAttribute('aria-label', '本轮德语对话');
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    controls.append(button, audio, status);
+    player.prepend(controls);
+    players.push(audio);
+
+    let visible = [];
+    let path = [];
+    let queue = [];
+    function stopPath() {
+      queue = [];
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      button.textContent = '播放本轮对话';
+    }
+    function playNext() {
+      if (microphoneOwner) {
+        stopPath();
+        return;
+      }
+      const url = queue.shift();
+      if (!url) {
+        stopPath();
+        status.textContent = '本轮示范播放结束。';
+        return;
+      }
+      audio.src = url;
+      audio.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        stopPath();
+        status.textContent = '本轮示范未能播放，请重试。';
+      });
+    }
+    function syncBranch() {
+      visible.forEach(deck => deck.dispatchEvent(new Event('station-branch-leave')));
+      stopPath();
+      status.textContent = '';
+      path = JSON.parse(player.dataset.branchPath);
+      visible = [...content.querySelectorAll('[data-station-slot], [data-station-group]')].map(slot => {
+        const deck = samples.get(slot.dataset.stationSlot || sampleUrl(slot));
+        slot.replaceWith(deck);
+        return deck;
+      });
+    }
+    button.addEventListener('click', () => {
+      if (microphoneOwner) return;
+      if (!audio.paused) {
+        stopPath();
+        status.textContent = '';
+        return;
+      }
+      queue = path.flatMap(([node, choiceIndex]) => {
+        const [other, ...choices] = turns.get(node);
+        return choiceIndex === null ? [other] : [other, choices[choiceIndex]];
+      });
+      status.textContent = '';
+      playNext();
+    });
+    audio.addEventListener('play', () => {
+      if (microphoneOwner) {
+        stopPath();
+        return;
+      }
+      pauseOtherAudio(audio);
+      button.textContent = '停止本轮播放';
+    });
+    audio.addEventListener('pause', () => { button.textContent = '播放本轮对话'; });
+    audio.addEventListener('ended', playNext);
+    refreshers.push(() => { button.disabled = Boolean(microphoneOwner); });
+    window.addEventListener('pagehide', stopPath);
+    new MutationObserver(syncBranch).observe(player, { attributes: true, attributeFilter: ['data-branch-path'] });
+    syncBranch();
   }
-  const mainPanel = panels.find(panel => !panel.closest('[data-station-group]'));
-  const mainDialogue = dialogs.find(dialogue => !dialogue.closest('[data-station-group]'));
-  if (mainPanel && mainDialogue) bindDeck(mainPanel, mainDialogue);
-  refreshControls();
-  window.addEventListener('pageshow', refreshControls);
+
+  function initialize() {
+    for (const deck of document.querySelectorAll('[data-station-group]')) {
+      if (deck.closest('[data-branch-path]')) continue; // The branch uses the corresponding source deck.
+      bindDeck(deck.querySelector('[data-station-audio]'), deck.querySelector('[data-station-dialogue]'));
+    }
+    const mainPanel = document.querySelector('[data-station-audio]:not([data-station-group] *)');
+    const mainDialogue = document.querySelector('[data-station-dialogue]:not([data-station-group] *)');
+    if (mainPanel && mainDialogue) bindDeck(mainPanel, mainDialogue);
+    document.querySelectorAll('[data-branch-player][data-branch-path]').forEach(bindBranch);
+    refreshControls();
+    window.addEventListener('pageshow', refreshControls);
+  }
+
+  // The page's deferred script renders the initial branches before binding their audio.
+  document.addEventListener('DOMContentLoaded', initialize, { once: true });
 })();

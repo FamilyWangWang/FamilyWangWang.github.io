@@ -279,6 +279,7 @@
     const player = scenario.querySelector('[data-branch-player]');
     const nodes = new Map(Array.from(source.querySelectorAll('[data-branch-node]')).map(node => [node.dataset.branchNode, node]));
     if (!nodes.has('start') || Array.from(source.querySelectorAll('[data-next]')).some(choice => !nodes.has(choice.dataset.next))) return;
+    const hasAudio = Boolean(source.querySelector('[data-station-group]'));
     let path = [{ id: 'start', draft: '' }];
     const content = document.createElement('div');
     content.className = 'branch-current';
@@ -317,7 +318,7 @@
         const list = node.querySelector('ul');
         draft.value = current.draft;
         node.insertBefore(draftLabel, list);
-        choices.forEach(choice => {
+        choices.forEach((choice, index) => {
           const button = document.createElement('button');
           button.type = 'button';
           button.className = 'branch-choice';
@@ -327,10 +328,14 @@
           button.addEventListener('click', () => {
             current.draft = draft.value;
             current.reply = button.textContent;
+            current.choiceIndex = index;
             path.push({ id: button.dataset.next, draft: '' });
             render(true);
           });
         });
+      }
+      if (hasAudio) {
+        player.dataset.branchPath = JSON.stringify(path.map(({ id, choiceIndex }) => [id, choiceIndex]));
       }
       back.disabled = path.length === 1;
       status.textContent = choices.length
@@ -358,6 +363,7 @@
       if (path.length === 1) return;
       path.pop();
       delete path[path.length - 1].reply;
+      delete path[path.length - 1].choiceIndex;
       render(true);
     });
     restart.addEventListener('click', () => {

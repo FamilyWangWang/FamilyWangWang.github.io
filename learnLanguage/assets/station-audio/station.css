@@ -19,6 +19,14 @@
   margin-block: .8rem;
 }
 
+.station-route {
+  margin-block-end: 1rem;
+}
+
+.station-route p:empty {
+  display: none;
+}
+
 .station-player,
 .station-line-controls {
   display: flex;
