@@ -689,6 +689,8 @@ window.GLOSSARY = {
   katalysator:     { de: 'Katalysator',           zh: '催化剂',       en: 'catalyst' },
   gleichgewicht_chem: { de: 'chemisches Gleichgewicht', zh: '化学平衡', en: 'chemical equilibrium' },
   le_chatelier:    { de: 'Prinzip von Le Chatelier', zh: '勒夏特列原理', en: "Le Chatelier's principle" },
+  konzentration:   { de: 'Konzentration',         zh: '浓度',         en: 'concentration' },
+  massenwirkungsgesetz: { de: 'Massenwirkungsgesetz', zh: '质量作用定律', en: 'law of mass action' },
   schwache_saeure: { de: 'schwache Säure',        zh: '弱酸',         en: 'weak acid' },
   halbaequivalenzpunkt: { de: 'Halbäquivalenzpunkt', zh: '半计量点',   en: 'half-equivalence point' },
   pks_wert:        { de: 'pKs-Wert',              zh: 'pKa 值',       en: 'pKa' },

@@ -1,6 +1,6 @@
 /* Chemie – Molekülmodelle (ES module) / 分子模型 / molecule models.
    Ball-and-stick geometry in ångström (real bond lengths and angles), CPK colours:
-   H white, C dark grey, N blue, O red, Cl green. Each molecule: atoms [el, x, y, z], bonds [i, j, order],
+   H white, C dark grey, N blue, O red, Cl green, Br brown-red. Each molecule: atoms [el, x, y, z], bonds [i, j, order],
    central (index of the central atom, if any) and lone pairs of the central atom as unit directions.
    Orientation: the first H of CH4 and the lone pair of NH3 point up (+y), so the three molecules can be compared.
      CH4  C–H 1.09 Å, tetrahedral 109.5°
@@ -15,7 +15,8 @@ export const ELEM = {
   C:  { color: 0x3a3d42, r: 0.42 },
   N:  { color: 0x3558d6, r: 0.40 },
   O:  { color: 0xd8392c, r: 0.40 },
-  Cl: { color: 0x3fae4a, r: 0.52 }
+  Cl: { color: 0x3fae4a, r: 0.52 },
+  Br: { color: 0x9b3a22, r: 0.57 }
 };
 
 const tetra = (() => {

@@ -33,7 +33,8 @@
         ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { status: 'ready', pre: ['R-B03'] }],
         ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', { status: 'ready', pre: ['R-B01'] }],
         ['C03', 'Aktivierungsenergie und Katalyse', '活化能与催化', 'Activation energy and catalysis', { status: 'ready', pre: ['R-C02'] }],
-        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }]
+        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }],
+        ['D02', 'Das Massenwirkungsgesetz', '质量作用定律', 'The law of mass action', { status: 'ready', pre: ['R-D01'] }]
       ]
     },
     {
