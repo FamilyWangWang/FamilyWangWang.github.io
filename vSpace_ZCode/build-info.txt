@@ -1,2 +1,2 @@
-commit: 76a06b7b47c017cc1131d9f5effc0772aad7ea60
-built:  2026-12-08T20:17:34Z
+commit: 954acde690cd580a3cd38364ff9ecf873c1d0f20
+built:  2026-12-09T14:35:22Z
