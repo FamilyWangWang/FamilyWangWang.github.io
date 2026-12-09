@@ -77,7 +77,10 @@
         ['D04', 'Seifen und Tenside', '肥皂与表面活性剂', 'Soaps and surfactants', { status: 'ready', pre: ['C-C05'] }],
         ['D05', 'Aminosäuren und Proteine', '氨基酸与蛋白质', 'Amino acids and proteins', { status: 'ready', pre: ['C-C06', 'C-D01'] }],
         ['D06', 'Kohlenhydrate: Glucose', '碳水化合物：葡萄糖', 'Carbohydrates: glucose', { status: 'ready', pre: ['C-C04', 'C-D01'] }],
-        ['D07', 'Fette und Öle', '油脂', 'Fats and oils', { status: 'ready', pre: ['C-C05', 'C-C02'] }]
+        ['D07', 'Fette und Öle', '油脂', 'Fats and oils', { status: 'ready', pre: ['C-C05', 'C-C02'] }],
+        ['D08', 'Radikalische Substitution', '自由基取代反应', 'Radical substitution', { status: 'ready', pre: ['B-C05', 'R-C03'] }],
+        ['D09', 'Elektrophile Addition', '亲电加成反应', 'Electrophilic addition', { status: 'ready', pre: ['C-C02'] }],
+        ['D10', 'Nukleophile Substitution: SN1 und SN2', '亲核取代：SN1 与 SN2', 'Nucleophilic substitution: SN1 and SN2', { status: 'ready', pre: ['C-C03', 'C-D01'] }]
       ]
     },
     {
