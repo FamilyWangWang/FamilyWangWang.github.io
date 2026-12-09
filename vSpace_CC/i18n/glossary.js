@@ -706,5 +706,6 @@ window.GLOSSARY = {
   loesung:         { de: 'Lösung',                zh: '溶液',         en: 'solution' },
   gesaettigt:      { de: 'gesättigt',             zh: '饱和',         en: 'saturated' },
   loeslichkeit:    { de: 'Löslichkeit',           zh: '溶解度',       en: 'solubility' },
+  loeslichkeitsprodukt: { de: 'Löslichkeitsprodukt', zh: '溶度积', en: 'solubility product' },
   umkristallisieren: { de: 'Umkristallisieren',   zh: '重结晶',       en: 'recrystallisation' }
 };

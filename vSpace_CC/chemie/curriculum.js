@@ -35,7 +35,8 @@
         ['C03', 'Aktivierungsenergie und Katalyse', '活化能与催化', 'Activation energy and catalysis', { status: 'ready', pre: ['R-C02'] }],
         ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }],
         ['D02', 'Das Massenwirkungsgesetz', '质量作用定律', 'The law of mass action', { status: 'ready', pre: ['R-D01'] }],
-        ['D03', 'Ammoniaksynthese: das Haber-Bosch-Verfahren', '合成氨：哈伯-博施法', 'Ammonia synthesis: the Haber–Bosch process', { status: 'ready', pre: ['R-D02', 'R-C03'] }]
+        ['D03', 'Ammoniaksynthese: das Haber-Bosch-Verfahren', '合成氨：哈伯-博施法', 'Ammonia synthesis: the Haber–Bosch process', { status: 'ready', pre: ['R-D02', 'R-C03'] }],
+        ['D04', 'Das Löslichkeitsprodukt', '溶度积', 'The solubility product', { status: 'ready', pre: ['R-D02'] }]
       ]
     },
     {
