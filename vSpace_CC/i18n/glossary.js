@@ -585,6 +585,13 @@ window.GLOSSARY = {
   rf_wert: { de: 'Rf-Wert', zh: 'Rf 值（比移值）', en: 'Rf value' },
   ir_spektroskopie: { de: 'IR-Spektroskopie', zh: '红外光谱法', en: 'IR spectroscopy' },
   wellenzahl: { de: 'Wellenzahl', zh: '波数', en: 'wavenumber' },
+  zeitzone: { de: 'Zeitzone', zh: '时区', en: 'time zone' },
+  mondphase: { de: 'Mondphase', zh: '月相', en: 'phase of the Moon' },
+  himmelspol: { de: 'Himmelspol', zh: '天极', en: 'celestial pole' },
+  zirkumpolar: { de: 'zirkumpolar', zh: '拱极（星）', en: 'circumpolar' },
+  lgs: { de: 'lineares Gleichungssystem', zh: '线性方程组', en: 'system of linear equations' },
+  gauss_verfahren: { de: 'Gauß-Verfahren', zh: '高斯消元法', en: 'Gaussian elimination' },
+  eigenvektor: { de: 'Eigenvektor', zh: '特征向量', en: 'eigenvector' },
   integral:        { de: 'Integral',              zh: '积分',         en: 'integral' },
   rotationskoerper: { de: 'Rotationskörper',      zh: '旋转体',       en: 'solid of revolution' },
   // Chemie

@@ -124,7 +124,11 @@
         ['D09', 'Kreuzprodukt und Spatprodukt', '向量积与混合积', 'Cross product and triple product', { status: 'ready', pre: ['V-D04'] }],
         ['D10', 'Spiegelungen im Raum', '空间中的对称变换', 'Reflections in space', { status: 'ready', pre: ['V-D05'] }],
         ['D11', 'Kugelgleichung und Tangentialebene', '球面方程与切平面', 'Sphere equation and tangent plane', { status: 'ready', pre: ['V-D05'] }],
-        ['D12', 'Zentralprojektion: Schatten einer Lampe', '中心投影：灯光下的影子', 'Central projection: shadows of a lamp', { status: 'ready', pre: ['V-D06'] }]
+        ['D12', 'Zentralprojektion: Schatten einer Lampe', '中心投影：灯光下的影子', 'Central projection: shadows of a lamp', { status: 'ready', pre: ['V-D06'] }],
+        ['D13', 'Gleichungssysteme: drei Ebenen', '三元方程组：三个平面', 'Linear systems: three planes', { status: 'ready', pre: ['V-D03'] }],
+        ['D14', 'Das Gauß-Verfahren', '高斯消元法', 'Gaussian elimination', { status: 'ready', pre: ['V-D13'] }],
+        ['D15', 'Die Determinante als Volumen', '行列式与体积', 'The determinant as volume', { status: 'ready', pre: ['V-D08', 'V-D09'] }],
+        ['D16', 'Eigenvektoren', '特征向量', 'Eigenvectors', { status: 'ready', pre: ['V-D08'] }]
       ]
     }
   ]

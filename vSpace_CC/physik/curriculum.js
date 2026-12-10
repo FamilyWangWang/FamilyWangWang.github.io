@@ -195,6 +195,19 @@
         ['D06', 'Der Franck-Hertz-Versuch', '弗兰克-赫兹实验', 'The Franck–Hertz experiment', { status: 'ready', pre: ['Q-D05', 'E-D03'] }],
         ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', pre: ['Q-D03'] }]
       ]
+    },
+    {
+      id: 'astro', prefix: 'U', dir: 'astro', color: '#2b4f8a', icon: 'planet',
+      name: { de: 'Astronomie', zh: '天文学', en: 'Astronomy' },
+      desc: { de: 'Tag und Nacht, Mondphasen, Jahreszeiten und der Sternhimmel – Erde und Himmel im Raum verstehen.',
+              zh: '昼夜、月相、四季和星空——在空间中理解地球与天空。',
+              en: 'Day and night, phases of the Moon, seasons and the starry sky – understanding Earth and sky in space.' },
+      lessons: [
+        ['B01', 'Tag, Nacht und Zeitzonen', '昼夜与时区', 'Day, night and time zones', { status: 'ready' }],
+        ['B02', 'Die Mondphasen', '月相', 'The phases of the Moon', { status: 'ready', pre: ['U-B01'] }],
+        ['C01', 'Wie die Jahreszeiten entstehen', '四季是怎样形成的', 'How the seasons come about', { status: 'ready', pre: ['U-B01'] }],
+        ['C02', 'Der Sternhimmel dreht sich: die Himmelskugel', '转动的星空：天球', 'The turning sky: the celestial sphere', { status: 'ready', pre: ['U-B01'] }]
+      ]
     }
   ]
 };
