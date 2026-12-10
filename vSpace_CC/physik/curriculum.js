@@ -104,7 +104,11 @@
         ['D02', 'Die Kreisbewegung', '圆周运动', 'Circular motion', { status: 'ready', pre: ['M-C04'] }],
         ['D03', 'Impuls und Stöße', '动量与碰撞', 'Momentum and collisions', { status: 'ready', pre: ['M-C04'] }],
         ['D04', 'Gravitation', '万有引力', 'Gravitation', { status: 'ready', pre: ['M-D02'] }],
-        ['D05', 'Planetenbahnen und keplersche Gesetze', '行星轨道与开普勒定律', "Planetary orbits and Kepler's laws", { status: 'ready', pre: ['M-D04'] }]
+        ['D05', 'Planetenbahnen und keplersche Gesetze', '行星轨道与开普勒定律', "Planetary orbits and Kepler's laws", { status: 'ready', pre: ['M-D04'] }],
+        ['D06', 'Drehmoment und Gleichgewicht', '力矩与转动平衡', 'Torque and rotational equilibrium', { status: 'ready', pre: ['M-B05'] }],
+        ['D07', 'Das Trägheitsmoment', '转动惯量', 'Moment of inertia', { status: 'ready', pre: ['M-D06', 'M-D02'] }],
+        ['D08', 'Drehimpuls und Drehimpulserhaltung', '角动量与角动量守恒', 'Angular momentum and its conservation', { status: 'ready', pre: ['M-D07', 'M-D03'] }],
+        ['D09', 'Kreisel und Präzession', '陀螺与进动', 'Gyroscope and precession', { status: 'ready', pre: ['M-D08'] }]
       ]
     },
     {
