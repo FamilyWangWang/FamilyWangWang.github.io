@@ -592,6 +592,9 @@ window.GLOSSARY = {
   lgs: { de: 'lineares Gleichungssystem', zh: '线性方程组', en: 'system of linear equations' },
   gauss_verfahren: { de: 'Gauß-Verfahren', zh: '高斯消元法', en: 'Gaussian elimination' },
   eigenvektor: { de: 'Eigenvektor', zh: '特征向量', en: 'eigenvector' },
+  modifikation: { de: 'Modifikation', zh: '同素异形体', en: 'allotrope' },
+  silikat: { de: 'Silicat', zh: '硅酸盐', en: 'silicate' },
+  radienverhaeltnis: { de: 'Radienverhältnis', zh: '半径比', en: 'radius ratio' },
   integral:        { de: 'Integral',              zh: '积分',         en: 'integral' },
   rotationskoerper: { de: 'Rotationskörper',      zh: '旋转体',       en: 'solid of revolution' },
   // Chemie

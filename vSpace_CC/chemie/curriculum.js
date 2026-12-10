@@ -70,7 +70,11 @@
         ['D06', 'Warum Komplexe farbig sind', '配合物为什么有颜色', 'Why complexes are coloured', { status: 'ready', pre: ['B-D04', 'B-D03'] }],
         ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', pre: ['B-D05', 'R-D02'] }],
         ['D08', 'Orbitale: Formen und Knotenflächen', '原子轨道：形状与节面', 'Orbitals: shapes and nodes', { status: 'ready', pre: ['B-D03'] }],
-        ['D09', 'Elektronenkonfiguration und Ionisierungsenergien', '电子排布与逐级电离能', 'Electron configuration and ionisation energies', { status: 'ready', pre: ['B-D08', 'B-B02'] }]
+        ['D09', 'Elektronenkonfiguration und Ionisierungsenergien', '电子排布与逐级电离能', 'Electron configuration and ionisation energies', { status: 'ready', pre: ['B-D08', 'B-B02'] }],
+        ['D10', 'Kohlenstoff: Diamant, Graphit, Fulleren', '碳：金刚石、石墨、富勒烯', 'Carbon: diamond, graphite, fullerene', { status: 'ready', pre: ['B-D03'] }],
+        ['D11', 'Silicate: vom Tetraeder zum Quarz', '硅酸盐：从四面体到石英', 'Silicates: from tetrahedron to quartz', { status: 'ready', pre: ['B-C03'] }],
+        ['D12', 'Eis: warum es schwimmt', '冰为什么会浮起来', 'Ice: why it floats', { status: 'ready', pre: ['B-C04'] }],
+        ['D13', 'Radienverhältnis und Koordinationszahl', '半径比与配位数', 'Radius ratio and coordination number', { status: 'ready', pre: ['B-D02'] }]
       ]
     },
     {
