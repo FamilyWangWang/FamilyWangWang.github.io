@@ -95,7 +95,15 @@
         ['D10', 'Nukleophile Substitution: SN1 und SN2', '亲核取代：SN1 与 SN2', 'Nucleophilic substitution: SN1 and SN2', { status: 'ready', pre: ['C-C03', 'C-D01'] }],
         ['D11', 'Elektrophile Substitution am Aromaten', '芳香族亲电取代', 'Electrophilic aromatic substitution', { status: 'ready', pre: ['C-D02', 'C-D09'] }],
         ['D12', 'Eliminierung: E1 und E2', '消除反应：E1 与 E2', 'Elimination: E1 and E2', { status: 'ready', pre: ['C-D10'] }],
-        ['D13', 'Substitution oder Eliminierung?', '取代还是消除？', 'Substitution or elimination?', { status: 'ready', pre: ['C-D12'] }]
+        ['D13', 'Substitution oder Eliminierung?', '取代还是消除？', 'Substitution or elimination?', { status: 'ready', pre: ['C-D12'] }],
+        ['D14', 'Enzyme: Biokatalysatoren', '酶：生物催化剂', 'Enzymes: biological catalysts', { status: 'ready', pre: ['C-D05', 'R-C03'] }],
+        ['D15', 'Die DNA-Doppelhelix', 'DNA 双螺旋', 'The DNA double helix', { status: 'ready', pre: ['B-C04', 'C-D06'] }],
+        ['D16', 'Die Sekundärstruktur der Proteine', '蛋白质的二级结构', 'The secondary structure of proteins', { status: 'ready', pre: ['C-D05', 'B-C04'] }],
+        ['D17', 'Stärke und Cellulose: die glykosidische Bindung', '淀粉与纤维素：糖苷键', 'Starch and cellulose: the glycosidic bond', { status: 'ready', pre: ['C-D06'] }],
+        ['D18', 'Nukleophile Addition an die Carbonylgruppe', '羰基的亲核加成', 'Nucleophilic addition to the carbonyl group', { status: 'ready', pre: ['C-C04', 'C-D09'] }],
+        ['D19', 'Isomerie im Überblick', '同分异构现象概览', 'Isomerism: an overview', { status: 'ready', pre: ['C-C02', 'C-D01'] }],
+        ['D20', 'Konjugierte Doppelbindungen und Farbe', '共轭双键与颜色', 'Conjugated double bonds and colour', { status: 'ready', pre: ['C-D02', 'B-D03'] }],
+        ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', pre: ['C-D03', 'C-D08'] }]
       ]
     },
     {
@@ -125,7 +133,11 @@
         ['C03', 'Die galvanische Zelle: das Daniell-Element', '原电池：丹尼尔电池', 'The galvanic cell: the Daniell cell', { status: 'ready', pre: ['Z-C02'] }],
         ['C04', 'Elektrolyse', '电解', 'Electrolysis', { status: 'ready', pre: ['Z-C03'] }],
         ['D01', 'Korrosion und Korrosionsschutz', '腐蚀与防腐', 'Corrosion and corrosion protection', { status: 'ready', pre: ['Z-C03'] }],
-        ['D02', 'Die Brennstoffzelle', '燃料电池', 'The fuel cell', { status: 'ready', pre: ['Z-C04'] }]
+        ['D02', 'Die Brennstoffzelle', '燃料电池', 'The fuel cell', { status: 'ready', pre: ['Z-C04'] }],
+        ['D03', 'Standardpotentiale und die Wasserstoffelektrode', '标准电极电势与氢电极', 'Standard potentials and the hydrogen electrode', { status: 'ready', pre: ['Z-C03'] }],
+        ['D04', 'Die Nernst-Gleichung und Konzentrationszellen', '能斯特方程与浓差电池', 'The Nernst equation and concentration cells', { status: 'ready', pre: ['Z-D03'] }],
+        ['D05', 'Der Lithium-Ionen-Akku', '锂离子电池', 'The lithium-ion battery', { status: 'ready', pre: ['Z-D03'] }],
+        ['D06', 'Elektrolyse quantitativ: die Faraday-Gesetze', '定量电解：法拉第定律', 'Quantitative electrolysis: Faraday’s laws', { status: 'ready', pre: ['Z-C04', 'R-C01'] }]
       ]
     }
   ]

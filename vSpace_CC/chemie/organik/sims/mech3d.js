@@ -8,8 +8,10 @@
             'sear'    C₆H₆ + Br₂ / FeBr₃: polarisation, σ complex (arenium ion), loss of H⁺ → bromobenzene
             'e2'      OH⁻ + CH₃CH₂Br: anti-periplanar H, one step → ethene;  'sn2e' the same start → ethanol
             'e1'      (CH₃)₃C–Br + H₂O: carbocation, water takes H⁺ → 2-methylpropene;  'e2t' OH⁻ + (CH₃)₃CBr in one step
+            'an'      CH₃CHO + ⁻CN: nucleophilic attack on the carbonyl C (δ+), alkoxide, protonation by HCN → 2-hydroxypropanenitrile
+            'radpol'  R• + 2 CH₂=CH₂ + •R: chain initiation, chain growth, termination by combination (R drawn as CH₃)
    Arrows: full head = electron pair moves; one-barbed head ("fishhook") = one electron moves.
-   Bonds: order 1, 2 or 0.5 (partial bond in a transition state, dashed).
+   Bonds: order 1, 2, 3 or 0.5 (partial bond in a transition state, dashed).
    apply(cfg) keys: scheme, f (jump to frame), light (radsub: frame 0 → 1 needs light), reset,
    locked (any of 'scheme', 'light', 'nav', 'pick'), schemes (list offered in the scheme switch), noArrows (hide the arrows and the equations of later steps – for predictions),
    pick (true: choose halogenoalkane sub = 'me' | 'pr' | 'te' and route way = 'S' | 'E' instead of a scheme – see PICK), sub, way
@@ -17,7 +19,7 @@
 import { THREE, createBench } from '../../../shared/bench3d.js';
 import { wrap3d, svgKit, animator } from '../../../mathe/idee/sims/wrap3d.js';
 import { ELEM } from '../../shared/molecules.js';
-import { V, tetraFrom } from './orgkit.js';
+import { V, tetraFrom, sp3Two } from './orgkit.js';
 
 const { I18N, el } = window.CC;
 const T = I18N.t;
@@ -32,6 +34,7 @@ const STR = {
   sn2: L3('SN2 · CH₃Br', 'SN2 · CH₃Br', 'SN2 · CH₃Br'), sn1: L3('SN1 · (CH₃)₃CBr', 'SN1 · (CH₃)₃CBr', 'SN1 · (CH₃)₃CBr'),
   e2: L3('E2 · CH₃CH₂Br', 'E2 · CH₃CH₂Br', 'E2 · CH₃CH₂Br'), e1: L3('E1 · (CH₃)₃CBr', 'E1 · (CH₃)₃CBr', 'E1 · (CH₃)₃CBr'),
   sn2e: L3('SN2 · CH₃CH₂Br', 'SN2 · CH₃CH₂Br', 'SN2 · CH₃CH₂Br'), e2t: L3('E2 · (CH₃)₃CBr', 'E2 · (CH₃)₃CBr', 'E2 · (CH₃)₃CBr'),
+  an: L3('AN · Ethanal', 'AN · 乙醛', 'AN · ethanal'), radpol: L3('Polymerisation · Ethen', '聚合 · 乙烯', 'Polymerisation · ethene'),
   sear: L3('SE · Benzol', 'SE · 苯', 'SE · benzene'), radsub: L3('SR · CH₄', 'SR · CH₄', 'SR · CH₄'), add: L3('AE · Ethen', 'AE · 乙烯', 'AE · ethene'),
   sub: L3('Halogenalkan (mit OH⁻)', '卤代烷（与 OH⁻）', 'Halogenoalkane (with OH⁻)'), way: L3('Weg', '途径', 'Route'),
   me: L3('CH₃Br', 'CH₃Br', 'CH₃Br'), pr: L3('CH₃CH₂Br (primär)', 'CH₃CH₂Br（伯）', 'CH₃CH₂Br (primary)'), te: L3('(CH₃)₃CBr (tertiär)', '(CH₃)₃CBr（叔）', '(CH₃)₃CBr (tertiary)'),
@@ -302,7 +305,69 @@ function sear() {
   return { atoms, frames: [f0, f1, f2, f3], center: [1.6, 2.4, 3.4], scale: 0.135, rotY: 0.9 };
 }
 
-export const SCHEMES = { radsub: radsub(), add: addBr(), sn2: sn2(), sn1: sn1(), sear: sear(), e2: e2(), e1: e1(), sn2e: sn2e(), e2t: e2t() };
+/* nucleophilic addition: ethanal + CN⁻ → alkoxide → + HCN → 2-hydroxypropanenitrile + CN⁻ (carbonyl plane = y–z plane, attack from −x) */
+function nucAdd() {
+  const C = P(0, 0, 0);
+  const atoms = { C: 'C', O: 'O', Cm: 'C', Hm1: 'H', Hm2: 'H', Hm3: 'H', Hk: 'H', Cn: 'C', N: 'N', Ha: 'H', Cb: 'C', Nb: 'N' };
+  const sub = (dirs, lO) => {
+    const pos = { C, O: add(C, dirs[0], lO), Cm: add(C, dirs[1], 1.51), Hk: add(C, dirs[2], 1.10) };
+    tetraFrom(dirs[1].clone().negate(), 0.5).forEach((d, i) => { pos['Hm' + (i + 1)] = add(pos.Cm, d, 1.09); });
+    return pos;
+  };
+  const MB = [['C', 'Cm', 1], ['C', 'Hk', 1], ['Cm', 'Hm1', 1], ['Cm', 'Hm2', 1], ['Cm', 'Hm3', 1]];
+  const p0 = Object.assign(sub(flatDirs(0), 1.21), { Cn: P(-3.3, 0, 0), N: P(-4.46, 0, 0) });
+  const hcn = (o, d) => ({ Ha: add(o, d, 0), Cb: add(o, d, 1.07), Nb: add(o, d, 2.23) });
+  const s1 = sub(umb(-1, 0), 1.40), u = V(1, 0, 0);
+  Object.assign(p0, hcn(add(s1.O, u, 2.6), u));
+  const f0 = { pos: p0, bonds: [...MB, ['C', 'O', 2], ['Cn', 'N', 3], ['Ha', 'Cb', 1], ['Cb', 'Nb', 3]], charge: { C: 'δ+', O: 'δ−', Cn: '−' },
+    arrows: [{ from: 'Cn', to: 'C', bend: [0, -1, 0] }, { from: ['C', 'O'], to: 'O', bend: [-1, 0, 0] }] };
+  const p1 = Object.assign({}, s1, { Cn: P(-1.47, 0, 0), N: P(-2.63, 0, 0) }, hcn(add(s1.O, u, 1.95), u));
+  const f1 = { pos: p1, bonds: [...MB, ['C', 'O', 1], ['C', 'Cn', 1], ['Cn', 'N', 3], ['Ha', 'Cb', 1], ['Cb', 'Nb', 3]], charge: { O: '−' },
+    arrows: [{ from: 'O', to: 'Ha', bend: [0, 1, 0] }, { from: ['Ha', 'Cb'], to: 'Cb', bend: [0, -1, 0] }] };
+  const p2 = Object.assign({}, p1, { Ha: add(s1.O, u, 0.96), Cb: add(s1.O, u, 3.6), Nb: add(s1.O, u, 4.76) });
+  const f2 = { pos: p2, bonds: [...MB, ['C', 'O', 1], ['C', 'Cn', 1], ['Cn', 'N', 3], ['O', 'Ha', 1], ['Cb', 'Nb', 3]], charge: { Cb: '−' } };
+  const T0 = (de, zh, en, eq) => ({ t: L3(de, zh, en), eq });
+  [f0, f1, f2].forEach((fr, i) => Object.assign(fr, [
+    T0('Ausgangsstoffe', '反应物', 'Starting materials', 'CH₃–CHO  +  ⁻CN   (+ HCN)'),
+    T0('Nukleophiler Angriff', '亲核进攻', 'Nucleophilic attack', 'CH₃–CHO  +  ⁻CN  →  CH₃–CH(O⁻)–CN'),
+    T0('Protonierung', '质子化', 'Protonation', 'CH₃–CH(O⁻)–CN  +  HCN  →  CH₃–CH(OH)–CN  +  ⁻CN')][i]));
+  return { atoms, frames: [f0, f1, f2], center: [-0.2, 0.8, 0], scale: 0.15, rotY: -0.55 };
+}
+
+/* radical polymerisation of ethene: start radical R• (drawn as CH₃•), two growth steps, termination by combination with a second R• */
+function radPol() {
+  const dx = 1.258, dy = 0.889, cp = k => P(dx * k, k % 2 ? dy : 0, 0), dir = (a, b) => b.clone().sub(a).normalize();
+  const atoms = { R: 'C', S: 'C', A1: 'C', A2: 'C', B1: 'C', B2: 'C' };
+  ['R', 'S'].forEach(k => [1, 2, 3].forEach(i => { atoms['H' + k + i] = 'H'; }));
+  ['A1', 'A2', 'B1', 'B2'].forEach(k => [1, 2].forEach(i => { atoms['H' + k + i] = 'H'; }));
+  const methyl = (pos, k, at, nb, spin = 0.5) => { pos[k] = at; tetraFrom(dir(at, nb), spin).forEach((d, i) => { pos['H' + k + (i + 1)] = add(at, d, 1.09); }); };
+  const mid = (pos, k, at, a, b) => { pos[k] = at; sp3Two(dir(at, a), dir(at, b)).forEach((d, i) => { pos['H' + k + (i + 1)] = add(at, d, 1.09); }); };
+  const rad = (pos, k, at, nb) => { pos[k] = at; const a = dir(at, nb); [120, -120].forEach((g, i) => { pos['H' + k + (i + 1)] = add(at, a.clone().applyAxisAngle(V(0, 0, 1), g * Math.PI / 180), 1.08); }); };
+  const ethene = (pos, k1, k2, at) => { const b = add(at, V(1, 0, 0), 1.34); pos[k1] = at; pos[k2] = b;
+    [120, 240].forEach((g, i) => { const f = g * Math.PI / 180; pos['H' + k1 + (i + 1)] = add(at, V(Math.cos(f), Math.sin(f), 0), 1.08); pos['H' + k2 + (i + 1)] = add(b, V(-Math.cos(f), Math.sin(f), 0), 1.08); }); };
+  const HB = k => [1, 2, 3].filter(i => atoms['H' + k + i]).map(i => [k, 'H' + k + i, 1]);
+  const allH = ['R', 'S', 'A1', 'A2', 'B1', 'B2'].flatMap(HB);
+  const p0 = {}; methyl(p0, 'R', cp(0), cp(1)); ethene(p0, 'A1', 'A2', P(2.0, 2.7, 0)); ethene(p0, 'B1', 'B2', P(5.2, 3.3, 0)); methyl(p0, 'S', P(9.6, -0.6, 0), P(8, 0.4, 0));
+  const p1 = Object.assign({}, p0); mid(p1, 'A1', cp(1), cp(0), cp(2)); rad(p1, 'A2', cp(2), cp(1)); ethene(p1, 'B1', 'B2', P(4.0, 2.5, 0));
+  const p2 = Object.assign({}, p1); mid(p2, 'A2', cp(2), cp(1), cp(3)); mid(p2, 'B1', cp(3), cp(2), cp(4)); rad(p2, 'B2', cp(4), cp(3)); methyl(p2, 'S', P(7.9, 1.9, 0), cp(4));
+  const p3 = Object.assign({}, p2); mid(p3, 'B2', cp(4), cp(3), cp(5)); methyl(p3, 'S', cp(5), cp(4), 0.2);
+  const f0 = { pos: p0, bonds: [...allH, ['A1', 'A2', 2], ['B1', 'B2', 2]], rad: { R: [0.45, 0.45, 0], S: [-0.5, 0.4, 0] },
+    arrows: [{ from: 'R', to: ['R', 'A1'], fish: true, bend: [-1, 0, 0], at: [1.0, 1.35, 0] }, { from: ['A1', 'A2'], to: ['R', 'A1'], fish: true, bend: [0, 1, 0], at: [1.1, 1.45, 0] }, { from: ['A1', 'A2'], to: 'A2', fish: true, bend: [0, 1, 0] }] };
+  const f1 = { pos: p1, bonds: [...allH, ['R', 'A1', 1], ['A1', 'A2', 1], ['B1', 'B2', 2]], rad: { A2: [0.4, 0.45, 0], S: [-0.5, 0.4, 0] },
+    arrows: [{ from: 'A2', to: ['A2', 'B1'], fish: true, bend: [1, 0, 0], at: [3.3, 1.2, 0] }, { from: ['B1', 'B2'], to: ['A2', 'B1'], fish: true, bend: [0, 1, 0], at: [3.4, 1.3, 0] }, { from: ['B1', 'B2'], to: 'B2', fish: true, bend: [0, 1, 0] }] };
+  const f2 = { pos: p2, bonds: [...allH, ['R', 'A1', 1], ['A1', 'A2', 1], ['A2', 'B1', 1], ['B1', 'B2', 1]], rad: { B2: [0.45, 0.4, 0], S: [-0.5, -0.3, 0] },
+    arrows: [{ from: 'B2', to: 'S', fish: true, bend: [0, -1, 0] }, { from: 'S', to: 'B2', fish: true, bend: [0, 1.6, 0] }] };
+  const f3 = { pos: p3, bonds: [...allH, ['R', 'A1', 1], ['A1', 'A2', 1], ['A2', 'B1', 1], ['B1', 'B2', 1], ['B2', 'S', 1]] };
+  const T0 = (de, zh, en, eq) => ({ t: L3(de, zh, en), eq });
+  [f0, f1, f2, f3].forEach((fr, i) => Object.assign(fr, [
+    T0('Startradikal und Monomere', '引发剂自由基与单体', 'Start radical and monomers', 'R•  +  CH₂=CH₂  +  CH₂=CH₂  +  •R'),
+    T0('Kettenstart', '链引发', 'Chain initiation', 'R•  +  CH₂=CH₂  →  R–CH₂–CH₂•'),
+    T0('Kettenwachstum', '链增长', 'Chain growth', 'R–CH₂–CH₂•  +  CH₂=CH₂  →  R–CH₂–CH₂–CH₂–CH₂•'),
+    T0('Kettenabbruch', '链终止', 'Chain termination', 'R–(CH₂)₄•  +  •R  →  R–(CH₂)₄–R')][i]));
+  return { atoms, frames: [f0, f1, f2, f3], center: [4.6, 1.4, 0], scale: 0.12, rotY: 0 };
+}
+
+export const SCHEMES = { radsub: radsub(), add: addBr(), sn2: sn2(), sn1: sn1(), sear: sear(), e2: e2(), e1: e1(), sn2e: sn2e(), e2t: e2t(), an: nucAdd(), radpol: radPol() };
 /* pick mode (substitution or elimination?): halogenoalkane × route → scheme; ok: main / minor / no (not possible) */
 export const PICK = {
   'me-S': { scheme: 'sn2', ok: 'main' }, 'me-E': { scheme: 'sn2', ok: 'no' },
