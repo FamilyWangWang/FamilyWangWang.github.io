@@ -18,7 +18,10 @@
         ['A02', 'Trennverfahren', '分离方法', 'Separation methods', { status: 'ready', pre: ['T-A01'] }],
         ['B01', 'Reinstoffe, Gemische und das Teilchenmodell', '纯净物、混合物和粒子模型', 'Pure substances, mixtures and the particle model', { status: 'ready', pre: ['T-A02'] }],
         ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', { status: 'ready', pre: ['T-B01'] }],
-        ['C01', 'Chromatographie', '色谱法', 'Chromatography', { status: 'ready', pre: ['T-A02'] }]
+        ['C01', 'Chromatographie', '色谱法', 'Chromatography', { status: 'ready', pre: ['T-A02'] }],
+        ['C02', 'Flammenfärbung und Linienspektren', '焰色反应与线状光谱', 'Flame tests and line spectra', { status: 'ready', pre: ['B-B01'] }],
+        ['C03', 'Photometrie: das Lambert-Beer-Gesetz', '分光光度法：朗伯–比尔定律', 'Photometry: the Beer–Lambert law', { status: 'ready', pre: ['R-C01'] }],
+        ['D01', 'Massenspektrometrie und Isotope', '质谱法与同位素', 'Mass spectrometry and isotopes', { status: 'ready', pre: ['B-B01'] }]
       ]
     },
     {
@@ -111,7 +114,8 @@
         ['D19', 'Isomerie im Überblick', '同分异构现象概览', 'Isomerism: an overview', { status: 'ready', pre: ['C-C02', 'C-D01'] }],
         ['D20', 'Konjugierte Doppelbindungen und Farbe', '共轭双键与颜色', 'Conjugated double bonds and colour', { status: 'ready', pre: ['C-D02', 'B-D03'] }],
         ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', pre: ['C-D03', 'C-D08'] }],
-        ['D22', 'IR-Spektroskopie', '红外光谱', 'IR spectroscopy', { status: 'ready', pre: ['C-C06', 'B-C04'] }]
+        ['D22', 'IR-Spektroskopie', '红外光谱', 'IR spectroscopy', { status: 'ready', pre: ['C-C06', 'B-C04'] }],
+        ['D23', '¹H-NMR-Spektroskopie', '核磁共振氢谱', '¹H NMR spectroscopy', { status: 'ready', pre: ['C-D22'] }]
       ]
     },
     {

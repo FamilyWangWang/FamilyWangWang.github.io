@@ -110,11 +110,12 @@
       return g ? (g[lang] || g.de) : key;
     },
     /** Term as HTML; outside German, the German word is shown alongside. */
-    term(key, suffix = '') {
+    term(key, suffix = '', shown = null) {
       const g = (window.GLOSSARY || {})[key];
-      if (!g) return esc(key + suffix);
-      // a word ending written right after the link ("[[volt]]s") belongs to the word, before the German hint
-      const main = esc((g[lang] || g.de) + suffix);
+      if (!g) return esc((shown ?? key) + suffix);
+      // a word ending written right after the link ("[[volt]]s") belongs to the word, before the German hint;
+      // "[[key|shown text]]" shows the author's wording (an inflected form) instead of the glossary entry
+      const main = esc((shown ?? (g[lang] || g.de)) + suffix);
       if (lang === 'de') return `<span class="term">${main}</span>`;
       return `<span class="term">${main}<span class="term-de" lang="de">${esc(g.de)}</span></span>`;
     },
@@ -123,6 +124,7 @@
     rich(o) {
       const s = I18N.t(o)
         .replace(/\[\[([\w-]+)\]\]([A-Za-zÀ-ÖØ-öø-ÿ]*)/g, (m, k, suf) => I18N.term(k, suf))
+        .replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (m, k, shown) => I18N.term(k, '', shown))
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       return I18N.vecMarks(s.split(/\n\s*\n/).map(p => p.trim())
         .map(p => /^<(table|div|ul|ol)/.test(p) ? p : `<p>${p}</p>`).join(''));
