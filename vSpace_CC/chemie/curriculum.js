@@ -36,7 +36,11 @@
         ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }],
         ['D02', 'Das Massenwirkungsgesetz', '质量作用定律', 'The law of mass action', { status: 'ready', pre: ['R-D01'] }],
         ['D03', 'Ammoniaksynthese: das Haber-Bosch-Verfahren', '合成氨：哈伯-博施法', 'Ammonia synthesis: the Haber–Bosch process', { status: 'ready', pre: ['R-D02', 'R-C03'] }],
-        ['D04', 'Das Löslichkeitsprodukt', '溶度积', 'The solubility product', { status: 'ready', pre: ['R-D02'] }]
+        ['D04', 'Das Löslichkeitsprodukt', '溶度积', 'The solubility product', { status: 'ready', pre: ['R-D02'] }],
+        ['D05', 'Reaktionsenthalpie und der Satz von Hess', '反应焓与盖斯定律', 'Enthalpy of reaction and Hess’s law', { status: 'ready', pre: ['R-C03'] }],
+        ['D06', 'Reaktionsenthalpie aus Bindungsenthalpien', '由键焓计算反应焓', 'Enthalpy of reaction from bond enthalpies', { status: 'ready', pre: ['R-D05', 'B-C02'] }],
+        ['D07', 'Entropie', '熵', 'Entropy', { status: 'ready', pre: ['R-D05'] }],
+        ['D08', 'Gibbs-Energie: Wann läuft eine Reaktion freiwillig ab?', '吉布斯自由能：反应何时自发进行？', 'Gibbs energy: when does a reaction run by itself?', { status: 'ready', pre: ['R-D07'] }]
       ]
     },
     {
@@ -80,7 +84,10 @@
         ['D07', 'Fette und Öle', '油脂', 'Fats and oils', { status: 'ready', pre: ['C-C05', 'C-C02'] }],
         ['D08', 'Radikalische Substitution', '自由基取代反应', 'Radical substitution', { status: 'ready', pre: ['B-C05', 'R-C03'] }],
         ['D09', 'Elektrophile Addition', '亲电加成反应', 'Electrophilic addition', { status: 'ready', pre: ['C-C02'] }],
-        ['D10', 'Nukleophile Substitution: SN1 und SN2', '亲核取代：SN1 与 SN2', 'Nucleophilic substitution: SN1 and SN2', { status: 'ready', pre: ['C-C03', 'C-D01'] }]
+        ['D10', 'Nukleophile Substitution: SN1 und SN2', '亲核取代：SN1 与 SN2', 'Nucleophilic substitution: SN1 and SN2', { status: 'ready', pre: ['C-C03', 'C-D01'] }],
+        ['D11', 'Elektrophile Substitution am Aromaten', '芳香族亲电取代', 'Electrophilic aromatic substitution', { status: 'ready', pre: ['C-D02', 'C-D09'] }],
+        ['D12', 'Eliminierung: E1 und E2', '消除反应：E1 与 E2', 'Elimination: E1 and E2', { status: 'ready', pre: ['C-D10'] }],
+        ['D13', 'Substitution oder Eliminierung?', '取代还是消除？', 'Substitution or elimination?', { status: 'ready', pre: ['C-D12'] }]
       ]
     },
     {
@@ -94,7 +101,8 @@
         ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready', pre: ['H-C01'] }],
         ['C03', 'Säuren und Basen nach Brønsted', '布朗斯特酸碱理论', 'Brønsted acids and bases', { status: 'ready', pre: ['H-C02', 'B-C04'] }],
         ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', pre: ['H-C02'] }],
-        ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }]
+        ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }],
+        ['D03', 'Säurestärke und Molekülbau', '酸性强弱与分子结构', 'Acid strength and molecular structure', { status: 'ready', pre: ['H-D01', 'B-C04'] }]
       ]
     },
     {

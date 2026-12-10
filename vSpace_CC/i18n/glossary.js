@@ -711,5 +711,11 @@ window.GLOSSARY = {
   gesaettigt:      { de: 'gesättigt',             zh: '饱和',         en: 'saturated' },
   loeslichkeit:    { de: 'Löslichkeit',           zh: '溶解度',       en: 'solubility' },
   loeslichkeitsprodukt: { de: 'Löslichkeitsprodukt', zh: '溶度积', en: 'solubility product' },
-  umkristallisieren: { de: 'Umkristallisieren',   zh: '重结晶',       en: 'recrystallisation' }
+  umkristallisieren: { de: 'Umkristallisieren',   zh: '重结晶',       en: 'recrystallisation' },
+  eliminierung:    { de: 'Eliminierung',          zh: '消除反应',     en: 'elimination' },
+  induktiver_effekt: { de: 'induktiver Effekt',   zh: '诱导效应',     en: 'inductive effect' },
+  reaktionsenthalpie: { de: 'Reaktionsenthalpie', zh: '反应焓',       en: 'enthalpy of reaction' },
+  satz_von_hess:   { de: 'Satz von Hess',         zh: '盖斯定律',     en: 'Hess’s law' },
+  entropie_chem:   { de: 'Entropie',              zh: '熵',           en: 'entropy' },
+  gibbs_energie:   { de: 'Gibbs-Energie',         zh: '吉布斯自由能', en: 'Gibbs energy' }
 };

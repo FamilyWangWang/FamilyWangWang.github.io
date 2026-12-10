@@ -16,7 +16,9 @@ export const ELEM = {
   N:  { color: 0x3558d6, r: 0.40 },
   O:  { color: 0xd8392c, r: 0.40 },
   Cl: { color: 0x3fae4a, r: 0.52 },
-  Br: { color: 0x9b3a22, r: 0.57 }
+  Br: { color: 0x9b3a22, r: 0.57 },
+  F:  { color: 0x8fd35a, r: 0.36 },
+  Fe: { color: 0xc7772e, r: 0.55 }
 };
 
 const tetra = (() => {

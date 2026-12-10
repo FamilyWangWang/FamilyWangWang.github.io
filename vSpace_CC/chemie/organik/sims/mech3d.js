@@ -5,11 +5,15 @@
             'add'     CH₂=CH₂ + Br₂: polarisation, bromonium ion, back-side attack of Br⁻, anti product
             'sn2'     OH⁻ + CH₃Br: one step through the transition state, Walden inversion
             'sn1'     (CH₃)₃C–Br + H₂O: carbocation, attack, oxonium ion, loss of H⁺
+            'sear'    C₆H₆ + Br₂ / FeBr₃: polarisation, σ complex (arenium ion), loss of H⁺ → bromobenzene
+            'e2'      OH⁻ + CH₃CH₂Br: anti-periplanar H, one step → ethene;  'sn2e' the same start → ethanol
+            'e1'      (CH₃)₃C–Br + H₂O: carbocation, water takes H⁺ → 2-methylpropene;  'e2t' OH⁻ + (CH₃)₃CBr in one step
    Arrows: full head = electron pair moves; one-barbed head ("fishhook") = one electron moves.
    Bonds: order 1, 2 or 0.5 (partial bond in a transition state, dashed).
    apply(cfg) keys: scheme, f (jump to frame), light (radsub: frame 0 → 1 needs light), reset,
-   locked (any of 'scheme', 'light', 'nav'), schemes (list offered in the scheme switch)
-   seen: '<scheme>:<frame>' when a frame is reached. Registers window.Sims.mech3d(init). */
+   locked (any of 'scheme', 'light', 'nav', 'pick'), schemes (list offered in the scheme switch), noArrows (hide the arrows and the equations of later steps – for predictions),
+   pick (true: choose halogenoalkane sub = 'me' | 'pr' | 'te' and route way = 'S' | 'E' instead of a scheme – see PICK), sub, way
+   seen: '<scheme>:<frame>' when a frame is reached, 'pick:<sub>-<way>' when a combination is chosen. Registers window.Sims.mech3d(init). */
 import { THREE, createBench } from '../../../shared/bench3d.js';
 import { wrap3d, svgKit, animator } from '../../../mathe/idee/sims/wrap3d.js';
 import { ELEM } from '../../shared/molecules.js';
@@ -25,7 +29,19 @@ const STR = {
   ro: L3('Schritt {i} von {n}: {t}', '第 {i} 步，共 {n} 步：{t}', 'Step {i} of {n}: {t}'),
   hint: L3('Ziehen: drehen · Pfeil mit voller Spitze: Elektronenpaar · halbe Spitze: ein Elektron · gelber Punkt: ungepaartes Elektron', '拖动：旋转 · 全箭头：电子对移动 · 半箭头：单个电子移动 · 黄点：未成对电子', 'Drag: rotate · full arrowhead: electron pair · half arrowhead: one electron · yellow dot: unpaired electron'),
   schem: L3('Ablauf', '步骤', 'Steps'),
-  sn2: L3('SN2 · CH₃Br', 'SN2 · CH₃Br', 'SN2 · CH₃Br'), sn1: L3('SN1 · (CH₃)₃CBr', 'SN1 · (CH₃)₃CBr', 'SN1 · (CH₃)₃CBr')
+  sn2: L3('SN2 · CH₃Br', 'SN2 · CH₃Br', 'SN2 · CH₃Br'), sn1: L3('SN1 · (CH₃)₃CBr', 'SN1 · (CH₃)₃CBr', 'SN1 · (CH₃)₃CBr'),
+  e2: L3('E2 · CH₃CH₂Br', 'E2 · CH₃CH₂Br', 'E2 · CH₃CH₂Br'), e1: L3('E1 · (CH₃)₃CBr', 'E1 · (CH₃)₃CBr', 'E1 · (CH₃)₃CBr'),
+  sn2e: L3('SN2 · CH₃CH₂Br', 'SN2 · CH₃CH₂Br', 'SN2 · CH₃CH₂Br'), e2t: L3('E2 · (CH₃)₃CBr', 'E2 · (CH₃)₃CBr', 'E2 · (CH₃)₃CBr'),
+  sear: L3('SE · Benzol', 'SE · 苯', 'SE · benzene'), radsub: L3('SR · CH₄', 'SR · CH₄', 'SR · CH₄'), add: L3('AE · Ethen', 'AE · 乙烯', 'AE · ethene'),
+  sub: L3('Halogenalkan (mit OH⁻)', '卤代烷（与 OH⁻）', 'Halogenoalkane (with OH⁻)'), way: L3('Weg', '途径', 'Route'),
+  me: L3('CH₃Br', 'CH₃Br', 'CH₃Br'), pr: L3('CH₃CH₂Br (primär)', 'CH₃CH₂Br（伯）', 'CH₃CH₂Br (primary)'), te: L3('(CH₃)₃CBr (tertiär)', '(CH₃)₃CBr（叔）', '(CH₃)₃CBr (tertiary)'),
+  S: L3('Substitution', '取代', 'Substitution'), E: L3('Eliminierung', '消除', 'Elimination'),
+  'me-S': L3('Hauptweg: SN2 – Methanol entsteht.', '主要途径：SN2——生成甲醇。', 'Main route: SN2 – methanol forms.'),
+  'me-E': L3('Nicht möglich: In CH₃Br gibt es kein Nachbar-C-Atom, das ein H-Atom abgeben könnte.', '不可能：CH₃Br 中没有能失去 H 原子的相邻 C 原子。', 'Not possible: CH₃Br has no neighbouring C atom that could give up an H atom.'),
+  'pr-S': L3('Hauptweg: SN2 – Ethanol entsteht.', '主要途径：SN2——生成乙醇。', 'Main route: SN2 – ethanol forms.'),
+  'pr-E': L3('Nebenweg: E2 – nur wenig Ethen entsteht.', '次要途径：E2——只生成少量乙烯。', 'Minor route: E2 – only a little ethene forms.'),
+  'te-S': L3('Kaum möglich: Drei Methylgruppen versperren die Rückseite – kein SN2.', '几乎不可能：三个甲基挡住了背面——不能发生 SN2。', 'Hardly possible: three methyl groups block the back side – no SN2.'),
+  'te-E': L3('Hauptweg: E2 – 2-Methylpropen entsteht.', '主要途径：E2——生成 2-甲基丙烯。', 'Main route: E2 – 2-methylpropene forms.')
 };
 
 /* ---------- geometry ---------- */
@@ -141,20 +157,173 @@ function sn1() {
     T0('Produkt', '产物', 'Product', '(CH₃)₃C–OH  +  H⁺')][i]));
   return { atoms, frames: [f0, f1, f2, f3, f4], center: [-0.3, -0.2, 0], scale: 0.155, rotY: -0.6 };
 }
-export const SCHEMES = { radsub: radsub(), add: addBr(), sn2: sn2(), sn1: sn1() };
+/* ---------- shared builders for eliminations ---------- */
+// the three H atoms of a methyl group at M (bond from the parent along u); the first one turned as close as possible to ref
+function methylH(M, u, ref, l = 1.09) {
+  u = u.clone().normalize();
+  const e1 = ref.clone().addScaledVector(u, -ref.dot(u)).normalize(), e2 = u.clone().cross(e1);
+  return [0, 120, 240].map(a => { const f = a * Math.PI / 180; return M.clone().addScaledVector(u.clone().multiplyScalar(1 / 3).addScaledVector(e1, 0.9428 * Math.cos(f)).addScaledVector(e2, 0.9428 * Math.sin(f)), l); });
+}
+const MX = V(-1, 0, 0);
+const lerpPos = (A, B, t) => { const o = {}; for (const k in A) o[k] = A[k].clone().lerp(B[k], t); return o; };
+const T0 = (de, zh, en, eq) => ({ t: L3(de, zh, en), eq });
+// bromoethane: Br along +x, C2 above C1; H2a on C2 points straight to −x (anti to Br)
+function ethylPos() {
+  const C1 = P(0, 0, 0), d = umb(1, 0), C2 = add(C1, d[0], 1.53), [a, b, c] = methylH(C2, d[0], MX);
+  return { C1, C2, Br: P(1.94, 0, 0), Ha: add(C1, d[1], 1.09), Hb: add(C1, d[2], 1.09), H2a: a, H2b: b, H2c: c };
+}
+const ETHYL_ATOMS = { C1: 'C', C2: 'C', Br: 'Br', Ha: 'H', Hb: 'H', H2a: 'H', H2b: 'H', H2c: 'H', O: 'O', Ho: 'H' };
+const ethylBonds = () => [['C1', 'C2', 1], ['C1', 'Ha', 1], ['C1', 'Hb', 1], ['C2', 'H2a', 1], ['C2', 'H2b', 1], ['C2', 'H2c', 1]];
+const OH0 = { O: P(-4.0, 0.75, 0), Ho: P(-4.75, 1.35, 0) };
+// tert-butyl skeleton: central C, methyls M1–M3 (H atoms Hka, Hkb, Hkc; H1a anti to the Br / along the empty p orbital)
+function tertPos(dirs, len) {
+  const pos = { C: P(0, 0, 0) };
+  dirs.forEach((d, i) => { const k = String(i + 1), M = add(pos.C, d, len); pos['M' + k] = M; methylH(M, d, MX).forEach((h, j) => { pos['H' + k + 'abc'[j]] = h; }); });
+  return pos;
+}
+const TERT_ATOMS = (() => { const a = { C: 'C', Br: 'Br' }; ['1', '2', '3'].forEach(k => { a['M' + k] = 'C'; ['a', 'b', 'c'].forEach(h => { a['H' + k + h] = 'H'; }); }); return a; })();
+const tertBonds = (skip) => { const b = []; ['1', '2', '3'].forEach(k => { b.push(['C', 'M' + k, 1]); ['a', 'b', 'c'].forEach(h => { if (skip !== 'H' + k + h) b.push(['M' + k, 'H' + k + h, 1]); }); }); return b; };
+function alkenePos() {
+  const pos = tertPos(flatDirs(0), 1.50), M1 = P(0, 1.34, 0);
+  pos.M1 = M1; pos.H1b = add(M1, V(0, 0.5, 0.866), 1.09); pos.H1c = add(M1, V(0, 0.5, -0.866), 1.09);
+  return pos;
+}
+const alkeneBonds = () => [['C', 'M1', 2], ['C', 'M2', 1], ['C', 'M3', 1], ['M1', 'H1b', 1], ['M1', 'H1c', 1], ...['2', '3'].flatMap(k => ['a', 'b', 'c'].map(h => ['M' + k, 'H' + k + h, 1]))];
+
+function e2() {
+  const r = ethylPos(), f0p = Object.assign({}, r, OH0);
+  const u = r.C2.clone().sub(r.C1).normalize(), n = V(1, 0, 0).addScaledVector(u, -u.x).normalize(), w = u.clone().cross(n);
+  const mid = r.C1.clone().add(r.C2).multiplyScalar(0.5), C1 = add(mid, u, -0.67), C2 = add(mid, u, 0.67);
+  const hOn = (Cp, along, ref, from) => Cp.clone().addScaledVector(along.clone().multiplyScalar(0.5).addScaledVector(w, 0.866 * Math.sign(ref.clone().sub(from).dot(w))), 1.09);
+  const um = u.clone().negate(), Ow = P(-3.6, 1.7, 0);
+  const f2p = { C1, C2, Ha: hOn(C1, um, r.Ha, r.C1), Hb: hOn(C1, um, r.Hb, r.C1), H2b: hOn(C2, u, r.H2b, r.C2), H2c: hOn(C2, u, r.H2c, r.C2),
+    O: Ow, H2a: add(Ow, V(1, 0, 0), 0.96), Ho: add(Ow, V(-0.25, 0.97, 0), 0.96), Br: P(4.6, -0.3, 0) };
+  const f1p = Object.assign(lerpPos(f0p, f2p, 0.5), { O: P(-3.35, 1.5, 0), H2a: P(-2.1, 1.5, 0), Ho: P(-3.8, 2.35, 0), Br: P(2.45, -0.05, 0) });
+  const f0 = { pos: f0p, bonds: [...ethylBonds(), ['C1', 'Br', 1], ['O', 'Ho', 1]], charge: { O: '−' },
+    arrows: [{ from: 'O', to: 'H2a', bend: [0, 1, 0] }, { from: ['C2', 'H2a'], to: ['C1', 'C2'], bend: [0, 0, 1] }, { from: ['C1', 'Br'], to: 'Br', bend: [0, -1, 0] }] };
+  const f1 = { pos: f1p, bonds: [['C1', 'C2', 1], ['C1', 'Ha', 1], ['C1', 'Hb', 1], ['C2', 'H2b', 1], ['C2', 'H2c', 1], ['C2', 'H2a', 0.5], ['O', 'H2a', 0.5], ['C1', 'Br', 0.5], ['O', 'Ho', 1]], charge: { O: 'δ−', Br: 'δ−' } };
+  const f2 = { pos: f2p, bonds: [['C1', 'C2', 2], ['C1', 'Ha', 1], ['C1', 'Hb', 1], ['C2', 'H2b', 1], ['C2', 'H2c', 1], ['O', 'H2a', 1], ['O', 'Ho', 1]], charge: { Br: '−' } };
+  [f0, f1, f2].forEach((fr, i) => Object.assign(fr, [
+    T0('Ausgangsstoffe', '反应物', 'Starting materials', 'HO⁻  +  H–CH₂–CH₂–Br'),
+    T0('Übergangszustand', '过渡态', 'Transition state', '[ HO ··· H ··· C₂H₄ ··· Br ]⁻'),
+    T0('Produkte', '产物', 'Products', 'H₂O  +  CH₂=CH₂  +  Br⁻')][i]));
+  return { atoms: ETHYL_ATOMS, frames: [f0, f1, f2], center: [-0.6, 0.8, 0], scale: 0.17, rotY: -0.75 };
+}
+
+function sn2e() {
+  const r = ethylPos(), f0p = Object.assign({}, r, OH0);
+  const fl = flatDirs(0), C2t = add(P(0, 0, 0), fl[0], 1.53), [ta, tb, tc] = methylH(C2t, fl[0], MX);
+  const f1p = { C1: P(0, 0, 0), C2: C2t, Ha: add(P(0, 0, 0), fl[1], 1.08), Hb: add(P(0, 0, 0), fl[2], 1.08), H2a: ta, H2b: tb, H2c: tc, Br: P(2.35, 0, 0), O: P(-2.05, 0, 0), Ho: P(-2.35, -0.9, 0) };
+  const d = umb(-1, 0), C2p = add(P(0, 0, 0), d[0], 1.53), [pa, pb, pc] = methylH(C2p, d[0], MX);
+  const f2p = { C1: P(0, 0, 0), C2: C2p, Ha: add(P(0, 0, 0), d[1], 1.09), Hb: add(P(0, 0, 0), d[2], 1.09), H2a: pa, H2b: pb, H2c: pc, Br: P(4.6, 0, 0), O: P(-1.43, 0, 0), Ho: P(-1.75, -0.9, 0) };
+  const f0 = { pos: f0p, bonds: [...ethylBonds(), ['C1', 'Br', 1], ['O', 'Ho', 1]], charge: { O: '−' },
+    arrows: [{ from: 'O', to: 'C1', bend: [0, -1, 0] }, { from: ['C1', 'Br'], to: 'Br', bend: [0, -1, 0] }] };
+  const f1 = { pos: f1p, bonds: [...ethylBonds(), ['C1', 'Br', 0.5], ['C1', 'O', 0.5], ['O', 'Ho', 1]], charge: { O: 'δ−', Br: 'δ−' } };
+  const f2 = { pos: f2p, bonds: [...ethylBonds(), ['C1', 'O', 1], ['O', 'Ho', 1]], charge: { Br: '−' } };
+  [f0, f1, f2].forEach((fr, i) => Object.assign(fr, [
+    T0('Ausgangsstoffe', '反应物', 'Starting materials', 'HO⁻  +  CH₃CH₂–Br'),
+    T0('Übergangszustand', '过渡态', 'Transition state', '[ HO ··· CH₂(CH₃) ··· Br ]⁻'),
+    T0('Produkte', '产物', 'Products', 'CH₃CH₂–OH  +  Br⁻')][i]));
+  return { atoms: ETHYL_ATOMS, frames: [f0, f1, f2], center: [-0.6, 0.6, 0], scale: 0.17, rotY: -0.75 };
+}
+
+function e1() {
+  const atoms = Object.assign({}, TERT_ATOMS, { O: 'O', W1: 'H', W2: 'H' });
+  const Wr1 = V(-0.55, -0.25, 0.8).normalize().multiplyScalar(0.98), Wr2 = V(-0.55, -0.25, -0.8).normalize().multiplyScalar(0.98);
+  const water = O => ({ O, W1: O.clone().add(Wr1), W2: O.clone().add(Wr2) });
+  const O2 = P(-2.95, 2.45, 0);
+  const f0p = Object.assign(tertPos(umb(1, 0), 1.54), { Br: P(1.94, 0, 0) }, water(P(-5.0, 3.2, 0)));
+  const f1p = Object.assign(tertPos(flatDirs(0), 1.48), { Br: P(4.9, 0, 0) }, water(P(-3.5, 2.7, 0)));
+  const f2p = Object.assign(alkenePos(), { Br: P(4.9, 0, 0) }, water(O2), { H1a: add(O2, V(0.936, -0.352, 0), 0.98) });
+  const WB = [['O', 'W1', 1], ['O', 'W2', 1]];
+  const f0 = { pos: f0p, bonds: [...tertBonds(), ['C', 'Br', 1], ...WB], arrows: [{ from: ['C', 'Br'], to: 'Br', bend: [0, 1, 0] }] };
+  const f1 = { pos: f1p, bonds: [...tertBonds(), ...WB], charge: { C: '+', Br: '−' },
+    arrows: [{ from: 'O', to: 'H1a', bend: [0, 1, 0] }, { from: ['M1', 'H1a'], to: ['C', 'M1'], bend: [0, 0, 1] }] };
+  const f2 = { pos: f2p, bonds: [...alkeneBonds(), ['O', 'H1a', 1], ...WB], charge: { O: '+', Br: '−' } };
+  [f0, f1, f2].forEach((fr, i) => Object.assign(fr, [
+    T0('Ausgangsstoffe', '反应物', 'Starting materials', '(CH₃)₃C–Br  +  H₂O'),
+    T0('Carbokation (langsam)', '碳正离子（慢）', 'Carbocation (slow)', L3('(CH₃)₃C⁺ + Br⁻ · H₂O nimmt ein H⁺', '(CH₃)₃C⁺ + Br⁻ · H₂O 夺取一个 H⁺', '(CH₃)₃C⁺ + Br⁻ · H₂O takes an H⁺')),
+    T0('Produkte', '产物', 'Products', 'CH₂=C(CH₃)₂  +  H₃O⁺  +  Br⁻')][i]));
+  return { atoms, frames: [f0, f1, f2], center: [-0.8, 0.9, 0], scale: 0.15, rotY: -0.8 };
+}
+
+function e2t() {
+  const atoms = Object.assign({}, TERT_ATOMS, { O: 'O', Ho: 'H' });
+  const t0 = tertPos(umb(1, 0), 1.54), O0 = t0.H1a.clone().add(V(-2.5, 0.4, 0));
+  const f0p = Object.assign(t0, { Br: P(1.94, 0, 0), O: O0, Ho: O0.clone().add(V(-0.6, 0.75, 0)) });
+  const O2 = P(-2.95, 2.45, 0);
+  const f2p = Object.assign(alkenePos(), { Br: P(4.6, -0.3, 0), O: O2, H1a: add(O2, V(0.936, -0.352, 0), 0.96), Ho: O2.clone().add(V(0, 0.96, 0)) });
+  const f1p = lerpPos(f0p, f2p, 0.5), Ot = P(-3.0, 1.9, 0);
+  Object.assign(f1p, { O: Ot, H1a: f1p.M1.clone().add(Ot).multiplyScalar(0.5), Ho: Ot.clone().add(V(-0.3, 0.91, 0)), Br: P(2.45, 0, 0) });
+  const f0 = { pos: f0p, bonds: [...tertBonds(), ['C', 'Br', 1], ['O', 'Ho', 1]], charge: { O: '−' },
+    arrows: [{ from: 'O', to: 'H1a', bend: [0, 1, 0] }, { from: ['M1', 'H1a'], to: ['C', 'M1'], bend: [0, 0, 1] }, { from: ['C', 'Br'], to: 'Br', bend: [0, -1, 0] }] };
+  const f1 = { pos: f1p, bonds: [...tertBonds('H1a'), ['M1', 'H1a', 0.5], ['O', 'H1a', 0.5], ['C', 'Br', 0.5], ['O', 'Ho', 1]], charge: { O: 'δ−', Br: 'δ−' } };
+  const f2 = { pos: f2p, bonds: [...alkeneBonds(), ['O', 'H1a', 1], ['O', 'Ho', 1]], charge: { Br: '−' } };
+  [f0, f1, f2].forEach((fr, i) => Object.assign(fr, [
+    T0('Ausgangsstoffe', '反应物', 'Starting materials', 'HO⁻  +  (CH₃)₃C–Br'),
+    T0('Übergangszustand', '过渡态', 'Transition state', '[ HO ··· H ··· C₄H₈ ··· Br ]⁻'),
+    T0('Produkte', '产物', 'Products', 'H₂O  +  CH₂=C(CH₃)₂  +  Br⁻')][i]));
+  return { atoms, frames: [f0, f1, f2], center: [-0.9, 0.8, 0], scale: 0.15, rotY: -0.8 };
+}
+
+/* benzene + Br₂ with FeBr₃: ring in the x–y plane, C1 on top; Br₂ comes in along +z */
+function sear() {
+  const atoms = { Ba: 'Br', Bb: 'Br', Fe: 'Fe', X1: 'Br', X2: 'Br', X3: 'Br' };
+  const ring = {};
+  for (let i = 1; i <= 6; i++) {
+    const a = (90 + 60 * (i - 1)) * Math.PI / 180, c = V(Math.cos(a), Math.sin(a), 0);
+    atoms['C' + i] = 'C'; atoms['H' + i] = 'H'; ring['C' + i] = c.clone().multiplyScalar(1.39); ring['H' + i] = c.clone().multiplyScalar(2.48);
+  }
+  const kek = [['C1', 'C2', 2], ['C2', 'C3', 1], ['C3', 'C4', 2], ['C4', 'C5', 1], ['C5', 'C6', 2], ['C6', 'C1', 1]];
+  const CHs = k => [1, 2, 3, 4, 5, 6].filter(i => i !== k).map(i => ['C' + i, 'H' + i, 1]);
+  const FX = [['Fe', 'X1', 1], ['Fe', 'X2', 1], ['Fe', 'X3', 1]];
+  const C1 = ring.C1, ang = [90, 210, 330].map(a => a * Math.PI / 180);
+  const flatFe = Fe => { const o = { Fe }; ang.forEach((a, i) => { o['X' + (i + 1)] = Fe.clone().add(V(Math.cos(a) * 2.3, Math.sin(a) * 2.3, 0)); }); return o; };
+  const pyrFe = Fe => { const o = { Fe }; ang.forEach((a, i) => { o['X' + (i + 1)] = Fe.clone().add(V(0.943 * Math.cos(a), 0.943 * Math.sin(a), 0.333).multiplyScalar(2.34)); }); return o; };
+  const f0p = Object.assign({}, ring, { Ba: C1.clone().add(V(0, 0, 3.6)), Bb: C1.clone().add(V(0, 0, 5.88)) }, flatFe(C1.clone().add(V(0, 0, 8.6))));
+  const f1p = Object.assign({}, ring, { Ba: C1.clone().add(V(0, 0, 3.1)), Bb: C1.clone().add(V(0, 0, 5.4)) }, pyrFe(C1.clone().add(V(0, 0, 7.9))));
+  const Bb2 = P(2.9, 3.6, -0.6);
+  const f2p = Object.assign({}, ring, { Ba: add(C1, V(0, 0.577, 0.816), 1.97), H1: add(C1, V(0, 0.577, -0.816), 1.10), Bb: Bb2 }, pyrFe(Bb2.clone().add(V(0, 0, 2.34))));
+  const Bb3 = P(3.3, 3.9, -0.6);
+  const Fe3 = P(4.4, 2.2, 3.6), f3p = Object.assign({}, ring, { Ba: add(C1, V(0, 1, 0), 1.89), Bb: Bb3, H1: add(Bb3, V(-1, -0.3, 0), 1.41), Fe: Fe3 });
+  ang.forEach((a, i) => { f3p['X' + (i + 1)] = Fe3.clone().add(V(Math.cos(a) * 2.3, Math.sin(a) * 2.3, 0)); });
+  const f0 = { pos: f0p, bonds: [...kek, ...CHs(0), ['Ba', 'Bb', 1], ...FX], arrows: [{ from: 'Bb', to: 'Fe', bend: [1, 0, 0] }] };
+  const f1 = { pos: f1p, bonds: [...kek, ...CHs(0), ['Ba', 'Bb', 1], ['Bb', 'Fe', 1], ...FX], charge: { Ba: 'δ+', Fe: 'δ−' },
+    arrows: [{ from: ['C1', 'C2'], to: 'Ba', bend: [0, 1, 0] }, { from: ['Ba', 'Bb'], to: 'Bb', bend: [1, 0, 0] }] };
+  const sig = [['C1', 'C2', 1], ['C2', 'C3', 1], ['C3', 'C4', 2], ['C4', 'C5', 1], ['C5', 'C6', 2], ['C6', 'C1', 1]];
+  const f2 = { pos: f2p, bonds: [...sig, ...CHs(0), ['C1', 'Ba', 1], ['Bb', 'Fe', 1], ...FX], charge: { C2: '+', Fe: '−' },
+    arrows: [{ from: 'Bb', to: 'H1', bend: [0, 1, 0] }, { from: ['C1', 'H1'], to: ['C1', 'C2'], bend: [-1, 0, 0] }] };
+  const f3 = { pos: f3p, bonds: [...kek, ...CHs(1), ['C1', 'Ba', 1], ['H1', 'Bb', 1], ...FX] };
+  [f0, f1, f2, f3].forEach((fr, i) => Object.assign(fr, [
+    T0('Ausgangsstoffe', '反应物', 'Starting materials', 'C₆H₆  +  Br₂  +  FeBr₃'),
+    T0('Polarisierung durch FeBr₃', 'FeBr₃ 使 Br₂ 极化', 'Polarisation by FeBr₃', 'Brᵟ⁺–Br–FeBr₃ᵟ⁻'),
+    T0('σ-Komplex', 'σ 络合物', 'σ complex', 'C₆H₆Br⁺  +  FeBr₄⁻'),
+    T0('Produkte', '产物', 'Products', 'C₆H₅Br  +  HBr  +  FeBr₃')][i]));
+  return { atoms, frames: [f0, f1, f2, f3], center: [1.6, 2.4, 3.4], scale: 0.135, rotY: 0.9 };
+}
+
+export const SCHEMES = { radsub: radsub(), add: addBr(), sn2: sn2(), sn1: sn1(), sear: sear(), e2: e2(), e1: e1(), sn2e: sn2e(), e2t: e2t() };
+/* pick mode (substitution or elimination?): halogenoalkane × route → scheme; ok: main / minor / no (not possible) */
+export const PICK = {
+  'me-S': { scheme: 'sn2', ok: 'main' }, 'me-E': { scheme: 'sn2', ok: 'no' },
+  'pr-S': { scheme: 'sn2e', ok: 'main' }, 'pr-E': { scheme: 'e2', ok: 'minor' },
+  'te-S': { scheme: 'e2t', ok: 'no' }, 'te-E': { scheme: 'e2t', ok: 'main' }
+};
 
 /* ---------- flat part ---------- */
 const EQ = x => typeof x === 'string' ? x : T(x);
 function makeFlat(init) {
-  const st = Object.assign({ scheme: 'radsub', schemes: null, p: 0, target: null, light: false, seen: [], locked: [] }, init);
-  let api = null, svg, readout, bNext, bBack, bAgain, row, tLight, sScheme;
+  const st = Object.assign({ scheme: 'radsub', schemes: null, p: 0, target: null, light: false, seen: [], locked: [], noArrows: false, pick: false, sub: 'pr', way: 'S', hideArr: false }, init);
+  let api = null, svg, readout, bNext, bBack, bAgain, row, tLight, sScheme, sSub, sWay;
   const S = () => SCHEMES[st.scheme];
   const locked = k => st.locked.includes(k);
   const see = x => { if (!st.seen.includes(x)) st.seen.push(x); };
+  const pk = () => st.sub + '-' + st.way, blocked = () => st.pick && PICK[pk()].ok === 'no';
   const run = animator(st, 'p', 0.55, () => { if (st.target == null) see(st.scheme + ':' + Math.round(st.p)); update(); });
   const busy = () => st.target != null;
   const f = () => Math.round(st.p);
-  const canNext = () => !busy() && f() < S().frames.length - 1 && !(S().frames[f()].need === 'light' && !st.light);
+  const canNext = () => !busy() && !blocked() && f() < S().frames.length - 1 && !(S().frames[f()].need === 'light' && !st.light);
+  function setPick() { st.scheme = PICK[pk()].scheme; st.target = null; st.p = 0; }
   function build(stage, controls) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'walk-svg');
@@ -164,22 +333,26 @@ function makeFlat(init) {
     bAgain = el('button', { type: 'button', class: 'btn btn-small btn-ghost', onclick: () => { if (!locked('nav') && !busy()) { st.p = 0; update(); } } });
     row = el('div', { class: 'lens-ctl' }, bBack, bNext, bAgain);
     tLight = Controls.toggle({ label: () => T(STR.light), value: st.light, onChange: v => { if (locked('light')) { tLight.set(st.light); return; } st.light = v; update(); } });
-    sScheme = Controls.segmented({ label: () => T(STR.scheme), value: st.scheme, options: ['sn2', 'sn1'].map(k => ({ value: k, label: () => T(STR[k]) })),
+    sScheme = Controls.segmented({ label: () => T(STR.scheme), value: st.scheme, options: (st.schemes || ['sn2', 'sn1']).map(k => ({ value: k, label: () => T(STR[k]) })),
       onChange: v => { if (locked('scheme') || busy()) { sScheme.set(st.scheme); return; } st.scheme = v; st.p = 0; see(v + ':0'); update(); } });
+    const onPick = (k, ctl) => v => { if (locked('pick') || busy()) { ctl().set(st[k]); return; } st[k] = v; setPick(); see('pick:' + pk()); if (!blocked()) see(st.scheme + ':0'); update(); };
+    sSub = Controls.segmented({ label: () => T(STR.sub), value: st.sub, options: ['me', 'pr', 'te'].map(k => ({ value: k, label: () => T(STR[k]) })), onChange: onPick('sub', () => sSub) });
+    sWay = Controls.segmented({ label: () => T(STR.way), value: st.way, options: ['S', 'E'].map(k => ({ value: k, label: () => T(STR[k]) })), onChange: onPick('way', () => sWay) });
     readout = el('p', { class: 'sim-readout ray-readout' });
-    controls.append(sScheme.el, tLight.el, row, readout);
+    controls.append(sScheme.el, sSub.el, sWay.el, tLight.el, row, readout);
   }
   function draw() {
     svg.innerHTML = '';
     svg.setAttribute('viewBox', '0 0 300 190');
-    const s = svgKit(svg), fr = S().frames, n = fr.length, rh = Math.min(36, 180 / n), cur = f();
+    const s = svgKit(svg), fr = S().frames, n = fr.length, rh = Math.min(36, 180 / n), cur = blocked() ? -1 : f();
+    if (blocked()) svg.style.opacity = '0.45'; else svg.style.opacity = '';
     fr.forEach((x, i) => {
       const y = 8 + rh * i, on = i === cur && !busy(), done = i < cur || (i === cur && busy());
       if (i < n - 1) s.el('line', { x1: 16, y1: y + 10, x2: 16, y2: y + rh + 2, style: 'stroke:var(--muted);stroke-width:1.2;stroke-opacity:0.5' });
       s.el('circle', { cx: 16, cy: y + 10, r: 9, style: `fill:${on ? '#d0632c' : done ? '#2f6fae' : 'var(--surface, #fff)'};stroke:${on ? '#d0632c' : done ? '#2f6fae' : 'var(--muted)'};stroke-width:1.4` });
       s.txt(16, y + 14, String(i + 1), 10, 'middle', on || done ? '#fff' : 'var(--muted)', 700);
       s.txt(32, y + 11, T(x.t), 11, 'start', on ? 'var(--text)' : 'var(--muted)', on ? 800 : 600);
-      s.txt(32, y + 25, EQ(x.eq), 10, 'start', on ? '#b4521f' : 'var(--muted)', 600);
+      s.txt(32, y + 25, st.noArrows && i > cur ? '?' : EQ(x.eq), 10, 'start', on ? '#b4521f' : 'var(--muted)', 600);
     });
   }
   function update() {
@@ -190,9 +363,14 @@ function makeFlat(init) {
     tLight.set(st.light);
     tLight.el.style.display = st.scheme === 'radsub' && !locked('light') ? '' : 'none';
     sScheme.set(st.scheme);
-    sScheme.el.style.display = st.schemes && st.schemes.length > 1 && !locked('scheme') ? '' : 'none';
+    sScheme.el.style.display = !st.pick && st.schemes && st.schemes.length > 1 && !locked('scheme') ? '' : 'none';
+    sSub.set(st.sub); sWay.set(st.way);
+    sSub.el.style.display = sWay.el.style.display = st.pick && !locked('pick') ? '' : 'none';
+    st.hideArr = st.noArrows || blocked();
+    if (blocked()) row.style.display = 'none';
     const cur = fr[f()];
-    readout.textContent = (cur.need === 'light' && !st.light && !busy()) ? T(STR.dark) : T(STR.ro).replace('{i}', f() + 1).replace('{n}', fr.length).replace('{t}', T(cur.t) + ' – ' + EQ(cur.eq));
+    const step = (cur.need === 'light' && !st.light && !busy()) ? T(STR.dark) : T(STR.ro).replace('{i}', f() + 1).replace('{n}', fr.length).replace('{t}', T(cur.t) + ' – ' + EQ(cur.eq));
+    readout.textContent = st.pick ? T(STR[pk()]) + (blocked() ? '' : ' · ' + step) : step;
     draw();
     if (api) api.changed();
   }
@@ -202,7 +380,12 @@ function makeFlat(init) {
     apply(cfg) {
       if (cfg.reset) st.seen = [];
       if ('schemes' in cfg) st.schemes = cfg.schemes;
-      if ('scheme' in cfg) { st.scheme = cfg.scheme; st.target = null; st.p = 0; }
+      st.noArrows = !!cfg.noArrows;
+      st.pick = !!cfg.pick;
+      if ('sub' in cfg) st.sub = cfg.sub;
+      if ('way' in cfg) st.way = cfg.way;
+      if (st.pick) setPick();
+      else if ('scheme' in cfg) { st.scheme = cfg.scheme; st.target = null; st.p = 0; }
       if ('f' in cfg) { st.target = null; st.p = cfg.f; }
       if ('light' in cfg) st.light = cfg.light;
       st.locked = cfg.locked ? cfg.locked.slice() : [];
@@ -318,8 +501,8 @@ function createView(container, flat) {
       let L = labs[k]; if (!L) { L = labs[k] = { v: V(0, 0, 0), l: bench.label(V(0, 0, 0), { offset: V(0, 0.075, 0) }) }; L.l.retarget(L.v); }
       L.v.copy(pos[k]); holder.localToWorld(L.v); L.l.text = ch[k]; L.l.show(true);
     }
-    const ak = rest ? st.scheme + ':' + Math.round(p) : '';
-    if (ak !== arrowKey) { arrows.forEach(a => holder.remove(a)); arrows = []; arrowKey = ak; if (rest && F.arrows && !(F.need === 'light' && !st.light)) arrows = F.arrows.map(a => makeArrow(a, pos)); }
+    const ak = rest && !st.hideArr ? st.scheme + ':' + Math.round(p) : '';
+    if (ak !== arrowKey) { arrows.forEach(a => holder.remove(a)); arrows = []; arrowKey = ak; if (ak && F.arrows && !(F.need === 'light' && !st.light)) arrows = F.arrows.map(a => makeArrow(a, pos)); }
     if (rest && F.need === 'light' && arrows.length === 0 && st.light) { arrowKey = ''; }
   });
   return { sync() {}, bench };
