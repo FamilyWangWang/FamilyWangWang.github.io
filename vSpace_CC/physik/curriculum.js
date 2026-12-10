@@ -44,7 +44,9 @@
         ['D08', 'Halbleiter und Diode', '半导体与二极管', 'Semiconductors and the diode', { status: 'ready', pre: ['E-D01'] }],
         ['D09', 'Der Transistor als Schalter', '晶体管作开关', 'The transistor as a switch', { status: 'ready', pre: ['E-D08'] }],
         ['D10', 'Spule und Kondensator im Wechselstromkreis', '交流电路中的线圈与电容器', 'Coil and capacitor in AC circuits', { status: 'ready', pre: ['E-C06', 'E-D02'] }],
-        ['D11', 'Der Hertzsche Dipol', '赫兹偶极子', 'The Hertzian dipole', { status: 'ready', pre: ['E-D07', 'S-D02'] }]
+        ['D11', 'Der Hertzsche Dipol', '赫兹偶极子', 'The Hertzian dipole', { status: 'ready', pre: ['E-D07', 'S-D02'] }],
+        ['D12', 'Magnetfeld einer Spule und Erdmagnetfeld', '通电线圈的磁场与地磁场', "The field of a coil and Earth's magnetic field", { status: 'ready', pre: ['E-C03'] }],
+        ['D13', 'Potential und Äquipotentiallinien', '电势与等势线', 'Potential and equipotential lines', { status: 'ready', pre: ['E-D01'] }]
       ]
     },
     {
@@ -114,7 +116,9 @@
         ['D08', 'Drehimpuls und Drehimpulserhaltung', '角动量与角动量守恒', 'Angular momentum and its conservation', { status: 'ready', pre: ['M-D07', 'M-D03'] }],
         ['D09', 'Kreisel und Präzession', '陀螺与进动', 'Gyroscope and precession', { status: 'ready', pre: ['M-D08'] }],
         ['D10', 'Lichtuhr und Zeitdilatation', '光钟与时间膨胀', 'Light clock and time dilation', { status: 'ready', pre: ['M-C01'] }],
-        ['D11', 'Längenkontraktion und Myonen', '长度收缩与 μ 子', 'Length contraction and muons', { status: 'ready', pre: ['M-D10', 'K-C03'] }]
+        ['D11', 'Längenkontraktion und Myonen', '长度收缩与 μ 子', 'Length contraction and muons', { status: 'ready', pre: ['M-D10', 'K-C03'] }],
+        ['D12', 'Strömungen: Kontinuität und Bernoulli', '流体：连续性方程与伯努利原理', 'Flow: continuity and Bernoulli', { status: 'ready', pre: ['M-C08'] }],
+        ['D13', 'Dynamischer Auftrieb am Tragflügel', '机翼的升力', 'Lift on a wing', { status: 'ready', pre: ['M-D12'] }]
       ]
     },
     {
