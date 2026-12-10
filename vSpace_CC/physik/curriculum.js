@@ -40,7 +40,11 @@
         ['D04', 'Die Lorentzkraft', '洛伦兹力', 'The Lorentz force', { status: 'ready', pre: ['E-C03'] }],
         ['D05', 'Geladene Teilchen im Magnetfeld', '磁场中的带电粒子', 'Charged particles in a magnetic field', { status: 'ready', pre: ['E-D04'] }],
         ['D06', 'Induktionsgesetz und lenzsche Regel', '法拉第电磁感应定律与楞次定律', "Faraday's law and Lenz's rule", { status: 'ready', pre: ['E-C05'] }],
-        ['D07', 'Der elektromagnetische Schwingkreis', 'LC 振荡电路', 'The LC oscillator', { status: 'ready', pre: ['E-D02', 'E-D06'] }]
+        ['D07', 'Der elektromagnetische Schwingkreis', 'LC 振荡电路', 'The LC oscillator', { status: 'ready', pre: ['E-D02', 'E-D06'] }],
+        ['D08', 'Halbleiter und Diode', '半导体与二极管', 'Semiconductors and the diode', { status: 'ready', pre: ['E-D01'] }],
+        ['D09', 'Der Transistor als Schalter', '晶体管作开关', 'The transistor as a switch', { status: 'ready', pre: ['E-D08'] }],
+        ['D10', 'Spule und Kondensator im Wechselstromkreis', '交流电路中的线圈与电容器', 'Coil and capacitor in AC circuits', { status: 'ready', pre: ['E-C06', 'E-D02'] }],
+        ['D11', 'Der Hertzsche Dipol', '赫兹偶极子', 'The Hertzian dipole', { status: 'ready', pre: ['E-D07', 'S-D02'] }]
       ]
     },
     {
