@@ -120,7 +120,11 @@
         ['D05', 'Lagebeziehungen und Abstände', '位置关系与距离', 'Relative positions and distances', { status: 'ready', pre: ['V-D03', 'V-D04'] }],
         ['D06', 'Schatten und Parallelprojektion', '影子与平行投影', 'Shadows and parallel projection', { status: 'ready', pre: ['V-D02'] }],
         ['D07', 'Ein Lichtstrahl trifft eine Ebene', '光线射向平面', 'A light ray hits a plane', { status: 'ready', pre: ['V-D03'] }],
-        ['D08', 'Matrizen als Abbildungen', '矩阵：空间中的变换', 'Matrices as maps', { status: 'ready', pre: ['V-D06'] }]
+        ['D08', 'Matrizen als Abbildungen', '矩阵：空间中的变换', 'Matrices as maps', { status: 'ready', pre: ['V-D06'] }],
+        ['D09', 'Kreuzprodukt und Spatprodukt', '向量积与混合积', 'Cross product and triple product', { status: 'ready', pre: ['V-D04'] }],
+        ['D10', 'Spiegelungen im Raum', '空间中的对称变换', 'Reflections in space', { status: 'ready', pre: ['V-D05'] }],
+        ['D11', 'Kugelgleichung und Tangentialebene', '球面方程与切平面', 'Sphere equation and tangent plane', { status: 'ready', pre: ['V-D05'] }],
+        ['D12', 'Zentralprojektion: Schatten einer Lampe', '中心投影：灯光下的影子', 'Central projection: shadows of a lamp', { status: 'ready', pre: ['V-D06'] }]
       ]
     }
   ]
