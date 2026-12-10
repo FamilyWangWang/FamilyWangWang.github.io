@@ -40,7 +40,11 @@
         ['D05', 'Reaktionsenthalpie und der Satz von Hess', '反应焓与盖斯定律', 'Enthalpy of reaction and Hess’s law', { status: 'ready', pre: ['R-C03'] }],
         ['D06', 'Reaktionsenthalpie aus Bindungsenthalpien', '由键焓计算反应焓', 'Enthalpy of reaction from bond enthalpies', { status: 'ready', pre: ['R-D05', 'B-C02'] }],
         ['D07', 'Entropie', '熵', 'Entropy', { status: 'ready', pre: ['R-D05'] }],
-        ['D08', 'Gibbs-Energie: Wann läuft eine Reaktion freiwillig ab?', '吉布斯自由能：反应何时自发进行？', 'Gibbs energy: when does a reaction run by itself?', { status: 'ready', pre: ['R-D07'] }]
+        ['D08', 'Gibbs-Energie: Wann läuft eine Reaktion freiwillig ab?', '吉布斯自由能：反应何时自发进行？', 'Gibbs energy: when does a reaction run by itself?', { status: 'ready', pre: ['R-D07'] }],
+        ['D09', 'Geschwindigkeitsgesetz und Reaktionsordnung', '速率方程与反应级数', 'Rate law and reaction order', { status: 'ready', pre: ['R-C02'] }],
+        ['D10', 'Halbwertszeit: Reaktionen 0. und 1. Ordnung', '半衰期：零级与一级反应', 'Half-life: zero- and first-order reactions', { status: 'ready', pre: ['R-D09'] }],
+        ['D11', 'Temperatur und Geschwindigkeit: die Arrhenius-Gleichung', '温度与速率：阿伦尼乌斯方程', 'Temperature and rate: the Arrhenius equation', { status: 'ready', pre: ['R-C03', 'R-D09'] }],
+        ['D12', 'Reaktionsmechanismus und geschwindigkeits­bestimmender Schritt', '反应机理与决速步', 'Reaction mechanism and the rate-determining step', { status: 'ready', pre: ['R-D09', 'C-D10'] }]
       ]
     },
     {
@@ -59,7 +63,11 @@
         ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', pre: ['B-C03'] }],
         ['D01', 'Metallbindung und dichteste Kugelpackungen', '金属键与最密堆积', 'Metallic bonding and close packing', { status: 'ready', pre: ['B-C01'] }],
         ['D02', 'Elementarzellen: Metall- und Salzkristalle', '晶胞：金属晶体与盐晶体', 'Unit cells: metal and salt crystals', { status: 'ready', pre: ['B-D01'] }],
-        ['D03', 'Orbitalmodell und Hybridisierung', '轨道模型与杂化', 'Orbital model and hybridisation', { status: 'ready', pre: ['B-C03'] }]
+        ['D03', 'Orbitalmodell und Hybridisierung', '轨道模型与杂化', 'Orbital model and hybridisation', { status: 'ready', pre: ['B-C03'] }],
+        ['D04', 'Komplexverbindungen: Aufbau und Gestalt', '配位化合物：组成与构型', 'Coordination compounds: structure and shape', { status: 'ready', pre: ['B-C03', 'H-C03'] }],
+        ['D05', 'Chelatkomplexe und der Chelateffekt', '螯合物与螯合效应', 'Chelate complexes and the chelate effect', { status: 'ready', pre: ['B-D04', 'R-D07'] }],
+        ['D06', 'Warum Komplexe farbig sind', '配合物为什么有颜色', 'Why complexes are coloured', { status: 'ready', pre: ['B-D04', 'B-D03'] }],
+        ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', pre: ['B-D05', 'R-D02'] }]
       ]
     },
     {
