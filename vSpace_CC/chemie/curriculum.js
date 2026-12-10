@@ -17,7 +17,8 @@
         ['A01', 'Stoffeigenschaften: die Dichte', '物质的性质：密度', 'Properties of substances: density', { status: 'ready' }],
         ['A02', 'Trennverfahren', '分离方法', 'Separation methods', { status: 'ready', pre: ['T-A01'] }],
         ['B01', 'Reinstoffe, Gemische und das Teilchenmodell', '纯净物、混合物和粒子模型', 'Pure substances, mixtures and the particle model', { status: 'ready', pre: ['T-A02'] }],
-        ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', { status: 'ready', pre: ['T-B01'] }]
+        ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', { status: 'ready', pre: ['T-B01'] }],
+        ['C01', 'Chromatographie', '色谱法', 'Chromatography', { status: 'ready', pre: ['T-A02'] }]
       ]
     },
     {
@@ -67,7 +68,9 @@
         ['D04', 'Komplexverbindungen: Aufbau und Gestalt', '配位化合物：组成与构型', 'Coordination compounds: structure and shape', { status: 'ready', pre: ['B-C03', 'H-C03'] }],
         ['D05', 'Chelatkomplexe und der Chelateffekt', '螯合物与螯合效应', 'Chelate complexes and the chelate effect', { status: 'ready', pre: ['B-D04', 'R-D07'] }],
         ['D06', 'Warum Komplexe farbig sind', '配合物为什么有颜色', 'Why complexes are coloured', { status: 'ready', pre: ['B-D04', 'B-D03'] }],
-        ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', pre: ['B-D05', 'R-D02'] }]
+        ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', pre: ['B-D05', 'R-D02'] }],
+        ['D08', 'Orbitale: Formen und Knotenflächen', '原子轨道：形状与节面', 'Orbitals: shapes and nodes', { status: 'ready', pre: ['B-D03'] }],
+        ['D09', 'Elektronenkonfiguration und Ionisierungsenergien', '电子排布与逐级电离能', 'Electron configuration and ionisation energies', { status: 'ready', pre: ['B-D08', 'B-B02'] }]
       ]
     },
     {
@@ -103,7 +106,8 @@
         ['D18', 'Nukleophile Addition an die Carbonylgruppe', '羰基的亲核加成', 'Nucleophilic addition to the carbonyl group', { status: 'ready', pre: ['C-C04', 'C-D09'] }],
         ['D19', 'Isomerie im Überblick', '同分异构现象概览', 'Isomerism: an overview', { status: 'ready', pre: ['C-C02', 'C-D01'] }],
         ['D20', 'Konjugierte Doppelbindungen und Farbe', '共轭双键与颜色', 'Conjugated double bonds and colour', { status: 'ready', pre: ['C-D02', 'B-D03'] }],
-        ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', pre: ['C-D03', 'C-D08'] }]
+        ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', pre: ['C-D03', 'C-D08'] }],
+        ['D22', 'IR-Spektroskopie', '红外光谱', 'IR spectroscopy', { status: 'ready', pre: ['C-C06', 'B-C04'] }]
       ]
     },
     {
