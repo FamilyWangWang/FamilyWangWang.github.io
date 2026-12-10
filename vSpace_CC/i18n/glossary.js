@@ -555,6 +555,12 @@ window.GLOSSARY = {
   sekante:         { de: 'Sekante',               zh: '割线',         en: 'secant' },
   tangente:        { de: 'Tangente',              zh: '切线',         en: 'tangent' },
   ableitung:       { de: 'Ableitung',             zh: '导数',         en: 'derivative' },
+  funktion_2var:   { de: 'Funktion mit zwei Variablen', zh: '二元函数', en: 'function of two variables' },
+  hoehenlinie:     { de: 'Höhenlinie',            zh: '等高线',       en: 'contour line' },
+  partielle_ableitung: { de: 'partielle Ableitung', zh: '偏导数',     en: 'partial derivative' },
+  tangentialebene: { de: 'Tangentialebene',       zh: '切平面',       en: 'tangent plane' },
+  extrempunkt:     { de: 'Extrempunkt',           zh: '极值点',       en: 'extremum' },
+  sattelpunkt:     { de: 'Sattelpunkt',           zh: '鞍点',         en: 'saddle point' },
   integral:        { de: 'Integral',              zh: '积分',         en: 'integral' },
   rotationskoerper: { de: 'Rotationskörper',      zh: '旋转体',       en: 'solid of revolution' },
   // Chemie

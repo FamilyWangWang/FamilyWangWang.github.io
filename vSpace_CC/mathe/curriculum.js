@@ -75,7 +75,11 @@
         ['D01', 'Von der Sekante zur Tangente', '从割线到切线', 'From secant to tangent', { status: 'ready', pre: ['F-B01'] }],
         ['D02', 'Die größte Schachtel', '容积最大的纸盒', 'The biggest box', { status: 'ready', pre: ['A-D01'] }],
         ['D03', 'Flächen aus Streifen: Ober- und Untersumme', '用长条拼面积：上和与下和', 'Areas from strips: upper and lower sums', { status: 'ready', pre: ['I-C01'] }],
-        ['D04', 'Rotationskörper', '旋转体', 'Solids of revolution', { status: 'ready', pre: ['A-D03'] }]
+        ['D04', 'Rotationskörper', '旋转体', 'Solids of revolution', { status: 'ready', pre: ['A-D03'] }],
+        ['D05', 'Flächen im Raum: z = f(x, y)', '空间曲面：z = f(x, y)', 'Surfaces in space: z = f(x, y)', { status: 'ready', pre: ['V-D01'] }],
+        ['D06', 'Höhenlinien', '等高线', 'Contour lines', { status: 'ready', pre: ['A-D05'] }],
+        ['D07', 'Partielle Ableitungen und Tangentialebene', '偏导数与切平面', 'Partial derivatives and the tangent plane', { status: 'ready', pre: ['A-D05', 'A-D01', 'V-D03'] }],
+        ['D08', 'Extrem- und Sattelpunkte', '极值点与鞍点', 'Extrema and saddle points', { status: 'ready', pre: ['A-D07'] }]
       ]
     },
     {
