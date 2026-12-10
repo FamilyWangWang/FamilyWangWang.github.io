@@ -108,7 +108,9 @@
         ['D06', 'Drehmoment und Gleichgewicht', '力矩与转动平衡', 'Torque and rotational equilibrium', { status: 'ready', pre: ['M-B05'] }],
         ['D07', 'Das Trägheitsmoment', '转动惯量', 'Moment of inertia', { status: 'ready', pre: ['M-D06', 'M-D02'] }],
         ['D08', 'Drehimpuls und Drehimpulserhaltung', '角动量与角动量守恒', 'Angular momentum and its conservation', { status: 'ready', pre: ['M-D07', 'M-D03'] }],
-        ['D09', 'Kreisel und Präzession', '陀螺与进动', 'Gyroscope and precession', { status: 'ready', pre: ['M-D08'] }]
+        ['D09', 'Kreisel und Präzession', '陀螺与进动', 'Gyroscope and precession', { status: 'ready', pre: ['M-D08'] }],
+        ['D10', 'Lichtuhr und Zeitdilatation', '光钟与时间膨胀', 'Light clock and time dilation', { status: 'ready', pre: ['M-C01'] }],
+        ['D11', 'Längenkontraktion und Myonen', '长度收缩与 μ 子', 'Length contraction and muons', { status: 'ready', pre: ['M-D10', 'K-C03'] }]
       ]
     },
     {
@@ -185,7 +187,9 @@
         ['D02', 'Elektronenbeugung', '电子衍射', 'Electron diffraction', { status: 'ready', pre: ['O-D03'] }],
         ['D03', 'Wellenfunktion und Wahrscheinlichkeit', '波函数与概率', 'Wave function and probability', { status: 'ready', pre: ['Q-D02'] }],
         ['D04', 'Die Unschärferelation', '不确定性原理', 'The uncertainty principle', { status: 'ready', pre: ['Q-D03'] }],
-        ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', pre: ['Q-D01'] }]
+        ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', pre: ['Q-D01'] }],
+        ['D06', 'Der Franck-Hertz-Versuch', '弗兰克-赫兹实验', 'The Franck–Hertz experiment', { status: 'ready', pre: ['Q-D05', 'E-D03'] }],
+        ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', pre: ['Q-D03'] }]
       ]
     }
   ]

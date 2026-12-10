@@ -194,7 +194,7 @@ function makeFlat(init) {
     show(ctl.d.el, m === 'inertia' && !locked('d')); show(rowI, m === 'inertia' && !locked('run'));
     show(ctl.dS.el, m === 'spin' && !locked('dS')); show(rowS, m === 'spin' && !locked('push'));
     show(ctl.f.el, m === 'gyro' && !locked('f')); show(ctl.dir.el, m === 'gyro' && !locked('dir')); show(rowG, m === 'gyro' && !locked('go'));
-    ctl.r2.set(st.r2); ctl.al.set(st.al); ctl.d.set(st.d); ctl.dS.set(st.dS); ctl.f.set(st.f); ctl.dir.set(st.dir); ctl.dir.relabel();
+    ctl.r2.set(st.r2); ctl.al.set(st.al); ctl.d.set(st.d); ctl.dS.set(st.dS); ctl.f.set(st.f); ctl.dir.set(st.dir); Object.values(ctl).forEach(c => c.relabel());
     bRun.textContent = T(STR.run); bAgain.textContent = T(STR.again); bRun.disabled = st.phase !== 'ready'; bAgain.disabled = st.phase === 'ready';
     bPush.textContent = T(st.spin ? STR.stop : STR.push);
     bGo.textContent = T(STR.go); bHold.textContent = T(STR.hold); bGo.disabled = st.gphase !== 'hold'; bHold.disabled = st.gphase === 'hold';
