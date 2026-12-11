@@ -110,6 +110,8 @@
           const c = this.steps[k].sim;
           if (c) { Object.assign(merged, c); if (!c.locked) merged.locked = []; }
         }
+        // 'hide' belongs to a single step (predict steps); never carry it over from earlier steps.
+        merged.hide = !!(step.sim && step.sim.hide);
         this.sim.apply(merged);
       }
       // A task whose goal already holds on entry (e.g. "read the value") counts as done.

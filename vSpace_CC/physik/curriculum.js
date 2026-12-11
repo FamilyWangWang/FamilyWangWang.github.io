@@ -48,7 +48,11 @@
         ['D12', 'Magnetfeld einer Spule und Erdmagnetfeld', '通电线圈的磁场与地磁场', "The field of a coil and Earth's magnetic field", { status: 'ready', pre: ['E-C03'] }],
         ['D13', 'Potential und Äquipotentiallinien', '电势与等势线', 'Potential and equipotential lines', { status: 'ready', pre: ['E-D01'] }],
         ['D14', 'Die elektromagnetische Welle und ihre Polarisation', '电磁波及其偏振', 'The electromagnetic wave and its polarisation', { status: 'ready', pre: ['E-D11'] }],
-        ['D15', 'Drehstrom und das magnetische Drehfeld', '三相电与旋转磁场', 'Three-phase current and the rotating magnetic field', { status: 'ready', pre: ['E-D12'] }]
+        ['D15', 'Drehstrom und das magnetische Drehfeld', '三相电与旋转磁场', 'Three-phase current and the rotating magnetic field', { status: 'ready', pre: ['E-D12'] }],
+        ['D16', 'Der Hall-Effekt', '霍尔效应', 'The Hall effect', { status: 'ready', pre: ['E-D04'] }],
+        ['D17', 'Das Zyklotron', '回旋加速器', 'The cyclotron', { status: 'ready', pre: ['E-D05'] }],
+        ['D18', 'Magnetische Flasche: Strahlungsgürtel und Polarlicht', '磁瓶：辐射带与极光', 'Magnetic bottle: radiation belts and aurora', { status: 'ready', pre: ['E-D05'] }],
+        ['D19', 'Wirbelströme', '涡流', 'Eddy currents', { status: 'ready', pre: ['E-D06'] }]
       ]
     },
     {
@@ -82,7 +86,7 @@
         ['D07', 'Interferenz an dünnen Schichten', '薄膜干涉', 'Interference in thin films', { status: 'ready', pre: ['O-D03'] }],
         ['D08', 'Das Michelson-Interferometer', '迈克耳孙干涉仪', 'The Michelson interferometer', { status: 'ready', pre: ['O-D03'] }],
         ['D09', 'Beugung an der Kreisblende und Auflösungsvermögen', '圆孔衍射与分辨本领', 'Diffraction at a circular aperture and resolving power', { status: 'ready', pre: ['O-D02'] }],
-        ['D10', 'Bragg-Reflexion: Röntgenstrahlen am Kristall', '布拉格反射：晶体上的 X 射线', 'Bragg reflection: X-rays on a crystal', { status: 'ready', pre: ['O-D04'] }]
+        ['D10', 'Bragg-Reflexion: Röntgenstrahlen am Kristall', '布拉格反射：晶体上的 X 射线', 'Bragg reflection: X-rays on a crystal', { status: 'ready', pre: ['O-D04'] }],
       ]
     },
     {
@@ -126,7 +130,11 @@
         ['D12', 'Strömungen: Kontinuität und Bernoulli', '流体：连续性方程与伯努利原理', 'Flow: continuity and Bernoulli', { status: 'ready', pre: ['M-C08'] }],
         ['D13', 'Dynamischer Auftrieb am Tragflügel', '机翼的升力', 'Lift on a wing', { status: 'ready', pre: ['M-D12'] }],
         ['D14', 'Die Corioliskraft auf der Drehscheibe', '转盘上的科里奥利力', 'The Coriolis force on a turntable', { status: 'ready', pre: ['M-D02'] }],
-        ['D15', 'Das Foucault-Pendel: die Erde dreht sich', '傅科摆：地球在自转', 'The Foucault pendulum: the Earth turns', { status: 'ready', pre: ['M-D14'] }]
+        ['D15', 'Das Foucault-Pendel: die Erde dreht sich', '傅科摆：地球在自转', 'The Foucault pendulum: the Earth turns', { status: 'ready', pre: ['M-D14'] }],
+        ['D16', 'Satellitenbahnen und geostationäre Satelliten', '卫星轨道与地球静止卫星', 'Satellite orbits and geostationary satellites', { status: 'ready', pre: ['M-D04'] }],
+        ['D17', 'Der Hohmann-Transfer: Flug zum Mars', '霍曼转移：飞往火星', 'The Hohmann transfer: flight to Mars', { status: 'ready', pre: ['M-D05'] }],
+        ['D18', 'Swing-by: Schwung holen am Planeten', '引力弹弓：借行星加速', 'Swing-by: gaining speed at a planet', { status: 'ready', pre: ['M-D03'] }],
+        ['D19', 'Die Lagrange-Punkte', '拉格朗日点', 'The Lagrange points', { status: 'ready', pre: ['M-D14'] }]
       ]
     },
     {
