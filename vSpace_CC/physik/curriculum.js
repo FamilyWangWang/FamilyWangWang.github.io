@@ -230,7 +230,11 @@
         ['D01', 'Die Schleifenbewegung der Planeten', '行星的逆行', 'The retrograde motion of the planets', { status: 'ready', pre: ['U-C02', 'M-D05'] }],
         ['D02', 'Die Sternparallaxe', '恒星视差', 'Stellar parallax', { status: 'ready', pre: ['U-C01'] }],
         ['D03', 'Warum nicht jeden Monat eine Finsternis?', '为什么不是每个月都有交食？', 'Why not an eclipse every month?', { status: 'ready', pre: ['U-B02'] }],
-        ['D04', 'Das Hertzsprung-Russell-Diagramm', '赫罗图', 'The Hertzsprung–Russell diagram', { status: 'ready', pre: ['U-D02'] }]
+        ['D04', 'Das Hertzsprung-Russell-Diagramm', '赫罗图', 'The Hertzsprung–Russell diagram', { status: 'ready', pre: ['U-D02'] }],
+        ['D05', 'Ebbe und Flut: die Gezeiten', '涨潮与落潮：潮汐', 'Ebb and flow: the tides', { status: 'ready', pre: ['U-B02', 'M-D04'] }],
+        ['D06', 'Exoplaneten aufspüren: Transit und Radialgeschwindigkeit', '寻找系外行星：凌星与视向速度', 'Finding exoplanets: transit and radial velocity', { status: 'ready', pre: ['M-D05', 'S-D04'] }],
+        ['D07', 'Das expandierende Weltall: Hubble-Gesetz und Rotverschiebung', '膨胀的宇宙：哈勃定律与红移', 'The expanding universe: Hubble law and redshift', { status: 'ready', pre: ['U-D04'] }],
+        ['D08', 'Gravitationslinsen und Einsteinringe', '引力透镜与爱因斯坦环', 'Gravitational lenses and Einstein rings', { status: 'ready', pre: ['U-D07', 'M-D04'] }]
       ]
     }
   ]

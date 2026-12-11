@@ -259,6 +259,11 @@ window.GLOSSARY = {
   aphel:           { de: 'Aphel',                 zh: '远日点',       en: 'aphelion' },
   astronomische_einheit: { de: 'Astronomische Einheit', zh: '天文单位', en: 'astronomical unit' },
   umlaufzeit:      { de: 'Umlaufzeit',            zh: '公转周期',     en: 'orbital period' },
+  gezeiten:        { de: 'Gezeiten',              zh: '潮汐',         en: 'tides' },
+  exoplanet:       { de: 'Exoplanet',             zh: '系外行星',     en: 'exoplanet' },
+  hubble_gesetz:   { de: 'Hubble-Gesetz',         zh: '哈勃定律',     en: 'Hubble law' },
+  rotverschiebung: { de: 'Rotverschiebung',       zh: '红移',         en: 'redshift' },
+  gravitationslinse: { de: 'Gravitationslinse',   zh: '引力透镜',     en: 'gravitational lens' },
   // --- more electricity ---
   schaltzeichen:   { de: 'Schaltzeichen',         zh: '电路元件符号', en: 'circuit symbol' },
   ueberlastung:    { de: 'Überlastung',           zh: '过载',         en: 'overload' },
