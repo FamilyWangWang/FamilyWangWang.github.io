@@ -149,7 +149,11 @@
         ['D01', 'Die Gaußsche Zahlenebene', '复平面', 'The Gauss plane', { status: 'ready', pre: ['V-D01'] }],
         ['D02', 'Multiplikation als Drehstreckung', '乘法：旋转加伸缩', 'Multiplication as rotation and stretching', { status: 'ready', pre: ['N-D01'] }],
         ['D03', 'Eulers Formel: e hoch it als Schraube', '欧拉公式：e 的 it 次方是一条螺旋线', 'Euler\'s formula: e to the it as a helix', { status: 'ready', pre: ['N-D02'] }],
-        ['D04', 'Das Betragsgebirge und der Fundamentalsatz der Algebra', '模的山地图与代数基本定理', 'The modulus landscape and the fundamental theorem of algebra', { status: 'ready', pre: ['N-D01'] }]
+        ['D04', 'Das Betragsgebirge und der Fundamentalsatz der Algebra', '模的山地图与代数基本定理', 'The modulus landscape and the fundamental theorem of algebra', { status: 'ready', pre: ['N-D01'] }],
+        ['D05', 'Wurzeln und die Riemannsche Fläche', '方根与黎曼面', 'Roots and the Riemann surface', { status: 'ready', pre: ['N-D02'] }],
+        ['D06', 'Die Riemannsche Zahlenkugel', '黎曼球面', 'The Riemann sphere', { status: 'ready', pre: ['N-D01'] }],
+        ['D07', 'Komplexe Funktionen als Flächen: Höhenlinien und Winkeltreue', '复变函数的曲面：等高线与保角性', 'Complex functions as surfaces: level lines and conformality', { status: 'ready', pre: ['N-D04'] }],
+        ['D08', 'Mandelbrot- und Julia-Mengen', '曼德博集合与朱利亚集合', 'Mandelbrot and Julia sets', { status: 'ready', pre: ['N-D02'] }]
       ]
     }
   ]
