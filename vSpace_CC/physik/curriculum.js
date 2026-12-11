@@ -174,7 +174,11 @@
         ['D02', 'Mechanische Wellen', '机械波', 'Mechanical waves', { status: 'ready', pre: ['S-D01'] }],
         ['D03', 'Überlagerung und stehende Wellen', '波的叠加与驻波', 'Superposition and standing waves', { status: 'ready', pre: ['S-D02'] }],
         ['D04', 'Der Dopplereffekt', '多普勒效应', 'The Doppler effect', { status: 'ready', pre: ['S-D02'] }],
-        ['D05', 'Resonanz', '共振', 'Resonance', { status: 'ready', pre: ['S-D01'] }]
+        ['D05', 'Resonanz', '共振', 'Resonance', { status: 'ready', pre: ['S-D01'] }],
+        ['D06', 'Pfeifen: stehende Schallwellen in Luftsäulen', '管乐：空气柱中的驻声波', 'Pipes: standing sound waves in air columns', { status: 'ready', pre: ['S-D03'] }],
+        ['D07', 'Chladni-Figuren: Eigenschwingungen einer Membran', '克拉德尼图形：薄膜的本征振动', 'Chladni figures: natural modes of a membrane', { status: 'ready', pre: ['S-D03'] }],
+        ['D08', 'Klangfarbe und Fourier-Synthese', '音色与傅里叶合成', 'Timbre and Fourier synthesis', { status: 'ready', pre: ['S-D03'] }],
+        ['D09', 'Überschall und der Machsche Kegel', '超声速与马赫锥', 'Supersonic speed and the Mach cone', { status: 'ready', pre: ['S-D04'] }]
       ]
     },
     {
