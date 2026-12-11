@@ -119,7 +119,11 @@
         ['D20', 'Konjugierte Doppelbindungen und Farbe', '共轭双键与颜色', 'Conjugated double bonds and colour', { status: 'ready', pre: ['C-D02', 'B-D03'] }],
         ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', pre: ['C-D03', 'C-D08'] }],
         ['D22', 'IR-Spektroskopie', '红外光谱', 'IR spectroscopy', { status: 'ready', pre: ['C-C06', 'B-C04'] }],
-        ['D23', '¹H-NMR-Spektroskopie', '核磁共振氢谱', '¹H NMR spectroscopy', { status: 'ready', pre: ['C-D22'] }]
+        ['D23', '¹H-NMR-Spektroskopie', '核磁共振氢谱', '¹H NMR spectroscopy', { status: 'ready', pre: ['C-D22'] }],
+        ['D24', 'Cyclohexan: Sessel- und Wannenform', '环己烷：椅式与船式', 'Cyclohexane: chair and boat', { status: 'ready', pre: ['C-C01'] }],
+        ['D25', 'Die CIP-Regeln: R oder S?', 'CIP 规则：R 还是 S？', 'The CIP rules: R or S?', { status: 'ready', pre: ['C-D01'] }],
+        ['D26', 'Zwei Stereozentren: Diastereomere und die meso-Form', '两个手性中心：非对映体与内消旋体', 'Two stereocentres: diastereomers and the meso form', { status: 'ready', pre: ['C-D25'] }],
+        ['D27', 'Optische Aktivität: das Polarimeter', '旋光性：旋光仪', 'Optical activity: the polarimeter', { status: 'ready', pre: ['C-D01'] }]
       ]
     },
     {
