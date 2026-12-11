@@ -46,7 +46,9 @@
         ['D10', 'Spule und Kondensator im Wechselstromkreis', '交流电路中的线圈与电容器', 'Coil and capacitor in AC circuits', { status: 'ready', pre: ['E-C06', 'E-D02'] }],
         ['D11', 'Der Hertzsche Dipol', '赫兹偶极子', 'The Hertzian dipole', { status: 'ready', pre: ['E-D07', 'S-D02'] }],
         ['D12', 'Magnetfeld einer Spule und Erdmagnetfeld', '通电线圈的磁场与地磁场', "The field of a coil and Earth's magnetic field", { status: 'ready', pre: ['E-C03'] }],
-        ['D13', 'Potential und Äquipotentiallinien', '电势与等势线', 'Potential and equipotential lines', { status: 'ready', pre: ['E-D01'] }]
+        ['D13', 'Potential und Äquipotentiallinien', '电势与等势线', 'Potential and equipotential lines', { status: 'ready', pre: ['E-D01'] }],
+        ['D14', 'Die elektromagnetische Welle und ihre Polarisation', '电磁波及其偏振', 'The electromagnetic wave and its polarisation', { status: 'ready', pre: ['E-D11'] }],
+        ['D15', 'Drehstrom und das magnetische Drehfeld', '三相电与旋转磁场', 'Three-phase current and the rotating magnetic field', { status: 'ready', pre: ['E-D12'] }]
       ]
     },
     {
@@ -122,7 +124,9 @@
         ['D10', 'Lichtuhr und Zeitdilatation', '光钟与时间膨胀', 'Light clock and time dilation', { status: 'ready', pre: ['M-C01'] }],
         ['D11', 'Längenkontraktion und Myonen', '长度收缩与 μ 子', 'Length contraction and muons', { status: 'ready', pre: ['M-D10', 'K-C03'] }],
         ['D12', 'Strömungen: Kontinuität und Bernoulli', '流体：连续性方程与伯努利原理', 'Flow: continuity and Bernoulli', { status: 'ready', pre: ['M-C08'] }],
-        ['D13', 'Dynamischer Auftrieb am Tragflügel', '机翼的升力', 'Lift on a wing', { status: 'ready', pre: ['M-D12'] }]
+        ['D13', 'Dynamischer Auftrieb am Tragflügel', '机翼的升力', 'Lift on a wing', { status: 'ready', pre: ['M-D12'] }],
+        ['D14', 'Die Corioliskraft auf der Drehscheibe', '转盘上的科里奥利力', 'The Coriolis force on a turntable', { status: 'ready', pre: ['M-D02'] }],
+        ['D15', 'Das Foucault-Pendel: die Erde dreht sich', '傅科摆：地球在自转', 'The Foucault pendulum: the Earth turns', { status: 'ready', pre: ['M-D14'] }]
       ]
     },
     {
