@@ -87,7 +87,11 @@
         ['D13', 'Richtungsfelder und das Euler-Verfahren', '方向场与欧拉法', 'Slope fields and Euler\'s method', { status: 'ready', pre: ['A-D01'] }],
         ['D14', 'Räuber und Beute: das Lotka-Volterra-Modell', '捕食者与猎物：洛特卡–沃尔泰拉模型', 'Predators and prey: the Lotka–Volterra model', { status: 'ready', pre: ['A-D13'] }],
         ['D15', 'Gekoppelte Pendel: Eigenschwingungen und Schwebung', '耦合摆：本征振动与拍', 'Coupled pendulums: normal modes and beats', { status: 'ready', pre: ['A-D13', 'V-D16'] }],
-        ['D16', 'Chaos: der Lorenz-Attraktor', '混沌：洛伦兹吸引子', 'Chaos: the Lorenz attractor', { status: 'ready', pre: ['A-D14'] }]
+        ['D16', 'Chaos: der Lorenz-Attraktor', '混沌：洛伦兹吸引子', 'Chaos: the Lorenz attractor', { status: 'ready', pre: ['A-D14'] }],
+        ['D17', 'Quadriken: Flächen zweiten Grades', '二次曲面', 'Quadrics: surfaces of degree two', { status: 'ready', pre: ['A-D05', 'V-D11'] }],
+        ['D18', 'Regelflächen: gekrümmt aus geraden Linien', '直纹面：由直线构成的曲面', 'Ruled surfaces: curved from straight lines', { status: 'ready', pre: ['A-D17'] }],
+        ['D19', 'Die Krümmung von Flächen', '曲面的曲率', 'The curvature of surfaces', { status: 'ready', pre: ['A-D08', 'A-D09'] }],
+        ['D20', 'Geodäten: kürzeste Wege auf Flächen', '测地线：曲面上的最短路径', 'Geodesics: shortest paths on surfaces', { status: 'ready', pre: ['A-D19', 'I-C07'] }]
       ]
     },
     {
