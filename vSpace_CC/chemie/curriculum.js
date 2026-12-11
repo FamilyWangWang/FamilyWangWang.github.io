@@ -21,7 +21,11 @@
         ['C01', 'Chromatographie', '色谱法', 'Chromatography', { status: 'ready', pre: ['T-A02'] }],
         ['C02', 'Flammenfärbung und Linienspektren', '焰色反应与线状光谱', 'Flame tests and line spectra', { status: 'ready', pre: ['B-B01'] }],
         ['C03', 'Photometrie: das Lambert-Beer-Gesetz', '分光光度法：朗伯–比尔定律', 'Photometry: the Beer–Lambert law', { status: 'ready', pre: ['R-C01'] }],
-        ['D01', 'Massenspektrometrie und Isotope', '质谱法与同位素', 'Mass spectrometry and isotopes', { status: 'ready', pre: ['B-B01'] }]
+        ['D01', 'Massenspektrometrie und Isotope', '质谱法与同位素', 'Mass spectrometry and isotopes', { status: 'ready', pre: ['B-B01'] }],
+        ['D02', 'Phasendiagramme von Wasser und Kohlenstoffdioxid', '水和二氧化碳的相图', 'Phase diagrams of water and carbon dioxide', { status: 'ready', pre: ['T-B01'] }],
+        ['D03', 'Siedediagramm und fraktionierte Destillation', '沸点图与分馏', 'Boiling diagram and fractional distillation', { status: 'ready', pre: ['T-A02'] }],
+        ['D04', 'Osmose und osmotischer Druck', '渗透与渗透压', 'Osmosis and osmotic pressure', { status: 'ready', pre: ['T-B02'] }],
+        ['D05', 'Kolloide und der Tyndall-Effekt', '胶体与丁达尔效应', 'Colloids and the Tyndall effect', { status: 'ready', pre: ['T-B02'] }]
       ]
     },
     {

@@ -4,7 +4,7 @@
    urns and a Galton board, vectors in space, and "seeing why" – formulas and limits built from blocks.
    Whether another family project covers a topic does not matter; what counts is whether 3D helps.
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes G / P / V / I / F / A must not clash with other subjects (physics uses E O M W S K Q). */
+   Lesson-id prefixes G / P / V / I / F / A / N must not clash with other subjects (physics uses E O M W S K Q). */
 (window.CURRICULA = window.CURRICULA || {}).mathe = {
   fields: [
     {
@@ -83,7 +83,11 @@
         ['D09', 'Raumkurven: die Schraubenlinie', '空间曲线：螺旋线', 'Space curves: the helix', { status: 'ready', pre: ['V-D02', 'A-D01'] }],
         ['D10', 'Gradient und Richtungsableitung', '梯度与方向导数', 'Gradient and directional derivative', { status: 'ready', pre: ['A-D07', 'V-D04'] }],
         ['D11', 'Das Doppelintegral als Volumen', '二重积分与体积', 'The double integral as volume', { status: 'ready', pre: ['A-D05', 'A-D03'] }],
-        ['D12', 'Vektorfelder und Feldlinien', '向量场与场线', 'Vector fields and field lines', { status: 'ready', pre: ['A-D10', 'A-D09'] }]
+        ['D12', 'Vektorfelder und Feldlinien', '向量场与场线', 'Vector fields and field lines', { status: 'ready', pre: ['A-D10', 'A-D09'] }],
+        ['D13', 'Richtungsfelder und das Euler-Verfahren', '方向场与欧拉法', 'Slope fields and Euler\'s method', { status: 'ready', pre: ['A-D01'] }],
+        ['D14', 'Räuber und Beute: das Lotka-Volterra-Modell', '捕食者与猎物：洛特卡–沃尔泰拉模型', 'Predators and prey: the Lotka–Volterra model', { status: 'ready', pre: ['A-D13'] }],
+        ['D15', 'Gekoppelte Pendel: Eigenschwingungen und Schwebung', '耦合摆：本征振动与拍', 'Coupled pendulums: normal modes and beats', { status: 'ready', pre: ['A-D13', 'V-D16'] }],
+        ['D16', 'Chaos: der Lorenz-Attraktor', '混沌：洛伦兹吸引子', 'Chaos: the Lorenz attractor', { status: 'ready', pre: ['A-D14'] }]
       ]
     },
     {
@@ -133,6 +137,19 @@
         ['D14', 'Das Gauß-Verfahren', '高斯消元法', 'Gaussian elimination', { status: 'ready', pre: ['V-D13'] }],
         ['D15', 'Die Determinante als Volumen', '行列式与体积', 'The determinant as volume', { status: 'ready', pre: ['V-D08', 'V-D09'] }],
         ['D16', 'Eigenvektoren', '特征向量', 'Eigenvectors', { status: 'ready', pre: ['V-D08'] }]
+      ]
+    },
+    {
+      id: 'komplex', prefix: 'N', dir: 'komplex', color: '#1f7f8a', icon: 'axes',
+      name: { de: 'Komplexe Zahlen', zh: '复数', en: 'Complex numbers' },
+      desc: { de: 'Zahlen als Punkte einer Ebene: Drehstreckungen, die Euler-Schraube und das Betragsgebirge.',
+              zh: '数作为平面上的点：旋转伸缩、欧拉螺旋线和模的山地图。',
+              en: 'Numbers as points of a plane: rotations with stretching, the Euler helix and the modulus landscape.' },
+      lessons: [
+        ['D01', 'Die Gaußsche Zahlenebene', '复平面', 'The Gauss plane', { status: 'ready', pre: ['V-D01'] }],
+        ['D02', 'Multiplikation als Drehstreckung', '乘法：旋转加伸缩', 'Multiplication as rotation and stretching', { status: 'ready', pre: ['N-D01'] }],
+        ['D03', 'Eulers Formel: e hoch it als Schraube', '欧拉公式：e 的 it 次方是一条螺旋线', 'Euler\'s formula: e to the it as a helix', { status: 'ready', pre: ['N-D02'] }],
+        ['D04', 'Das Betragsgebirge und der Fundamentalsatz der Algebra', '模的山地图与代数基本定理', 'The modulus landscape and the fundamental theorem of algebra', { status: 'ready', pre: ['N-D01'] }]
       ]
     }
   ]
