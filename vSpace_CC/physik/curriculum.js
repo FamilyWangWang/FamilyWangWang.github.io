@@ -170,7 +170,11 @@
         ['D05', 'Die Zustandsfläche des idealen Gases', '理想气体的状态曲面', 'The surface of states of the ideal gas', { status: 'ready', pre: ['W-D01'] }],
         ['D06', 'Der Carnot-Prozess', '卡诺循环', 'The Carnot cycle', { status: 'ready', pre: ['W-D04', 'W-D05'] }],
         ['D07', 'Die Wärmepumpe', '热泵', 'The heat pump', { status: 'ready', pre: ['W-D06'] }],
-        ['D08', 'Reale Gase und der kritische Punkt', '真实气体与临界点', 'Real gases and the critical point', { status: 'ready', pre: ['W-D05', 'W-B03'] }]
+        ['D08', 'Reale Gase und der kritische Punkt', '真实气体与临界点', 'Real gases and the critical point', { status: 'ready', pre: ['W-D05', 'W-B03'] }],
+        ['D09', 'Luftfeuchte, Taupunkt und Wolken', '湿度、露点与云', 'Humidity, dew point and clouds', { status: 'ready', pre: ['W-D03'] }],
+        ['D10', 'Der Föhn', '焚风', 'The foehn wind', { status: 'ready', pre: ['W-D09'] }],
+        ['D11', 'Hoch und Tief: die Corioliskraft im Wetter', '高压与低压：天气中的科里奥利力', 'Highs and lows: the Coriolis force in the weather', { status: 'ready', pre: ['M-D14', 'W-D10'] }],
+        ['D12', 'Die globale Zirkulation: Passat und Westwinde', '大气环流：信风与西风', 'The global circulation: trade winds and westerlies', { status: 'ready', pre: ['W-D11'] }]
       ]
     },
     {
