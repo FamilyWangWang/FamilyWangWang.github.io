@@ -79,7 +79,11 @@
         ['D05', 'Flächen im Raum: z = f(x, y)', '空间曲面：z = f(x, y)', 'Surfaces in space: z = f(x, y)', { status: 'ready', pre: ['V-D01'] }],
         ['D06', 'Höhenlinien', '等高线', 'Contour lines', { status: 'ready', pre: ['A-D05'] }],
         ['D07', 'Partielle Ableitungen und Tangentialebene', '偏导数与切平面', 'Partial derivatives and the tangent plane', { status: 'ready', pre: ['A-D05', 'A-D01', 'V-D03'] }],
-        ['D08', 'Extrem- und Sattelpunkte', '极值点与鞍点', 'Extrema and saddle points', { status: 'ready', pre: ['A-D07'] }]
+        ['D08', 'Extrem- und Sattelpunkte', '极值点与鞍点', 'Extrema and saddle points', { status: 'ready', pre: ['A-D07'] }],
+        ['D09', 'Raumkurven: die Schraubenlinie', '空间曲线：螺旋线', 'Space curves: the helix', { status: 'ready', pre: ['V-D02', 'A-D01'] }],
+        ['D10', 'Gradient und Richtungsableitung', '梯度与方向导数', 'Gradient and directional derivative', { status: 'ready', pre: ['A-D07', 'V-D04'] }],
+        ['D11', 'Das Doppelintegral als Volumen', '二重积分与体积', 'The double integral as volume', { status: 'ready', pre: ['A-D05', 'A-D03'] }],
+        ['D12', 'Vektorfelder und Feldlinien', '向量场与场线', 'Vector fields and field lines', { status: 'ready', pre: ['A-D10', 'A-D09'] }]
       ]
     },
     {

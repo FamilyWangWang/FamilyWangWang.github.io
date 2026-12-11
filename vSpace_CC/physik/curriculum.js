@@ -218,7 +218,11 @@
         ['B01', 'Tag, Nacht und Zeitzonen', '昼夜与时区', 'Day, night and time zones', { status: 'ready' }],
         ['B02', 'Die Mondphasen', '月相', 'The phases of the Moon', { status: 'ready', pre: ['U-B01'] }],
         ['C01', 'Wie die Jahreszeiten entstehen', '四季是怎样形成的', 'How the seasons come about', { status: 'ready', pre: ['U-B01'] }],
-        ['C02', 'Der Sternhimmel dreht sich: die Himmelskugel', '转动的星空：天球', 'The turning sky: the celestial sphere', { status: 'ready', pre: ['U-B01'] }]
+        ['C02', 'Der Sternhimmel dreht sich: die Himmelskugel', '转动的星空：天球', 'The turning sky: the celestial sphere', { status: 'ready', pre: ['U-B01'] }],
+        ['D01', 'Die Schleifenbewegung der Planeten', '行星的逆行', 'The retrograde motion of the planets', { status: 'ready', pre: ['U-C02', 'M-D05'] }],
+        ['D02', 'Die Sternparallaxe', '恒星视差', 'Stellar parallax', { status: 'ready', pre: ['U-C01'] }],
+        ['D03', 'Warum nicht jeden Monat eine Finsternis?', '为什么不是每个月都有交食？', 'Why not an eclipse every month?', { status: 'ready', pre: ['U-B02'] }],
+        ['D04', 'Das Hertzsprung-Russell-Diagramm', '赫罗图', 'The Hertzsprung–Russell diagram', { status: 'ready', pre: ['U-D02'] }]
       ]
     }
   ]
