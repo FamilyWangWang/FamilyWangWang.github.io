@@ -76,7 +76,11 @@
         ['D03', 'Interferenz am Doppelspalt', '双缝干涉', 'Double-slit interference', { status: 'ready', pre: ['O-D02'] }],
         ['D04', 'Das optische Gitter', '光栅', 'The diffraction grating', { status: 'ready', pre: ['O-D03'] }],
         ['D05', 'Polarisation', '偏振', 'Polarisation', { status: 'ready', pre: ['O-D01'] }],
-        ['D06', 'Der Photoeffekt', '光电效应', 'The photoelectric effect', { status: 'ready', pre: ['O-D03'] }]
+        ['D06', 'Der Photoeffekt', '光电效应', 'The photoelectric effect', { status: 'ready', pre: ['O-D03'] }],
+        ['D07', 'Interferenz an dünnen Schichten', '薄膜干涉', 'Interference in thin films', { status: 'ready', pre: ['O-D03'] }],
+        ['D08', 'Das Michelson-Interferometer', '迈克耳孙干涉仪', 'The Michelson interferometer', { status: 'ready', pre: ['O-D03'] }],
+        ['D09', 'Beugung an der Kreisblende und Auflösungsvermögen', '圆孔衍射与分辨本领', 'Diffraction at a circular aperture and resolving power', { status: 'ready', pre: ['O-D02'] }],
+        ['D10', 'Bragg-Reflexion: Röntgenstrahlen am Kristall', '布拉格反射：晶体上的 X 射线', 'Bragg reflection: X-rays on a crystal', { status: 'ready', pre: ['O-D04'] }]
       ]
     },
     {
@@ -142,7 +146,11 @@
         ['D01', 'Die Gasgesetze', '气体定律', 'The gas laws', { status: 'ready', pre: ['W-C05'] }],
         ['D02', 'Kinetische Gastheorie', '分子动理论', 'Kinetic theory of gases', { status: 'ready', pre: ['W-D01'] }],
         ['D03', 'Hauptsätze der Thermodynamik', '热力学定律', 'Laws of thermodynamics', { status: 'ready', pre: ['W-D02'] }],
-        ['D04', 'Wärmekraftmaschinen', '热机', 'Heat engines', { status: 'ready', pre: ['W-D03'] }]
+        ['D04', 'Wärmekraftmaschinen', '热机', 'Heat engines', { status: 'ready', pre: ['W-D03'] }],
+        ['D05', 'Die Zustandsfläche des idealen Gases', '理想气体的状态曲面', 'The surface of states of the ideal gas', { status: 'ready', pre: ['W-D01'] }],
+        ['D06', 'Der Carnot-Prozess', '卡诺循环', 'The Carnot cycle', { status: 'ready', pre: ['W-D04', 'W-D05'] }],
+        ['D07', 'Die Wärmepumpe', '热泵', 'The heat pump', { status: 'ready', pre: ['W-D06'] }],
+        ['D08', 'Reale Gase und der kritische Punkt', '真实气体与临界点', 'Real gases and the critical point', { status: 'ready', pre: ['W-D05', 'W-B03'] }]
       ]
     },
     {
