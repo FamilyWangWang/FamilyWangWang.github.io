@@ -48,7 +48,11 @@
         ['C08', 'Die fünf platonischen Körper', '五种正多面体', 'The five Platonic solids', { status: 'ready', pre: ['G-A01'] }],
         ['C09', 'Kürzeste Wege auf Oberflächen', '表面上的最短路径', 'Shortest paths on surfaces', { status: 'ready', pre: ['G-C04'] }],
         ['C10', 'Die Oberfläche der Kugel', '球的表面积', 'The surface of a sphere', { status: 'ready', pre: ['G-C03'] }],
-        ['D01', 'Kegelschnitte und Dandelin-Kugeln', '圆锥曲线与丹德林球', 'Conic sections and Dandelin spheres', { status: 'ready', pre: ['G-C02'] }]
+        ['D01', 'Kegelschnitte und Dandelin-Kugeln', '圆锥曲线与丹德林球', 'Conic sections and Dandelin spheres', { status: 'ready', pre: ['G-C02'] }],
+        ['D02', 'Archimedische Körper: Ecken abschneiden', '阿基米德立体：截去顶点', 'Archimedean solids: cutting off corners', { status: 'ready', pre: ['G-C08'] }],
+        ['D03', 'Duale Polyeder', '对偶多面体', 'Dual polyhedra', { status: 'ready', pre: ['G-D02'] }],
+        ['D04', 'Sternkörper: die Kepler-Poinsot-Körper', '星形立体：开普勒-潘索立体', 'Star solids: the Kepler–Poinsot solids', { status: 'ready', pre: ['G-D03'] }],
+        ['D05', 'Raumfüllende Körper', '填满空间的立体', 'Space-filling solids', { status: 'ready', pre: ['G-D02'] }]
       ]
     },
     {
