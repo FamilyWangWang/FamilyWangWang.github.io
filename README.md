@@ -8,7 +8,7 @@ Public documentation hub for FamilyWangWang learning and knowledge projects.
 - [germanyUniResearch](https://familywangwang.github.io/germanyUniResearch/) — sanitized bilingual research on German degree subjects, universities, and research environments
 - [learnLanguage](https://familywangwang.github.io/learnLanguage/) — sanitized German and English scenario and vocabulary learning site with full-text search
 - [mathSystem](https://familywangwang.github.io/mathSystem/) — bilingual interactive mathematics atlas with seven labs, local progress tracking, and verified A2 wall posters
-- [vSpace_CC](https://familywangwang.github.io/vSpace_CC/) — trilingual (German, Chinese, English) 3D lab for physics, mathematics and chemistry with 353 interactive lessons (164 physics, 86 maths, 103 chemistry) for grades 5–13
+- [vSpace_CC](https://familywangwang.github.io/vSpace_CC/) — trilingual (German, Chinese, English) 3D lab for physics, mathematics and chemistry with 373 interactive lessons (176 physics, 90 maths, 107 chemistry) for grades 5–13
 - [vSpace_ZCode](https://familywangwang.github.io/vSpace_ZCode/) — trilingual (German, Chinese, English) 3D lab "vSpace Lab" with PhysikLab, MatheLab and ChemieLab: 237 interactive lessons (124 physics, 60 maths, 53 chemistry) in 24 fields for grades 5–13
 
 Published project content is static. Project source and editing history remain in their respective source repositories.
