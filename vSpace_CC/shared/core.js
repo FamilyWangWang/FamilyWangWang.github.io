@@ -119,7 +119,7 @@
       if (lang === 'de') return `<span class="term">${main}</span>`;
       return `<span class="term">${main}<span class="term-de" lang="de">${esc(g.de)}</span></span>`;
     },
-    /** Authored lesson text → HTML. Supports [[term]], **bold**, blank-line paragraphs.
+    /** Authored lesson text → HTML. Supports [[term]], **bold**, blank-line paragraphs, single line breaks.
         Lesson text is trusted, hand-written content and may contain simple HTML. */
     rich(o) {
       const s = I18N.t(o)
@@ -127,7 +127,7 @@
         .replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (m, k, shown) => I18N.term(k, '', shown))
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       return I18N.vecMarks(s.split(/\n\s*\n/).map(p => p.trim())
-        .map(p => /^<(table|div|ul|ol)/.test(p) ? p : `<p>${p}</p>`).join(''));
+        .map(p => /^<(table|div|ul|ol)/.test(p) ? p : `<p>${p.replace(/\s*\n\s*/g, '<br>')}</p>`).join(''));
     },
     /** Vector arrows: "x⃗", "AB⃗" (combining U+20D7) → <span class="vec">x</span>; many fonts lack the combining
         arrow, so CSS draws a plain → above the letters instead. */
