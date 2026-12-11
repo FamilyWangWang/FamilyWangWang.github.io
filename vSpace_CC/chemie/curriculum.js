@@ -81,7 +81,11 @@
         ['D10', 'Kohlenstoff: Diamant, Graphit, Fulleren', '碳：金刚石、石墨、富勒烯', 'Carbon: diamond, graphite, fullerene', { status: 'ready', pre: ['B-D03'] }],
         ['D11', 'Silicate: vom Tetraeder zum Quarz', '硅酸盐：从四面体到石英', 'Silicates: from tetrahedron to quartz', { status: 'ready', pre: ['B-C03'] }],
         ['D12', 'Eis: warum es schwimmt', '冰为什么会浮起来', 'Ice: why it floats', { status: 'ready', pre: ['B-C04'] }],
-        ['D13', 'Radienverhältnis und Koordinationszahl', '半径比与配位数', 'Radius ratio and coordination number', { status: 'ready', pre: ['B-D02'] }]
+        ['D13', 'Radienverhältnis und Koordinationszahl', '半径比与配位数', 'Radius ratio and coordination number', { status: 'ready', pre: ['B-D02'] }],
+        ['D14', 'Molekülorbitale: warum es H₂ gibt, aber kein He₂', '分子轨道：为什么有 H₂ 却没有 He₂', 'Molecular orbitals: why H₂ exists but He₂ does not', { status: 'ready', pre: ['B-D08'] }],
+        ['D15', 'Sauerstoff ist magnetisch: das MO-Schema von O₂', '氧有磁性：O₂ 的分子轨道能级图', 'Oxygen is magnetic: the MO diagram of O₂', { status: 'ready', pre: ['B-D14', 'B-D09'] }],
+        ['D16', 'Benzol im MO-Bild: aromatisch nach Hückel', '分子轨道中的苯：休克尔芳香性', 'Benzene in the MO picture: Hückel aromaticity', { status: 'ready', pre: ['B-D15', 'C-D02'] }],
+        ['D17', 'Woodward-Hoffmann: die Diels-Alder-Reaktion', '伍德沃德–霍夫曼规则：狄尔斯–阿尔德反应', 'Woodward–Hoffmann: the Diels–Alder reaction', { status: 'ready', pre: ['B-D16', 'C-D20'] }]
       ]
     },
     {
