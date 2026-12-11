@@ -422,6 +422,7 @@ window.GLOSSARY = {
   schallpegelmesser: { de: 'Schallpegelmesser',   zh: '声级计',       en: 'sound level meter' },
   gehoerschutz:    { de: 'Gehörschutz',           zh: '护耳器',       en: 'hearing protection' },
   polarisation:    { de: 'Polarisation',          zh: '偏振',         en: 'polarisation' },
+  doppelbrechung:  { de: 'Doppelbrechung',        zh: '双折射',       en: 'birefringence' },
   polarisationsfilter: { de: 'Polarisationsfilter', zh: '偏振片',     en: 'polarising filter' },
   malus_gesetz:    { de: 'Gesetz von Malus',      zh: '马吕斯定律',   en: 'law of Malus' },
   brewster_winkel: { de: 'Brewster-Winkel',       zh: '布儒斯特角',   en: 'Brewster angle' },

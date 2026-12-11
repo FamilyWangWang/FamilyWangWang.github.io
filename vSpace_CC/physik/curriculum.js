@@ -87,6 +87,10 @@
         ['D08', 'Das Michelson-Interferometer', '迈克耳孙干涉仪', 'The Michelson interferometer', { status: 'ready', pre: ['O-D03'] }],
         ['D09', 'Beugung an der Kreisblende und Auflösungsvermögen', '圆孔衍射与分辨本领', 'Diffraction at a circular aperture and resolving power', { status: 'ready', pre: ['O-D02'] }],
         ['D10', 'Bragg-Reflexion: Röntgenstrahlen am Kristall', '布拉格反射：晶体上的 X 射线', 'Bragg reflection: X-rays on a crystal', { status: 'ready', pre: ['O-D04'] }],
+        ['D11', 'Der Regenbogen', '彩虹', 'The rainbow', { status: 'ready', pre: ['O-B08'] }],
+        ['D12', 'Die Glasfaser', '光纤', 'The optical fibre', { status: 'ready', pre: ['O-B05'] }],
+        ['D13', 'Doppelbrechung', '双折射', 'Birefringence', { status: 'ready', pre: ['O-D05'] }],
+        ['D14', 'Luftspiegelungen', '蜃景', 'Mirages', { status: 'ready', pre: ['O-B04', 'O-D01'] }]
       ]
     },
     {
