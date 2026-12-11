@@ -201,7 +201,11 @@
         ['D04', 'Die Unschärferelation', '不确定性原理', 'The uncertainty principle', { status: 'ready', pre: ['Q-D03'] }],
         ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', pre: ['Q-D01'] }],
         ['D06', 'Der Franck-Hertz-Versuch', '弗兰克-赫兹实验', 'The Franck–Hertz experiment', { status: 'ready', pre: ['Q-D05', 'E-D03'] }],
-        ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', pre: ['Q-D03'] }]
+        ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', pre: ['Q-D03'] }],
+        ['D08', 'Das Elektron im Kasten', '势阱中的电子', 'The electron in a box', { status: 'ready', pre: ['Q-D03'] }],
+        ['D09', 'Der zweidimensionale Kasten', '二维势阱', 'The two-dimensional box', { status: 'ready', pre: ['Q-D08'] }],
+        ['D10', 'Das Wasserstoffatom', '氢原子', 'The hydrogen atom', { status: 'ready', pre: ['Q-D08', 'Q-D05'] }],
+        ['D11', 'Der Laser', '激光', 'The laser', { status: 'ready', pre: ['Q-D05'] }]
       ]
     },
     {

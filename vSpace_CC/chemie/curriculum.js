@@ -130,7 +130,11 @@
         ['C03', 'Säuren und Basen nach Brønsted', '布朗斯特酸碱理论', 'Brønsted acids and bases', { status: 'ready', pre: ['H-C02', 'B-C04'] }],
         ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', pre: ['H-C02'] }],
         ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }],
-        ['D03', 'Säurestärke und Molekülbau', '酸性强弱与分子结构', 'Acid strength and molecular structure', { status: 'ready', pre: ['H-D01', 'B-C04'] }]
+        ['D03', 'Säurestärke und Molekülbau', '酸性强弱与分子结构', 'Acid strength and molecular structure', { status: 'ready', pre: ['H-D01', 'B-C04'] }],
+        ['D04', 'Autoprotolyse und Ionenprodukt des Wassers', '水的自耦电离与离子积', 'Autoprotolysis and the ion product of water', { status: 'ready', pre: ['H-C03'] }],
+        ['D05', 'Mehrprotonige Säuren', '多元酸', 'Polyprotic acids', { status: 'ready', pre: ['H-D01'] }],
+        ['D06', 'Aminosäuren und isoelektrischer Punkt', '氨基酸与等电点', 'Amino acids and the isoelectric point', { status: 'ready', pre: ['H-D05'] }],
+        ['D07', 'Leitfähigkeitstitration', '电导滴定', 'Conductometric titration', { status: 'ready', pre: ['H-C02'] }]
       ]
     },
     {

@@ -609,6 +609,10 @@ window.GLOSSARY = {
   alphazerfall: { de: 'Alphazerfall', zh: 'α 衰变', en: 'alpha decay' },
   zerfallsreihe: { de: 'Zerfallsreihe', zh: '衰变系', en: 'decay series' },
   troepfchenmodell: { de: 'Tröpfchenmodell', zh: '液滴模型', en: 'liquid-drop model' },
+  quantenzahl:     { de: 'Quantenzahl', zh: '量子数', en: 'quantum number' },
+  stimulierte_emission: { de: 'stimulierte Emission', zh: '受激辐射', en: 'stimulated emission' },
+  besetzungsinversion: { de: 'Besetzungsinversion', zh: '粒子数反转', en: 'population inversion' },
+  autoprotolyse:   { de: 'Autoprotolyse', zh: '水的自耦电离', en: 'autoprotolysis' },
   integral:        { de: 'Integral',              zh: '积分',         en: 'integral' },
   rotationskoerper: { de: 'Rotationskörper',      zh: '旋转体',       en: 'solid of revolution' },
   // Chemie
