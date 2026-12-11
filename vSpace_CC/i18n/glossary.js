@@ -604,6 +604,11 @@ window.GLOSSARY = {
   anstellwinkel: { de: 'Anstellwinkel', zh: '迎角', en: 'angle of attack' },
   elektrisches_potential: { de: 'elektrisches Potential', zh: '电势', en: 'electric potential' },
   aequipotentiallinie: { de: 'Äquipotentiallinie', zh: '等势线', en: 'equipotential line' },
+  nuklidkarte: { de: 'Nuklidkarte', zh: '核素图', en: 'chart of nuclides' },
+  betazerfall: { de: 'Betazerfall', zh: 'β 衰变', en: 'beta decay' },
+  alphazerfall: { de: 'Alphazerfall', zh: 'α 衰变', en: 'alpha decay' },
+  zerfallsreihe: { de: 'Zerfallsreihe', zh: '衰变系', en: 'decay series' },
+  troepfchenmodell: { de: 'Tröpfchenmodell', zh: '液滴模型', en: 'liquid-drop model' },
   integral:        { de: 'Integral',              zh: '积分',         en: 'integral' },
   rotationskoerper: { de: 'Rotationskörper',      zh: '旋转体',       en: 'solid of revolution' },
   // Chemie

@@ -181,7 +181,11 @@
         ['C03', 'Die Halbwertszeit', '半衰期', 'Half-life', { status: 'ready', pre: ['K-C02'] }],
         ['C04', 'Strahlenschutz', '辐射防护', 'Radiation protection', { status: 'ready', pre: ['K-C02'] }],
         ['D01', 'Kernspaltung und Kernfusion', '核裂变与核聚变', 'Fission and fusion', { status: 'ready', pre: ['K-C02'] }],
-        ['D02', 'Massendefekt und Bindungsenergie', '质量亏损与结合能', 'Mass defect and binding energy', { status: 'ready', pre: ['K-D01'] }]
+        ['D02', 'Massendefekt und Bindungsenergie', '质量亏损与结合能', 'Mass defect and binding energy', { status: 'ready', pre: ['K-D01'] }],
+        ['D03', 'Die Nuklidkarte: das Tal der Stabilität', '核素图：稳定谷', 'The chart of nuclides: the valley of stability', { status: 'ready', pre: ['K-C02'] }],
+        ['D04', 'Isobare und β-Zerfall', '同量异位素与 β 衰变', 'Isobars and beta decay', { status: 'ready', pre: ['K-D03'] }],
+        ['D05', 'Zerfallsreihen', '衰变系', 'Decay series', { status: 'ready', pre: ['K-C03', 'K-D03'] }],
+        ['D06', 'Das Tröpfchenmodell des Atomkerns', '原子核的液滴模型', 'The liquid-drop model of the nucleus', { status: 'ready', pre: ['K-D02'] }]
       ]
     },
     {
