@@ -178,7 +178,11 @@
         ['D09', 'Luftfeuchte, Taupunkt und Wolken', '湿度、露点与云', 'Humidity, dew point and clouds', { status: 'ready', pre: ['W-D03'] }],
         ['D10', 'Der Föhn', '焚风', 'The foehn wind', { status: 'ready', pre: ['W-D09'] }],
         ['D11', 'Hoch und Tief: die Corioliskraft im Wetter', '高压与低压：天气中的科里奥利力', 'Highs and lows: the Coriolis force in the weather', { status: 'ready', pre: ['M-D14', 'W-D10'] }],
-        ['D12', 'Die globale Zirkulation: Passat und Westwinde', '大气环流：信风与西风', 'The global circulation: trade winds and westerlies', { status: 'ready', pre: ['W-D11'] }]
+        ['D12', 'Die globale Zirkulation: Passat und Westwinde', '大气环流：信风与西风', 'The global circulation: trade winds and westerlies', { status: 'ready', pre: ['W-D11'] }],
+        ['D13', 'Glühende Körper: Planck und Wien', '炽热的物体：普朗克与维恩', 'Glowing bodies: Planck and Wien', { status: 'ready', pre: ['W-C04'] }],
+        ['D14', 'Die Feuerspritze: adiabatische Verdichtung', '打火活塞：绝热压缩', 'The fire syringe: adiabatic compression', { status: 'ready', pre: ['W-D01', 'W-D03'] }],
+        ['D15', 'Wärmedämmung: der U-Wert einer Wand', '墙体保温：U 值', 'Thermal insulation: the U-value of a wall', { status: 'ready', pre: ['W-C02'] }],
+        ['D16', 'Die Strahlungsbilanz der Erde', '地球的辐射平衡', 'The Earth’s radiation balance', { status: 'ready', pre: ['W-D13'] }]
       ]
     },
     {
