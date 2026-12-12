@@ -1,0 +1,1 @@
+var e=[1,30],t=()=>({t:0,s:0});function n(e,t,n){if(e.s>=100||t<=0||n<=0)return e;let r=100-e.s;return n*t>=r?{t:e.t+r/n,s:100}:{t:e.t+t,s:e.s+n*t}}var r=e=>e.s>=99.999999999,i=(e,t=100)=>t/e,a=e=>e*3.6,o=e=>e/3.6,s=12.5,c={zuFuss:5,fahrrad:18,stadt:50,autobahn:130};export{t as a,a as c,r as i,o as l,c as n,n as o,e as r,i as s,s as t};

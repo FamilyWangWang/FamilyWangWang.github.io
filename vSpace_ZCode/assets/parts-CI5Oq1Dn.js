@@ -1,1 +1,0 @@
-import"./mechanics-2ziLln2U.js";

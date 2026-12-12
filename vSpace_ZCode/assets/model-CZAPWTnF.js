@@ -1,0 +1,1 @@
+var e={erde:{g:9.81},mond:{g:1.62},mars:{g:3.71}},t=[`erde`,`mond`,`mars`],n=[.1,1];function r(t){let n=e[t.place].g;return{mass:t.mass,place:t.place,g:n,weight:t.mass*n}}var i=e=>Math.abs(e.mass-.5)<1e-9&&e.place===`mond`;export{r as a,i,e as n,t as r,n as t};
