@@ -202,7 +202,11 @@
         ['D06', 'Pfeifen: stehende Schallwellen in Luftsäulen', '管乐：空气柱中的驻声波', 'Pipes: standing sound waves in air columns', { status: 'ready', pre: ['S-D03'] }],
         ['D07', 'Chladni-Figuren: Eigenschwingungen einer Membran', '克拉德尼图形：薄膜的本征振动', 'Chladni figures: natural modes of a membrane', { status: 'ready', pre: ['S-D03'] }],
         ['D08', 'Klangfarbe und Fourier-Synthese', '音色与傅里叶合成', 'Timbre and Fourier synthesis', { status: 'ready', pre: ['S-D03'] }],
-        ['D09', 'Überschall und der Machsche Kegel', '超声速与马赫锥', 'Supersonic speed and the Mach cone', { status: 'ready', pre: ['S-D04'] }]
+        ['D09', 'Überschall und der Machsche Kegel', '超声速与马赫锥', 'Supersonic speed and the Mach cone', { status: 'ready', pre: ['S-D04'] }],
+        ['D10', 'Schwebung: wenn zwei Töne fast gleich sind', '拍：当两个音几乎相同时', 'Beats: when two tones are almost equal', { status: 'ready', pre: ['S-D03'] }],
+        ['D11', 'Erdbebenwellen verraten das Erdinnere', '地震波揭示地球内部', 'Earthquake waves reveal the Earth’s interior', { status: 'ready', pre: ['S-D02'] }],
+        ['D12', 'Ein Erdbeben orten', '确定地震的位置', 'Locating an earthquake', { status: 'ready', pre: ['S-D11'] }],
+        ['D13', 'Tsunami: Flachwasserwellen', '海啸：浅水波', 'Tsunami: shallow-water waves', { status: 'ready', pre: ['S-D02'] }]
       ]
     },
     {
