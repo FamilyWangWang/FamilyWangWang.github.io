@@ -270,7 +270,11 @@
         ['D05', 'Ebbe und Flut: die Gezeiten', '涨潮与落潮：潮汐', 'Ebb and flow: the tides', { status: 'ready', pre: ['U-B02', 'M-D04'] }],
         ['D06', 'Exoplaneten aufspüren: Transit und Radialgeschwindigkeit', '寻找系外行星：凌星与视向速度', 'Finding exoplanets: transit and radial velocity', { status: 'ready', pre: ['M-D05', 'S-D04'] }],
         ['D07', 'Das expandierende Weltall: Hubble-Gesetz und Rotverschiebung', '膨胀的宇宙：哈勃定律与红移', 'The expanding universe: Hubble law and redshift', { status: 'ready', pre: ['U-D04'] }],
-        ['D08', 'Gravitationslinsen und Einsteinringe', '引力透镜与爱因斯坦环', 'Gravitational lenses and Einstein rings', { status: 'ready', pre: ['U-D07', 'M-D04'] }]
+        ['D08', 'Gravitationslinsen und Einsteinringe', '引力透镜与爱因斯坦环', 'Gravitational lenses and Einstein rings', { status: 'ready', pre: ['U-D07', 'M-D04'] }],
+        ['D09', 'Das Analemma: die Acht der Sonne', '日行迹：太阳的“8”字', 'The analemma: the Sun’s figure eight', { status: 'ready', pre: ['U-C01'] }],
+        ['D10', 'Präzession: der wandernde Polarstern', '进动：会移动的北极星', 'Precession: the wandering pole star', { status: 'ready', pre: ['U-C02', 'M-D09'] }],
+        ['D11', 'Die Rotationskurve: Hinweis auf Dunkle Materie', '旋转曲线：暗物质的线索', 'The rotation curve: a clue to dark matter', { status: 'ready', pre: ['M-D05'] }],
+        ['D12', 'Die Roche-Grenze: warum Saturn Ringe hat', '洛希极限：土星为什么有光环', 'The Roche limit: why Saturn has rings', { status: 'ready', pre: ['U-D05'] }]
       ]
     }
   ]
