@@ -60,7 +60,11 @@
         ['D13', 'Die Ozonschicht und das FCKW-Problem', '臭氧层与氟氯烃问题', 'The ozone layer and the CFC problem', { status: 'ready', pre: ['R-C03'] }],
         ['D14', 'Treibhausgase: Moleküle, die Wärmestrahlung schlucken', '温室气体：吸收热辐射的分子', 'Greenhouse gases: molecules that swallow thermal radiation', { status: 'ready', pre: ['B-C04'] }],
         ['D15', 'Kalk, Kohlenstoffdioxid und Tropfsteine', '石灰、二氧化碳与钟乳石', 'Lime, carbon dioxide and dripstones', { status: 'ready', pre: ['R-D01'] }],
-        ['D16', 'Ozeanversauerung', '海洋酸化', 'Ocean acidification', { status: 'ready', pre: ['R-D15', 'H-C01'] }]
+        ['D16', 'Ozeanversauerung', '海洋酸化', 'Ocean acidification', { status: 'ready', pre: ['R-D15', 'H-C01'] }],
+        ['D17', 'Stoßtheorie: Energie und Orientierung', '碰撞理论：能量与取向', 'Collision theory: energy and orientation', { status: 'ready', pre: ['R-C03'] }],
+        ['D18', 'Heterogene Katalyse im Autokatalysator', '汽车尾气催化器中的多相催化', 'Heterogeneous catalysis in the catalytic converter', { status: 'ready', pre: ['R-C03'] }],
+        ['D19', 'Autokatalyse: eine Reaktion beschleunigt sich selbst', '自催化：反应自我加速', 'Autocatalysis: a reaction speeds itself up', { status: 'ready', pre: ['R-D09'] }],
+        ['D20', 'Kinetische und thermodynamische Kontrolle', '动力学控制与热力学控制', 'Kinetic and thermodynamic control', { status: 'ready', pre: ['R-D01', 'R-D11'] }]
       ]
     },
     {
