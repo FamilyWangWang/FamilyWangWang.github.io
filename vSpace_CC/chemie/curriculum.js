@@ -18,6 +18,7 @@
         ['A02', 'Trennverfahren', '分离方法', 'Separation methods', { status: 'ready', pre: ['T-A01'] }],
         ['B01', 'Reinstoffe, Gemische und das Teilchenmodell', '纯净物、混合物和粒子模型', 'Pure substances, mixtures and the particle model', { status: 'ready', pre: ['T-A02'] }],
         ['B02', 'Lösen und Löslichkeit', '溶解与溶解度', 'Dissolving and solubility', { status: 'ready', pre: ['T-B01'] }],
+        ['B03', 'Luft: ein Gemisch aus Gasen', '空气：气体的混合物', 'Air: a mixture of gases', { status: 'ready', pre: ['T-B01'] }],
         ['C01', 'Chromatographie', '色谱法', 'Chromatography', { status: 'ready', pre: ['T-A02'] }],
         ['C02', 'Flammenfärbung und Linienspektren', '焰色反应与线状光谱', 'Flame tests and line spectra', { status: 'ready', pre: ['B-B01'] }],
         ['C03', 'Photometrie: das Lambert-Beer-Gesetz', '分光光度法：朗伯–比尔定律', 'Photometry: the Beer–Lambert law', { status: 'ready', pre: ['R-C01'] }],
@@ -40,7 +41,10 @@
               en: 'What changes in a reaction and what stays – from burning to equilibrium.' },
       lessons: [
         ['B01', 'Kennzeichen einer chemischen Reaktion', '化学反应的特征', 'Signs of a chemical reaction', { status: 'ready' }],
+        ['B04', 'Verbrennung und das Branddreieck', '燃烧与燃烧三角形', 'Combustion and the fire triangle', { status: 'ready', pre: ['R-B01'] }],
         ['B02', 'Gesetz von der Erhaltung der Masse', '质量守恒定律', 'Conservation of mass', { status: 'ready', pre: ['R-B01'] }],
+        ['B05', 'Konstante Massenverhältnisse: Eisen und Schwefel', '定比定律：铁和硫', 'Constant proportions: iron and sulfur', { status: 'ready', pre: ['R-B02'] }],
+        ['B06', 'Wasser zerlegen und bilden', '水的分解与合成', 'Splitting and forming water', { status: 'ready', pre: ['R-B05', 'T-B03'] }],
         ['B03', 'Reaktionsgleichungen ausgleichen', '配平化学方程式', 'Balancing chemical equations', { status: 'ready', pre: ['R-B02'] }],
         ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { status: 'ready', pre: ['R-B03'] }],
         ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', { status: 'ready', pre: ['R-B01'] }],
