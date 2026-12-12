@@ -95,7 +95,11 @@
         ['D17', 'Quadriken: Flächen zweiten Grades', '二次曲面', 'Quadrics: surfaces of degree two', { status: 'ready', pre: ['A-D05', 'V-D11'] }],
         ['D18', 'Regelflächen: gekrümmt aus geraden Linien', '直纹面：由直线构成的曲面', 'Ruled surfaces: curved from straight lines', { status: 'ready', pre: ['A-D17'] }],
         ['D19', 'Die Krümmung von Flächen', '曲面的曲率', 'The curvature of surfaces', { status: 'ready', pre: ['A-D08', 'A-D09'] }],
-        ['D20', 'Geodäten: kürzeste Wege auf Flächen', '测地线：曲面上的最短路径', 'Geodesics: shortest paths on surfaces', { status: 'ready', pre: ['A-D19', 'I-C07'] }]
+        ['D20', 'Geodäten: kürzeste Wege auf Flächen', '测地线：曲面上的最短路径', 'Geodesics: shortest paths on surfaces', { status: 'ready', pre: ['A-D19', 'I-C07'] }],
+        ['D21', 'Krümmung und Torsion: das begleitende Dreibein', '曲率与挠率：弗勒内标架', 'Curvature and torsion: the moving frame', { status: 'ready', pre: ['A-D09'] }],
+        ['D22', 'Die Zykloide: schneller als die Gerade', '摆线：比直线更快', 'The cycloid: faster than the straight line', { status: 'ready', pre: ['A-D09'] }],
+        ['D23', 'Kettenlinie und Katenoid', '悬链线与悬链面', 'Catenary and catenoid', { status: 'ready', pre: ['A-D21'] }],
+        ['D24', 'Lissajous-Figuren und Torusknoten', '李萨如图形与环面纽结', 'Lissajous figures and torus knots', { status: 'ready', pre: ['A-D09'] }]
       ]
     },
     {
