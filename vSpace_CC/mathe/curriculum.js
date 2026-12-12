@@ -152,7 +152,11 @@
         ['D13', 'Gleichungssysteme: drei Ebenen', '三元方程组：三个平面', 'Linear systems: three planes', { status: 'ready', pre: ['V-D03'] }],
         ['D14', 'Das Gauß-Verfahren', '高斯消元法', 'Gaussian elimination', { status: 'ready', pre: ['V-D13'] }],
         ['D15', 'Die Determinante als Volumen', '行列式与体积', 'The determinant as volume', { status: 'ready', pre: ['V-D08', 'V-D09'] }],
-        ['D16', 'Eigenvektoren', '特征向量', 'Eigenvectors', { status: 'ready', pre: ['V-D08'] }]
+        ['D16', 'Eigenvektoren', '特征向量', 'Eigenvectors', { status: 'ready', pre: ['V-D08'] }],
+        ['D17', 'Drehungen hintereinander', '先后两次旋转', 'Rotations one after the other', { status: 'ready', pre: ['V-D08'] }],
+        ['D18', 'Euler-Winkel und Gimbal Lock', '欧拉角与万向节锁', 'Euler angles and gimbal lock', { status: 'ready', pre: ['V-D17'] }],
+        ['D19', 'Kleinste Quadrate als Projektion', '最小二乘法与投影', 'Least squares as a projection', { status: 'ready', pre: ['V-D04'] }],
+        ['D20', 'Hauptachsen: das schiefe Ellipsoid gerade rücken', '主轴：把斜椭球摆正', 'Principal axes: straightening a tilted ellipsoid', { status: 'ready', pre: ['V-D16', 'A-D17'] }]
       ]
     },
     {
