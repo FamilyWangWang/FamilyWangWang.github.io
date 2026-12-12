@@ -158,7 +158,11 @@
         ['D04', 'Autoprotolyse und Ionenprodukt des Wassers', '水的自耦电离与离子积', 'Autoprotolysis and the ion product of water', { status: 'ready', pre: ['H-C03'] }],
         ['D05', 'Mehrprotonige Säuren', '多元酸', 'Polyprotic acids', { status: 'ready', pre: ['H-D01'] }],
         ['D06', 'Aminosäuren und isoelektrischer Punkt', '氨基酸与等电点', 'Amino acids and the isoelectric point', { status: 'ready', pre: ['H-D05'] }],
-        ['D07', 'Leitfähigkeitstitration', '电导滴定', 'Conductometric titration', { status: 'ready', pre: ['H-C02'] }]
+        ['D07', 'Leitfähigkeitstitration', '电导滴定', 'Conductometric titration', { status: 'ready', pre: ['H-C02'] }],
+        ['D08', 'Salzlösungen: sauer, neutral oder basisch?', '盐溶液：酸性、中性还是碱性？', 'Salt solutions: acidic, neutral or basic?', { status: 'ready', pre: ['H-C03', 'H-D04'] }],
+        ['D09', 'Das Ostwaldsche Verdünnungsgesetz', '奥斯特瓦尔德稀释定律', 'Ostwald’s dilution law', { status: 'ready', pre: ['H-D03'] }],
+        ['D10', 'Der Farbwechsel von Phenolphthalein', '酚酞的变色', 'The colour change of phenolphthalein', { status: 'ready', pre: ['H-C01'] }],
+        ['D11', 'Saurer Regen', '酸雨', 'Acid rain', { status: 'ready', pre: ['H-C01', 'H-D08'] }]
       ]
     },
     {
