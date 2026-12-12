@@ -214,7 +214,11 @@
         ['D10', 'Schwebung: wenn zwei Töne fast gleich sind', '拍：当两个音几乎相同时', 'Beats: when two tones are almost equal', { status: 'ready', pre: ['S-D03'] }],
         ['D11', 'Erdbebenwellen verraten das Erdinnere', '地震波揭示地球内部', 'Earthquake waves reveal the Earth’s interior', { status: 'ready', pre: ['S-D02'] }],
         ['D12', 'Ein Erdbeben orten', '确定地震的位置', 'Locating an earthquake', { status: 'ready', pre: ['S-D11'] }],
-        ['D13', 'Tsunami: Flachwasserwellen', '海啸：浅水波', 'Tsunami: shallow-water waves', { status: 'ready', pre: ['S-D02'] }]
+        ['D13', 'Tsunami: Flachwasserwellen', '海啸：浅水波', 'Tsunami: shallow-water waves', { status: 'ready', pre: ['S-D02'] }],
+        ['D14', 'Reflexion am festen und am losen Ende', '固定端与自由端的反射', 'Reflection at a fixed and a free end', { status: 'ready', pre: ['S-D02'] }],
+        ['D15', 'Brechung von Wasserwellen', '水波的折射', 'Refraction of water waves', { status: 'ready', pre: ['S-D13'] }],
+        ['D16', 'Wellenpakete: Phasen- und Gruppengeschwindigkeit', '波包：相速度与群速度', 'Wave packets: phase and group velocity', { status: 'ready', pre: ['S-D02'] }],
+        ['D17', 'Wie sich das Wasser in einer Welle bewegt', '波中的水如何运动', 'How the water moves in a wave', { status: 'ready', pre: ['S-D02'] }]
       ]
     },
     {
