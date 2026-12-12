@@ -74,7 +74,11 @@
         ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }],
         ['C02', 'Wasserstrahl und Parabel', '水柱与抛物线', 'Water jet and parabola', { status: 'ready', pre: ['F-B01'] }],
         ['C03', 'Federschwingung als Funktion', '弹簧振动的函数', 'A spring oscillation as a function', { status: 'ready', pre: ['F-C01'] }],
-        ['C04', 'Würfelzerfall und Exponentialfunktion', '掷骰子“衰变”与指数函数', 'Dice decay and the exponential function', { status: 'ready', pre: ['F-B01'] }]
+        ['C04', 'Würfelzerfall und Exponentialfunktion', '掷骰子“衰变”与指数函数', 'Dice decay and the exponential function', { status: 'ready', pre: ['F-B01'] }],
+        ['D01', 'Funktionenscharen als Fläche', '函数族构成的曲面', 'Families of functions as a surface', { status: 'ready', pre: ['F-C02'] }],
+        ['D02', 'Die Umkehrfunktion: Spiegeln an y = x', '反函数：关于 y = x 的反射', 'The inverse function: reflecting in y = x', { status: 'ready', pre: ['F-C04'] }],
+        ['D03', 'Die logarithmische Spirale', '对数螺线', 'The logarithmic spiral', { status: 'ready', pre: ['F-C04'] }],
+        ['D04', 'Polarkurven: Herz, Spirale und Rosen', '极坐标曲线：心形线、螺线和玫瑰线', 'Polar curves: heart, spiral and roses', { status: 'ready', pre: ['F-C01'] }]
       ]
     },
     {
