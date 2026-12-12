@@ -52,7 +52,11 @@
         ['D09', 'Geschwindigkeitsgesetz und Reaktionsordnung', '速率方程与反应级数', 'Rate law and reaction order', { status: 'ready', pre: ['R-C02'] }],
         ['D10', 'Halbwertszeit: Reaktionen 0. und 1. Ordnung', '半衰期：零级与一级反应', 'Half-life: zero- and first-order reactions', { status: 'ready', pre: ['R-D09'] }],
         ['D11', 'Temperatur und Geschwindigkeit: die Arrhenius-Gleichung', '温度与速率：阿伦尼乌斯方程', 'Temperature and rate: the Arrhenius equation', { status: 'ready', pre: ['R-C03', 'R-D09'] }],
-        ['D12', 'Reaktionsmechanismus und geschwindigkeits­bestimmender Schritt', '反应机理与决速步', 'Reaction mechanism and the rate-determining step', { status: 'ready', pre: ['R-D09', 'C-D10'] }]
+        ['D12', 'Reaktionsmechanismus und geschwindigkeits­bestimmender Schritt', '反应机理与决速步', 'Reaction mechanism and the rate-determining step', { status: 'ready', pre: ['R-D09', 'C-D10'] }],
+        ['D13', 'Die Ozonschicht und das FCKW-Problem', '臭氧层与氟氯烃问题', 'The ozone layer and the CFC problem', { status: 'ready', pre: ['R-C03'] }],
+        ['D14', 'Treibhausgase: Moleküle, die Wärmestrahlung schlucken', '温室气体：吸收热辐射的分子', 'Greenhouse gases: molecules that swallow thermal radiation', { status: 'ready', pre: ['B-C04'] }],
+        ['D15', 'Kalk, Kohlenstoffdioxid und Tropfsteine', '石灰、二氧化碳与钟乳石', 'Lime, carbon dioxide and dripstones', { status: 'ready', pre: ['R-D01'] }],
+        ['D16', 'Ozeanversauerung', '海洋酸化', 'Ocean acidification', { status: 'ready', pre: ['R-D15', 'H-C01'] }]
       ]
     },
     {
