@@ -47,6 +47,7 @@
         ['B06', 'Wasser zerlegen und bilden', '水的分解与合成', 'Splitting and forming water', { status: 'ready', pre: ['R-B05', 'T-B03'] }],
         ['B03', 'Reaktionsgleichungen ausgleichen', '配平化学方程式', 'Balancing chemical equations', { status: 'ready', pre: ['R-B02'] }],
         ['C01', 'Stoffmenge und Mol', '物质的量和摩尔', 'Amount of substance and the mole', { status: 'ready', pre: ['R-B03'] }],
+        ['C04', 'Das molare Volumen von Gasen', '气体的摩尔体积', 'The molar volume of gases', { status: 'ready', pre: ['R-C01'] }],
         ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', { status: 'ready', pre: ['R-B01'] }],
         ['C03', 'Aktivierungsenergie und Katalyse', '活化能与催化', 'Activation energy and catalysis', { status: 'ready', pre: ['R-C02'] }],
         ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }],
@@ -80,6 +81,8 @@
       lessons: [
         ['B01', 'Atombau: Kern und Schalen', '原子结构：原子核和电子层', 'Atomic structure: nucleus and shells', { status: 'ready' }],
         ['B02', 'Das Periodensystem', '元素周期表', 'The periodic table', { status: 'ready', pre: ['B-B01'] }],
+        ['C06', 'Die Alkalimetalle', '碱金属', 'The alkali metals', { status: 'ready', pre: ['B-B02'] }],
+        ['C07', 'Die Halogene', '卤素', 'The halogens', { status: 'ready', pre: ['B-B02'] }],
         ['C01', 'Ionenbindung und Salzkristalle', '离子键和盐晶体', 'Ionic bonding and salt crystals', { status: 'ready', pre: ['B-B01'] }],
         ['C02', 'Elektronenpaarbindung', '共价键', 'Covalent bonding', { status: 'ready', pre: ['B-B01'] }],
         ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready', pre: ['B-C02'] }],
@@ -176,6 +179,7 @@
               zh: '电子从一个粒子转移到另一个粒子——从铁钉上的铜层到电池。',
               en: 'Electrons move from particle to particle – from the copper coat on an iron nail to the battery.' },
       lessons: [
+        ['C05', 'Reduktion: vom Erz zum Metall', '还原：从矿石到金属', 'Reduction: from ore to metal', { status: 'ready', pre: ['R-B04'] }],
         ['C01', 'Redoxreaktionen: Elektronen wandern', '氧化还原反应：电子的转移', 'Redox reactions: electrons on the move', { status: 'ready', pre: ['B-C01'] }],
         ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', pre: ['Z-C01'] }],
         ['C03', 'Die galvanische Zelle: das Daniell-Element', '原电池：丹尼尔电池', 'The galvanic cell: the Daniell cell', { status: 'ready', pre: ['Z-C02'] }],
