@@ -221,7 +221,11 @@
         ['D03', 'Die Nuklidkarte: das Tal der Stabilität', '核素图：稳定谷', 'The chart of nuclides: the valley of stability', { status: 'ready', pre: ['K-C02'] }],
         ['D04', 'Isobare und β-Zerfall', '同量异位素与 β 衰变', 'Isobars and beta decay', { status: 'ready', pre: ['K-D03'] }],
         ['D05', 'Zerfallsreihen', '衰变系', 'Decay series', { status: 'ready', pre: ['K-C03', 'K-D03'] }],
-        ['D06', 'Das Tröpfchenmodell des Atomkerns', '原子核的液滴模型', 'The liquid-drop model of the nucleus', { status: 'ready', pre: ['K-D02'] }]
+        ['D06', 'Das Tröpfchenmodell des Atomkerns', '原子核的液滴模型', 'The liquid-drop model of the nucleus', { status: 'ready', pre: ['K-D02'] }],
+        ['D07', 'Der Rutherford-Versuch: Wie groß ist der Atomkern?', '卢瑟福实验：原子核有多大？', 'The Rutherford experiment: how big is the nucleus?', { status: 'ready', pre: ['K-C01'] }],
+        ['D08', 'PET: Bilder aus Antimaterie', 'PET：来自反物质的图像', 'PET: images from antimatter', { status: 'ready', pre: ['K-C02', 'M-D03'] }],
+        ['D09', 'Der Bragg-Peak: Protonen gegen Tumoren', '布拉格峰：用质子对付肿瘤', 'The Bragg peak: protons against tumours', { status: 'ready', pre: ['K-C04'] }],
+        ['D10', 'Kernspin und MRT', '核自旋与磁共振成像', 'Nuclear spin and MRI', { status: 'ready', pre: ['M-D09', 'S-D05'] }]
       ]
     },
     {
