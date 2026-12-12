@@ -25,7 +25,11 @@
         ['D02', 'Phasendiagramme von Wasser und Kohlenstoffdioxid', '水和二氧化碳的相图', 'Phase diagrams of water and carbon dioxide', { status: 'ready', pre: ['T-B01'] }],
         ['D03', 'Siedediagramm und fraktionierte Destillation', '沸点图与分馏', 'Boiling diagram and fractional distillation', { status: 'ready', pre: ['T-A02'] }],
         ['D04', 'Osmose und osmotischer Druck', '渗透与渗透压', 'Osmosis and osmotic pressure', { status: 'ready', pre: ['T-B02'] }],
-        ['D05', 'Kolloide und der Tyndall-Effekt', '胶体与丁达尔效应', 'Colloids and the Tyndall effect', { status: 'ready', pre: ['T-B02'] }]
+        ['D05', 'Kolloide und der Tyndall-Effekt', '胶体与丁达尔效应', 'Colloids and the Tyndall effect', { status: 'ready', pre: ['T-B02'] }],
+        ['D06', 'Extraktion mit dem Scheidetrichter', '用分液漏斗萃取', 'Extraction with a separating funnel', { status: 'ready', pre: ['T-A02'] }],
+        ['D07', 'Gefrierpunktserniedrigung: Salz auf Eis', '凝固点降低：冰上撒盐', 'Freezing-point depression: salt on ice', { status: 'ready', pre: ['T-B02'] }],
+        ['D08', 'Gase in Wasser: das Henry-Gesetz', '水中的气体：亨利定律', 'Gases in water: Henry’s law', { status: 'ready', pre: ['T-B02'] }],
+        ['D09', 'Gaschromatographie', '气相色谱法', 'Gas chromatography', { status: 'ready', pre: ['T-C01'] }]
       ]
     },
     {
