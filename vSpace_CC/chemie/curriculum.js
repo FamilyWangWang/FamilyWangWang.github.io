@@ -169,7 +169,11 @@
         ['D03', 'Standardpotentiale und die Wasserstoffelektrode', '标准电极电势与氢电极', 'Standard potentials and the hydrogen electrode', { status: 'ready', pre: ['Z-C03'] }],
         ['D04', 'Die Nernst-Gleichung und Konzentrationszellen', '能斯特方程与浓差电池', 'The Nernst equation and concentration cells', { status: 'ready', pre: ['Z-D03'] }],
         ['D05', 'Der Lithium-Ionen-Akku', '锂离子电池', 'The lithium-ion battery', { status: 'ready', pre: ['Z-D03'] }],
-        ['D06', 'Elektrolyse quantitativ: die Faraday-Gesetze', '定量电解：法拉第定律', 'Quantitative electrolysis: Faraday’s laws', { status: 'ready', pre: ['Z-C04', 'R-C01'] }]
+        ['D06', 'Elektrolyse quantitativ: die Faraday-Gesetze', '定量电解：法拉第定律', 'Quantitative electrolysis: Faraday’s laws', { status: 'ready', pre: ['Z-C04', 'R-C01'] }],
+        ['D07', 'Der Bleiakku', '铅酸蓄电池', 'The lead–acid battery', { status: 'ready', pre: ['Z-D03'] }],
+        ['D08', 'Die Chlor-Alkali-Elektrolyse', '氯碱电解', 'Chlor-alkali electrolysis', { status: 'ready', pre: ['Z-C04'] }],
+        ['D09', 'Aluminium aus der Schmelze', '从熔体中制铝', 'Aluminium from the melt', { status: 'ready', pre: ['Z-C04', 'Z-D06'] }],
+        ['D10', 'Überspannung: Zink statt Wasserstoff', '超电势：析出锌而不是氢气', 'Overpotential: zinc instead of hydrogen', { status: 'ready', pre: ['Z-D08'] }]
       ]
     }
   ]
