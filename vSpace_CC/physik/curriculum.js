@@ -94,7 +94,11 @@
         ['D11', 'Der Regenbogen', '彩虹', 'The rainbow', { status: 'ready', pre: ['O-B08'] }],
         ['D12', 'Die Glasfaser', '光纤', 'The optical fibre', { status: 'ready', pre: ['O-B05'] }],
         ['D13', 'Doppelbrechung', '双折射', 'Birefringence', { status: 'ready', pre: ['O-D05'] }],
-        ['D14', 'Luftspiegelungen', '蜃景', 'Mirages', { status: 'ready', pre: ['O-B04', 'O-D01'] }]
+        ['D14', 'Luftspiegelungen', '蜃景', 'Mirages', { status: 'ready', pre: ['O-B04', 'O-D01'] }],
+        ['D15', 'Hohlspiegel und Parabolspiegel', '凹面镜与抛物面镜', 'Concave and parabolic mirrors', { status: 'ready', pre: ['O-B02', 'O-C04'] }],
+        ['D16', 'Farbfehler und Achromat', '色差与消色差透镜', 'Chromatic aberration and the achromat', { status: 'ready', pre: ['O-B08', 'O-C01'] }],
+        ['D17', 'Blende und Schärfentiefe', '光圈与景深', 'Aperture and depth of field', { status: 'ready', pre: ['O-C01'] }],
+        ['D18', 'Das Prisma: minimale Ablenkung', '棱镜：最小偏向角', 'The prism: minimum deviation', { status: 'ready', pre: ['O-B04', 'O-B08'] }]
       ]
     },
     {
