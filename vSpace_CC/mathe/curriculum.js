@@ -56,7 +56,11 @@
         ['D02', 'Archimedische Körper: Ecken abschneiden', '阿基米德立体：截去顶点', 'Archimedean solids: cutting off corners', { status: 'ready', pre: ['G-C08'] }],
         ['D03', 'Duale Polyeder', '对偶多面体', 'Dual polyhedra', { status: 'ready', pre: ['G-D02'] }],
         ['D04', 'Sternkörper: die Kepler-Poinsot-Körper', '星形立体：开普勒-潘索立体', 'Star solids: the Kepler–Poinsot solids', { status: 'ready', pre: ['G-D03'] }],
-        ['D05', 'Raumfüllende Körper', '填满空间的立体', 'Space-filling solids', { status: 'ready', pre: ['G-D02'] }]
+        ['D05', 'Raumfüllende Körper', '填满空间的立体', 'Space-filling solids', { status: 'ready', pre: ['G-D02'] }],
+        ['D06', 'Kartenprojektionen: die Erde auf Papier', '地图投影：把地球画到纸上', 'Map projections: the Earth on paper', { status: 'ready', pre: ['G-C03', 'I-C07'] }],
+        ['D07', 'Kreise im Torus: Villarceau', '环面中的圆：维拉尔索', 'Circles in the torus: Villarceau', { status: 'ready', pre: ['I-C04'] }],
+        ['D08', 'Die 24 Drehungen des Würfels', '正方体的 24 种旋转', 'The 24 rotations of the cube', { status: 'ready', pre: ['G-C08'] }],
+        ['D09', 'Der Schwerpunkt von Kegel und Pyramide', '圆锥和棱锥的重心', 'The centre of mass of cone and pyramid', { status: 'ready', pre: ['G-C02', 'G-C07'] }]
       ]
     },
     {
