@@ -213,7 +213,7 @@ function createView(container, flat) {
         else add(new THREE.SphereGeometry(0.006, 10, 8), new THREE.MeshBasicMaterial({ color: st.gas === 'luft' ? 0xff4a1a : 0x222222 }), tip.x, tip.y, 0); }
       label(0, V(0, 0.36, 0), T(STR.gasO[st.gas]));
     } else if (M === 'prop') {
-      add(new THREE.BoxGeometry(0.9, 0.02, 0.4), mat(0xe8e2d6), 0, -0.01, 0);
+      add(new THREE.BoxGeometry(0.9, 0.02, 0.4), mat(0xe8e2d6), 0, -0.006, 0);
       const heap = (x, m, color, txt, i) => { if (m < 1e-6) return; const r = 0.05 * Math.cbrt(m), h = r * 0.8; add(new THREE.ConeGeometry(r, h, 24), mat(color, { roughness: 0.9 }), x, h / 2, 0); label(i, V(x, h + 0.02, 0), txt + ' ' + fm(m) + ' g'); };
       heap(-0.3, st.fe, 0x7f8c8d, T(STR.Fe), 0); heap(-0.12, st.s, 0xe6c229, T(STR.S), 1);
       add(new THREE.ConeGeometry(0.015, 0.05, 12), mat(0x999999), 0.03, 0.025, 0).rotation.z = -Math.PI / 2;
