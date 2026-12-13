@@ -63,6 +63,7 @@
         ['C04', 'Das molare Volumen von Gasen', '气体的摩尔体积', 'The molar volume of gases', { status: 'ready', pre: ['R-C01'] }],
         ['C06', 'Der Airbag: Gas aus einem Feststoff', '安全气囊：从固体产生气体', 'The airbag: gas from a solid', { status: 'ready', pre: ['R-C04', 'R-C01'] }],
         ['C07', 'Die Photosynthese in Zahlen: Wie viel Sauerstoff macht ein Blatt?', '用数字看光合作用：一片叶子能产生多少氧气？', 'Photosynthesis in numbers: how much oxygen does a leaf make?', { status: 'ready', pre: ['R-C01'] }],
+        ['C12', 'Der Kohlenstoffkreislauf: Wohin geht unser CO₂?', '碳循环：我们的 CO₂ 去了哪里？', 'The carbon cycle: where does our CO₂ go?', { status: 'ready', pre: ['R-C07'] }],
         ['C08', 'Wie viel Stickstoff steckt im Dünger? Der Massenanteil', '肥料里有多少氮？质量分数', 'How much nitrogen is in fertiliser? The mass fraction', { status: 'ready', pre: ['R-C01'] }],
         ['C09', 'CO₂ aus dem Tank: Warum 1 kg Benzin über 3 kg CO₂ ergibt', '油箱里的 CO₂：为什么 1 kg 汽油产生 3 kg 以上的 CO₂', 'CO₂ from the tank: why 1 kg of petrol gives over 3 kg of CO₂', { status: 'ready', pre: ['R-C01', 'R-B03'] }],
         ['C10', 'Atemluft in der Raumkapsel: Lithiumhydroxid bindet CO₂', '太空舱里的呼吸空气：氢氧化锂吸收 CO₂', 'Breathing air in the space capsule: lithium hydroxide binds CO₂', { status: 'ready', pre: ['R-C01'] }],
@@ -104,6 +105,7 @@
         ['C06', 'Die Alkalimetalle', '碱金属', 'The alkali metals', { status: 'ready', pre: ['B-B02'] }],
         ['C07', 'Die Halogene', '卤素', 'The halogens', { status: 'ready', pre: ['B-B02'] }],
         ['C01', 'Ionenbindung und Salzkristalle', '离子键和盐晶体', 'Ionic bonding and salt crystals', { status: 'ready', pre: ['B-B01'] }],
+        ['C08', 'Salze benennen: Formeln aus Ionenladungen', '盐的命名：由离子电荷写化学式', 'Naming salts: formulas from ion charges', { status: 'ready', pre: ['B-C01'] }],
         ['C02', 'Elektronenpaarbindung', '共价键', 'Covalent bonding', { status: 'ready', pre: ['B-B01'] }],
         ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready', pre: ['B-C02'] }],
         ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { status: 'ready', pre: ['B-C03', 'B-B02'] }],
@@ -135,6 +137,7 @@
               en: 'The chemistry of carbon: turn molecules, compare isomers and see why shape matters.' },
       lessons: [
         ['C01', 'Drehen um die Einfachbindung: Konformationen', '绕单键旋转：构象', 'Turning about a single bond: conformations', { status: 'ready', pre: ['B-C05'] }],
+        ['C08', 'Vom Erdöl zum Benzin: Destillieren und Cracken', '从石油到汽油：蒸馏与裂化', 'From crude oil to petrol: distilling and cracking', { status: 'ready', pre: ['B-C05'] }],
         ['C02', 'Alkene: die starre Doppelbindung', '烯烃：不能转动的双键', 'Alkenes: the rigid double bond', { status: 'ready', pre: ['C-C01'] }],
         ['C03', 'Alkohole', '醇', 'Alcohols', { status: 'ready', pre: ['B-C04', 'B-C05'] }],
         ['C07', 'Alkoholische Gärung', '酒精发酵', 'Alcoholic fermentation', { status: 'ready', pre: ['C-C03'] }],
@@ -203,6 +206,7 @@
       lessons: [
         ['C05', 'Reduktion: vom Erz zum Metall', '还原：从矿石到金属', 'Reduction: from ore to metal', { status: 'ready', pre: ['R-B04'] }],
         ['C01', 'Redoxreaktionen: Elektronen wandern', '氧化还原反应：电子的转移', 'Redox reactions: electrons on the move', { status: 'ready', pre: ['B-C01'] }],
+        ['C08', 'Die Zitronenbatterie: Strom aus Obst und zwei Metallen', '柠檬电池：用水果和两种金属发电', 'The lemon battery: electricity from fruit and two metals', { status: 'ready', pre: ['Z-C01'] }],
         ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', pre: ['Z-C01'] }],
         ['C03', 'Die galvanische Zelle: das Daniell-Element', '原电池：丹尼尔电池', 'The galvanic cell: the Daniell cell', { status: 'ready', pre: ['Z-C02'] }],
         ['C04', 'Elektrolyse', '电解', 'Electrolysis', { status: 'ready', pre: ['Z-C03'] }],
