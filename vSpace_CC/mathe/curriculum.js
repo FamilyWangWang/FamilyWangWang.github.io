@@ -16,6 +16,7 @@
       lessons: [
         ['B02', 'Gleichungen lösen mit der Waage', '用天平解方程', 'Solving equations with a balance', { status: 'ready' }],
         ['B01', 'Binomische Formeln zum Anfassen', '摸得着的完全平方公式', 'Binomial formulas you can touch', { status: 'ready' }],
+        ['B03', 'Quadrat- und Kubikwurzel am Würfel', '正方体上的平方根与立方根', 'Square and cube roots on the cube', { status: 'ready' }],
         ['C01', 'Summen aus Bauklötzen', '积木搭出来的求和公式', 'Sums built from blocks', { status: 'ready' }],
         ['C02', 'Warum die Kreisfläche πr² ist', '圆面积为什么是 πr²', 'Why the area of a circle is πr²', { status: 'ready' }],
         ['C03', 'Unendlich viele Teile, endliche Summe', '无穷多块，有限的和', 'Infinitely many pieces, a finite sum', { status: 'ready', pre: ['I-C01'] }],
@@ -50,10 +51,12 @@
         ['C15', 'Der Kegelmantel: ein Hut aus einem Kreisausschnitt', '圆锥侧面：用扇形做帽子', 'The lateral surface of a cone: a hat from a sector', { status: 'ready', pre: ['G-C02', 'G-C13'] }],
         ['C11', 'Pyramidenstumpf und Kegelstumpf', '棱台与圆台', 'Frustums of pyramids and cones', { status: 'ready', pre: ['G-C02'] }],
         ['C03', 'Die Kugel', '球', 'The sphere', { status: 'ready', pre: ['G-C02'] }],
+        ['C16', 'Zusammengesetzte Körper', '组合体', 'Composite solids', { status: 'ready', pre: ['G-C02'] }],
         ['C04', 'Pythagoras im Raum', '空间中的勾股定理', 'Pythagoras in space', { status: 'ready', pre: ['G-A03'] }],
         ['C05', 'Würfelschnitte', '正方体的截面', 'Cross-sections of a cube', { status: 'ready', pre: ['G-A01'] }],
         ['C12', 'Strahlensätze: Schatten unter der Laterne', '截线定理：路灯下的影子', 'Intercept theorems: shadows under a street lamp', { status: 'ready', pre: ['G-B01'] }],
         ['C14', 'Höhen messen mit dem Tangens', '用正切测量高度', 'Measuring heights with the tangent', { status: 'ready', pre: ['G-C12', 'G-C13'] }],
+        ['C17', 'Sinus und Kosinus an der Leiter', '梯子上的正弦与余弦', 'Sine and cosine at the ladder', { status: 'ready', pre: ['G-C14'] }],
         ['C06', 'Ähnliche Körper: k, k², k³', '相似立体：k、k²、k³', 'Similar solids: k, k², k³', { status: 'ready', pre: ['G-A03'] }],
         ['C07', 'Das Prinzip von Cavalieri', '祖暅原理', 'Cavalieri’s principle', { status: 'ready', pre: ['G-C02'] }],
         ['C08', 'Die fünf platonischen Körper', '五种正多面体', 'The five Platonic solids', { status: 'ready', pre: ['G-A01'] }],
@@ -78,6 +81,7 @@
               en: 'Graphs that grow out of motion: vessels fill, wheels turn, springs swing.' },
       lessons: [
         ['B02', 'Proportional und antiproportional', '正比例与反比例', 'Proportional and inversely proportional', { status: 'ready' }],
+        ['B03', 'Steigung in Prozent', '用百分数表示坡度', 'Gradient in percent', { status: 'ready', pre: ['F-B02'] }],
         ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready' }],
         ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }],
         ['C02', 'Wasserstrahl und Parabel', '水柱与抛物线', 'Water jet and parabola', { status: 'ready', pre: ['F-B01'] }],
