@@ -50,7 +50,10 @@
         ['C18', 'Der bemalte Würfel', '涂色的正方体', 'The painted cube', { status: 'ready', pre: ['G-A03'] }],
         ['C13', 'Der Satz des Pythagoras: das Wassermodell', '勾股定理：水模型', 'Pythagoras’ theorem: the water model', { status: 'ready' }],
         ['C01', 'Zylinder: Oberfläche und Volumen', '圆柱：表面积和体积', 'Cylinders: surface and volume', { status: 'ready', pre: ['G-B02'] }],
+        ['C19', 'Die sparsamste Dose', '最省材料的罐子', 'The most economical can', { status: 'ready', pre: ['G-C01'] }],
+        ['C20', 'Wie lang ist die Papierrolle?', '一卷纸有多长？', 'How long is the paper roll?', { status: 'ready', pre: ['G-C01'] }],
         ['C02', 'Pyramide und Kegel: das Drittel', '棱锥和圆锥：三分之一', 'Pyramid and cone: the one third', { status: 'ready', pre: ['G-B02'] }],
+        ['C21', 'Pyramide: Netz und Oberfläche', '棱锥：展开图与表面积', 'Pyramid: net and surface', { status: 'ready', pre: ['G-C02', 'G-C13'] }],
         ['C15', 'Der Kegelmantel: ein Hut aus einem Kreisausschnitt', '圆锥侧面：用扇形做帽子', 'The lateral surface of a cone: a hat from a sector', { status: 'ready', pre: ['G-C02', 'G-C13'] }],
         ['C11', 'Pyramidenstumpf und Kegelstumpf', '棱台与圆台', 'Frustums of pyramids and cones', { status: 'ready', pre: ['G-C02'] }],
         ['C03', 'Die Kugel', '球', 'The sphere', { status: 'ready', pre: ['G-C02'] }],
@@ -84,6 +87,7 @@
               en: 'Graphs that grow out of motion: vessels fill, wheels turn, springs swing.' },
       lessons: [
         ['B02', 'Proportional und antiproportional', '正比例与反比例', 'Proportional and inversely proportional', { status: 'ready' }],
+        ['B04', 'Die Kerze brennt ab: lineare Funktionen', '蜡烛燃烧：一次函数', 'The burning candle: linear functions', { status: 'ready', pre: ['F-B02'] }],
         ['B03', 'Steigung in Prozent', '用百分数表示坡度', 'Gradient in percent', { status: 'ready', pre: ['F-B02'] }],
         ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready' }],
         ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }],
