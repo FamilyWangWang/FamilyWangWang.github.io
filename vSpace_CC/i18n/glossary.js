@@ -122,6 +122,8 @@ window.GLOSSARY = {
   kubikwurzel: { de: 'Kubikwurzel', zh: '立方根', en: 'cube root' },
   steigungsdreieck: { de: 'Steigungsdreieck', zh: '坡度三角形', en: 'gradient triangle' },
   zusammengesetzter_koerper: { de: 'zusammengesetzter Körper', zh: '组合体', en: 'composite solid' },
+  wasserverdraengung: { de: 'Wasserverdrängung', zh: '排水法', en: 'water displacement' },
+  zaehlprinzip: { de: 'Zählprinzip', zh: '计数原理', en: 'counting principle' },
   hoehenwinkel: { de: 'Höhenwinkel', zh: '仰角', en: 'angle of elevation' },
   kreisausschnitt: { de: 'Kreisausschnitt', zh: '扇形', en: 'sector' },
   hooke:           { de: 'hookesches Gesetz',     zh: '胡克定律',     en: "Hooke's law" },
