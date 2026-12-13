@@ -221,6 +221,12 @@ window.GLOSSARY = {
   spannungsteiler: { de: 'Spannungsteiler',       zh: '分压电路',     en: 'voltage divider' },
   elektrische_energie: { de: 'elektrische Energie', zh: '电能',       en: 'electrical energy' },
   kilowattstunde:  { de: 'Kilowattstunde',        zh: '千瓦时',       en: 'kilowatt-hour' },
+  solarzelle: { de: 'Solarzelle', zh: '太阳能电池', en: 'solar cell' },
+  bestrahlungsstaerke: { de: 'Bestrahlungsstärke', zh: '辐照度', en: 'irradiance' },
+  windkraftanlage: { de: 'Windkraftanlage', zh: '风力发电机', en: 'wind turbine' },
+  amperestunde: { de: 'Amperestunde', zh: '安时', en: 'ampere-hour' },
+  akkukapazitaet: { de: 'Kapazität (Akku)', zh: '（电池）容量', en: 'capacity (battery)' },
+  pumpspeicherkraftwerk: { de: 'Pumpspeicherkraftwerk', zh: '抽水蓄能电站', en: 'pumped-storage power station' },
   nennwerte:       { de: 'Nennwerte',             zh: '额定值',       en: 'rated values' },
   // --- Wärmelehre ---
   temperatur:      { de: 'Temperatur',            zh: '温度',         en: 'temperature' },
