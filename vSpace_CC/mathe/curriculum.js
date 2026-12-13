@@ -14,6 +14,7 @@
               zh: '看得见的公式：用积木、圆环和方块看懂"为什么"。',
               en: 'Formulas you can see: blocks, rings and cubes show why something is true.' },
       lessons: [
+        ['B04', 'Würfeltürme: Terme aufstellen', '立方体塔：列代数式', 'Cube towers: writing terms', { status: 'ready' }],
         ['B02', 'Gleichungen lösen mit der Waage', '用天平解方程', 'Solving equations with a balance', { status: 'ready' }],
         ['B01', 'Binomische Formeln zum Anfassen', '摸得着的完全平方公式', 'Binomial formulas you can touch', { status: 'ready' }],
         ['B03', 'Quadrat- und Kubikwurzel am Würfel', '正方体上的平方根与立方根', 'Square and cube roots on the cube', { status: 'ready' }],
@@ -44,6 +45,7 @@
         ['A03', 'Quader: Volumen und Oberfläche', '长方体：体积和表面积', 'Cuboids: volume and surface area', { status: 'ready', pre: ['G-A02'] }],
         ['B01', 'Schrägbilder und Ansichten', '斜二测画法和三视图', 'Oblique drawings and views', { status: 'ready', pre: ['G-A01'] }],
         ['B03', 'Symmetrieebenen von Körpern', '立体的对称面', 'Planes of symmetry of solids', { status: 'ready', pre: ['G-A01'] }],
+        ['B06', 'Drehsymmetrie von Körpern', '立体的旋转对称', 'Rotational symmetry of solids', { status: 'ready', pre: ['G-B03'] }],
         ['B02', 'Prismen: Netz, Oberfläche, Volumen', '棱柱：展开图、表面积、体积', 'Prisms: net, surface, volume', { status: 'ready', pre: ['G-A03'] }],
         ['B04', 'Volumen messen mit Wasser', '用水测体积', 'Measuring volume with water', { status: 'ready', pre: ['G-A03'] }],
         ['B05', 'Der Kreisumfang: ein Rad abrollen', '圆的周长：滚动车轮', 'The circumference: rolling a wheel', { status: 'ready' }],
@@ -88,10 +90,12 @@
       lessons: [
         ['B02', 'Proportional und antiproportional', '正比例与反比例', 'Proportional and inversely proportional', { status: 'ready' }],
         ['B04', 'Die Kerze brennt ab: lineare Funktionen', '蜡烛燃烧：一次函数', 'The burning candle: linear functions', { status: 'ready', pre: ['F-B02'] }],
+        ['B05', 'Zwei Kerzen: ein lineares Gleichungssystem', '两支蜡烛：线性方程组', 'Two candles: a system of linear equations', { status: 'ready', pre: ['F-B04'] }],
         ['B03', 'Steigung in Prozent', '用百分数表示坡度', 'Gradient in percent', { status: 'ready', pre: ['F-B02'] }],
         ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready' }],
         ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }],
         ['C02', 'Wasserstrahl und Parabel', '水柱与抛物线', 'Water jet and parabola', { status: 'ready', pre: ['F-B01'] }],
+        ['C05', 'Der Weg um das Beet: quadratische Gleichungen', '花坛四周的小路：二次方程', 'The path round the flower bed: quadratic equations', { status: 'ready', pre: ['F-C02', 'I-B01'] }],
         ['C03', 'Federschwingung als Funktion', '弹簧振动的函数', 'A spring oscillation as a function', { status: 'ready', pre: ['F-C01'] }],
         ['C04', 'Würfelzerfall und Exponentialfunktion', '掷骰子“衰变”与指数函数', 'Dice decay and the exponential function', { status: 'ready', pre: ['F-B01'] }],
         ['D01', 'Funktionenscharen als Fläche', '函数族构成的曲面', 'Families of functions as a surface', { status: 'ready', pre: ['F-C02'] }],
