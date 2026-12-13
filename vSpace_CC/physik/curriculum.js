@@ -338,6 +338,7 @@
         ['C01', 'Wie die Jahreszeiten entstehen', '四季是怎样形成的', 'How the seasons come about', { status: 'ready', pre: ['U-B01'] }],
         ['C02', 'Der Sternhimmel dreht sich: die Himmelskugel', '转动的星空：天球', 'The turning sky: the celestial sphere', { status: 'ready', pre: ['U-B01'] }],
         ['C03', 'Sternbilder sind räumlich', '星座其实是立体的', 'Constellations are three-dimensional', { status: 'ready', pre: ['U-C02'] }],
+        ['C05', 'Wie groß sind Sterne? Zwerge und Riesen im Vergleich', '恒星有多大？矮星与巨星的比较', 'How big are stars? Dwarfs and giants compared', { status: 'ready', pre: ['U-C03'] }],
         ['C04', 'Funkkontakt zum Mars: Auch Licht braucht Zeit', '与火星通信：光也需要时间', 'Radio contact with Mars: light takes time too', { status: 'ready', pre: ['U-B03'] }],
         ['D01', 'Die Schleifenbewegung der Planeten', '行星的逆行', 'The retrograde motion of the planets', { status: 'ready', pre: ['U-C02', 'M-D05'] }],
         ['D02', 'Die Sternparallaxe', '恒星视差', 'Stellar parallax', { status: 'ready', pre: ['U-C01'] }],
