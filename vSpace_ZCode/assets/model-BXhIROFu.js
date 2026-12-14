@@ -1,0 +1,1 @@
+var e={schiefe:0,schnitt:4,wasser:!1};function t(e){return 24}function n(e,t){return e*t/8}function r(e){return n(e.schiefe,e.schnitt)}function i(){return 192}function a(){return 192}var o=2.5,s=.005;function c(e){return Math.abs(r(e)-o)<s}export{n as a,a as c,t as i,e as n,r as o,c as r,i as s,o as t};
