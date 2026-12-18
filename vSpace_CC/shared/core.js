@@ -210,7 +210,7 @@
             const [code, de, zh, en, opts = {}] = row;
             return {
               id: f.prefix + '-' + code, code, level: code[0], title: { de, zh, en },
-              status: opts.status || 'planned', pre: opts.pre || [], field: f.id, subject: sub.id
+              status: opts.status || 'planned', pre: opts.pre || [], deep: !!opts.deep, field: f.id, subject: sub.id
             };
           });
           return Object.assign({}, f, { lessons, subject: sub.id, path: sub.dir + '/' + f.dir });

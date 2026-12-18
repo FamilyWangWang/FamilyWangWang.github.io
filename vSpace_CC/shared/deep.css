@@ -1,0 +1,68 @@
+/* vSpace – knowledge page ("Wissen") of a lesson and the Experiment | Wissen toggle (see shared/lesson.js, Deep) */
+
+.deep-toggle { display: inline-flex; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface-2); gap: 2px; }
+.deep-toggle[hidden] { display: none; }
+.deep-toggle .seg { border: 0; background: transparent; color: var(--muted); font: 600 14px/1 var(--font); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.deep-toggle .seg:hover { color: var(--text); }
+.deep-toggle .seg.is-on { background: var(--accent); color: var(--on-accent); }
+
+body.deep-open { overflow: hidden; }
+.deep { position: fixed; inset: 0; z-index: 9; overflow-y: auto; background: var(--bg); padding-top: var(--deep-top, 56px); overscroll-behavior: contain; }
+.deep[hidden] { display: none; }
+.deep-inner { max-width: 860px; margin: 0 auto; padding: 20px 24px 64px; }
+.deep-loading { color: var(--muted); }
+
+.deep-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.deep-crumbs { color: var(--muted); font-size: 14px; }
+.deep-title { font-family: var(--display); font-size: clamp(26px, 4vw, 40px); line-height: 1.1; margin: 6px 0 16px; letter-spacing: -.015em; }
+.deep-tag { display: inline-block; vertical-align: middle; margin-left: 12px; font: 600 13px/1 var(--font); padding: 6px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); letter-spacing: 0; }
+
+.deep-lead { font-size: 18px; line-height: 1.55; padding: 16px 18px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); }
+.deep-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.deep-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--text); text-decoration: none; font-size: 14px; background: var(--surface); }
+.deep-chips a:hover { border-color: var(--accent); }
+.deep-num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--on-ink);
+  font: 600 13px/1 var(--font); flex: none; }
+
+.deep-sec { margin-top: 34px; scroll-margin-top: 12px; }
+.deep-sec h2 { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: clamp(20px, 2.6vw, 26px); margin: 0 0 14px; }
+.deep-sec h2 .deep-num { min-width: 30px; height: 30px; font-size: 15px; background: var(--accent); color: var(--on-accent); }
+.deep .prose { font-size: 16.5px; line-height: 1.65; }
+.deep .prose table { width: auto; min-width: 60%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.deep .prose td, .deep .prose th { padding: 6px 12px; }
+
+.deep-formula { margin: 14px 0; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.deep-eq { display: block; text-align: center; font-size: 28px; margin: 4px 0 12px; }
+.deep-read { text-align: center; color: var(--muted); margin-bottom: 12px; }
+.deep-symbols { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.deep-symbols dt { font-size: 18px; text-align: right; }
+.deep-symbols dd { margin: 0; align-self: center; }
+.deep-example { margin: 16px 0; padding: 14px 16px; border-radius: 10px; background: var(--info-bg); }
+.deep-kicker { font: 600 12px/1.2 var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--info); margin-bottom: 8px; }
+.deep-deeper { margin: 16px 0; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 16px; }
+.deep-deeper summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.deep-deeper[open] summary { margin-bottom: 10px; }
+
+.deep-mistakes { display: grid; gap: 12px; }
+.deep-mistake { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; background: var(--surface); }
+.deep-claim { display: flex; gap: 10px; color: var(--bad); margin-bottom: 8px; line-height: 1.5; }
+.deep-x { font-weight: 700; flex: none; }
+
+.deep-next { display: inline-block; margin-top: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); text-decoration: none; }
+.deep-next:hover { border-color: var(--accent); }
+.deep-q { margin-bottom: 8px; }
+.deep-bottom { margin-top: 40px; display: flex; justify-content: center; }
+
+@media (max-width: 560px) {
+  .deep-inner { padding: 14px 14px 48px; }
+  .deep-lead { font-size: 16.5px; padding: 12px 14px; }
+  .deep .prose { font-size: 16px; }
+  .deep .prose table { min-width: 0; width: 100%; font-size: 14px; }
+  .deep .prose td, .deep .prose th { padding: 5px 6px; }
+  .deep-eq { font-size: 23px; }
+  .deep-chips a { font-size: 13px; }
+  .deep-toggle .seg { padding: 8px 12px; }
+}

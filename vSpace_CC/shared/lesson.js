@@ -68,6 +68,7 @@
       I18N.onChange(() => { this.sim.relabel(); this.renderHeader(); this.render(); });
       this.renderHeader();
       this.go(Math.min(saved.step || 0, this.maxReached), true);
+      if (this.info.lesson.deep) Deep.mountToggle(this);
       // Web fonts change text widths: redraw once they are in, so label placement measured at the first
       // draw (CC.declutter / CC.clearTitles) is done again with the real font.
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { this.sim.relabel(); } catch (e) { /* ignore */ } });
@@ -165,6 +166,7 @@
       this.dom.next.textContent = last ? U('finish') : U('next');
       this.dom.next.disabled = !this.canAdvance();
       this.dom.back.textContent = U('back');
+      if (Deep.toggle) Deep.renderToggle(this);
     },
 
     renderDots() {
@@ -281,6 +283,190 @@
     }
   };
 
+  // ---------- knowledge page ("Wissen") ----------
+  /* A lesson whose curriculum row has { deep: true } has a knowledge page in <field>/deep/<id>.js, which calls
+     Lab.deep({...}). It is loaded only when opened. Shape (all texts {de, zh, en}, rich text as in lessons):
+       id, lead,
+       seen      what you just did and saw, with the experiment's numbers (may contain a <table>)
+       why       the explanation
+       formula?  { intro?, eq: 'f = 1 / T', read, symbols: [['f', text], …], example, deeper? }
+       mistakes  [{ claim, fix }]
+       life      everyday life
+       quiz      [{ q, options: [...], answer: i, explain }]
+       ledger    numbers used in the texts, for _deep/check.js only (never shown):
+                 [{ v: 2.27, calc: () => 1000 / 440, note: 'T at 440 Hz in ms' }, …] */
+  const DT = {
+    experiment: { de: 'Experiment', zh: '实验', en: 'Experiment' },
+    wissen:     { de: 'Wissen', zh: '知识详解', en: 'Knowledge' },
+    back:       { de: '← Zurück zum Experiment', zh: '← 回到实验', en: '← Back to the experiment' },
+    seen:       { de: 'Das hast du gerade gesehen', zh: '你刚才看到了什么', en: 'What you just saw' },
+    why:        { de: 'Warum ist das so?', zh: '为什么会这样？', en: 'Why is that?' },
+    formula:    { de: 'Woher kommt die Formel?', zh: '公式从哪里来？', en: 'Where does the formula come from?' },
+    mistakes:   { de: 'Hier passieren leicht Fehler', zh: '容易弄错的地方', en: 'Easy mistakes' },
+    life:       { de: 'Wo du das wiederfindest', zh: '生活中哪里用得到', en: 'Where you meet this' },
+    quiz:       { de: 'Prüf dich selbst', zh: '自测', en: 'Test yourself' },
+    read:       { de: 'Gelesen:', zh: '读作：', en: 'Read:' },
+    example:    { de: 'Mit den Zahlen aus dem Experiment', zh: '用实验里的数据算一算', en: 'With the numbers from the experiment' },
+    deeper:     { de: 'Für Neugierige: noch etwas tiefer', zh: '想知道更多：再深一点', en: 'For the curious: a bit deeper' },
+    wrong:      { de: 'Falsch gedacht:', zh: '错误想法：', en: 'Wrong idea:' },
+    nextLesson: { de: 'Weiter mit:', zh: '下一课：', en: 'Next lesson:' },
+    toggle:     { de: 'Ansicht', zh: '视图', en: 'View' }
+  };
+  const D = k => T(DT[k]);
+
+  const Deep = {
+    def: null, loading: null,
+    /** May the toggle be shown? After the first prediction (or, without one, after the first step), or once seen. */
+    unlocked(P) {
+      if (Progress.get(P.def.id).deepSeen) return true;
+      const k = P.steps.findIndex(s => s.type === 'predict');
+      if (k < 0) return P.maxReached >= 1;
+      return P.maxReached > k || P.rt[k].choice != null;
+    },
+    mountToggle(P) {
+      const panel = document.getElementById('panel');
+      this.toggle = el('div', { class: 'deep-toggle', role: 'group' });
+      panel.prepend(this.toggle);
+      this.renderToggle(P);
+      this.view = el('section', { id: 'deep', class: 'deep', hidden: true, 'aria-live': 'polite' });
+      document.body.append(this.view);
+      window.addEventListener('hashchange', () => this.sync(P));
+      I18N.onChange(() => { this.renderToggle(P); if (!this.view.hidden) this.render(P); });
+      this.sync(P);
+    },
+    renderToggle(P) {
+      const t = this.toggle;
+      if (!t) return;
+      t.innerHTML = '';
+      t.hidden = !this.unlocked(P);
+      t.setAttribute('aria-label', D('toggle'));
+      const open = location.hash === '#wissen';
+      t.append(
+        el('button', { type: 'button', class: 'seg' + (open ? '' : ' is-on'), 'aria-pressed': String(!open), text: D('experiment'),
+          onclick: () => this.close() }),
+        el('button', { type: 'button', class: 'seg' + (open ? ' is-on' : ''), 'aria-pressed': String(open), text: D('wissen'),
+          onclick: () => { if (location.hash !== '#wissen') { this.pushed = true; location.hash = 'wissen'; } } }));
+    },
+    close() {
+      if (location.hash !== '#wissen') return;
+      // went there from the experiment: step back in history, so the browser's back button stays natural
+      if (this.pushed) { this.pushed = false; history.back(); return; } else history.replaceState(null, '', location.pathname + location.search);
+      this.sync(Player);
+    },
+    sync(P) {
+      const open = location.hash === '#wissen' && this.unlocked(P);
+      if (location.hash === '#wissen' && !this.unlocked(P)) history.replaceState(null, '', location.pathname + location.search);
+      this.renderToggle(P);
+      document.body.classList.toggle('deep-open', open);
+      const main = document.querySelector('main.lesson');
+      if (main) main.inert = open;
+      if (!open) { this.view.hidden = true; return; }
+      Progress.update(P.def.id, { deepSeen: true });
+      this.view.hidden = false;
+      const bar = document.querySelector('.topbar');
+      this.view.style.setProperty('--deep-top', (bar ? bar.getBoundingClientRect().height : 56) + 'px');
+      if (this.def) { this.render(P); this.view.scrollTop = 0; return; }
+      this.view.innerHTML = `<div class="deep-inner"><p class="deep-loading">…</p></div>`;
+      if (!this.loading) {
+        this.loading = loadScript(Lab._base + 'deep/' + P.def.id + '.js')
+          .catch(err => { console.error(err); this.view.innerHTML = `<div class="deep-inner"><div class="feedback is-bad">${CC.esc(U('loadError'))}</div></div>`; });
+      }
+    },
+    /** called by the page file */
+    define(def) { this.def = def; this.rt = (def.quiz || []).map(() => ({ tried: [], correct: false })); if (!this.view.hidden) this.render(Player); },
+
+    render(P) {
+      const d = this.def, v = this.view, info = P.info;
+      const prose = o => el('div', { class: 'prose', html: R(o) });
+      const sections = [];
+      const sec = (key, ...kids) => { sections.push(key); return el('section', { class: 'deep-sec', id: 'deep-' + key },
+        el('h2', {}, el('span', { class: 'deep-num', text: String(sections.length) }), D(key)), ...kids); };
+      const parts = [];
+      if (d.seen) parts.push(sec('seen', prose(d.seen)));
+      if (d.why) parts.push(sec('why', prose(d.why)));
+      if (d.formula) {
+        const f = d.formula, box = el('div', { class: 'deep-formula' });
+        box.append(el('div', { class: 'deep-eq formula', text: T(f.eq) }));
+        if (f.read) box.append(el('div', { class: 'deep-read' }, el('strong', { text: D('read') + ' ' }), el('span', { html: R(f.read).replace(/^<p>|<\/p>$/g, '') })));
+        if (f.symbols && f.symbols.length) box.append(el('dl', { class: 'deep-symbols' },
+          ...f.symbols.flatMap(([s, t]) => [el('dt', { class: 'formula', text: T(s) }), el('dd', { html: R(t).replace(/^<p>|<\/p>$/g, '') })])));
+        const kids = [];
+        if (f.intro) kids.push(prose(f.intro));
+        kids.push(box);
+        if (f.example) kids.push(el('div', { class: 'deep-example' }, el('div', { class: 'deep-kicker', text: D('example') }), prose(f.example)));
+        if (f.deeper) kids.push(el('details', { class: 'deep-deeper' }, el('summary', { text: D('deeper') }), prose(f.deeper)));
+        parts.push(sec('formula', ...kids));
+      }
+      if (d.mistakes && d.mistakes.length) parts.push(sec('mistakes', el('div', { class: 'deep-mistakes' },
+        ...d.mistakes.map(m => el('div', { class: 'deep-mistake' },
+          el('div', { class: 'deep-claim' }, el('span', { class: 'deep-x', 'aria-hidden': 'true', text: '✗' }),
+            el('span', {}, el('strong', { text: D('wrong') + ' ' }), el('span', { html: R(m.claim).replace(/^<p>|<\/p>$/g, '') }))),
+          prose(m.fix))))));
+      if (d.life) {
+        const kids = [prose(d.life)];
+        const nx = Deep.nextLesson(info);
+        if (nx) kids.push(el('a', { class: 'deep-next', href: Curriculum.lessonUrl(nx.id) }, el('span', { text: D('nextLesson') + ' ' }), el('strong', { text: T(nx.title) + ' →' })));
+        parts.push(sec('life', ...kids));
+      }
+      if (d.quiz && d.quiz.length) parts.push(sec('quiz', ...d.quiz.map((q, qi) => this.renderQ(P, q, qi))));
+
+      v.innerHTML = '';
+      const inner = el('div', { class: 'deep-inner' });
+      inner.append(
+        el('div', { class: 'deep-top' },
+          el('button', { type: 'button', class: 'btn deep-backbtn', text: D('back'), onclick: () => this.close() }),
+          this.toggleClone()),
+        el('div', { class: 'deep-crumbs', text: `${T(info.field.name)} · ${info.lesson.code} · ${T(info.level.gradeLabel)}` }),
+        el('h1', { class: 'deep-title' }, T(info.lesson.title), el('span', { class: 'deep-tag', text: D('wissen') })),
+        el('div', { class: 'deep-lead prose', html: R(d.lead) }),
+        el('nav', { class: 'deep-chips' }, ...sections.map((k, i) => el('a', { href: '#wissen', 'data-k': k,
+          onclick: e => { e.preventDefault(); const t = v.querySelector('#deep-' + k); if (t) v.scrollTo({ top: t.offsetTop - 8, behavior: 'smooth' }); } },
+          el('span', { class: 'deep-num', text: String(i + 1) }), D(k)))),
+        ...parts,
+        el('div', { class: 'deep-bottom' }, el('button', { type: 'button', class: 'btn btn-primary', text: D('back'), onclick: () => this.close() })));
+      v.append(inner);
+    },
+    toggleClone() {
+      const c = this.toggle.cloneNode(false);
+      c.hidden = false;
+      c.append(el('button', { type: 'button', class: 'seg', 'aria-pressed': 'false', text: D('experiment'), onclick: () => this.close() }),
+        el('button', { type: 'button', class: 'seg is-on', 'aria-pressed': 'true', text: D('wissen') }));
+      return c;
+    },
+    renderQ(P, q, qi) {
+      const a = this.rt[qi];
+      const block = el('div', { class: 'quiz-q deep-q', id: 'deep-q' + qi },
+        el('div', { class: 'prose', html: `<strong>${qi + 1}.</strong> ` + R(q.q).replace(/^<p>|<\/p>$/g, '') }));
+      const list = el('div', { class: 'choices' });
+      P.order('d' + qi, q.options.length).forEach(k => {
+        const isRight = k === q.answer, tried = a.tried.includes(k);
+        list.append(el('button', { type: 'button', class: 'choice' + (tried ? (isRight ? ' is-right' : ' is-wrong') : ''),
+          disabled: a.correct && !isRight, html: R(q.options[k]).replace(/^<p>|<\/p>$/g, ''),
+          onclick: () => {
+            if (a.correct) return;
+            if (!tried) a.tried.push(k);
+            if (isRight) a.correct = true;
+            const old = this.view.querySelector('#deep-q' + qi);
+            old.replaceWith(this.renderQ(P, q, qi));
+          } }));
+      });
+      block.append(list);
+      if (a.correct) block.append(el('div', { class: 'feedback is-ok', html: `<strong>${U('correct')}</strong> ` + R(q.explain).replace(/^<p>|<\/p>$/g, '') }));
+      else if (a.tried.length) {
+        const help = a.tried.length >= 2;
+        block.append(el('div', { class: 'feedback is-bad', text: U(help ? 'wrongTwice' : 'wrong') }));
+        if (help) block.append(el('div', { class: 'feedback is-info', html: `<strong>${U('explanation')}</strong> ` + R(q.explain).replace(/^<p>|<\/p>$/g, '') }));
+      }
+      return block;
+    },
+    /** next ready lesson in the same field, in the field's teaching order */
+    nextLesson(info) {
+      const ls = info.field.lessons, i = ls.findIndex(l => l.id === info.lesson.id);
+      for (let k = i + 1; k < ls.length; k++) if (ls[k].status === 'ready') return ls[k];
+      return null;
+    }
+  };
+
   // ---------- page boot ----------
   window.Lab = {
     lesson(def) {
@@ -290,6 +476,7 @@
         .then(() => Player.start(def))
         .catch(err => Lab.fail(U('loadError'), err));
     },
+    deep(def) { Deep.define(def); },
     fail(msg, err) {
       if (err) console.error(err);
       const body = document.getElementById('step-body');
