@@ -60,7 +60,7 @@ body.deep-open { overflow: hidden; }
   .deep-inner { padding: 14px 14px 48px; }
   .deep-lead { font-size: 16.5px; padding: 12px 14px; }
   .deep .prose { font-size: 16px; }
-  .deep .prose table { min-width: 0; width: 100%; font-size: 14px; }
+  .deep .prose table { min-width: 0; max-width: 100%; display: block; overflow-x: auto; font-size: 14px; }
   .deep .prose td, .deep .prose th { padding: 5px 6px; }
   .deep-eq { font-size: 23px; }
   .deep-chips a { font-size: 13px; }
