@@ -52,12 +52,12 @@
         ['C10', 'Die Windkraftanlage', '风力发电机', 'The wind turbine', { status: 'ready', pre: ['E-C06'], deep: true }],
         ['C07', 'Der Transformator', '变压器', 'The transformer', { status: 'ready', pre: ['E-C06'], deep: true }],
         ['C09', 'Die Solarzelle', '太阳能电池', 'The solar cell', { status: 'ready', pre: ['E-C01'], deep: true }],
-        ['D01', 'Ladung und elektrisches Feld', '电荷与电场', 'Charge and electric field', { status: 'ready' }],
-        ['D02', 'Der Kondensator', '电容器', 'The capacitor', { status: 'ready', pre: ['E-D01'] }],
-        ['D03', 'Elektronen im elektrischen Feld', '电场中的电子', 'Electrons in an electric field', { status: 'ready', pre: ['E-D01'] }],
-        ['D04', 'Die Lorentzkraft', '洛伦兹力', 'The Lorentz force', { status: 'ready', pre: ['E-C03'] }],
-        ['D05', 'Geladene Teilchen im Magnetfeld', '磁场中的带电粒子', 'Charged particles in a magnetic field', { status: 'ready', pre: ['E-D04'] }],
-        ['D06', 'Induktionsgesetz und lenzsche Regel', '法拉第电磁感应定律与楞次定律', "Faraday's law and Lenz's rule", { status: 'ready', pre: ['E-C05'] }],
+        ['D01', 'Ladung und elektrisches Feld', '电荷与电场', 'Charge and electric field', { status: 'ready', deep: true }],
+        ['D02', 'Der Kondensator', '电容器', 'The capacitor', { status: 'ready', pre: ['E-D01'], deep: true }],
+        ['D03', 'Elektronen im elektrischen Feld', '电场中的电子', 'Electrons in an electric field', { status: 'ready', pre: ['E-D01'], deep: true }],
+        ['D04', 'Die Lorentzkraft', '洛伦兹力', 'The Lorentz force', { status: 'ready', pre: ['E-C03'], deep: true }],
+        ['D05', 'Geladene Teilchen im Magnetfeld', '磁场中的带电粒子', 'Charged particles in a magnetic field', { status: 'ready', pre: ['E-D04'], deep: true }],
+        ['D06', 'Induktionsgesetz und lenzsche Regel', '法拉第电磁感应定律与楞次定律', "Faraday's law and Lenz's rule", { status: 'ready', pre: ['E-C05'], deep: true }],
         ['D07', 'Der elektromagnetische Schwingkreis', 'LC 振荡电路', 'The LC oscillator', { status: 'ready', pre: ['E-D02', 'E-D06'] }],
         ['D08', 'Halbleiter und Diode', '半导体与二极管', 'Semiconductors and the diode', { status: 'ready', pre: ['E-D01'] }],
         ['D09', 'Der Transistor als Schalter', '晶体管作开关', 'The transistor as a switch', { status: 'ready', pre: ['E-D08'] }],
@@ -191,10 +191,10 @@
         ['D13', 'Dynamischer Auftrieb am Tragflügel', '机翼的升力', 'Lift on a wing', { status: 'ready', pre: ['M-D12'], deep: true }],
         ['D14', 'Die Corioliskraft auf der Drehscheibe', '转盘上的科里奥利力', 'The Coriolis force on a turntable', { status: 'ready', pre: ['M-D02'], deep: true }],
         ['D15', 'Das Foucault-Pendel: die Erde dreht sich', '傅科摆：地球在自转', 'The Foucault pendulum: the Earth turns', { status: 'ready', pre: ['M-D14'], deep: true }],
-        ['D16', 'Satellitenbahnen und geostationäre Satelliten', '卫星轨道与地球静止卫星', 'Satellite orbits and geostationary satellites', { status: 'ready', pre: ['M-D04'] }],
-        ['D17', 'Der Hohmann-Transfer: Flug zum Mars', '霍曼转移：飞往火星', 'The Hohmann transfer: flight to Mars', { status: 'ready', pre: ['M-D05'] }],
-        ['D18', 'Swing-by: Schwung holen am Planeten', '引力弹弓：借行星加速', 'Swing-by: gaining speed at a planet', { status: 'ready', pre: ['M-D03'] }],
-        ['D19', 'Die Lagrange-Punkte', '拉格朗日点', 'The Lagrange points', { status: 'ready', pre: ['M-D14'] }]
+        ['D16', 'Satellitenbahnen und geostationäre Satelliten', '卫星轨道与地球静止卫星', 'Satellite orbits and geostationary satellites', { status: 'ready', pre: ['M-D04'], deep: true }],
+        ['D17', 'Der Hohmann-Transfer: Flug zum Mars', '霍曼转移：飞往火星', 'The Hohmann transfer: flight to Mars', { status: 'ready', pre: ['M-D05'], deep: true }],
+        ['D18', 'Swing-by: Schwung holen am Planeten', '引力弹弓：借行星加速', 'Swing-by: gaining speed at a planet', { status: 'ready', pre: ['M-D03'], deep: true }],
+        ['D19', 'Die Lagrange-Punkte', '拉格朗日点', 'The Lagrange points', { status: 'ready', pre: ['M-D14'], deep: true }]
       ]
     },
     {
