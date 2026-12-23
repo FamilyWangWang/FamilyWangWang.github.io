@@ -37,7 +37,9 @@ const STR = {
   tab: L3('Messwerte', '测量值', 'Measurements'), rate: L3('Stöße/s', '碰撞/秒', 'collisions/s'),
   axT: L3('t in s', 't / s', 't in s'), axN: L3('Teilchen', '粒子数', 'particles'), axE: L3('Energie E in kJ/mol', '能量 E / (kJ/mol)', 'energy E in kJ/mol'),
   share: L3('Anteil (logarithmisch)', '比例（对数）', 'share (log scale)'),
-  hint: L3('Ziehen: drehen · blau A, orange B, grau Produkt', '拖动：旋转 · 蓝色 A，橙色 B，灰色生成物', 'Drag: rotate · blue A, orange B, grey product'),
+  hint: L3('Ziehen: drehen · blau A, orange B', '拖动：旋转 · 蓝色 A，橙色 B', 'Drag: rotate · blue A, orange B'),
+  hintDecay: L3('Ziehen: drehen · blau A, grau B', '拖动：旋转 · 蓝色 A，灰色 B', 'Drag: rotate · blue A, grey B'),
+  hintSeq: L3('Ziehen: drehen · blau A, orange I, grau P', '拖动：旋转 · 蓝色 A，橙色 I，灰色 P', 'Drag: rotate · blue A, orange I, grey P'),
   hintArr: L3('Ziehen: drehen · Farbe = Energie des Teilchens (blau wenig, rot viel)', '拖动：旋转 · 颜色 = 粒子的能量（蓝色低，红色高）', 'Drag: rotate · colour = energy of the particle (blue low, red high)'),
   schem: L3('Messung', '测量', 'Measurement')
 };
@@ -85,7 +87,9 @@ function makeFlat(init) {
   function fill() {
     seed = 7; st.t = 0; st.run = false; st.half = null; st.quart = null; st.hist = [];
     if (st.mode === 'coll') st.parts = [...Array(st.nA + st.nB)].map((_, i) => ({ s: i < st.nA ? 'A' : 'B', p: box(), v: vel() }));
-    else if (st.mode === 'decay') { st.parts = [...Array(st.n0)].map(() => ({ s: 'A', p: box(), v: vel(0.4) })); st.hist = [[0, st.n0]]; }
+    else if (st.mode === 'decay') {   // first order: every particle gets its own exponentially distributed life time, so the run does not depend on the frame rate
+      let sd = 167186; const rd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) rd();
+      st.acc = 0; st.parts = [...Array(st.n0)].map(() => ({ s: 'A', p: box(), v: vel(0.4), td: -Math.log(rd()) / K1 })); st.hist = [[0, st.n0]]; }
     else if (st.mode === 'seq') { st.seq = { a: 1, i: 0, p: 0 }; st.parts = [...Array(60)].map((_, i) => ({ s: 'A', p: box(), v: vel(0.4), r: rnd() })); st.hist = [[0, 1, 0, 0]]; }
     else st.parts = [...Array(60)].map(() => ({ s: 'E', p: box(), v: vel(), e: 0 }));
     if (st.mode === 'arr') energize();
@@ -102,7 +106,7 @@ function makeFlat(init) {
     st.t += dt;
     if (st.mode === 'decay') {
       const A = st.parts.filter(q => q.s === 'A');
-      if (st.order === 1) A.forEach(q => { if (rnd() < K1 * dt) q.s = 'B'; });
+      if (st.order === 1) A.forEach(q => { if (st.t >= q.td) q.s = 'B'; });
       else { st.acc = (st.acc || 0) + Z0 * dt; while (st.acc >= 1) { st.acc -= 1; const left = st.parts.filter(q => q.s === 'A'); if (left.length) left[Math.floor(rnd() * left.length)].s = 'B'; } }
       const nA = st.parts.filter(q => q.s === 'A').length;
       if (!st.hist.length || st.t - st.hist[st.hist.length - 1][0] >= 0.2) st.hist.push([st.t, nA]);
@@ -110,8 +114,8 @@ function makeFlat(init) {
       if (st.quart == null && nA <= st.n0 / 4) { st.quart = st.t; see(`quart:${st.order}:${st.n0}`); }
       if (nA === 0 || st.t > 40) st.run = false;
     } else if (st.mode === 'seq') {
-      const s = st.seq, ra = st.k1 * s.a, ri = st.k2 * s.i;
-      s.a -= ra * dt; s.i += (ra - ri) * dt; s.p += ri * dt;
+      const s = st.seq, h = dt / 40;
+      for (let m = 0; m < 40; m++) { const ra = st.k1 * s.a, ri = st.k2 * s.i; s.a -= ra * h; s.i += (ra - ri) * h; s.p += ri * h; }
       st.parts.forEach(q => { q.s = q.r < s.p ? 'P' : q.r < s.p + s.i ? 'I' : 'A'; });
       if (!st.hist.length || st.t - st.hist[st.hist.length - 1][0] >= 0.25) st.hist.push([st.t, s.a, s.i, s.p]);
       if (s.p >= 0.95) { st.run = false; see(`done:${st.k1}:${st.k2}`); }
@@ -286,7 +290,7 @@ function createView(container, flat) {
     meshes.forEach((m, i) => {
       const q = st.parts[i]; m.visible = !!q; if (!q) return;
       m.position.set(...q.p);
-      if (st.mode === 'arr') { const k = Math.max(0, Math.min(7, Math.floor(q.e / (1.5 * R * st.T) * 2.3))); m.material = eMats[k]; }
+      if (st.mode === 'arr') { const k = Math.max(0, Math.min(7, Math.floor(q.e / (1.5 * R * 300) * 2.3))); m.material = eMats[k]; }
       else m.material = st.mode === 'decay' && q.s === 'B' ? decayB : M[q.s];
     });
   });
@@ -296,5 +300,5 @@ function createView(container, flat) {
 window.Sims = window.Sims || {};
 window.Sims.kin3d = init => {
   const flat = makeFlat(init);
-  return wrap3d(flat, createView, () => STR.schem, init && init.mode === 'arr' ? STR.hintArr : STR.hint);
+  return wrap3d(flat, createView, () => STR.schem, ({ arr: STR.hintArr, decay: STR.hintDecay, seq: STR.hintSeq })[init && init.mode] || STR.hint);
 };

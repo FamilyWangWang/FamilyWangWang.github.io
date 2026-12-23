@@ -39,7 +39,7 @@ const STR = {
   tK: L3('Wirksamer Stoß?', '有效碰撞？', 'Effective collision?'), tH: L3('Umsatz am Katalysator', '催化剂上的转化率', 'Conversion on the catalyst'), tA: L3('Umsatz und Geschwindigkeit', '转化率与速率', 'Conversion and rate'), tX: L3('Energieprofil', '能量图', 'Energy profile'),
   ok: L3('Bereich der Reaktion', '发生反应的区域', 'region of reaction'), conv: L3('Umsatz', '转化率', 'conversion'), rate: L3('Geschwindigkeit', '速率', 'rate'),
   p12: L3('1,2-Produkt', '1,2-产物', '1,2-product'), p14: L3('1,4-Produkt', '1,4-产物', '1,4-product'), start: L3('Zwischenstufe', '中间体', 'intermediate'),
-  pt: L3('Platin', '铂', 'platinum'), pb: L3('Blei', '铅', 'lead'), lila: L3('violett', '紫色', 'violet'), farblos: L3('farblos', '无色', 'colourless'),
+  pt: L3('Platin', '铂', 'platinum'), pb: L3('Blei', '铅', 'lead'), lila: L3('violett', '紫色', 'violet'), blass: L3('blassviolett', '淡紫色', 'pale violet'), farblos: L3('farblos', '无色', 'colourless'),
   hint: L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'), schem: L3('Diagramm', '图表', 'Diagram')
 };
 /* ---------- models ---------- */
@@ -165,14 +165,16 @@ function createView(container, flat) {
       const A = ball(V(dA, Y0, 0), rA, 0x2f6fae, grp), B = ball(V(-dA, Y0, 0), rB, 0x7f8c8d, grp), bond = stick(V(-dA, Y0, 0), V(dA, Y0, 0), 0.015, 0xbbbbbb, grp), C = ball(c0.clone().add(dir.clone().multiplyScalar(0.7)), rC, 0xd0632c, grp);
       label(0, V(dA, Y0 + 0.08, 0), 'A'); label(1, V(-dA, Y0 + 0.09, 0), 'B'); label(2, c0.clone().add(dir.clone().multiplyScalar(0.7)).add(V(0, 0.07, 0)), 'C');
       const ring = new THREE.Mesh(new THREE.RingGeometry(0.0, 0.5, 40, 1, -30 * R, 60 * R), new THREE.MeshBasicMaterial({ color: 0x2f8f5b, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, Y0 - 0.07, 0); dyn.add(ring);
-      const hit = c0.clone().add(dir.clone().multiplyScalar(st.phi <= 90 ? dA * Math.cos(ph) + 0.0 : -dA * Math.cos(Math.PI - ph))).add(dir.clone().multiplyScalar(rC + (st.phi <= 90 ? rA : rB) * 0.95));
+      const touch = (x, r) => { const d = rC + 0.95 * r; return x * Math.cos(ph) + Math.sqrt(Math.max(0, d * d - (x * Math.sin(ph)) ** 2)); }; // where C touches the ball at x
+      const hit = c0.clone().add(dir.clone().multiplyScalar(Math.max(touch(dA, rA), touch(-dA, rB))));
       const start = c0.clone().add(dir.clone().multiplyScalar(0.7)), ok = reacts(st.E, st.phi), sp = 0.4 + 0.012 * st.E;
       const flash = ball(c0.clone(), 0.11, 0xffe08a); flash.material.transparent = true; flash.material.opacity = 0; flash.material.emissive = new THREE.Color(0xffc040);
+      const newBond = stick(hit, V(dA, Y0, 0), 0.015, 0xbbbbbb, grp), nb0 = newBond.position.clone(); newBond.visible = false; // C–A bond after a reactive collision
       if (st.hide) { C.position.copy(start); return; }
-      anim = tt => { const L = start.distanceTo(hit), T1 = L / sp, cyc = T1 * 2 + 0.8, u = tt % cyc;
+      anim = tt => { const L = start.distanceTo(hit), T1 = L / sp, cyc = T1 * 2 + 0.8, u = tt % cyc; newBond.visible = ok && u >= T1;
         if (u < T1) { C.position.copy(start.clone().lerp(hit, u / T1)); A.position.set(dA, Y0, 0); B.position.set(-dA, Y0, 0); bond.visible = true; flash.material.opacity = 0; }
         else { const v = Math.min(1, (u - T1) / T1);
-          if (ok) { const go = dir.clone().multiplyScalar(0.35 * v); C.position.copy(hit.clone().add(go)); A.position.copy(V(dA, Y0, 0).add(go)); B.position.copy(V(-dA, Y0, 0).add(dir.clone().multiplyScalar(-0.3 * v))); bond.visible = false; flash.material.opacity = Math.max(0, 0.6 * (1 - v * 3)); }
+          if (ok) { const go = dir.clone().multiplyScalar(0.35 * v); C.position.copy(hit.clone().add(go)); A.position.copy(V(dA, Y0, 0).add(go)); newBond.position.copy(nb0).add(go); B.position.copy(V(-dA, Y0, 0).add(dir.clone().multiplyScalar(-0.3 * v))); bond.visible = false; flash.material.opacity = Math.max(0, 0.6 * (1 - v * 3)); }
           else { C.position.copy(hit.clone().lerp(start, v)); A.position.set(dA, Y0, 0); B.position.set(-dA, Y0, 0); bond.visible = true; flash.material.opacity = 0; }  }
         lb[0].retarget(A.position.clone().add(V(0, 0.08, 0))); lb[1].retarget(B.position.clone().add(V(0, 0.09, 0))); lb[2].retarget(C.position.clone().add(V(0, 0.07, 0))); };
       anim(clock);
@@ -182,7 +184,7 @@ function createView(container, flat) {
       const blocked = new Set(st.gift ? [0, 2, 3, 5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 22, 23, 27, 28, 32, 33, 35, 37, 38, 40, 42, 43, 44] : []);
       sites.forEach((p, i) => ball(p, 0.042, 0xc9cdd2).material.metalness = 0.7); label(0, V(0.42, Y0, 0.22), T(STR.pt));
       blocked.forEach(i => ball(sites[i].clone().add(V(0, 0.07, 0)), 0.05, 0x4a4e55)); if (st.gift) label(1, sites[0].clone().add(V(0, 0.13, 0)), T(STR.pb));
-      const O = 0xd0312c, Cc = 0x333333, up = 0.075, s1 = sites[20], s2 = sites[24], s3 = sites[25], s4 = sites[30];
+      const O = 0xd0312c, Cc = 0x333333, up = 0.075, s1 = sites[21], s2 = sites[26], s3 = sites[31], s4 = sites[36];
       const CO = (p, vert = true) => { const c = ball(p, 0.03, Cc), o = ball(p.clone().add(vert ? V(0, 0.055, 0) : V(0.055, 0, 0)), 0.032, O); stick(c.position, o.position, 0.01, 0xaaaaaa); };
       const st0 = st.stufe;
       if (st0 === 0) { CO(V(-0.12, 0.42, 0.05), false); const a = V(0.12, 0.45, -0.02), b = V(0.18, 0.45, -0.02); ball(a, 0.032, O); ball(b, 0.032, O); stick(a, b, 0.01, 0xaaaaaa); label(2, V(-0.1, 0.5, 0.05), 'CO'); label(3, V(0.15, 0.53, -0.02), 'O₂'); }
@@ -195,7 +197,7 @@ function createView(container, flat) {
       const x = auto(st.mn, st.t), glass = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.42, 40, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.18, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })); glass.position.y = 0.21; dyn.add(glass);
       const c = st.hide ? new THREE.Color(0.75, 0.6, 0.8) : new THREE.Color(0.38, 0.0, 0.45).lerp(new THREE.Color(0.93, 0.93, 0.95), x * x);
       const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.162, 0.152, 0.3, 40), new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: 0.9 - 0.55 * (st.hide ? 0.25 : x * x), roughness: 0.1 })); liq.position.y = 0.16; dyn.add(liq);
-      label(0, V(0, 0.48, 0), st.hide ? '…' : (x < 0.5 ? T(STR.lila) : T(STR.farblos)) + ' · ' + N(st.t, 0) + ' s');
+      label(0, V(0, 0.48, 0), st.hide ? '…' : T(x < 0.5 ? STR.lila : x < 0.95 ? STR.blass : STR.farblos) + ' · ' + N(st.t, 0) + ' s');
       const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.36, 8), mat(0xd0d0d0, { metalness: 0.6 })); bar.position.set(0.08, 0.28, 0); bar.rotation.z = 0.25; dyn.add(bar);
     } else {
       const b = ratio12(st.Tk, st.th), n = 100, nb = Math.round(b * n), flask = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 20, 0, Math.PI * 2, 0.35, Math.PI - 0.35), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })); flask.position.y = 0.22; dyn.add(flask);
