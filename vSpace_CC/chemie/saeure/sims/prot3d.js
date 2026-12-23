@@ -37,7 +37,7 @@ const STR = {
   gas: L3('in der Gasphase: weißer Rauch aus Ammoniumchlorid', '在气相中：生成氯化铵白烟', 'in the gas phase: white smoke of ammonium chloride'),
   ro0: L3('{d} und {a} – noch keine Reaktion', '{d} 和 {a}——尚未反应', '{d} and {a} – no reaction yet'),
   ro1: L3('{d} hat ein Proton an {a} abgegeben: es entstehen {dp} und {ap}', '{d} 把一个质子交给了 {a}：生成 {dp} 和 {ap}', '{d} has given a proton to {a}: {dp} and {ap} form'),
-  view: L3('Ziehen: drehen · rot umrandet das wandernde Proton, blau die freien Elektronenpaare', '拖动：旋转 · 红色光晕为移动的质子，蓝色为孤电子对', 'Drag: rotate · red glow: the moving proton, blue: lone pairs'),
+  view: L3('Ziehen: drehen · rot umrandet das wandernde Proton, blau das beteiligte freie Elektronenpaar', '拖动：旋转 · 红色光晕为移动的质子，蓝色为参与反应的孤电子对', 'Drag: rotate · red glow: the moving proton, blue: the lone pair involved'),
   schem: L3('Protonenübergang', '质子转移', 'Proton transfer')
 };
 

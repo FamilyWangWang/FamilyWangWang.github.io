@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { metal: 'Zn', ion: 'Cu', reset: true, done: false, locked: ['metal', 'ion', 'dip'] },
       text: {
-        de: 'Gold und Silber glänzen nach Jahrhunderten noch, Eisen rostet in wenigen Wochen. Man nennt Metalle wie Gold und Silber [[edel]], Metalle wie Eisen und Zink [[unedel]].\n\nIn dieser Lektion ordnest du vier Metalle – Zink, Eisen, Kupfer und Silber – mit einer Versuchsreihe: Jedes Metall kommt in die Lösung jedes anderen Metalls. Die Ergebnisse trägst du in die Tabelle ein (Zeile: Metall, Spalte: Ionen in der Lösung).',
-        zh: '金和银几百年后仍然闪闪发光，铁却几周就会生锈。像金和银这样的金属是[[edel]]金属，像铁和锌这样的是[[unedel]]金属。\n\n在这一课中，你要通过一组实验给四种金属——锌、铁、铜和银——排序：把每种金属分别放入其他每种金属的盐溶液中。结果记录在表格里（行：金属，列：溶液中的离子）。',
-        en: 'Gold and silver still shine after centuries, iron rusts within weeks. Metals like gold and silver are called [[edel]], metals like iron and zinc [[unedel]].\n\nIn this lesson you put four metals – zinc, iron, copper and silver – in order with a series of tests: each metal goes into the solution of each other metal. You enter the results in the table (row: metal, column: ions in the solution).'
+        de: 'Gold glänzt nach Jahrhunderten noch, und auch Silber rostet nicht – es läuft höchstens dunkel an. Eisen dagegen rostet in wenigen Wochen. Man nennt Metalle wie Gold und Silber [[edel]], Metalle wie Eisen und Zink [[unedel]].\n\nIn dieser Lektion ordnest du vier Metalle – Zink, Eisen, Kupfer und Silber – mit einer Versuchsreihe: Jedes Metall kommt in die Lösung jedes anderen Metalls. Die Ergebnisse trägst du in die Tabelle ein (Zeile: Metall, Spalte: Ionen in der Lösung).',
+        zh: '金几百年后仍然闪闪发光，银也不会生锈，最多只是表面发黑；铁却几周就会生锈。像金和银这样的金属是[[edel]]金属，像铁和锌这样的是[[unedel]]金属。\n\n在这一课中，你要通过一组实验给四种金属——锌、铁、铜和银——排序：把每种金属分别放入其他每种金属的盐溶液中。结果记录在表格里（行：金属，列：溶液中的离子）。',
+        en: 'Gold still shines after centuries, and silver does not rust either – at most it tarnishes. Iron, however, rusts within weeks. Metals like gold and silver are called [[edel]], metals like iron and zinc [[unedel]].\n\nIn this lesson you put four metals – zinc, iron, copper and silver – in order with a series of tests: each metal goes into the solution of each other metal. You enter the results in the table (row: metal, column: ions in the solution).'
       }
     },
     {
