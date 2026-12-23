@@ -1,6 +1,6 @@
 /* Reaktionen – Massenwirkungsgesetz / 质量作用定律 / law of mass action (ES module).
    N₂O₄ ⇌ 2 NO₂ in a closed vessel with a piston (V = 1 L or 0.5 L). Model value K = c²(NO₂)/c(N₂O₄) = 0.10 mol/L
-   (about the value near 75 °C; the lesson calls it a model value at one fixed temperature).
+   (about the value near 70 °C; the lesson calls it a model value at one fixed temperature).
    Kinetics (deterministic, in the flat part on a timer so goals work in a hidden frame):
      v_hin = k₁·c(N₂O₄), v_rück = k₋₁·c²(NO₂), k₁ = 0.15 s⁻¹, k₋₁ = k₁/K = 1.5 L/(mol·s).
    Equilibria (V = 1 L): from 0.20 mol N₂O₄ or 0.40 mol NO₂ → 0.141 / 0.119 mol/L; from 0.30 mol N₂O₄ → 0.225 / 0.150.

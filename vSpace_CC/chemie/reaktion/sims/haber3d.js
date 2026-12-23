@@ -4,7 +4,7 @@
    Rate (qualitative): the iron catalyst only works fast enough from about 400 °C on; without a catalyst nitrogen
    practically does not react at these temperatures.
    3D: compressor → reactor (glows with T) → cooler → flask with liquid ammonia; unreacted gas goes back (recycle).
-   Gas dots move along the loop; the liquid level rises with yield × speed (visual only).
+   Gas dots move along the loop; the liquid level rises with yield × speed (visual only) and starts at zero for every new setting.
    apply(cfg) keys: p (bar: 10, 30, 50, 100, 300, 600), T (°C: 200…600), cat (bool), hideY (true | 'row' = only the current temperature row), reset,
    locked (any of 'p', 'T', 'cat')   seen: 'pt:<p>:<T>:<cat 0|1>'; state.yield = equilibrium NH₃ share in % at the current p, T
    Registers window.Sims.haber3d(init). */
@@ -134,10 +134,11 @@ function createView(container, flat) {
   const at = (pts, L, s) => { let i = 1; while (i < L.length - 1 && L[i] < s) i++; const f = (s - L[i - 1]) / (L[i] - L[i - 1] || 1); return pts[i - 1].clone().lerp(pts[i], Math.min(1, Math.max(0, f))); };
   const LR = segLen(route), LB = segLen(back);
   const dots = []; for (let k = 0; k < 36; k++) { const m = new THREE.Mesh(dotG, gM); scene.add(m); dots.push({ m, s: k / 36 * LR[LR.length - 1], back: false }); }
-  let level = 0, key = '';
+  let level = 0, key = '', cond = '';
   function sync() {
     const st = flat.state, k = [st.T, st.p, st.cat, I18N.lang].join('|');
     if (k === key) return; key = k;
+    const c = [st.T, st.p, st.cat].join('|'); if (c !== cond) { cond = c; level = 0; } // new conditions: start with an empty flask
     const h = (st.T - 200) / 400; reacM.emissive.setRGB(0.35 * h, 0.08 * h, 0);
     labs.forEach(([l, t]) => { l.text = T_(t); l.show(true); });
   }

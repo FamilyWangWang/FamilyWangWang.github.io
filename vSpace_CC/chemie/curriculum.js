@@ -40,7 +40,7 @@
         ['D06', 'Extraktion mit dem Scheidetrichter', '用分液漏斗萃取', 'Extraction with a separating funnel', { status: 'ready', deep: true, pre: ['T-A02'] }],
         ['D07', 'Gefrierpunktserniedrigung: Salz auf Eis', '凝固点降低：冰上撒盐', 'Freezing-point depression: salt on ice', { status: 'ready', deep: true, pre: ['T-B02'] }],
         ['D08', 'Gase in Wasser: das Henry-Gesetz', '水中的气体：亨利定律', 'Gases in water: Henry’s law', { status: 'ready', deep: true, pre: ['T-B02'] }],
-        ['D09', 'Gaschromatographie', '气相色谱法', 'Gas chromatography', { status: 'ready', pre: ['T-C01'] }]
+        ['D09', 'Gaschromatographie', '气相色谱法', 'Gas chromatography', { status: 'ready', deep: true, pre: ['T-C01'] }]
       ]
     },
     {
@@ -72,15 +72,15 @@
         ['C05', 'Konzentration und Verdünnen', '浓度与稀释', 'Concentration and dilution', { status: 'ready', deep: true, pre: ['R-C01'] }],
         ['C02', 'Reaktionsgeschwindigkeit', '反应速率', 'Rate of reaction', { status: 'ready', deep: true, pre: ['R-B01'] }],
         ['C03', 'Aktivierungsenergie und Katalyse', '活化能与催化', 'Activation energy and catalysis', { status: 'ready', deep: true, pre: ['R-C02'] }],
-        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', pre: ['R-C02'] }],
-        ['D02', 'Das Massenwirkungsgesetz', '质量作用定律', 'The law of mass action', { status: 'ready', pre: ['R-D01'] }],
-        ['D03', 'Ammoniaksynthese: das Haber-Bosch-Verfahren', '合成氨：哈伯-博施法', 'Ammonia synthesis: the Haber–Bosch process', { status: 'ready', pre: ['R-D02', 'R-C03'] }],
-        ['D04', 'Das Löslichkeitsprodukt', '溶度积', 'The solubility product', { status: 'ready', pre: ['R-D02'] }],
-        ['D05', 'Reaktionsenthalpie und der Satz von Hess', '反应焓与盖斯定律', 'Enthalpy of reaction and Hess’s law', { status: 'ready', pre: ['R-C03'] }],
-        ['D06', 'Reaktionsenthalpie aus Bindungsenthalpien', '由键焓计算反应焓', 'Enthalpy of reaction from bond enthalpies', { status: 'ready', pre: ['R-D05', 'B-C02'] }],
-        ['D07', 'Entropie', '熵', 'Entropy', { status: 'ready', pre: ['R-D05'] }],
-        ['D08', 'Gibbs-Energie: Wann läuft eine Reaktion freiwillig ab?', '吉布斯自由能：反应何时自发进行？', 'Gibbs energy: when does a reaction run by itself?', { status: 'ready', pre: ['R-D07'] }],
-        ['D09', 'Geschwindigkeitsgesetz und Reaktionsordnung', '速率方程与反应级数', 'Rate law and reaction order', { status: 'ready', pre: ['R-C02'] }],
+        ['D01', 'Das chemische Gleichgewicht', '化学平衡', 'Chemical equilibrium', { status: 'ready', deep: true, pre: ['R-C02'] }],
+        ['D02', 'Das Massenwirkungsgesetz', '质量作用定律', 'The law of mass action', { status: 'ready', deep: true, pre: ['R-D01'] }],
+        ['D03', 'Ammoniaksynthese: das Haber-Bosch-Verfahren', '合成氨：哈伯-博施法', 'Ammonia synthesis: the Haber–Bosch process', { status: 'ready', deep: true, pre: ['R-D02', 'R-C03'] }],
+        ['D04', 'Das Löslichkeitsprodukt', '溶度积', 'The solubility product', { status: 'ready', deep: true, pre: ['R-D02'] }],
+        ['D05', 'Reaktionsenthalpie und der Satz von Hess', '反应焓与盖斯定律', 'Enthalpy of reaction and Hess’s law', { status: 'ready', deep: true, pre: ['R-C03'] }],
+        ['D06', 'Reaktionsenthalpie aus Bindungsenthalpien', '由键焓计算反应焓', 'Enthalpy of reaction from bond enthalpies', { status: 'ready', deep: true, pre: ['R-D05', 'B-C02'] }],
+        ['D07', 'Entropie', '熵', 'Entropy', { status: 'ready', deep: true, pre: ['R-D05'] }],
+        ['D08', 'Gibbs-Energie: Wann läuft eine Reaktion freiwillig ab?', '吉布斯自由能：反应何时自发进行？', 'Gibbs energy: when does a reaction run by itself?', { status: 'ready', deep: true, pre: ['R-D07'] }],
+        ['D09', 'Geschwindigkeitsgesetz und Reaktionsordnung', '速率方程与反应级数', 'Rate law and reaction order', { status: 'ready', deep: true, pre: ['R-C02'] }],
         ['D10', 'Halbwertszeit: Reaktionen 0. und 1. Ordnung', '半衰期：零级与一级反应', 'Half-life: zero- and first-order reactions', { status: 'ready', pre: ['R-D09'] }],
         ['D11', 'Temperatur und Geschwindigkeit: die Arrhenius-Gleichung', '温度与速率：阿伦尼乌斯方程', 'Temperature and rate: the Arrhenius equation', { status: 'ready', pre: ['R-C03', 'R-D09'] }],
         ['D12', 'Reaktionsmechanismus und geschwindigkeits­bestimmender Schritt', '反应机理与决速步', 'Reaction mechanism and the rate-determining step', { status: 'ready', pre: ['R-D09', 'C-D10'] }],
