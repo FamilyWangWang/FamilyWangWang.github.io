@@ -118,11 +118,11 @@
         ['D11', 'Der Regenbogen', '彩虹', 'The rainbow', { status: 'ready', pre: ['O-B08'], deep: true }],
         ['D12', 'Die Glasfaser', '光纤', 'The optical fibre', { status: 'ready', pre: ['O-B05'], deep: true }],
         ['D13', 'Doppelbrechung', '双折射', 'Birefringence', { status: 'ready', pre: ['O-D05'], deep: true }],
-        ['D14', 'Luftspiegelungen', '蜃景', 'Mirages', { status: 'ready', pre: ['O-B04', 'O-D01'] }],
-        ['D15', 'Hohlspiegel und Parabolspiegel', '凹面镜与抛物面镜', 'Concave and parabolic mirrors', { status: 'ready', pre: ['O-B02', 'O-C04'] }],
-        ['D16', 'Farbfehler und Achromat', '色差与消色差透镜', 'Chromatic aberration and the achromat', { status: 'ready', pre: ['O-B08', 'O-C01'] }],
-        ['D17', 'Blende und Schärfentiefe', '光圈与景深', 'Aperture and depth of field', { status: 'ready', pre: ['O-C01'] }],
-        ['D18', 'Das Prisma: minimale Ablenkung', '棱镜：最小偏向角', 'The prism: minimum deviation', { status: 'ready', pre: ['O-B04', 'O-B08'] }]
+        ['D14', 'Luftspiegelungen', '蜃景', 'Mirages', { status: 'ready', deep: true, pre: ['O-B04', 'O-D01'] }],
+        ['D15', 'Hohlspiegel und Parabolspiegel', '凹面镜与抛物面镜', 'Concave and parabolic mirrors', { status: 'ready', deep: true, pre: ['O-B02', 'O-C04'] }],
+        ['D16', 'Farbfehler und Achromat', '色差与消色差透镜', 'Chromatic aberration and the achromat', { status: 'ready', deep: true, pre: ['O-B08', 'O-C01'] }],
+        ['D17', 'Blende und Schärfentiefe', '光圈与景深', 'Aperture and depth of field', { status: 'ready', deep: true, pre: ['O-C01'] }],
+        ['D18', 'Das Prisma: minimale Ablenkung', '棱镜：最小偏向角', 'The prism: minimum deviation', { status: 'ready', deep: true, pre: ['O-B04', 'O-B08'] }]
       ]
     },
     {
@@ -226,11 +226,11 @@
         ['C05', 'Innere Energie', '内能', 'Internal energy', { status: 'ready', pre: ['W-C01'], deep: true }],
         ['C08', 'Wirkungsgrad und Energieflussdiagramm', '效率与能流图', 'Efficiency and energy flow diagram', { status: 'ready', pre: ['M-C05'], deep: true }],
         ['C11', 'Der Viertaktmotor', '四冲程发动机', 'The four-stroke engine', { status: 'ready', pre: ['W-C05', 'W-C08'], deep: true }],
-        ['D01', 'Die Gasgesetze', '气体定律', 'The gas laws', { status: 'ready', pre: ['W-C05'] }],
-        ['D02', 'Kinetische Gastheorie', '分子动理论', 'Kinetic theory of gases', { status: 'ready', pre: ['W-D01'] }],
-        ['D03', 'Hauptsätze der Thermodynamik', '热力学定律', 'Laws of thermodynamics', { status: 'ready', pre: ['W-D02'] }],
-        ['D04', 'Wärmekraftmaschinen', '热机', 'Heat engines', { status: 'ready', pre: ['W-D03'] }],
-        ['D05', 'Die Zustandsfläche des idealen Gases', '理想气体的状态曲面', 'The surface of states of the ideal gas', { status: 'ready', pre: ['W-D01'] }],
+        ['D01', 'Die Gasgesetze', '气体定律', 'The gas laws', { status: 'ready', deep: true, pre: ['W-C05'] }],
+        ['D02', 'Kinetische Gastheorie', '分子动理论', 'Kinetic theory of gases', { status: 'ready', deep: true, pre: ['W-D01'] }],
+        ['D03', 'Hauptsätze der Thermodynamik', '热力学定律', 'Laws of thermodynamics', { status: 'ready', deep: true, pre: ['W-D02'] }],
+        ['D04', 'Wärmekraftmaschinen', '热机', 'Heat engines', { status: 'ready', deep: true, pre: ['W-D03'] }],
+        ['D05', 'Die Zustandsfläche des idealen Gases', '理想气体的状态曲面', 'The surface of states of the ideal gas', { status: 'ready', deep: true, pre: ['W-D01'] }],
         ['D06', 'Der Carnot-Prozess', '卡诺循环', 'The Carnot cycle', { status: 'ready', pre: ['W-D04', 'W-D05'] }],
         ['D07', 'Die Wärmepumpe', '热泵', 'The heat pump', { status: 'ready', pre: ['W-D06'] }],
         ['D08', 'Reale Gase und der kritische Punkt', '真实气体与临界点', 'Real gases and the critical point', { status: 'ready', pre: ['W-D05', 'W-B03'] }],
