@@ -273,14 +273,14 @@
         ['D07', 'Chladni-Figuren: Eigenschwingungen einer Membran', '克拉德尼图形：薄膜的本征振动', 'Chladni figures: natural modes of a membrane', { status: 'ready', deep: true, pre: ['S-D03'] }],
         ['D08', 'Klangfarbe und Fourier-Synthese', '音色与傅里叶合成', 'Timbre and Fourier synthesis', { status: 'ready', deep: true, pre: ['S-D03'] }],
         ['D09', 'Überschall und der Machsche Kegel', '超声速与马赫锥', 'Supersonic speed and the Mach cone', { status: 'ready', deep: true, pre: ['S-D04'] }],
-        ['D10', 'Schwebung: wenn zwei Töne fast gleich sind', '拍：当两个音几乎相同时', 'Beats: when two tones are almost equal', { status: 'ready', pre: ['S-D03'] }],
-        ['D11', 'Erdbebenwellen verraten das Erdinnere', '地震波揭示地球内部', 'Earthquake waves reveal the Earth’s interior', { status: 'ready', pre: ['S-D02'] }],
-        ['D12', 'Ein Erdbeben orten', '确定地震的位置', 'Locating an earthquake', { status: 'ready', pre: ['S-D11'] }],
-        ['D13', 'Tsunami: Flachwasserwellen', '海啸：浅水波', 'Tsunami: shallow-water waves', { status: 'ready', pre: ['S-D02'] }],
-        ['D14', 'Reflexion am festen und am losen Ende', '固定端与自由端的反射', 'Reflection at a fixed and a free end', { status: 'ready', pre: ['S-D02'] }],
-        ['D15', 'Brechung von Wasserwellen', '水波的折射', 'Refraction of water waves', { status: 'ready', pre: ['S-D13'] }],
-        ['D16', 'Wellenpakete: Phasen- und Gruppengeschwindigkeit', '波包：相速度与群速度', 'Wave packets: phase and group velocity', { status: 'ready', pre: ['S-D02'] }],
-        ['D17', 'Wie sich das Wasser in einer Welle bewegt', '波中的水如何运动', 'How the water moves in a wave', { status: 'ready', pre: ['S-D02'] }]
+        ['D10', 'Schwebung: wenn zwei Töne fast gleich sind', '拍：当两个音几乎相同时', 'Beats: when two tones are almost equal', { status: 'ready', deep: true, pre: ['S-D03'] }],
+        ['D11', 'Erdbebenwellen verraten das Erdinnere', '地震波揭示地球内部', 'Earthquake waves reveal the Earth’s interior', { status: 'ready', deep: true, pre: ['S-D02'] }],
+        ['D12', 'Ein Erdbeben orten', '确定地震的位置', 'Locating an earthquake', { status: 'ready', deep: true, pre: ['S-D11'] }],
+        ['D13', 'Tsunami: Flachwasserwellen', '海啸：浅水波', 'Tsunami: shallow-water waves', { status: 'ready', deep: true, pre: ['S-D02'] }],
+        ['D14', 'Reflexion am festen und am losen Ende', '固定端与自由端的反射', 'Reflection at a fixed and a free end', { status: 'ready', deep: true, pre: ['S-D02'] }],
+        ['D15', 'Brechung von Wasserwellen', '水波的折射', 'Refraction of water waves', { status: 'ready', deep: true, pre: ['S-D13'] }],
+        ['D16', 'Wellenpakete: Phasen- und Gruppengeschwindigkeit', '波包：相速度与群速度', 'Wave packets: phase and group velocity', { status: 'ready', deep: true, pre: ['S-D02'] }],
+        ['D17', 'Wie sich das Wasser in einer Welle bewegt', '波中的水如何运动', 'How the water moves in a wave', { status: 'ready', deep: true, pre: ['S-D02'] }]
       ]
     },
     {
@@ -295,8 +295,8 @@
         ['C03', 'Die Halbwertszeit', '半衰期', 'Half-life', { status: 'ready', pre: ['K-C02'], deep: true }],
         ['C04', 'Strahlenschutz', '辐射防护', 'Radiation protection', { status: 'ready', pre: ['K-C02'], deep: true }],
         ['C05', 'Röntgenbilder: warum Knochen hell erscheinen', 'X 光片：骨头为什么显得明亮', 'X-ray images: why bones appear bright', { status: 'ready', pre: ['K-C04'], deep: true }],
-        ['D01', 'Kernspaltung und Kernfusion', '核裂变与核聚变', 'Fission and fusion', { status: 'ready', pre: ['K-C02'] }],
-        ['D02', 'Massendefekt und Bindungsenergie', '质量亏损与结合能', 'Mass defect and binding energy', { status: 'ready', pre: ['K-D01'] }],
+        ['D01', 'Kernspaltung und Kernfusion', '核裂变与核聚变', 'Fission and fusion', { status: 'ready', deep: true, pre: ['K-C02'] }],
+        ['D02', 'Massendefekt und Bindungsenergie', '质量亏损与结合能', 'Mass defect and binding energy', { status: 'ready', deep: true, pre: ['K-D01'] }],
         ['D03', 'Die Nuklidkarte: das Tal der Stabilität', '核素图：稳定谷', 'The chart of nuclides: the valley of stability', { status: 'ready', pre: ['K-C02'] }],
         ['D04', 'Isobare und β-Zerfall', '同量异位素与 β 衰变', 'Isobars and beta decay', { status: 'ready', pre: ['K-D03'] }],
         ['D05', 'Zerfallsreihen', '衰变系', 'Decay series', { status: 'ready', pre: ['K-C03', 'K-D03'] }],

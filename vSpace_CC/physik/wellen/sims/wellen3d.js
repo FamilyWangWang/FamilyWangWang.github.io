@@ -2,7 +2,7 @@
    mode 'refl': rope of length L = 1, a Gaussian pulse (height 1, σ = 0.06) starts at x0 = 0.2 and runs right at v = 1.
        end 'fest' (fixed, reflected pulse inverted) or 'lose' (free ring on a rod, reflected pulse upright); image method:
        y = g(x − x0 − t) ∓ g(2L − x − x0 − t). t = 0 … 1.6 (step 0.05); the pulse centre hits the end at t = 0.8.
-   mode 'brech': plane water waves (f = 5 Hz) cross from deep water h1 = 4 cm into shallow water h2 = 1 … 4 cm (step 0.5)
+   mode 'brech': long swell (f = 0.05 Hz, T = 20 s, so λ >> h) crosses from h1 = 4 m into shallower water h2 = 1 … 4 m (step 0.5)
        at the angle a = 0 … 60° (step 5) to the normal of the step. Shallow-water speed c = √(g·h); sin b = sin a · c2/c1.
    mode 'paket': Gaussian wave packet (λ0 = 1, σ = 1.2) with dispersion ω ∝ k^n: med 'seil' n = 1 (vg = vp),
        'tief' deep water n = ½ (vg = vp/2), 'kap' capillary waves n = 3/2 (vg = 1.5 vp); vp = 1, t = 0 … 8 (step 0.5).
@@ -22,7 +22,7 @@ const STR = {
   end: L3('Seilende', '绳端', 'End of the rope'), endO: { fest: L3('festes Ende', '固定端', 'fixed end'), lose: L3('loses Ende', '自由端', 'free end') },
   t: L3('Zeit (Laufzeiten über die Seillänge)', '时间（以传过绳长的时间为单位）', 'Time (in travel times along the rope)'),
   a: L3('Einfallswinkel im tiefen Wasser (Grad)', '深水中的入射角（度）', 'Angle of incidence in deep water (degrees)'),
-  h2: L3('Wassertiefe im flachen Teil (cm)', '浅水区水深（cm）', 'Water depth in the shallow part (cm)'),
+  h2: L3('Wassertiefe im flachen Teil (m)', '浅水区水深（m）', 'Water depth in the shallow part (m)'),
   med: L3('Wellenart', '波的种类', 'Kind of wave'), medO: { seil: L3('Seilwelle', '绳波', 'rope wave'), tief: L3('Tiefwasserwelle', '深水波', 'deep-water wave'), kap: L3('Kapillarwelle', '毛细波', 'capillary wave') },
   tp: L3('Zeit', '时间', 'Time'),
   typ: L3('Wassertiefe', '水深', 'Water depth'), typO: { tief: L3('tief', '深水', 'deep'), flach: L3('flach (h = λ/10)', '浅水（h = λ/10）', 'shallow (h = λ/10)') },
@@ -30,7 +30,7 @@ const STR = {
   roR: L3('{e} · t = {t} · Auslenkung am Seilende {y} · {s}', '{e} · t = {t} · 绳端位移 {y} · {s}', '{e} · t = {t} · displacement at the end of the rope {y} · {s}'),
   sIn: L3('der Puls läuft zum Ende hin', '脉冲向绳端传播', 'the pulse runs towards the end'), sAt: L3('der Puls wird gerade reflektiert', '脉冲正在被反射', 'the pulse is being reflected'),
   sBerg: L3('zurück läuft ein Wellenberg', '返回的是波峰', 'a crest runs back'), sTal: L3('zurück läuft ein Wellental', '返回的是波谷', 'a trough runs back'),
-  roB: L3('tief 4 cm: c₁ = {c1} m/s, λ₁ = {l1} cm · flach {h} cm: c₂ = {c2} m/s, λ₂ = {l2} cm · Einfallswinkel {a}° → Brechungswinkel {b}°', '深 4 cm：c₁ = {c1} m/s，λ₁ = {l1} cm · 浅 {h} cm：c₂ = {c2} m/s，λ₂ = {l2} cm · 入射角 {a}° → 折射角 {b}°', 'deep 4 cm: c₁ = {c1} m/s, λ₁ = {l1} cm · shallow {h} cm: c₂ = {c2} m/s, λ₂ = {l2} cm · angle of incidence {a}° → angle of refraction {b}°'),
+  roB: L3('tief 4 m: c₁ = {c1} m/s, λ₁ = {l1} m · flach {h} m: c₂ = {c2} m/s, λ₂ = {l2} m · Einfallswinkel {a}° → Brechungswinkel {b}°', '深 4 m：c₁ = {c1} m/s，λ₁ = {l1} m · 浅 {h} m：c₂ = {c2} m/s，λ₂ = {l2} m · 入射角 {a}° → 折射角 {b}°', 'deep 4 m: c₁ = {c1} m/s, λ₁ = {l1} m · shallow {h} m: c₂ = {c2} m/s, λ₂ = {l2} m · angle of incidence {a}° → angle of refraction {b}°'),
   roG: L3('{m}: Phasengeschwindigkeit v_p = 1 · Gruppengeschwindigkeit v_g = {g} · t = {t}: Gruppe bei x = {xg}, markierter Wellenkamm bei x = {xc}', '{m}：相速度 v_p = 1 · 群速度 v_g = {g} · t = {t}：波群在 x = {xg}，标记的波峰在 x = {xc}', '{m}: phase velocity v_p = 1 · group velocity v_g = {g} · t = {t}: group at x = {xg}, marked crest at x = {xc}'),
   roOt: L3('tiefes Wasser · Phase {p} · an der Oberfläche Kreise mit Radius {r0} λ · in der Tiefe λ/2 nur noch {q} % davon', '深水 · 相位 {p} · 水面处是半径 {r0} λ 的圆 · 在 λ/2 深处只剩其 {q} %', 'deep water · phase {p} · at the surface circles of radius {r0} λ · at depth λ/2 only {q} % of that'),
   roOf: L3('flaches Wasser · Phase {p} · an der Oberfläche Ellipsen ({a} λ waagerecht, {b} λ senkrecht) · am Boden nur hin und her ({c} λ waagerecht, 0 senkrecht)', '浅水 · 相位 {p} · 水面处是椭圆（水平 {a} λ，竖直 {b} λ）· 水底只有来回运动（水平 {c} λ，竖直 0）', 'shallow water · phase {p} · at the surface ellipses ({a} λ horizontal, {b} λ vertical) · at the bottom only back and forth ({c} λ horizontal, 0 vertical)'),
@@ -41,7 +41,7 @@ const STR = {
 /* ---------- physics ---------- */
 const g0 = x => Math.exp(-x * x / (2 * 0.06 * 0.06));
 export const rope = (end, x, t) => g0(x - 0.2 - t) + (end === 'fest' ? -1 : 1) * g0(2 - x - 0.2 - t);
-export const cS = h => Math.sqrt(9.81 * h / 100);
+export const cS = h => Math.sqrt(9.81 * h);
 export const refr = (a, h2) => { const s = Math.sin(a * R) * cS(h2) / cS(4); return Math.asin(s) / R; };
 const NE = { seil: 1, tief: 0.5, kap: 1.5 };
 const KS = (() => { const a = []; for (let i = 0; i < 81; i++) a.push(2 * Math.PI * (0.55 + 0.9 * i / 80)); return a; })();
@@ -64,7 +64,7 @@ function makeFlat(init) {
     const sl = (k, min, max, step, fmt) => Controls.slider({ label: () => T(STR[k]), min, max, step, value: st[k], format: fmt, onChange: guard(k, v => { st[k] = Math.round(Math.round(v / step) * step * 1000) / 1000; }) });
     const seg = (k, vals) => Controls.segmented({ label: () => T(STR[k]), value: st[k], options: vals.map(v => ({ value: v, label: () => T(STR[k + 'O'][v]) })), onChange: guard(k, v => { st[k] = v; }) });
     ctl.end = seg('end', ['fest', 'lose']); ctl.t = sl('t', 0, 1.6, 0.05, v => N(v, 2));
-    ctl.a = sl('a', 0, 60, 5, v => N(v, 0) + '°'); ctl.h2 = sl('h2', 1, 4, 0.5, v => N(v, 1) + ' cm');
+    ctl.a = sl('a', 0, 60, 5, v => N(v, 0) + '°'); ctl.h2 = sl('h2', 1, 4, 0.5, v => N(v, 1) + ' m');
     ctl.med = seg('med', ['seil', 'tief', 'kap']); ctl.tp = sl('tp', 0, 8, 0.5, v => N(v, 1));
     ctl.typ = seg('typ', ['tief', 'flach']); ctl.ph = sl('ph', 0, 1, 0.05, v => N(v, 2));
     readout = el('p', { class: 'sim-readout ray-readout' });
@@ -78,7 +78,7 @@ function makeFlat(init) {
     if (M === 'refl') { see(`r:${st.end}:${st.t}`); const yE = rope(st.end, 1, st.t), s = st.t < 0.65 ? STR.sIn : st.t <= 0.95 ? STR.sAt : st.end === 'fest' ? STR.sTal : STR.sBerg;
       ro = T(STR.roR).replace('{e}', T(STR.endO[st.end])).replace('{t}', N(st.t, 2)).replace('{y}', sg(yE, 2)).replace('{s}', T(s)); }
     else if (M === 'brech') { see(`b:${st.a}:${st.h2}`); const c1 = cS(4), c2 = cS(st.h2);
-      ro = T(STR.roB).replace('{c1}', N(c1, 2)).replace('{l1}', N(c1 * 20, 1)).replace('{h}', N(st.h2, 1)).replace('{c2}', N(c2, 2)).replace('{l2}', N(c2 * 20, 1)).replace('{a}', N(st.a, 0)).replace('{b}', N(refr(st.a, st.h2), 1)); }
+      ro = T(STR.roB).replace('{c1}', N(c1, 2)).replace('{l1}', N(c1 * 20, 0)).replace('{h}', N(st.h2, 1)).replace('{c2}', N(c2, 2)).replace('{l2}', N(c2 * 20, 0)).replace('{a}', N(st.a, 0)).replace('{b}', N(refr(st.a, st.h2), 1)); }
     else if (M === 'paket') { see(`g:${st.med}:${st.tp}`);
       ro = T(STR.roG).replace('{m}', T(STR.medO[st.med])).replace('{g}', N(vg(st.med), 1)).replace('{t}', N(st.tp, 1)).replace('{xg}', N(vg(st.med) * st.tp, 1)).replace('{xc}', N(st.tp, 1)); }
     else { see(`o:${st.typ}:${st.ph}`); const s0 = orbit(st.typ, 0), sb = orbit(st.typ, 0.1);
@@ -100,9 +100,9 @@ function makeFlat(init) {
       line(X(1), 30, X(1), 160, `stroke:var(--text);stroke-width:${st.end === 'fest' ? 4 : 1.5}`); tx(X(1) + 4, 30, T(STR.endO[st.end]), 7.5, 'start');
       if (st.hide) return; const a = []; for (let x = 0; x <= 1.0001; x += 0.004) a.push([X(x), Y(rope(st.end, x, st.t))]); path(a, 'stroke:#c0392b;stroke-width:2');
     } else if (M === 'brech') {
-      title('tB'); const cx = 170, cy = 92, S = 3.2, b = refr(st.a, st.h2), l1 = cS(4) * 20, l2 = cS(st.h2) * 20;
+      title('tB'); const cx = 170, cy = 92, S = 3.2, b = refr(st.a, st.h2), l1 = cS(4) * 2, l2 = cS(st.h2) * 2;
       s.el('rect', { x: 30, y: 22, width: cx - 30, height: 140, style: 'fill:#2f6fae;fill-opacity:0.25' }); s.el('rect', { x: cx, y: 22, width: 140, height: 140, style: 'fill:#9fc4ef;fill-opacity:0.25' });
-      tx(40, 32, T(STR.deep) + ' 4 cm', 7.5, 'start'); tx(300, 32, T(STR.shallow) + ' ' + N(st.h2, 1) + ' cm', 7.5, 'end');
+      tx(40, 32, T(STR.deep) + ' 4 m', 7.5, 'start'); tx(300, 32, T(STR.shallow) + ' ' + N(st.h2, 1) + ' m', 7.5, 'end');
       if (st.hide) return;
       const ca = Math.cos(st.a * R), sa = Math.sin(st.a * R), cb = Math.cos(b * R), sb = Math.sin(b * R);
       for (let n = -14; n <= 14; n++) { const p1 = [], p2 = [];
@@ -169,11 +169,11 @@ function createView(container, flat) {
       const hand = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), mat(0xd9b38c)); hand.position.set(x0 - 0.03, Y0, 0); dyn.add(hand);
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, Y0, 10), mat(0x7f8c8d)); post.position.set(x0 - 0.03, Y0 / 2, 0); dyn.add(post);
     } else if (M === 'brech') {
-      const W = 1.6, D = 1.2, nx = 120, nz = 90, l1 = cS(4) * 20, l2 = cS(st.h2) * 20, b = refr(st.a, st.h2), sa = Math.sin(st.a * R), ca = Math.cos(st.a * R), cb = Math.cos(b * R), sc = 1.6 / 60;
+      const W = 1.6, D = 1.2, nx = 120, nz = 90, l1 = cS(4) * 2, l2 = cS(st.h2) * 2, b = refr(st.a, st.h2), sa = Math.sin(st.a * R), ca = Math.cos(st.a * R), cb = Math.cos(b * R), sc = 1.6 / 60;
       const deep = new THREE.Mesh(new THREE.BoxGeometry(W / 2, 0.04, D), mat(0x3d5f80)); deep.position.set(-W / 4, 0.02, 0); dyn.add(deep);
       const hS = 0.2 - 0.04 * st.h2, sh = new THREE.Mesh(new THREE.BoxGeometry(W / 2, hS, D), mat(0xc9b48a)); sh.position.set(W / 4, hS / 2, 0); dyn.add(sh);
       const wg = waterGrid(W, D, nx, nz, 0x2f6fae); wg.position.y = 0.2; const pos = wg.geometry.attributes.position;
-      label(0, V(-W / 4, 0.36, -D / 2), T(STR.deep) + ' 4 cm'); label(1, V(W / 4, 0.36, -D / 2), T(STR.shallow) + ' ' + N(st.h2, 1) + ' cm');
+      label(0, V(-W / 4, 0.36, -D / 2), T(STR.deep) + ' 4 m'); label(1, V(W / 4, 0.36, -D / 2), T(STR.shallow) + ' ' + N(st.h2, 1) + ' m');
       const k1 = 2 * Math.PI / l1, k2 = 2 * Math.PI / l2, kz = k1 * sa, k2x = k2 * cb, k1x = k1 * ca;
       anim = st.hide ? null : tt => { const w = 2 * Math.PI * 0.6 * tt; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i) / sc, z = -pos.getZ(i) / sc, phs = (x < 0 ? k1x * x : k2x * x) + kz * z - w;
           pos.setY(i, 0.02 * Math.cos(phs) * (x < 0 ? 1 : Math.sqrt(4 / st.h2) ** 0.5)); } pos.needsUpdate = true; wg.geometry.computeVertexNormals(); };
