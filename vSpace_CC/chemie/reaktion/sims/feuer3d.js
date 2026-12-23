@@ -200,7 +200,7 @@ function createView(container, flat) {
       syr(-0.25, v / 100 * 0.5); syr(0.25, v / 100 * 0.5);
       const tube = add(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 20, 1, true), glassM(), 0, 0.1, 0); tube.rotation.z = Math.PI / 2;
       const dark = st.hide ? 0 : Math.min(1, (100 - v) / 21), cu = new THREE.Color(0xc8742f).lerp(new THREE.Color(0x1a1a1a), dark);
-      const R = rng(6); for (let i = 0; i < 40; i++) add(new THREE.SphereGeometry(0.006, 6, 5), mat(cu, { metalness: 0.5 }), -0.08 + R() * 0.16, 0.093 + R() * 0.012, (R() - 0.5) * 0.02);
+      const R = rng(6); for (let i = 0; i < 40; i++) add(new THREE.SphereGeometry(0.006, 6, 5), mat(i < 28 ? cu : 0xc8742f, { metalness: 0.5 }), -0.08 + R() * 0.16, 0.093 + R() * 0.012, (R() - 0.5) * 0.02);
       add(new THREE.CylinderGeometry(0.03, 0.04, 0.06, 16), mat(0x444444), 0, -0.03, 0); flame(0, 0.0, 0, 0.07);
       label(0, V(0, 0.22, 0), (st.hide ? '' : N(v, 1) + ' mL'));
     } else if (M === 'span') {

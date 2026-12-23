@@ -39,7 +39,7 @@
       const r = res();
       if (r.r > 0.05) see('sat|' + st.sub);
       if (st.sub === 'NaCl' && st.temp >= 80 && st.m > 38) see('hot|NaCl');
-      if (st.m >= 40 && r.r < 0.05 && st.temp > 20) { st.allHot = true; see('diss|' + st.sub); }
+      if (st.m >= (st.sub === 'KNO3' ? 60 : 40) && r.r < 0.05 && st.temp > 20) { st.allHot = true; see('diss|' + st.sub); }
       if (st.allHot && r.r > 0.05) see('cryst|' + st.sub);
     }
     function build(stage, controls) {

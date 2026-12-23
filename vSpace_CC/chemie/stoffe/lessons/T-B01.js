@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('run|salt'),
       done: {
-        de: 'Das Salzwasser schmilzt nicht bei einer festen Temperatur, sondern allmählich – ganz flüssig ist es erst bei −1,9 °C. Und es beginnt erst bei 100,6 °C zu sieden. Während des Siedens steigt die Temperatur weiter, weil die Lösung salziger wird. Das Salz verdampft nicht – es bleibt am Boden zurück. (Die Kurve ist ein vereinfachtes Modell.)\n\nGemische haben keine scharfe Schmelz- und Siedetemperatur. Daran kann man einen Reinstoff von einem Gemisch unterscheiden.',
-        zh: '盐水不是在一个固定的温度熔化，而是逐渐熔化——到 −1.9 °C 才完全变成液体。而且它到 100.6 °C 才开始沸腾。沸腾时温度还在继续升高，因为溶液变得越来越咸。盐不会蒸发——它留在底部。（这条曲线是一个简化的模型。）\n\n混合物没有确定的熔点和沸点。可以据此区分纯净物和混合物。',
-        en: 'The salt water does not melt at one fixed temperature but gradually – it is completely liquid only at −1.9 °C. And it only starts boiling at 100.6 °C. During boiling the temperature keeps rising because the solution gets saltier. The salt does not evaporate – it stays at the bottom. (The curve is a simplified model.)\n\nMixtures have no sharp melting and boiling point. That is how you can tell a pure substance from a mixture.'
+        de: 'Das Salzwasser schmilzt nicht bei einer festen Temperatur, sondern allmählich – ganz flüssig ist es erst bei −1,9 °C. Und es beginnt erst bei 100,6 °C zu sieden. Während des Siedens steigt die Temperatur weiter, weil die Lösung salziger wird. Das Salz verdampft nicht – es bleibt am Boden zurück. (Die Kurve ist ein vereinfachtes Modell.)\n\nGemische haben meist keine scharfe Schmelz- und Siedetemperatur. Daran kann man einen Reinstoff von einem Gemisch unterscheiden.',
+        zh: '盐水不是在一个固定的温度熔化，而是逐渐熔化——到 −1.9 °C 才完全变成液体。而且它到 100.6 °C 才开始沸腾。沸腾时温度还在继续升高，因为溶液变得越来越咸。盐不会蒸发——它留在底部。（这条曲线是一个简化的模型。）\n\n混合物通常没有确定的熔点和沸点。可以据此区分纯净物和混合物。',
+        en: 'The salt water does not melt at one fixed temperature but gradually – it is completely liquid only at −1.9 °C. And it only starts boiling at 100.6 °C. During boiling the temperature keeps rising because the solution gets saltier. The salt does not evaporate – it stays at the bottom. (The curve is a simplified model.)\n\nMixtures usually have no sharp melting and boiling point. That is how you can tell a pure substance from a mixture.'
       }
     },
     {

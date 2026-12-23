@@ -75,7 +75,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { temp: 50, reset: true, locked: ['sub', 'add'] },
+      sim: { temp: 50, m: 60, reset: true, locked: ['sub', 'add'] },
       text: {
         de: 'Die Lösung hat jetzt 50 °C, alles ist gelöst. Lass sie wieder auf 20 °C abkühlen.',
         zh: '溶液现在是 50 °C，全部都溶解了。让它重新冷却到 20 °C。',

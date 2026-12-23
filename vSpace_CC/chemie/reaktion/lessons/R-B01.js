@@ -99,9 +99,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('heat|cu'),
       done: {
-        de: 'Das Kupfer reagiert mit dem Sauerstoff der Luft zu schwarzem Kupferoxid – wieder ein neuer Stoff. Auch diese Reaktion setzt Energie frei, kommt aber erst in Gang, wenn man sie mit der Flamme anstößt. Das gilt für viele Reaktionen, auch für Eisen und Schwefel: Sie brauchen zuerst etwas Energie zum Starten ([[aktivierungsenergie]]).',
-        zh: '铜和空气中的氧气反应，生成黑色的氧化铜——又是一种新物质。这个反应同样会放出能量，但要先用火焰“启动”它才会进行。很多反应都是这样，铁和硫也一样：它们一开始需要一些能量才能启动（[[aktivierungsenergie]]）。',
-        en: 'Copper reacts with the oxygen of the air to black copper oxide – again a new substance. This reaction also releases energy, but only gets going when the flame starts it. That holds for many reactions, iron and sulfur too: they first need some energy to start ([[aktivierungsenergie]]).'
+        de: 'Das Kupfer reagiert mit dem Sauerstoff der Luft zu schwarzem Kupferoxid – wieder ein neuer Stoff. Auch diese Reaktion setzt Energie frei, aber zu wenig, um das Blech heiß zu halten: Ohne Flamme hört sie bald auf. Viele Reaktionen, auch die von Eisen und Schwefel, brauchen zuerst etwas Energie zum Starten ([[aktivierungsenergie]]).',
+        zh: '铜和空气中的氧气反应，生成黑色的氧化铜——又是一种新物质。这个反应同样会放出能量，但不足以让铜片保持高温：离开火焰，反应很快就停止。很多反应（包括铁和硫的反应）一开始都需要一些能量才能启动（[[aktivierungsenergie]]）。',
+        en: 'Copper reacts with the oxygen of the air to black copper oxide – again a new substance. This reaction also releases energy, but too little to keep the sheet hot: without the flame it soon stops. Many reactions, including that of iron and sulfur, first need some energy to start ([[aktivierungsenergie]]).'
       }
     },
     {
@@ -131,9 +131,9 @@ Lab.lesson({
       type: 'explain',
       sim: { exps: ['wax', 'fes', 'mg', 'cu'], locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\nKennzeichen einer [[chem_reaktion]]:\n\n<ul><li>**Stoffumwandlung:** Aus den Ausgangsstoffen entstehen neue Stoffe mit neuen Eigenschaften (Eisensulfid ist nicht magnetisch).</li><li>**Energieumwandlung:** [[exotherm]]e Reaktionen geben Energie ab (alle drei hier). [[endotherm]]e brauchen ständig Energie, z. B. das Zerlegen von Wasser mit elektrischem Strom.</li><li>Viele Reaktionen müssen erst angestoßen werden ([[aktivierungsenergie]]).</li></ul>Schmelzen, Erstarren, Lösen sind keine Reaktionen: Der Stoff bleibt derselbe. In einem [[stoffgemisch]] behalten die Stoffe ihre Eigenschaften.',
-        zh: '**小结**\n\n[[chem_reaktion]]的特征：\n\n<ul><li>**物质转化：**由反应物生成具有新性质的新物质（硫化亚铁没有磁性）。</li><li>**能量转化：**[[exotherm]]反应放出能量（这里的几个反应都是）。[[endotherm]]反应需要持续吸收能量，例如用电流分解水。</li><li>很多反应需要先“启动”（[[aktivierungsenergie]]）。</li></ul>熔化、凝固、溶解都不是化学反应：物质还是原来的物质。在[[stoffgemisch]]中各物质保留自己的性质。',
-        en: '**Summary**\n\nSigns of a [[chem_reaktion]]:\n\n<ul><li>**Change of substance:** new substances with new properties form from the starting substances (iron sulfide is not magnetic).</li><li>**Change of energy:** [[exotherm]] reactions release energy (all the ones here). [[endotherm]] ones need energy all the time, e.g. splitting water with an electric current.</li><li>Many reactions have to be started first ([[aktivierungsenergie]]).</li></ul>Melting, freezing and dissolving are not reactions: the substance stays the same. In a [[stoffgemisch]] the substances keep their properties.'
+        de: '**Zusammenfassung**\n\nKennzeichen einer [[chem_reaktion]]:\n\n<ul><li>**Stoffumwandlung:** Aus den Ausgangsstoffen entstehen neue Stoffe mit neuen Eigenschaften (Eisensulfid ist nicht magnetisch).</li><li>**Energieumwandlung:** [[exotherm]]e Reaktionen geben Energie ab (alle drei hier). [[endotherm]]e brauchen ständig Energie, z. B. das Zerlegen von Wasser mit elektrischem Strom.</li><li>Viele Reaktionen müssen erst angestoßen werden ([[aktivierungsenergie]]).</li></ul>Schmelzen, Erstarren und das Lösen von Zucker in Wasser sind keine Reaktionen: Der Stoff bleibt derselbe. In einem [[stoffgemisch]] behalten die Stoffe ihre Eigenschaften.',
+        zh: '**小结**\n\n[[chem_reaktion]]的特征：\n\n<ul><li>**物质转化：**由反应物生成具有新性质的新物质（硫化亚铁没有磁性）。</li><li>**能量转化：**[[exotherm]]反应放出能量（这里的几个反应都是）。[[endotherm]]反应需要持续吸收能量，例如用电流分解水。</li><li>很多反应需要先“启动”（[[aktivierungsenergie]]）。</li></ul>熔化、凝固以及糖溶于水都不是化学反应：物质还是原来的物质。在[[stoffgemisch]]中各物质保留自己的性质。',
+        en: '**Summary**\n\nSigns of a [[chem_reaktion]]:\n\n<ul><li>**Change of substance:** new substances with new properties form from the starting substances (iron sulfide is not magnetic).</li><li>**Change of energy:** [[exotherm]] reactions release energy (all the ones here). [[endotherm]] ones need energy all the time, e.g. splitting water with an electric current.</li><li>Many reactions have to be started first ([[aktivierungsenergie]]).</li></ul>Melting, freezing and dissolving sugar in water are not reactions: the substance stays the same. In a [[stoffgemisch]] the substances keep their properties.'
       }
     }
   ]

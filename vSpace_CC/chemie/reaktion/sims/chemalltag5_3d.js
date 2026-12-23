@@ -107,7 +107,7 @@ function makeFlat(init) {
       const X = d => 40 + (d - 0.8) / 0.7 * 270;
       line(40, 100, 310, 100, 'stroke:var(--muted)'); [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5].forEach(d => tx(X(d), 112, N(d, 1), 7));
       PL.forEach(([n, d, c], i) => { s.el('rect', { x: X(d) - 4, y: 80 - (i % 2) * 22, width: 8, height: 14, style: `fill:#${c.toString(16)}` }); tx(X(d), 76 - (i % 2) * 22, n, 7, 'middle', 'var(--text)', 600); });
-      line(X(st.rho), 30, X(st.rho), 100, 'stroke:#2f6fae;stroke-width:2.5'); tx(X(st.rho), 26, N(st.rho, 2), 8, 'middle', '#2f6fae', 700);
+      if (!st.hide) line(X(st.rho), 30, X(st.rho), 100, 'stroke:#2f6fae;stroke-width:2.5'); if (!st.hide) tx(X(st.rho), 26, N(st.rho, 2), 8, 'middle', '#2f6fae', 700);
       tx(310, 125, 'g/cm³', 7, 'end');
     }
   }
@@ -132,7 +132,7 @@ function createView(container, flat) {
   const dyn = new THREE.Group(); scene.add(dyn);
   const clear = g => { while (g.children.length) { const o = g.children.pop(); o.traverse(c => { if (c.geometry) c.geometry.dispose(); }); } };
   const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.5 }, o));
-  const lb = Array.from({ length: 4 }, () => bench.label(V3(0, 0, 0), { offset: V3(0, 0.012, 0) }));
+  const lb = Array.from({ length: 6 }, () => bench.label(V3(0, 0, 0), { offset: V3(0, 0.012, 0) }));
   const label = (i, pos, txt) => { lb[i].retarget(pos); lb[i].text = txt; lb[i].show(true); };
   const add = (geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); dyn.add(o); return o; };
   let mode0 = '', k0 = '';
@@ -166,8 +166,9 @@ function createView(container, flat) {
       const h = 0.1;
       add(new THREE.CylinderGeometry(0.05, 0.05, h + 0.02, 32, 1, true), mat(0xe8eef2, { transparent: true, opacity: 0.2, side: THREE.DoubleSide }), 0, (h + 0.02) / 2, 0);
       add(new THREE.CylinderGeometry(0.048, 0.048, h, 32), mat(0x9fd0e8, { transparent: true, opacity: 0.3 + (st.rho - 0.8) * 0.4, depthWrite: false }), 0, h / 2, 0);
-      PL.forEach(([n, d, c], i) => { const y = Math.abs(d - st.rho) < 1e-9 ? h / 2 : d < st.rho ? h - 0.004 : 0.006; const a = i * 1.25; add(new THREE.BoxGeometry(0.012, 0.006, 0.012), mat(c), Math.cos(a) * 0.03, y, Math.sin(a) * 0.03); label(i < 4 ? i : 3, V3(Math.cos(a) * 0.03, y + 0.004, Math.sin(a) * 0.03), i < 3 ? n : ''); });
-      label(3, V3(0, h + 0.03, 0), N(st.rho, 2) + ' g/cm³');
+      PL.forEach(([n, d, c], i) => { if (st.hide) { const a = i * 1.25, x = Math.cos(a) * 0.075, z = Math.sin(a) * 0.075; add(new THREE.BoxGeometry(0.012, 0.006, 0.012), mat(c), x, 0.003, z); label(i, V3(x, 0.008, z), n); return; }   // predict step: pieces still beside the vessel
+        const y = Math.abs(d - st.rho) < 1e-9 ? h / 2 : d < st.rho ? h - 0.004 : 0.006; const a = i * 1.25; add(new THREE.BoxGeometry(0.012, 0.006, 0.012), mat(c), Math.cos(a) * 0.03, y, Math.sin(a) * 0.03); label(i, V3(Math.cos(a) * 0.03, y + 0.004, Math.sin(a) * 0.03), n); });
+      label(5, V3(0, h + 0.03, 0), N(st.rho, 2) + ' g/cm³');
     }
   }
   return { sync, bench };
