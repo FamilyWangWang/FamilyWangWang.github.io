@@ -68,13 +68,13 @@
         ['D14', 'Die elektromagnetische Welle und ihre Polarisation', '电磁波及其偏振', 'The electromagnetic wave and its polarisation', { status: 'ready', pre: ['E-D11'], deep: true }],
         ['D15', 'Drehstrom und das magnetische Drehfeld', '三相电与旋转磁场', 'Three-phase current and the rotating magnetic field', { status: 'ready', pre: ['E-D12'], deep: true }],
         ['D16', 'Der Hall-Effekt', '霍尔效应', 'The Hall effect', { status: 'ready', pre: ['E-D04'], deep: true }],
-        ['D17', 'Das Zyklotron', '回旋加速器', 'The cyclotron', { status: 'ready', pre: ['E-D05'] }],
-        ['D18', 'Magnetische Flasche: Strahlungsgürtel und Polarlicht', '磁瓶：辐射带与极光', 'Magnetic bottle: radiation belts and aurora', { status: 'ready', pre: ['E-D05'] }],
-        ['D19', 'Wirbelströme', '涡流', 'Eddy currents', { status: 'ready', pre: ['E-D06'] }],
-        ['D20', 'Der Satz von Gauß', '高斯定理', 'Gauss’s law', { status: 'ready', pre: ['E-D01'] }],
-        ['D21', 'Influenz und Spiegelladung', '静电感应与镜像电荷', 'Electrostatic induction and mirror charges', { status: 'ready', pre: ['E-D01'] }],
-        ['D22', 'Der Faradaysche Käfig', '法拉第笼', 'The Faraday cage', { status: 'ready', pre: ['E-D21', 'E-D20'] }],
-        ['D23', 'Spitzenwirkung und Blitzableiter', '尖端效应与避雷针', 'The point effect and lightning rods', { status: 'ready', pre: ['E-D22', 'E-D13'] }]
+        ['D17', 'Das Zyklotron', '回旋加速器', 'The cyclotron', { status: 'ready', pre: ['E-D05'], deep: true }],
+        ['D18', 'Magnetische Flasche: Strahlungsgürtel und Polarlicht', '磁瓶：辐射带与极光', 'Magnetic bottle: radiation belts and aurora', { status: 'ready', pre: ['E-D05'], deep: true }],
+        ['D19', 'Wirbelströme', '涡流', 'Eddy currents', { status: 'ready', pre: ['E-D06'], deep: true }],
+        ['D20', 'Der Satz von Gauß', '高斯定理', 'Gauss’s law', { status: 'ready', pre: ['E-D01'], deep: true }],
+        ['D21', 'Influenz und Spiegelladung', '静电感应与镜像电荷', 'Electrostatic induction and mirror charges', { status: 'ready', pre: ['E-D01'], deep: true }],
+        ['D22', 'Der Faradaysche Käfig', '法拉第笼', 'The Faraday cage', { status: 'ready', pre: ['E-D21', 'E-D20'], deep: true }],
+        ['D23', 'Spitzenwirkung und Blitzableiter', '尖端效应与避雷针', 'The point effect and lightning rods', { status: 'ready', pre: ['E-D22', 'E-D13'], deep: true }]
       ]
     },
     {
@@ -105,9 +105,9 @@
         ['C02', 'Zerstreuungslinsen', '凹透镜', 'Diverging lenses', { status: 'ready', pre: ['O-B06'], deep: true }],
         ['C03', 'Lupe und Mikroskop', '放大镜与显微镜', 'Magnifier and microscope', { status: 'ready', pre: ['O-C01'], deep: true }],
         ['C04', 'Das Fernrohr', '望远镜', 'The telescope', { status: 'ready', pre: ['O-C01'], deep: true }],
-        ['D01', 'Licht als Welle: Huygens', '光的波动性：惠更斯原理', 'Light as a wave: Huygens', { status: 'ready', pre: ['S-D02'] }],
-        ['D02', 'Beugung', '光的衍射', 'Diffraction', { status: 'ready', pre: ['O-D01'] }],
-        ['D03', 'Interferenz am Doppelspalt', '双缝干涉', 'Double-slit interference', { status: 'ready', pre: ['O-D02'] }],
+        ['D01', 'Licht als Welle: Huygens', '光的波动性：惠更斯原理', 'Light as a wave: Huygens', { status: 'ready', pre: ['S-D02'], deep: true }],
+        ['D02', 'Beugung', '光的衍射', 'Diffraction', { status: 'ready', pre: ['O-D01'], deep: true }],
+        ['D03', 'Interferenz am Doppelspalt', '双缝干涉', 'Double-slit interference', { status: 'ready', pre: ['O-D02'], deep: true }],
         ['D04', 'Das optische Gitter', '光栅', 'The diffraction grating', { status: 'ready', pre: ['O-D03'] }],
         ['D05', 'Polarisation', '偏振', 'Polarisation', { status: 'ready', pre: ['O-D01'] }],
         ['D06', 'Der Photoeffekt', '光电效应', 'The photoelectric effect', { status: 'ready', pre: ['O-D03'] }],
