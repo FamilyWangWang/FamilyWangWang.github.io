@@ -998,7 +998,7 @@ window.GLOSSARY = {
   endotherm:       { de: 'endotherm',             zh: '吸热',         en: 'endothermic' },
   stoffgemisch:    { de: 'Stoffgemisch',          zh: '混合物',       en: 'mixture' },
   aktivierungsenergie: { de: 'Aktivierungsenergie', zh: '活化能',     en: 'activation energy' },
-  avogadro:        { de: 'Avogadro',              zh: '阿伏伽德罗',   en: 'Avogadro' },
+  avogadro:        { de: 'Avogadro',              zh: '阿伏加德罗',   en: 'Avogadro' },
   molare_masse:    { de: 'molare Masse',          zh: '摩尔质量',     en: 'molar mass' },
   stoffmenge:      { de: 'Stoffmenge',            zh: '物质的量',     en: 'amount of substance' },
   reaktionsgeschwindigkeit: { de: 'Reaktionsgeschwindigkeit', zh: '反应速率', en: 'rate of reaction' },

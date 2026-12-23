@@ -141,7 +141,7 @@ function createView(container, flat) {
       const at = (m, r, x, y, z) => add(new THREE.SphereGeometry(r, 14, 10), m, x, y, z, g);
       if (st.stoff === 'harnstoff') { at(C, 0.012, 0, 0, 0); at(O, 0.011, 0, 0.02, 0); at(Nm, 0.011, -0.018, -0.01, 0); at(Nm, 0.011, 0.018, -0.01, 0); [[-0.03, -0.004], [-0.02, -0.028], [0.03, -0.004], [0.02, -0.028]].forEach(([x, y]) => at(H, 0.006, x, y, 0)); }
       else if (st.stoff === 'ammonnitrat') { at(Nm, 0.011, -0.025, 0, 0); [[-0.04, 0.01], [-0.01, 0.01], [-0.025, -0.017], [-0.025, 0.008]].forEach(([x, y], i) => at(H, 0.006, x, y, i === 3 ? 0.014 : 0)); at(Nm, 0.011, 0.025, 0, 0); [[0.025, 0.02], [0.008, -0.01], [0.042, -0.01]].forEach(([x, y]) => at(O, 0.01, x, y, 0)); }
-      else { at(S, 0.013, 0, 0, 0); [[0, 0.022, 0], [0, -0.022, 0], [0.022, 0, 0], [-0.022, 0, 0]].forEach(([x, y, z]) => at(O, 0.01, x, y, z)); [-0.05, 0.05].forEach(x => { at(Nm, 0.011, x, 0, 0.01); [[0.012, 0.01], [-0.012, 0.01], [0, -0.014]].forEach(([dx, dy]) => at(H, 0.006, x + dx, dy, 0.012)); }); }
+      else { at(S, 0.013, 0, 0, 0); [[0, 0.022, 0], [0, -0.022, 0], [0.022, 0, 0], [-0.022, 0, 0]].forEach(([x, y, z]) => at(O, 0.01, x, y, z)); [-0.05, 0.05].forEach(x => { at(Nm, 0.011, x, 0, 0.01); [[0.012, 0.01, 0.012], [-0.012, 0.01, 0.012], [0, -0.014, 0.012], [0, 0.002, 0.024]].forEach(([dx, dy, z]) => at(H, 0.006, x + dx, dy, z)); }); }
       label(2, V3(0.09, 0.09, 0), T(STR.stoffO[st.stoff]));
     } else if (Mo === 'bronze') {
       const r = rhoBronze(st.w), col = new THREE.Color(0xc0703a).lerp(new THREE.Color(0xb8b0a0), st.w / 40);

@@ -130,7 +130,7 @@ function createView(container, flat) {
     const kk = JSON.stringify([Mo, st.fuel, st.L, st.n, st.m, st.fe, st.sorte, st.V, st.hide, I18N.lang]); if (kk === k0) return; k0 = kk;
     clear(dyn); lb.forEach(l => l.show(false));
     if (Mo === 'tank') {
-      add(new THREE.BoxGeometry(0.12, 0.08, 0.06), mat(0x8a9098, { metalness: 0.5, roughness: 0.4 }), -0.08, 0.04, 0);
+      add(new THREE.BoxGeometry(0.12, 0.08, 0.06), mat(0xb8c4d0, { transparent: true, opacity: 0.25, depthWrite: false }), -0.08, 0.04, 0);
       const f = st.L / 60; add(new THREE.BoxGeometry(0.114, 0.074 * f, 0.054), mat(st.fuel === 'benzin' ? 0xe8c040 : 0xb08a3c, { transparent: true, opacity: 0.85 }), -0.08, 0.003 + 0.037 * f, 0.001);
       label(0, V3(-0.08, 0.09, 0), N(st.L, 0) + ' L ' + T(STR.fuelO[st.fuel]));
       if (!st.hide) { const c = st.L * co2PerL(st.fuel), r = 0.02 + 0.05 * Math.cbrt(c / 155); add(new THREE.SphereGeometry(r, 24, 16), mat(0x9aa0a8, { transparent: true, opacity: 0.45 }), 0.09, r, 0); label(1, V3(0.09, 2 * r + 0.005, 0), N(c, 1) + ' kg CO₂'); }

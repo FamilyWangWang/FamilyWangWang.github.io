@@ -83,7 +83,7 @@ function makeFlat(init) {
     ctl.temp = sg('temp', ['kalt', 'warm'], o => T(STR.tempO[o])); ctl.t = sl('t', 0, 20, 1, v => N(v, 0));
     ctl.probe = sg('probe', ['A', 'B', 'C', 'D', 'E'], o => T(STR.probeO[o]));
     ctl.testG = sg('testG', ['glimm', 'span', 'kalk'], o => T(STR.testO[o])); ctl.testL = sg('testL', ['cuso4', 'agno3'], o => T(STR.testO[o]));
-    ctl.m = sl('m', 5, 50, 5, v => N(v, 0) + ' g'); ctl.V = sl('V', 100, 1000, 50, v => N(v, 0) + ' mL');
+    ctl.m = sl('m', 5, 50, 5, v => N(v, 0) + ' g'); ctl.V = sl('V', 250, 1000, 50, v => N(v, 0) + ' mL');
     ctl.hefe = Controls.toggle({ label: () => T(STR.hefe), value: st.hefe, onChange: guard('hefe', v => { st.hefe = !!v; }) });
     ctl.T = sl('T', 5, 60, 5, v => N(v, 0) + ' °C'); ctl.tag = sl('tag', 0, 7, 1, v => N(v, 0) + ' ' + T(STR.tage));
     readout = el('p', { class: 'sim-readout ray-readout' });
@@ -130,9 +130,9 @@ function makeFlat(init) {
       cols[0].forEach((p, i) => { const y = 134 + i * 18; tx(80, y, T(STR.probeO[p]), 7, 'end', 'var(--text)', 600);
         cols[1].forEach((t, j) => { const sn = st.seen.includes(`n:${p}:${t}`); tx(140 + j * 90, y, sn && !st.hide ? sym(result(p, t)) : '·', 9, 'middle', 'var(--text)', 700); }); });
     } else if (M === 'konz') {
-      const X = V => 50 + V / 1000 * 250, Y = b => 145 - b / 500 * 110; axes(X, Y, [250, 500, 750, 1000], [100, 200, 300, 400, 500], 'V in mL'); tx(46, 24, 'β in g/L', 7.5, 'start');
+      const X = V => 50 + V / 1000 * 250, Y = b => 145 - b / 200 * 110; axes(X, Y, [250, 500, 750, 1000], [50, 100, 150, 200], 'V in mL'); tx(46, 24, 'β in g/L', 7.5, 'start');
       if (st.hide) { tx(180, 90, '?', 16, 'middle', 'var(--text)', 700); return; }
-      const pts = []; for (let V = 100; V <= 1000; V += 10) pts.push(`${X(V)},${Y(beta(st.m, V))}`);
+      const pts = []; for (let V = 250; V <= 1000; V += 10) pts.push(`${X(V)},${Y(beta(st.m, V))}`);
       s.el('polyline', { points: pts.join(' '), style: 'fill:none;stroke:#2f6fae;stroke-width:1.6' }); s.el('circle', { cx: X(st.V), cy: Y(beta(st.m, st.V)), r: 4, style: 'fill:#d0632c' });
       tx(X(st.V) + 6, Y(beta(st.m, st.V)) - 6, `m = ${N(st.m, 0)} g`, 7, 'start', 'var(--text)', 600);
     } else {
@@ -202,7 +202,7 @@ function createView(container, flat) {
         else if (!st.hide && r === 'nieder') add(new THREE.CylinderGeometry(0.027, 0.027, 0.03, 24), mat(0xffffff, { roughness: 0.95 }), -0.06, 0.055, 0);
       }
     } else if (M === 'konz') {
-      const r = 0.09, H = 0.22, hl = st.V / 1000 * 0.19, b = beta(st.m, st.V), c = new THREE.Color(0xcfe5f7).lerp(new THREE.Color(0x1f6fd0), Math.min(1, b / 100));
+      const r = 0.09, H = 0.22, hl = st.V / 1000 * 0.19, b = beta(st.m, st.V), c = new THREE.Color(0x86c4f4).lerp(new THREE.Color(0x1560cc), Math.sqrt(Math.min(1, b / 200)));
       add(new THREE.CylinderGeometry(r, r, H, 40, 1, true), glass(), 0, H / 2, 0); add(new THREE.CylinderGeometry(r, r, 0.004, 40), glass(), 0, 0.002, 0);
       add(new THREE.CylinderGeometry(r * 0.97, r * 0.97, hl, 40), mat(st.hide ? 0x9fc3e8 : c, { transparent: true, opacity: 0.8 }), 0, 0.004 + hl / 2, 0);
       for (let k = 1; k <= 4; k++) add(new THREE.BoxGeometry(0.02, 0.002, 0.002), mat(0x333333), 0, 0.004 + k * 0.0475, r + 0.001);
