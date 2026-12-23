@@ -54,9 +54,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('bend|water'),
       done: {
-        de: 'Der Strahl biegt sich zum Stab. Die Wassermoleküle sind Dipole: Ihr eines Ende wird vom geladenen Stab angezogen. (Ein Teil des Effekts kommt auch daher, dass sich im Wasser Ladungen verschieben können – auch das hängt mit der Polarität des Wassers zusammen.)',
-        zh: '水流向棒弯曲。水分子是极性分子：它的一端被带电的棒吸引。（这个现象有一部分也是因为水里的电荷能够移动——这同样和水的极性有关。）',
-        en: 'The stream bends towards the rod. Water molecules are dipoles: one of their ends is attracted by the charged rod. (Part of the effect also comes from charges being able to shift in water – which is also connected with the polarity of water.)'
+        de: 'Der Strahl biegt sich zum Stab. Dabei wirkt zweierlei: Im Wasser können sich Ladungen verschieben, und die Wassermoleküle sind Dipole, die sich zum geladenen Stab hin ausrichten. Beides hängt mit der Polarität des Wassers zusammen.',
+        zh: '水流向棒弯曲。这里有两方面的原因：水里的电荷能够移动；水分子是极性分子，会朝着带电的棒排列。两者都和水的极性有关。',
+        en: 'The stream bends towards the rod. Two things are at work: charges can shift in the water, and the water molecules are dipoles that line up towards the charged rod. Both are connected with the polarity of water.'
       }
     },
     {
@@ -78,9 +78,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'hbond', center: false, locked: ['mol', 'liquid', 'd', 'pick'] },
       text: {
-        de: 'Ein H-Atom, das an ein sehr elektronegatives Atom (N, O oder F) gebunden ist, ist stark positiv. Es wird vom freien Elektronenpaar eines Nachbarmoleküls angezogen. Diese Anziehung heißt [[wasserstoffbruecke]] (gestrichelt). Sie ist viel schwächer als eine Elektronenpaarbindung, aber stärker als die Anziehung zwischen unpolaren Molekülen.',
-        zh: '与电负性很大的原子（N、O 或 F）相连的 H 原子带有较强的正电。它会被相邻分子的孤电子对吸引。这种吸引叫[[wasserstoffbruecke]]（虚线）。它比共价键弱得多，但比非极性分子之间的吸引强。',
-        en: 'An H atom bound to a very electronegative atom (N, O or F) is strongly positive. It is attracted by a lone pair of a neighbouring molecule. This attraction is called a [[wasserstoffbruecke]] (dashed). It is much weaker than a covalent bond, but stronger than the attraction between non-polar molecules.'
+        de: 'Ein H-Atom, das an ein sehr elektronegatives Atom (N, O oder F) gebunden ist, ist stark positiv. Es wird vom freien Elektronenpaar eines Nachbarmoleküls angezogen. Diese Anziehung heißt [[wasserstoffbruecke]] (gestrichelt). Sie ist viel schwächer als eine Elektronenpaarbindung, aber stärker als die Anziehung zwischen unpolaren Molekülen ähnlicher Größe.',
+        zh: '与电负性很大的原子（N、O 或 F）相连的 H 原子带有较强的正电。它会被相邻分子的孤电子对吸引。这种吸引叫[[wasserstoffbruecke]]（虚线）。它比共价键弱得多，但比大小相近的非极性分子之间的吸引强。',
+        en: 'An H atom bound to a very electronegative atom (N, O or F) is strongly positive. It is attracted by a lone pair of a neighbouring molecule. This attraction is called a [[wasserstoffbruecke]] (dashed). It is much weaker than a covalent bond, but stronger than the attraction between non-polar molecules of similar size.'
       }
     },
     {

@@ -31,7 +31,7 @@ const STR = {
   pink: L3(' Das Wasser färbt sich pink – es ist eine Lauge entstanden.', ' 水变成粉红色——生成了碱溶液。', ' The water turns pink – an alkaline solution has formed.'),
   hal: { nix: L3('Keine Reaktion: In der Heptanschicht bleibt die Farbe von {h}.', '不反应：庚烷层中仍是{h}的颜色。', 'No reaction: the heptane layer keeps the colour of {h}.'),
     ja: L3('Reaktion: {x} verdrängt {p}. Die Heptanschicht färbt sich {f}.', '反应：{x}置换出{p}。庚烷层变成{f}。', 'Reaction: {x} displaces {p}. The heptane layer turns {f}.'),
-    rein: L3('{h} in Wasser, darüber Heptan: Die Heptanschicht ist {f}.', '{h}加入水中，上面是庚烷：庚烷层呈{f}。', '{h} in water with heptane on top: the heptane layer is {f}.') },
+    rein: L3('{h}, darüber Heptan: Die Heptanschicht ist {f}.', '{h}，上面是庚烷：庚烷层呈{f}。', '{h} with heptane on top: the heptane layer is {f}.') },
   hN: { cl: L3('Chlor', '氯', 'chlorine'), br: L3('Brom', '溴', 'bromine'), i: L3('Iod', '碘', 'iodine') },
   farbe: { cl: L3('blass gelbgrün', '浅黄绿色', 'pale yellow-green'), br: L3('orangebraun', '橙棕色', 'orange-brown'), i: L3('violett', '紫色', 'violet') },
   red: { nix: L3('Keine Reaktion – {m} kann dem Oxid den Sauerstoff nicht entreißen.', '不反应——{m}夺不走氧化物中的氧。', 'No reaction – {m} cannot take the oxygen away from the oxide.'), ja: L3('Reaktion: {eq}', '反应：{eq}', 'Reaction: {eq}') },

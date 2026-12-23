@@ -54,7 +54,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { T: 20, cat: false, chart: 'profile', locked: ['T'] },
+      sim: { T: 20, cat: false, chart: 'profile', reset: true, locked: ['T'] },
       text: {
         de: 'Schalte den Katalysator ein. Vergleiche beide Diagramme.',
         zh: '打开催化剂。比较两个图表。',

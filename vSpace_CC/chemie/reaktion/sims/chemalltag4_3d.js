@@ -84,6 +84,7 @@ function makeFlat(init) {
       for (let i = 0; i < st.n1; i++) { s.el('circle', { cx: 80, cy: 50 + i * 35, r: 13, style: `fill:${hex(K.c)}` }); tx(80, 53 + i * 35, K.s, 8, 'middle', '#111', 700); }
       for (let i = 0; i < st.n2; i++) { s.el('circle', { cx: 160, cy: 50 + i * 35, r: 15, style: `fill:${hex(A.c)}` }); tx(160, 53 + i * 35, A.s, 7.5, 'middle', '#111', 700); }
       const p = st.n1 * K.z, q = st.n2 * A.z;
+      if (st.hide) { tx(238, 80, '?', 16, 'middle', 'var(--text)', 700); return; }
       s.el('rect', { x: 215, y: 45, width: 16, height: p * 12, style: 'fill:#d0632c' }); s.el('rect', { x: 245, y: 45, width: 16, height: q * 12, style: 'fill:#2f6fae' });
       tx(223, 40, '+' + N(p, 0), 8, 'middle', 'var(--text)', 600); tx(253, 40, '−' + N(q, 0), 8, 'middle', 'var(--text)', 600);
       if (!st.hide) tx(290, 80, p === q ? '✓' : '✗', 18, 'middle', p === q ? '#3f9a3c' : '#d0632c', 700);

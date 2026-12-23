@@ -69,7 +69,7 @@ Lab.lesson({
       goal: s => s.seen.includes('run|1|40|ribbon'),
       done: {
         de: 'Viel schneller: 20 K wärmer, etwa viermal so schnell. Faustregel ([[rgt_regel]]): 10 K mehr → etwa doppelt bis dreimal so schnell. Die Teilchen bewegen sich schneller, stoßen öfter zusammen – und vor allem haben mehr Zusammenstöße genug Energie, um die [[aktivierungsenergie]] zu überwinden.',
-        zh: '快多了：温度升高 20 K，大约快了四倍。经验规则（[[rgt_regel]]）：温度每升高 10 K → 反应速率大约变为原来的 2 到 3 倍。粒子运动得更快，碰撞更频繁——更重要的是，有更多碰撞的能量足以越过[[aktivierungsenergie]]。',
+        zh: '快多了：温度升高 20 K，速率大约是原来的四倍。经验规则（[[rgt_regel]]）：温度每升高 10 K → 反应速率大约变为原来的 2 到 3 倍。粒子运动得更快，碰撞更频繁——更重要的是，有更多碰撞的能量足以越过[[aktivierungsenergie]]。',
         en: 'Much faster: 20 K warmer, about four times as fast. Rule of thumb ([[rgt_regel]]): 10 K more → about two to three times as fast. The particles move faster, collide more often – and above all more collisions have enough energy to overcome the [[aktivierungsenergie]].'
       }
     },
@@ -101,7 +101,7 @@ Lab.lesson({
           q: { de: 'Lebensmittel halten im Kühlschrank länger. Warum?', zh: '食物放在冰箱里能保存更久。为什么？', en: 'Food keeps longer in the fridge. Why?' },
           options: [{ de: 'Bei niedriger Temperatur laufen die Reaktionen, die sie verderben lassen, langsamer ab.', zh: '温度低时，使食物变质的反应进行得更慢。', en: 'At low temperature the reactions that spoil it run more slowly.' }, { de: 'Im Kühlschrank ist kein Sauerstoff.', zh: '冰箱里没有氧气。', en: 'There is no oxygen in the fridge.' }, { de: 'Die Kälte zerstört alle Teilchen.', zh: '低温破坏了所有粒子。', en: 'The cold destroys all particles.' }],
           answer: 0,
-          explain: { de: 'Weniger Temperatur, weniger energiereiche Zusammenstöße: Nach der Faustregel halbiert sich die Geschwindigkeit etwa alle 10 K weniger.', zh: '温度越低，能量足够的碰撞就越少：按照经验规则，温度每降低 10 K，速率大约减半。', en: 'Lower temperature, fewer energetic collisions: by the rule of thumb the rate roughly halves for every 10 K less.' }
+          explain: { de: 'Weniger Temperatur, weniger energiereiche Zusammenstöße: Nach der Faustregel sinkt die Geschwindigkeit bei 10 K weniger auf etwa die Hälfte bis ein Drittel.', zh: '温度越低，能量足够的碰撞就越少：按照经验规则，温度每降低 10 K，速率大约降到原来的二分之一到三分之一。', en: 'Lower temperature, fewer energetic collisions: by the rule of thumb 10 K less brings the rate down to about a half to a third.' }
         },
         {
           q: { de: 'Zwei Versuche mit gleich viel Magnesium: einmal 1 mol/L Säure, einmal 2 mol/L (Säure jeweils im Überschuss). Was ist bei beiden gleich?', zh: '两个实验用的镁一样多：一个用 1 mol/L 的酸，一个用 2 mol/L 的酸（酸都过量）。两者有什么相同？', en: 'Two runs with the same amount of magnesium: once 1 mol/L acid, once 2 mol/L (acid in excess each time). What is the same in both?' },

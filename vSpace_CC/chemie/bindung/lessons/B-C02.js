@@ -9,9 +9,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'approach', d: 250, reset: true, locked: LOCK_ALL },
       text: {
-        de: 'Zwei Wasserstoffatome, jedes mit einem Elektron. Keines hat die [[edelgaskonfiguration]] von Helium (2 Elektronen). Abgeben und aufnehmen wie beim Kochsalz hilft hier nicht: Beide Atome sind gleich, keines gibt sein Elektron her.\n\nUnten siehst du die Energie der beiden Atome in Abhängigkeit von ihrem Abstand (eine Modellkurve). Weit auseinander ist sie null.',
-        zh: '两个氢原子，各有一个电子。它们都没有氦的[[edelgaskonfiguration]]（2 个电子）。像食盐那样失去和得到电子在这里行不通：两个原子完全一样，谁也不会把电子交出去。\n\n下面是这两个原子的能量随距离变化的情况（一条模型曲线）。离得很远时能量为零。',
-        en: 'Two hydrogen atoms, each with one electron. Neither has the [[edelgaskonfiguration]] of helium (2 electrons). Giving away and taking up as with table salt does not help here: both atoms are the same, neither hands over its electron.\n\nBelow you see the energy of the two atoms depending on their distance (a model curve). Far apart it is zero.'
+        de: 'Zwei Wasserstoffatome, jedes mit einem Elektron. Keines hat die [[edelgaskonfiguration]] von Helium (2 Elektronen). Abgeben und aufnehmen wie beim Kochsalz hilft hier nicht: Beide Atome sind gleich, keines gibt sein Elektron her.\n\nUnten siehst du die Energie der beiden Atome in Abhängigkeit von ihrem Abstand (eine Modellkurve). Je weiter sie auseinander sind, desto näher liegt sie bei null.',
+        zh: '两个氢原子，各有一个电子。它们都没有氦的[[edelgaskonfiguration]]（2 个电子）。像食盐那样失去和得到电子在这里行不通：两个原子完全一样，谁也不会把电子交出去。\n\n下面是这两个原子的能量随距离变化的情况（一条模型曲线）。离得越远，能量越接近零。',
+        en: 'Two hydrogen atoms, each with one electron. Neither has the [[edelgaskonfiguration]] of helium (2 electrons). Giving away and taking up as with table salt does not help here: both atoms are the same, neither hands over its electron.\n\nBelow you see the energy of the two atoms depending on their distance (a model curve). The farther apart they are, the closer it is to zero.'
       }
     },
     {
@@ -108,7 +108,7 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('oct|N2'),
       done: {
-        de: 'N≡N: eine [[dreifachbindung]] (3 Paare = 6 Elektronen) plus ein freies Paar = 8. Jedes N fehlen 3 Elektronen bis zum Oktett, also teilt es 3. Bei O₂ (je 6 Außenelektronen, es fehlen 2) ist es eine [[doppelbindung]] O=O.',
+        de: 'N≡N: eine [[dreifachbindung]] (3 Paare = 6 Elektronen) plus ein freies Paar = 8. Jedem N fehlen 3 Elektronen bis zum Oktett, also teilt es 3. Bei O₂ (je 6 Außenelektronen, es fehlen 2) ist es eine [[doppelbindung]] O=O.',
         zh: 'N≡N：一个[[dreifachbindung]]（3 对 = 6 个电子）加上一对孤电子对 = 8。每个 N 离八隅体还差 3 个电子，所以共用 3 个。O₂ 中每个 O 最外层 6 个电子，还差 2 个，所以是[[doppelbindung]] O=O。',
         en: 'N≡N: a [[dreifachbindung]] (3 pairs = 6 electrons) plus one lone pair = 8. Each N lacks 3 electrons for an octet, so it shares 3. In O₂ (6 outer electrons each, 2 missing) it is a [[doppelbindung]] O=O.'
       }
