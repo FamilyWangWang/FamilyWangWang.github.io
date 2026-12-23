@@ -880,7 +880,7 @@ window.GLOSSARY = {
   wasserstoffbruecke: { de: 'Wasserstoffbrücke',  zh: '氢键',         en: 'hydrogen bond' },
   kohlenwasserstoff: { de: 'Kohlenwasserstoff',   zh: '烃',           en: 'hydrocarbon' },
   alkan:           { de: 'Alkan',                 zh: '烷烃',         en: 'alkane' },
-  homologe_reihe:  { de: 'homologe Reihe',        zh: '同系物',       en: 'homologous series' },
+  homologe_reihe:  { de: 'homologe Reihe',        zh: '同系列',       en: 'homologous series' },
   isomer:          { de: 'Isomer',                zh: '同分异构体',   en: 'isomer' },
   konformation:    { de: 'Konformation',          zh: '构象',         en: 'conformation' },
   alken:           { de: 'Alken',                 zh: '烯烃',         en: 'alkene' },

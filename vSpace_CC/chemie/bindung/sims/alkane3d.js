@@ -33,7 +33,12 @@ export function alkaneMol(n, iso) {
     const nb = b.filter(e => e.includes(i)).map(([x, y]) => c[x === i ? y : x].clone().sub(p).normalize());
     let dirs;
     if (nb.length === 0) dirs = TET;
-    else if (nb.length === 1) { const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), nb[0]); dirs = TET.slice(1).map(d => d.clone().applyQuaternion(q)); }
+    else if (nb.length === 1) { // CH₃: staggered – one H opposite to a neighbour of the neighbouring C atom
+      const u = nb[0], e0 = b.find(e => e.includes(i)), j = e0[0] === i ? e0[1] : e0[0], e1 = b.find(e => e.includes(j) && !e.includes(i));
+      const r = e1 ? p.clone().set(0, 0, 0).add(c[e1[0] === j ? e1[1] : e1[0]]).sub(c[j]) : V(0.3, 0.5, 0.8).multiplyScalar(i < j ? 1 : -1);
+      r.addScaledVector(u, -r.dot(u)).normalize().negate();
+      dirs = [0, 1, 2].map(k => r.clone().applyAxisAngle(u, k * 2 * Math.PI / 3).multiplyScalar(Math.sqrt(8) / 3).addScaledVector(u, -1 / 3));
+    }
     else if (nb.length === 2) { const m = nb[0].clone().add(nb[1]).negate().normalize(), w = nb[0].clone().cross(nb[1]).normalize(); dirs = [1, -1].map(s => m.clone().multiplyScalar(Math.cos(half)).addScaledVector(w, s * Math.sin(half))); }
     else if (nb.length === 3) dirs = [nb[0].clone().add(nb[1]).add(nb[2]).negate().normalize()];
     else dirs = [];

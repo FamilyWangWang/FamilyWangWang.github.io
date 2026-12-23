@@ -18,7 +18,7 @@
     { id: 'lemon', pH: 2.3, base: 0xf4eaa0, name: { de: 'Zitronensaft', zh: '柠檬汁', en: 'lemon juice' } },
     { id: 'sprudel', pH: 5.5, base: 0xeef6fb, name: { de: 'Mineralwasser mit Kohlensäure', zh: '含气矿泉水', en: 'sparkling mineral water' } },
     { id: 'tap', pH: 7.5, base: 0xeef6fb, name: { de: 'Leitungswasser', zh: '自来水', en: 'tap water' } },
-    { id: 'natron', pH: 8.3, base: 0xf1f1ee, name: { de: 'Natronlösung (Backpulver)', zh: '小苏打溶液', en: 'baking soda solution' } },
+    { id: 'natron', pH: 8.3, base: 0xf1f1ee, name: { de: 'Natronlösung (Haushaltsnatron)', zh: '小苏打溶液', en: 'baking soda solution' } },
     { id: 'soap', pH: 10.0, base: 0xf4f2ea, name: { de: 'Seifenlösung', zh: '肥皂水', en: 'soap solution' } },
     { id: 'lime', pH: 12.4, base: 0xf1f3f3, name: { de: 'Kalkwasser', zh: '石灰水', en: 'lime water' } },
     { id: 'naoh', pH: 13.0, base: 0xf1f4f6, name: { de: 'Natronlauge (0,1 mol/L)', zh: '氢氧化钠溶液（0.1 mol/L）', en: 'sodium hydroxide solution (0.1 mol/L)' } }

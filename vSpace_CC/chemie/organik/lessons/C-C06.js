@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => [1, 4, 6].every(n => s.seen.includes('n:' + n)),
       done: {
-        de: 'Methansäure kommt im Gift von Ameisen und Brennnesseln vor, Butansäure riecht nach ranziger Butter und Schweiß.\n\nMit wachsender Kettenlänge steigt die Siedetemperatur (stärkere Van-der-Waals-Kräfte), die Löslichkeit in Wasser sinkt: Bis Butansäure mischen sich die Säuren in jedem Verhältnis mit Wasser, ab Pentansäure überwiegt der unpolare Alkylrest.',
-        zh: '蚂蚁和荨麻的毒液中含有甲酸；丁酸闻起来像腐臭的黄油和汗味。\n\n碳链越长，沸点越高（范德华力更强），在水中的溶解度越小：丁酸及以前的羧酸能与水以任意比例互溶，从戊酸开始，非极性的烷基占了上风。',
-        en: 'Methanoic acid occurs in the venom of ants and stinging nettles; butanoic acid smells of rancid butter and sweat.\n\nWith growing chain length the boiling point rises (stronger van der Waals forces) and the solubility in water falls: up to butanoic acid the acids mix with water in any ratio; from pentanoic acid on the non-polar alkyl part dominates.'
+        de: 'Methansäure (Ameisensäure) kommt im Gift vieler Ameisen vor, Butansäure riecht nach ranziger Butter und Schweiß.\n\nMit wachsender Kettenlänge steigt die Siedetemperatur (stärkere Van-der-Waals-Kräfte), die Löslichkeit in Wasser sinkt: Bis Butansäure mischen sich die Säuren in jedem Verhältnis mit Wasser, ab Pentansäure überwiegt der unpolare Alkylrest.',
+        zh: '许多蚂蚁的毒液中含有甲酸（蚁酸）；丁酸闻起来像腐臭的黄油和汗味。\n\n碳链越长，沸点越高（范德华力更强），在水中的溶解度越小：丁酸及以前的羧酸能与水以任意比例互溶，从戊酸开始，非极性的烷基占了上风。',
+        en: 'Methanoic acid (formic acid) occurs in the venom of many ants; butanoic acid smells of rancid butter and sweat.\n\nWith growing chain length the boiling point rises (stronger van der Waals forces) and the solubility in water falls: up to butanoic acid the acids mix with water in any ratio; from pentanoic acid on the non-polar alkyl part dominates.'
       }
     },
     {
@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('view:dimer'),
       done: {
-        de: 'Die Carboxylgruppe enthält einen H-Brücken-Donator (O–H) und einen guten Akzeptor (C=O). Zwei Moleküle bilden so **zwei** [[wasserstoffbruecke]]n zugleich und halten als Paar (Dimer) zusammen. Ein Alkohol-Molekül bildet mit seinem Nachbarn nur eine. Um Carbonsäuren zu verdampfen, muss man daher mehr Energie aufwenden.',
-        zh: '羧基中既有氢键给予体（O–H），又有很好的接受体（C=O）。因此两个分子能同时形成**两个**[[wasserstoffbruecke]]，结合成一对（二聚体）。一个醇分子与相邻分子之间只形成一个氢键。所以要使羧酸汽化，需要更多的能量。',
-        en: 'The carboxyl group contains a hydrogen-bond donor (O–H) and a good acceptor (C=O). So two molecules form **two** [[wasserstoffbruecke]]s at once and hold together as a pair (dimer). An alcohol molecule forms only one with its neighbour. Evaporating carboxylic acids therefore takes more energy.'
+        de: 'Die Carboxylgruppe enthält einen H-Brücken-Donator (O–H) und einen guten Akzeptor (C=O). Zwei Moleküle bilden so **zwei** [[wasserstoffbruecke]]n zugleich und halten als Paar (Dimer) zusammen. Ein Alkohol-Molekül bildet mit seinem Nachbarn nur eine. Ein solches Paar verhält sich wie ein doppelt so großes Molekül, deshalb siedet die Säure erst bei höherer Temperatur.',
+        zh: '羧基中既有氢键给予体（O–H），又有很好的接受体（C=O）。因此两个分子能同时形成**两个**[[wasserstoffbruecke]]，结合成一对（二聚体）。一个醇分子与相邻分子之间只形成一个氢键。这样的一对分子就像一个大一倍的分子，所以羧酸要到更高的温度才沸腾。',
+        en: 'The carboxyl group contains a hydrogen-bond donor (O–H) and a good acceptor (C=O). So two molecules form **two** [[wasserstoffbruecke]]s at once and hold together as a pair (dimer). An alcohol molecule forms only one with its neighbour. Such a pair behaves like a molecule twice as large, so the acid boils only at a higher temperature.'
       }
     },
     {

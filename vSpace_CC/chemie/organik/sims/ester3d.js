@@ -4,7 +4,7 @@
    group (shown by ¹⁸O labelling: the alcohol's O stays in the ester). Geometry: the ester is grown with orgkit.grow
    (planar zigzag chains); acid and alcohol are cut out of it, so the animation (blend, p 0 → 1) only moves atoms.
    Equilibrium: K = 4 (ethanoic acid + ethanol; similar for the other pairs). With 1 mol acid and n mol alcohol the
-   ester formed is x = [4(1+n) − √(16(1+n)² − 48n)] / 6 mol: n = 1 → 67 %, 2 → 85 %, 3 → 90 %, 4 → 93 %, 5 → 95 %.
+   ester formed is x = [4(1+n) − √(16(1+n)² − 48n)] / 6 mol: n = 1 → 67 %, 2 → 85 %, 3 → 90 %, 4 → 93 %, 5 → 94 %.
    Smells (school tables; '–' where none is given): ethyl methanoate rum, ethyl ethanoate glue / nail polish remover,
    pentyl ethanoate pear / banana, methyl butanoate apple, ethyl butanoate pineapple, pentyl butanoate apricot.
    apply(cfg) keys: acid ('ameise' | 'essig' | 'butter'), alc ('methanol' | 'ethanol' | 'pentanol'), reacted (bool, no

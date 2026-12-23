@@ -1,7 +1,7 @@
 /* Organische Chemie – Alkene: die starre Doppelbindung / 烯烃：不能转动的双键 / alkenes: the rigid double bond (ES module).
    But-2-ene CH3–CH=CH–CH3, planar (sp2, 120°, C=C 1.34 Å, C–CH3 1.50 Å, C–H 1.08 Å) in the x–z plane; the p orbitals
    stand along y. The back half (C3 with its H and CH3) can be twisted about the C=C axis by φ (0…180°): the π overlap
-   shrinks with cos²φ, the energy rises like E = 265 · sin²φ kJ/mol (textbook barrier of but-2-ene ≈ 265 kJ/mol);
+   shrinks with cos φ, the share of the π bond energy left is shown as cos²φ, the energy rises like E = 265 · sin²φ kJ/mol (textbook barrier of but-2-ene ≈ 265 kJ/mol);
    at φ = 180° the cis isomer has become the trans isomer (and vice versa). Boiling points: cis 3.7 °C, trans 0.9 °C.
    Addition: a Br2 molecule comes down onto the double bond (animated, p 0 → 1), then the molecule is
    2,3-dibromobutane with a C–C single bond (sp3, C–Br 1.94 Å) – φ now turns freely. The test tube of bromine water
@@ -25,7 +25,7 @@ const STR = {
   twist: { de: 'Verdrehung φ der hinteren Hälfte', zh: '后半部分的扭转角 φ', en: 'Twist φ of the back half' },
   add: { de: 'Br₂ zugeben', zh: '加入 Br₂', en: 'Add Br₂' },
   undo: { de: 'Neues Alken', zh: '换一个新的烯烃', en: 'New alkene' },
-  roA: { de: 'φ = {p}° · Überlappung der p-Orbitale {o} % · Energie {e} kJ/mol', zh: 'φ = {p}° · p 轨道重叠 {o}% · 能量 {e} kJ/mol', en: 'φ = {p}° · overlap of the p orbitals {o} % · energy {e} kJ/mol' },
+  roA: { de: 'φ = {p}° · π-Bindung noch zu {o} % erhalten · Energie {e} kJ/mol', zh: 'φ = {p}° · π 键还剩 {o}% · 能量 {e} kJ/mol', en: 'φ = {p}° · π bond still {o} % intact · energy {e} kJ/mol' },
   roB: { de: '2,3-Dibrombutan: Zwischen C2 und C3 ist jetzt eine Einfachbindung – φ = {p}°, frei drehbar.', zh: '2,3-二溴丁烷：C2 和 C3 之间现在是单键——φ = {p}°，可以自由转动。', en: '2,3-dibromobutane: C2 and C3 are now joined by a single bond – φ = {p}°, free to turn.' },
   cisN: { de: 'cis-But-2-en', zh: '顺-2-丁烯', en: 'cis-but-2-ene' },
   transN: { de: 'trans-But-2-en', zh: '反-2-丁烯', en: 'trans-but-2-ene' },
