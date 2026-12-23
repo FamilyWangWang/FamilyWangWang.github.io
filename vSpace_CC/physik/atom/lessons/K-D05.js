@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('c:3'),
       done: {
-        de: 'Zwei β⁻-Zerfälle hintereinander (²³⁴Th → ²³⁴Pa → ²³⁴U) haben Z wieder auf 92 gebracht: Nach einem α- und zwei β⁻-Zerfällen ist wieder Uran entstanden, nur 4 Nukleonen leichter. Beachte die Halbwertszeiten: von 24 Tagen bis 245 000 Jahre.',
-        zh: '连续两次 β⁻ 衰变（²³⁴Th → ²³⁴Pa → ²³⁴U）使 Z 又回到 92：经过一次 α 衰变和两次 β⁻ 衰变后，又得到了铀，只是轻了 4 个核子。注意半衰期：从 24 天到 245 000 年。',
-        en: 'Two β⁻ decays in a row (²³⁴Th → ²³⁴Pa → ²³⁴U) have brought Z back to 92: after one α and two β⁻ decays, uranium is formed again, just 4 nucleons lighter. Note the half-lives: from 24 days to 245,000 years.'
+        de: 'Zwei β⁻-Zerfälle hintereinander (²³⁴Th → ²³⁴Pa → ²³⁴U) haben Z wieder auf 92 gebracht: Nach einem α- und zwei β⁻-Zerfällen ist wieder Uran entstanden, nur 4 Nukleonen leichter. Beachte die Halbwertszeiten: von gut einer Minute (²³⁴Pa) bis 245 000 Jahre.',
+        zh: '连续两次 β⁻ 衰变（²³⁴Th → ²³⁴Pa → ²³⁴U）使 Z 又回到 92：经过一次 α 衰变和两次 β⁻ 衰变后，又得到了铀，只是轻了 4 个核子。注意半衰期：从一分多钟（²³⁴Pa）到 245 000 年。',
+        en: 'Two β⁻ decays in a row (²³⁴Th → ²³⁴Pa → ²³⁴U) have brought Z back to 92: after one α and two β⁻ decays, uranium is formed again, just 4 nucleons lighter. Note the half-lives: from just over a minute (²³⁴Pa) to 245,000 years.'
       }
     },
     {

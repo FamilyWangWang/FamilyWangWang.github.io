@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'valley', A: 27, Z: 13, locked: ['A', 'Z'] },
       text: {
-        de: 'Hell hervorgehoben ist eine Reihe von **Isobaren**: alle Kerne mit A = 27. Das Diagramm zeigt ihre Energie über dem tiefsten Isobar: Die Punkte liegen auf einer Parabel.\n\nEin β-Zerfall ändert A nicht. Er führt also immer zum Nachbarn in derselben Reihe – aber nur, wenn dieser tiefer liegt. Die frei werdende Energie heißt Q-Wert; sie steckt in der Bewegung von Elektron (bzw. Positron) und Neutrino.',
-        zh: '高亮显示的是一行**同量异位素**：所有 A = 27 的核。图表示它们比最低的同量异位素高出的能量：这些点落在一条抛物线上。\n\nβ 衰变不改变 A。因此它总是通向同一行中的相邻核——但前提是相邻核的能量更低。释放的能量叫 Q 值；它变成电子（或正电子）和中微子的动能。',
-        en: 'A row of **isobars** is highlighted: all nuclei with A = 27. The diagram shows their energy above the lowest isobar: the points lie on a parabola.\n\nA β decay does not change A. So it always leads to the neighbour in the same row – but only if that neighbour lies lower. The energy released is called the Q value; it goes into the motion of the electron (or positron) and the neutrino.'
+        de: 'Hell hervorgehoben ist eine Reihe von **Isobaren**: alle Kerne mit A = 27. Das Diagramm zeigt ihre Energie über dem tiefsten Isobar: Die Punkte liegen auf einer Parabel.\n\nEin β-Zerfall ändert A nicht. Er führt also immer zum Nachbarn in derselben Reihe – aber nur, wenn dieser tiefer liegt. Die frei werdende Energie heißt Q-Wert; beim β⁻-Zerfall steckt sie in der Bewegung von Elektron und Antineutrino. (Beim β⁺-Zerfall gehen davon 1,02 MeV ab, weil auch ein Positron entsteht und ein Hüllenelektron übrig bleibt.)',
+        zh: '高亮显示的是一行**同量异位素**：所有 A = 27 的核。图表示它们比最低的同量异位素高出的能量：这些点落在一条抛物线上。\n\nβ 衰变不改变 A。因此它总是通向同一行中的相邻核——但前提是相邻核的能量更低。释放的能量叫 Q 值；在 β⁻ 衰变中，它变成电子和反中微子的动能。（在 β⁺ 衰变中要从中扣除 1.02 MeV，因为还要产生一个正电子，并且多出一个核外电子。）',
+        en: 'A row of **isobars** is highlighted: all nuclei with A = 27. The diagram shows their energy above the lowest isobar: the points lie on a parabola.\n\nA β decay does not change A. So it always leads to the neighbour in the same row – but only if that neighbour lies lower. The energy released is called the Q value; in β⁻ decay it goes into the motion of the electron and the antineutrino. (In β⁺ decay 1.02 MeV of it is used up, because a positron is created and one shell electron is left over.)'
       }
     },
     {

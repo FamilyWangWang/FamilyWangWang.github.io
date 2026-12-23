@@ -87,7 +87,7 @@ export function doseInfo(ptype, Ep, tum) {
 }
 export const fL = B => 42.58 * B;
 export const XS = [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3];
-export function spins(B, f, ang, grad) { return XS.map(x => { const fl = fL(B + (grad ? 0.04 * x : 0)), on = Math.abs(f - fl) <= (grad ? 0.08 : 0.3); return { x, fl, on, tilt: on ? ang : 0 }; }); }
+export function spins(B, f, ang, grad) { return XS.map(x => { const fl = fL(B + (grad ? 0.04 * x : 0)), on = ang > 0 && Math.abs(f - fl) <= (grad ? 0.08 : 0.3); return { x, fl, on, tilt: on ? ang : 0 }; }); }
 
 function makeFlat(init) {
   const st = Object.assign({ mode: 'ruth', Ea: 5, b: 50, many: false, sx: 0, n: 0, tof: false, ptype: 'proton', Ep: 150, tum: 15, B: 1.5, f: 60, ang: 0, grad: false, hide: false, seen: [], locked: [] }, init);

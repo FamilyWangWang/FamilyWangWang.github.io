@@ -297,14 +297,14 @@
         ['C05', 'Röntgenbilder: warum Knochen hell erscheinen', 'X 光片：骨头为什么显得明亮', 'X-ray images: why bones appear bright', { status: 'ready', pre: ['K-C04'], deep: true }],
         ['D01', 'Kernspaltung und Kernfusion', '核裂变与核聚变', 'Fission and fusion', { status: 'ready', deep: true, pre: ['K-C02'] }],
         ['D02', 'Massendefekt und Bindungsenergie', '质量亏损与结合能', 'Mass defect and binding energy', { status: 'ready', deep: true, pre: ['K-D01'] }],
-        ['D03', 'Die Nuklidkarte: das Tal der Stabilität', '核素图：稳定谷', 'The chart of nuclides: the valley of stability', { status: 'ready', pre: ['K-C02'] }],
-        ['D04', 'Isobare und β-Zerfall', '同量异位素与 β 衰变', 'Isobars and beta decay', { status: 'ready', pre: ['K-D03'] }],
-        ['D05', 'Zerfallsreihen', '衰变系', 'Decay series', { status: 'ready', pre: ['K-C03', 'K-D03'] }],
-        ['D06', 'Das Tröpfchenmodell des Atomkerns', '原子核的液滴模型', 'The liquid-drop model of the nucleus', { status: 'ready', pre: ['K-D02'] }],
-        ['D07', 'Der Rutherford-Versuch: Wie groß ist der Atomkern?', '卢瑟福实验：原子核有多大？', 'The Rutherford experiment: how big is the nucleus?', { status: 'ready', pre: ['K-C01'] }],
-        ['D08', 'PET: Bilder aus Antimaterie', 'PET：来自反物质的图像', 'PET: images from antimatter', { status: 'ready', pre: ['K-C02', 'M-D03'] }],
-        ['D09', 'Der Bragg-Peak: Protonen gegen Tumoren', '布拉格峰：用质子对付肿瘤', 'The Bragg peak: protons against tumours', { status: 'ready', pre: ['K-C04'] }],
-        ['D10', 'Kernspin und MRT', '核自旋与磁共振成像', 'Nuclear spin and MRI', { status: 'ready', pre: ['M-D09', 'S-D05'] }]
+        ['D03', 'Die Nuklidkarte: das Tal der Stabilität', '核素图：稳定谷', 'The chart of nuclides: the valley of stability', { status: 'ready', deep: true, pre: ['K-C02'] }],
+        ['D04', 'Isobare und β-Zerfall', '同量异位素与 β 衰变', 'Isobars and beta decay', { status: 'ready', deep: true, pre: ['K-D03'] }],
+        ['D05', 'Zerfallsreihen', '衰变系', 'Decay series', { status: 'ready', deep: true, pre: ['K-C03', 'K-D03'] }],
+        ['D06', 'Das Tröpfchenmodell des Atomkerns', '原子核的液滴模型', 'The liquid-drop model of the nucleus', { status: 'ready', deep: true, pre: ['K-D02'] }],
+        ['D07', 'Der Rutherford-Versuch: Wie groß ist der Atomkern?', '卢瑟福实验：原子核有多大？', 'The Rutherford experiment: how big is the nucleus?', { status: 'ready', deep: true, pre: ['K-C01'] }],
+        ['D08', 'PET: Bilder aus Antimaterie', 'PET：来自反物质的图像', 'PET: images from antimatter', { status: 'ready', deep: true, pre: ['K-C02', 'M-D03'] }],
+        ['D09', 'Der Bragg-Peak: Protonen gegen Tumoren', '布拉格峰：用质子对付肿瘤', 'The Bragg peak: protons against tumours', { status: 'ready', deep: true, pre: ['K-C04'] }],
+        ['D10', 'Kernspin und MRT', '核自旋与磁共振成像', 'Nuclear spin and MRI', { status: 'ready', deep: true, pre: ['M-D09', 'S-D05'] }]
       ]
     },
     {
@@ -314,8 +314,8 @@
               zh: '光子、物质波与能级。',
               en: 'Photons, matter waves and energy levels.' },
       lessons: [
-        ['D01', 'Photonen', '光子', 'Photons', { status: 'ready', pre: ['O-D06'] }],
-        ['D02', 'Elektronenbeugung', '电子衍射', 'Electron diffraction', { status: 'ready', pre: ['O-D03'] }],
+        ['D01', 'Photonen', '光子', 'Photons', { status: 'ready', deep: true, pre: ['O-D06'] }],
+        ['D02', 'Elektronenbeugung', '电子衍射', 'Electron diffraction', { status: 'ready', deep: true, pre: ['O-D03'] }],
         ['D03', 'Wellenfunktion und Wahrscheinlichkeit', '波函数与概率', 'Wave function and probability', { status: 'ready', pre: ['Q-D02'] }],
         ['D04', 'Die Unschärferelation', '不确定性原理', 'The uncertainty principle', { status: 'ready', pre: ['Q-D03'] }],
         ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', pre: ['Q-D01'] }],

@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'drop', A: 56, surf: true, coul: false, asym: false, pair: false, locked: ['A', 'surf', 'coul', 'asym', 'pair'] },
       text: {
-        de: 'Atomkerne verhalten sich in vielem wie ein Wassertropfen: Ihre Dichte ist überall gleich, das Volumen wächst proportional zur Zahl A der Nukleonen, der Radius also mit ∛A. Die starke Kernkraft hat nur eine sehr kurze Reichweite: Jedes Nukleon wird nur von seinen direkten Nachbarn festgehalten.\n\nAus diesem [[troepfchenmodell|Tröpfchenmodell]] folgt eine Formel für die Bindungsenergie B (Weizsäcker, 1935). Hier baust du sie Term für Term auf. Die hellen Kugeln sind Nukleonen an der Oberfläche: Ihnen fehlen Nachbarn.',
-        zh: '原子核在很多方面像一滴水：密度处处相同，体积与核子数 A 成正比，所以半径与 ∛A 成正比。强核力的作用距离很短：每个核子只被紧邻的核子吸引。\n\n由这个[[troepfchenmodell|液滴模型]]可以得到一个结合能 B 的公式（魏茨泽克，1935 年）。在这里你将逐项把它建立起来。浅色的球是位于表面的核子：它们缺少相邻核子。',
-        en: 'In many ways atomic nuclei behave like a drop of water: their density is the same everywhere, the volume grows in proportion to the number A of nucleons, so the radius grows with ∛A. The strong nuclear force has a very short range: each nucleon is held only by its direct neighbours.\n\nThis [[troepfchenmodell|liquid-drop model]] leads to a formula for the binding energy B (Weizsäcker, 1935). Here you build it up term by term. The light balls are nucleons on the surface: they lack neighbours.'
+        de: 'Atomkerne verhalten sich in vielem wie ein Wassertropfen: Ihre Dichte ist bei fast allen Kernen gleich, das Volumen wächst proportional zur Zahl A der Nukleonen, der Radius also mit ∛A. Die starke Kernkraft hat nur eine sehr kurze Reichweite: Jedes Nukleon wird nur von seinen direkten Nachbarn festgehalten.\n\nAus diesem [[troepfchenmodell|Tröpfchenmodell]] folgt eine Formel für die Bindungsenergie B (Weizsäcker, 1935). Hier baust du sie Term für Term auf. Die hellen Kugeln sind Nukleonen an der Oberfläche: Ihnen fehlen Nachbarn.',
+        zh: '原子核在很多方面像一滴水：几乎所有原子核的密度都相同，体积与核子数 A 成正比，所以半径与 ∛A 成正比。强核力的作用距离很短：每个核子只被紧邻的核子吸引。\n\n由这个[[troepfchenmodell|液滴模型]]可以得到一个结合能 B 的公式（魏茨泽克，1935 年）。在这里你将逐项把它建立起来。浅色的球是位于表面的核子：它们缺少相邻核子。',
+        en: 'In many ways atomic nuclei behave like a drop of water: their density is the same for almost all nuclei, the volume grows in proportion to the number A of nucleons, so the radius grows with ∛A. The strong nuclear force has a very short range: each nucleon is held only by its direct neighbours.\n\nThis [[troepfchenmodell|liquid-drop model]] leads to a formula for the binding energy B (Weizsäcker, 1935). Here you build it up term by term. The light balls are nucleons on the surface: they lack neighbours.'
       }
     },
     {
@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'task',
       sim: { mode: 'drop', A: 56, surf: true, coul: false, asym: false, pair: false, reset: true, locked: ['surf', 'asym', 'pair'] },
       text: {
-        de: 'Jetzt kommt die elektrische Abstoßung der Protonen dazu: Schalte den **Coulombterm** ein und sieh dir Uran (A = 238) an.',
-        zh: '现在加入质子之间的电斥力：打开**库仑项**，看看铀（A = 238）。',
-        en: 'Now add the electric repulsion of the protons: switch on the **Coulomb term** and look at uranium (A = 238).'
+        de: 'Jetzt kommt die elektrische Abstoßung der Protonen dazu: Schalte den **Coulombterm** ein und sieh dir einen sehr schweren Kern (A = 238) an.',
+        zh: '现在加入质子之间的电斥力：打开**库仑项**，看看一个很重的核（A = 238）。',
+        en: 'Now add the electric repulsion of the protons: switch on the **Coulomb term** and look at a very heavy nucleus (A = 238).'
       },
       goal: s => s.seen.includes('d:238:VSC'),
       done: {
