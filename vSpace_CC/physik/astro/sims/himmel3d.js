@@ -58,6 +58,7 @@ export function sun(Nd, ecc, tilt, phi = 50) {
   return { eot, eo, ee, dec, h: Math.asin(up) / R, az: Math.atan2(-east, -north) / R, east, north, up };
 }
 export const STARS = [['Polaris', 88.6, 66.1], ['Thuban', 157.5, 66.4], ['Kochab', 133.3, 73.0], ['Vega', 285.3, 61.7], ['Deneb', 335.3, 59.9], ['Alderamin', 12.8, 68.9]];
+const SNAME = { Polaris: L3('Polarstern', '北极星', 'Polaris'), Thuban: L3('Thuban', '右枢', 'Thuban'), Kochab: L3('Kochab', '帝星', 'Kochab'), Vega: L3('Wega', '织女星', 'Vega'), Deneb: L3('Deneb', '天津四', 'Deneb'), Alderamin: L3('Alderamin', '天钩五', 'Alderamin') };   // shown names
 const EPS = 23.44;
 export const poleLon = dy => 90 - 0.013969 * dy;
 export function angDist(l1, b1, l2, b2) { return Math.acos(Math.min(1, Math.sin(b1 * R) * Math.sin(b2 * R) + Math.cos(b1 * R) * Math.cos(b2 * R) * Math.cos((l1 - l2) * R))) / R; }
@@ -99,7 +100,7 @@ function makeFlat(init) {
       const e = Math.round(S.eot * 10) / 10, dc = Math.round(S.dec * 10) / 10;
       ro = T(STR.roN).replace('{date}', date21(st.mo)).replace('{dec}', dc === 0 ? '0' : sg(dc, 1)).replace('{e}', e === 0 ? '0' : sg(e, 1)).replace('{h}', N(S.h, 1)).replace('{az}', az); }
     else if (M === 'prae') { see(`p:${st.dy}`); const [n, d] = nearest(st.dy), when = st.dy === 0 ? T(STR.now) : T(st.dy < 0 ? STR.ago : STR.ahead).replace('{n}', N(Math.abs(st.dy), 0));
-      ro = T(STR.roP).replace('{when}', when).replace('{d}', N(d, 1)).replace('{star}', n); }
+      ro = T(STR.roP).replace('{when}', when).replace('{d}', N(d, 1)).replace('{star}', T(SNAME[n])); }
     else if (M === 'rot') { see(`r:${st.r}:${st.dm ? 1 : 0}`); const v = vObs(st.r), vv = vVis(st.r);
       ro = T(STR.roR).replace('{r}', N(st.r, 0)).replace('{v}', N(Math.round(v), 0)).replace('{vv}', N(Math.round(vv), 0));
       if (st.dm) ro += T(STR.roRd).replace('{mv}', N(mVis(st.r) / 1e10, 1)).replace('{mt}', N(v * v * st.r / G / 1e10, 1)); }
@@ -130,7 +131,7 @@ function makeFlat(init) {
       title('tP'); const cx = 170, cy = 94, k = 2.2, P = (l, b) => [cx + (90 - b) * k * Math.cos(l * R), cy - (90 - b) * k * Math.sin(l * R)];
       s.el('circle', { cx, cy, r: 1.8, style: 'fill:var(--muted)' });
       if (!st.hide) { const c = []; for (let l = 0; l <= 360; l += 6) c.push(P(l, 90 - EPS)); path(c, 'stroke:#2f6fae;stroke-width:1;stroke-dasharray:3 2'); }
-      STARS.forEach(([n, l, b]) => { const [x, y] = P(l, b); s.el('circle', { cx: x, cy: y, r: 2.6, style: 'fill:#e0b400' }); tx(x, y + (b > 70 ? -6 : 11), n, 7.5, 'middle', 'var(--text)', 600); });
+      STARS.forEach(([n, l, b]) => { const [x, y] = P(l, b); s.el('circle', { cx: x, cy: y, r: 2.6, style: 'fill:#e0b400' }); tx(x, y + (b > 70 ? -6 : 11), T(SNAME[n]), 7.5, 'middle', 'var(--text)', 600); });
       if (!st.hide) { const [x, y] = P(poleLon(st.dy), 90 - EPS); s.el('circle', { cx: x, cy: y, r: 3.6, style: 'fill:none;stroke:#c0392b;stroke-width:1.8' }); }
     } else if (M === 'rot') {
       title('tR'); const X = r => 45 + r / 30 * 270, Y = v => 148 - v / 300 * 120;
@@ -200,7 +201,7 @@ function createView(container, flat) {
     } else if (M === 'prae') {
       const ecl = new THREE.Mesh(new THREE.CircleGeometry(1.3, 64), new THREE.MeshBasicMaterial({ color: 0x9fc4ef, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); ecl.rotation.x = -Math.PI / 2; dyn.add(ecl);
       const sky = new THREE.Mesh(new THREE.SphereGeometry(2.4, 32, 12, 0, 2 * Math.PI, 0, Math.PI * 0.22), new THREE.MeshBasicMaterial({ color: 0x2c4470, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })); dyn.add(sky);
-      STARS.forEach(([n, l, b], i) => { const s = sph(0.04, 0xfff2b0, { emissive: 0xffe080, emissiveIntensity: 1 }); s.position.copy(dirE(l, b).multiplyScalar(2.4)); dyn.add(s); label(i, dirE(l, b).multiplyScalar(2.4).add(V(0, 0.06, 0)), n); });
+      STARS.forEach(([n, l, b], i) => { const s = sph(0.04, 0xfff2b0, { emissive: 0xffe080, emissiveIntensity: 1 }); s.position.copy(dirE(l, b).multiplyScalar(2.4)); dyn.add(s); label(i, dirE(l, b).multiplyScalar(2.4).add(V(0, 0.06, 0)), T(SNAME[n])); });
       lineOf([V(0, -0.6, 0), V(0, 2.4, 0)], 0x7f8c8d, true);
       axisDir = dirE(poleLon(st.dy), 90 - EPS);
       spin = new THREE.Group(); const earth = sph(0.3, 0x3a78c2); spin.add(earth); const band = new THREE.Mesh(new THREE.TorusGeometry(0.302, 0.012, 8, 48), mat(0x2f8f5b)); band.rotation.x = Math.PI / 2; spin.add(band);

@@ -26,7 +26,7 @@ const L3 = (de, zh, en) => ({ de, zh, en });
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const R = Math.PI / 180;
 export const PL = { mars: { a: 1.524, P: 686.98, i: 1.85, opp: 400 }, jup: { a: 5.203, P: 4332.6, i: 1.3, opp: 200 } };
-export const STARS = { prox: { d: 1.3 }, sir: { d: 2.64 }, vega: { d: 7.68 } };
+export const STARS = { prox: { d: 1.302 }, sir: { d: 2.64 }, vega: { d: 7.68 } };
 export const HR = { sun: [5772, 1], sira: [9940, 25.4], vega: [9600, 40], prox: [3042, 0.0017], sirb: [25000, 0.025], betel: [3600, 1e5], rigel: [12100, 1.2e5], alde: [3900, 440] };
 const STR = {
   planet: L3('Planet', '行星', 'Planet'), plO: { mars: L3('Mars', '火星', 'Mars'), jup: L3('Jupiter', '木星', 'Jupiter') }, t: L3('Tag', '天数', 'Day'),
@@ -43,7 +43,7 @@ const STR = {
   sol: L3('Sonnenfinsternis!', '日食！', 'solar eclipse!'), lun: L3('Mondfinsternis!', '月食！', 'lunar eclipse!'), none: L3('keine Finsternis', '没有交食', 'no eclipse'),
   roH: L3('{n}: T = {T} K · L = {L} L☉ · R = {R} R☉', '{n}：T = {T} K · L = {L} L☉ · R = {R} R☉', '{n}: T = {T} K · L = {L} L☉ · R = {R} R☉'),
   roM: L3(' · Lebensdauer auf der Hauptreihe ≈ {life}', ' · 主序阶段寿命 ≈ {life}', ' · lifetime on the main sequence ≈ {life}'),
-  gyr: L3('{x} Mrd. Jahre', '{x} 亿年', '{x} billion years'), myr: L3('{x} Mio. Jahre', '{x} 百万年', '{x} million years'),
+  gyr: L3('{x} Mrd. Jahre', '{z}', '{x} billion years'), myr: L3('{x} Mio. Jahre', '{z}', '{x} million years'),
   tR: L3('scheinbare Länge des Planeten (Grad) gegen die Zeit (Tage)', '行星视黄经（度）随时间（天）的变化', 'Apparent longitude of the planet (degrees) against time (days)'),
   tP: L3('Verschiebung des Sterns vor dem Hintergrund (Bogensekunden)', '恒星相对背景的位移（角秒）', 'Shift of the star against the background (arcseconds)'),
   tE: L3('Breite β des Mondes bei Neu- und Vollmond (Grad) im Lauf des Jahres', '一年中新月和满月时月球的黄纬 β（度）', 'Latitude β of the Moon at new and full moon (degrees) over the year'),
@@ -68,7 +68,7 @@ export function bbColor(Tt) { const st = [[2500, [255, 120, 50]], [3500, [255, 1
   for (let i = 1; i < st.length; i++) if (Tt <= st[i][0]) { const [a, c0] = st[i - 1], [b, c1] = st[i], f = Math.max(0, (Tt - a) / (b - a)); return c0.map((c, j) => Math.round(c + (c1[j] - c) * f)); } return st[st.length - 1][1]; }
 const fmtL = L => L >= 1000 ? N(L, 0) : L >= 10 ? N(L, 1) : L >= 0.1 ? N(L, 2) : L >= 0.001 ? N(L, 4) : N(L, 5);
 const fmtR = r => r >= 100 ? N(r, 0) : r >= 1 ? N(r, 2) : r >= 0.1 ? N(r, 3) : N(r, 4);
-const pos = s => (s > 0 ? '+' : s < 0 ? '−' : '') + N(Math.abs(s), 3);
+const pos = s => (s > 5e-4 ? '+' : s < -5e-4 ? '−' : '') + N(Math.abs(s), 3);
 
 function makeFlat(init) {
   const st = Object.assign({ mode: 'retro', planet: 'mars', t: 0, star: 'prox', m: 0, d: 0, full: false, incl: true, hs: 'sun', M: 1, hide: false, seen: [], locked: [] }, init);
@@ -101,7 +101,7 @@ function makeFlat(init) {
       ro = T(STR.roP).replace('{d}', N(d, 2)).replace('{ly}', N(d * 3.26, 1)).replace('{p}', N(1 / d, 3)).replace('{s}', pos(parShift(st.star, st.m))); }
     else if (M === 'eclipse') { const b = moonBeta(st.d, st.full, st.incl), ec = eclipse(st.d, st.full, st.incl), i = st.incl ? 1 : 0; see(`e:${st.d}:${st.full ? 'f' : 'n'}:${i}`); if (ec) see((st.full ? 'lun:' : 'sol:') + i);
       ro = T(STR.roE).replace('{d}', st.d).replace('{ph}', T(st.full ? STR.fm : STR.nm)).replace('{b}', N(Math.abs(b), 1)).replace('{ns}', T(b >= 0 ? STR.north : STR.south)).replace('{ec}', T(ec ? (st.full ? STR.lun : STR.sol) : STR.none)); }
-    else { if (st.hs === 'ms') { const s = msStar(st.M); see('m:' + st.M); const life = s.life >= 1 ? T(STR.gyr).replace('{x}', N(s.life, 1)) : T(STR.myr).replace('{x}', N(s.life * 1000, 0));
+    else { if (st.hs === 'ms') { const s = msStar(st.M); see('m:' + st.M); const life = (s.life >= 1 ? T(STR.gyr).replace('{x}', N(s.life, 1)) : T(STR.myr).replace('{x}', N(s.life * 1000, 0))).replace('{z}', s.life >= 0.1 ? N(s.life * 10, s.life >= 1 ? 0 : 1) + ' 亿年' : N(s.life * 1e5, 0) + ' 万年');
         ro = T(STR.roH).replace('{n}', T(STR.hsO.ms).replace(' …', '') + ' ' + N(st.M, 1) + ' M☉').replace('{T}', N(Math.round(s.T / 10) * 10, 0)).replace('{L}', fmtL(s.L)).replace('{R}', fmtR(s.R)) + T(STR.roM).replace('{life}', life); }
       else { const [Tt, L] = HR[st.hs]; see('h:' + st.hs); ro = T(STR.roH).replace('{n}', T(STR.hsO[st.hs])).replace('{T}', N(Tt, 0)).replace('{L}', fmtL(L)).replace('{R}', fmtR(radius(Tt, L))); } }
     if (st.hide) ro = '';
