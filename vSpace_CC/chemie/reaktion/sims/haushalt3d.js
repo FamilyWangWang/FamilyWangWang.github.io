@@ -93,7 +93,7 @@ function makeFlat(init) {
     } else if (Mo === 'wunder') {
       const st3 = sparkler(st.eisen, st.nitrat, st.glas), cx = 170, cy = 95, R = 45;
       const corners = [[cx, cy - R], [cx - R * 0.87, cy + R / 2], [cx + R * 0.87, cy + R / 2]];
-      const ok = [st.eisen === 'pulver', st.nitrat || !st.glas, true], labs = [L3('fein verteilter Brennstoff', '充分分散的燃料', 'finely divided fuel'), L3('Sauerstoff', '氧气', 'oxygen'), L3('Zündtemperatur', '着火点', 'ignition temperature')];
+      const ok = [st.eisen === 'pulver', st.nitrat || !st.glas, st.eisen === 'pulver'], labs = [L3('fein verteilter Brennstoff', '充分分散的燃料', 'finely divided fuel'), L3('Sauerstoff', '氧气', 'oxygen'), L3('Zündtemperatur', '着火点', 'ignition temperature')];
       [[0, 1], [1, 2], [2, 0]].forEach(([i, j]) => line(corners[i][0], corners[i][1], corners[j][0], corners[j][1], 'stroke:var(--muted);stroke-width:2'));
       const col = k => st.hide ? 'var(--text)' : ok[k] ? '#2f6fae' : '#d0632c';
       tx(cx, cy - R - 6, T_(labs[0]), 8, 'middle', col(0), 700); tx(cx - R - 6, cy + R / 2 + 14, T_(labs[1]), 8, 'middle', col(1), 700); tx(cx + R + 6, cy + R / 2 + 14, T_(labs[2]), 8, 'middle', col(2), 700);

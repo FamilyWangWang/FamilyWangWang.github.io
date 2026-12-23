@@ -10,7 +10,7 @@ Lab.lesson({
       sim: { rxn: 'water', rxns: ['water'], coef: [1, 1, 1], reset: true, locked: LOCK_ALL },
       text: {
         de: 'Wasserstoff verbrennt mit Sauerstoff zu Wasser. Links stehen die Ausgangsstoffe ([[edukt]]e), rechts das [[produkt_chem]] – blass, denn es muss erst entstehen.\n\nIn Formeln: H₂ + O₂ → H₂O. Zähle die Atome: links 2 O-Atome, rechts nur 1. Bei einer Reaktion verschwinden aber keine [[atom]]e und es entstehen keine neuen – sie werden nur neu verbunden. Deshalb muss jede Atomsorte links und rechts gleich oft vorkommen.',
-        zh: '氢气和氧气燃烧生成水。左边是反应物（[[edukt]]），右边是[[produkt_chem]]——颜色很淡，因为它还要先生成。\n\n用化学式写：H₂ + O₂ → H₂O。数一数原子：左边有 2 个 O 原子，右边只有 1 个。但是在反应中[[atom]]既不会消失，也不会凭空产生——它们只是重新组合。所以每种原子在左右两边的个数必须相同。',
+        zh: '氢气和氧气燃烧生成水。左边是[[edukt]]，右边是[[produkt_chem]]——颜色很淡，因为它还要先生成。\n\n用化学式写：H₂ + O₂ → H₂O。数一数原子：左边有 2 个 O 原子，右边只有 1 个。但是在反应中[[atom]]既不会消失，也不会凭空产生——它们只是重新组合。所以每种原子在左右两边的个数必须相同。',
         en: 'Hydrogen burns with oxygen to form water. On the left are the starting substances ([[edukt]]s), on the right the [[produkt_chem]] – pale, because it still has to form.\n\nIn formulas: H₂ + O₂ → H₂O. Count the atoms: 2 O atoms on the left, only 1 on the right. But in a reaction no [[atom]]s disappear and no new ones appear – they are only joined up differently. So every kind of atom must occur equally often on both sides.'
       }
     },
