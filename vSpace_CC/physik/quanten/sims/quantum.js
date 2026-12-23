@@ -220,7 +220,7 @@
           [2, 3, 4, 5, 6].forEach(n => { const E = -13.6 / (n * n); ctx.strokeStyle = '#cfd6dd'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, Y2(E)); ctx.lineTo(lx + lw, Y2(E)); ctx.stroke(); label(`n = ${n}   ${N_(E, 2)} eV`, lx - 8, Y2(E), '#aab4be', 'right', 12); });
           ctx.setLineDash([4, 4]); ctx.strokeStyle = '#555'; ctx.beginPath(); ctx.moveTo(lx, Y2(0)); ctx.lineTo(lx + lw, Y2(0)); ctx.stroke(); ctx.setLineDash([]);
           const found = st.records.filter(q => q.mode === 'spectra' && q.lamp === 'h' && q.line).map(q => q.line);
-          LINES.h.forEach(([l], i) => { const n = i + 3, x = lx + 80 + i * 120; if (!found.includes(l)) return; ctx.strokeStyle = lamRGB(l); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, Y2(-13.6 / (n * n))); ctx.lineTo(x, Y2(-3.4) - 8); ctx.stroke(); ctx.fillStyle = lamRGB(l); ctx.beginPath(); ctx.moveTo(x, Y2(-3.4)); ctx.lineTo(x - 7, Y2(-3.4) - 12); ctx.lineTo(x + 7, Y2(-3.4) - 12); ctx.closePath(); ctx.fill(); label(`${l} nm`, x + 8, Y2(-3.4) + 16, lamRGB(l), 'left', 12); });
+          LINES.h.forEach(([l], i) => { const n = i + 3, x = lx + 80 + i * 120; if (!found.includes(l)) return; ctx.strokeStyle = lamRGB(l); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, Y2(-13.6 / (n * n))); ctx.lineTo(x, Y2(-3.4) - 8); ctx.stroke(); ctx.fillStyle = lamRGB(l); ctx.beginPath(); ctx.moveTo(x, Y2(-3.4)); ctx.lineTo(x - 7, Y2(-3.4) - 12); ctx.lineTo(x + 7, Y2(-3.4) - 12); ctx.closePath(); ctx.fill(); label(`${N_(l, 1)} nm`, x + 8, Y2(-3.4) + 16, lamRGB(l), 'left', 12); });
         }
         readout.textContent = `λ = ${N_(st.lam, 1)} nm  ·  E = h c / λ = ${N_(r.E, 3)} eV`;
       }

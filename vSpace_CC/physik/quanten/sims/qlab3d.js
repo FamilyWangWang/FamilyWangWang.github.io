@@ -303,7 +303,7 @@ function createView(container, flat) {
         wgeo.attributes.position.needsUpdate = true; pgeo.attributes.position.needsUpdate = true; wgeo.computeBoundingSphere(); pgeo.computeBoundingSphere();
       }
       const sh = st.shot, active = sh && !st.hideT;
-      if (sh && shotKey !== sh) { shotKey = sh; const nPass = Math.round(30 * sh.n / 1000); dots.forEach((d, i) => { d.pass = i < nPass; }); }
+      if (sh && shotKey !== sh) { shotKey = sh; const nPass = (sh.n > 0 ? Math.max(1, Math.round(30 * sh.n / 1000)) : 0); dots.forEach((d, i) => { d.pass = i < nPass; }); }
       dots.forEach(d => {
         d.m.visible = !!active && st.sp < 1;
         if (!d.m.visible) return;

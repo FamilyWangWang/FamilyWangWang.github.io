@@ -316,15 +316,15 @@
       lessons: [
         ['D01', 'Photonen', '光子', 'Photons', { status: 'ready', deep: true, pre: ['O-D06'] }],
         ['D02', 'Elektronenbeugung', '电子衍射', 'Electron diffraction', { status: 'ready', deep: true, pre: ['O-D03'] }],
-        ['D03', 'Wellenfunktion und Wahrscheinlichkeit', '波函数与概率', 'Wave function and probability', { status: 'ready', pre: ['Q-D02'] }],
-        ['D04', 'Die Unschärferelation', '不确定性原理', 'The uncertainty principle', { status: 'ready', pre: ['Q-D03'] }],
-        ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', pre: ['Q-D01'] }],
-        ['D06', 'Der Franck-Hertz-Versuch', '弗兰克-赫兹实验', 'The Franck–Hertz experiment', { status: 'ready', pre: ['Q-D05', 'E-D03'] }],
-        ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', pre: ['Q-D03'] }],
-        ['D08', 'Das Elektron im Kasten', '势阱中的电子', 'The electron in a box', { status: 'ready', pre: ['Q-D03'] }],
-        ['D09', 'Der zweidimensionale Kasten', '二维势阱', 'The two-dimensional box', { status: 'ready', pre: ['Q-D08'] }],
-        ['D10', 'Das Wasserstoffatom', '氢原子', 'The hydrogen atom', { status: 'ready', pre: ['Q-D08', 'Q-D05'] }],
-        ['D11', 'Der Laser', '激光', 'The laser', { status: 'ready', pre: ['Q-D05'] }]
+        ['D03', 'Wellenfunktion und Wahrscheinlichkeit', '波函数与概率', 'Wave function and probability', { status: 'ready', deep: true, pre: ['Q-D02'] }],
+        ['D04', 'Die Unschärferelation', '不确定性原理', 'The uncertainty principle', { status: 'ready', deep: true, pre: ['Q-D03'] }],
+        ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', deep: true, pre: ['Q-D01'] }],
+        ['D06', 'Der Franck-Hertz-Versuch', '弗兰克-赫兹实验', 'The Franck–Hertz experiment', { status: 'ready', deep: true, pre: ['Q-D05', 'E-D03'] }],
+        ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', deep: true, pre: ['Q-D03'] }],
+        ['D08', 'Das Elektron im Kasten', '势阱中的电子', 'The electron in a box', { status: 'ready', deep: true, pre: ['Q-D03'] }],
+        ['D09', 'Der zweidimensionale Kasten', '二维势阱', 'The two-dimensional box', { status: 'ready', deep: true, pre: ['Q-D08'] }],
+        ['D10', 'Das Wasserstoffatom', '氢原子', 'The hydrogen atom', { status: 'ready', deep: true, pre: ['Q-D08', 'Q-D05'] }],
+        ['D11', 'Der Laser', '激光', 'The laser', { status: 'ready', deep: true, pre: ['Q-D05'] }]
       ]
     },
     {
@@ -344,7 +344,7 @@
         ['C03', 'Sternbilder sind räumlich', '星座其实是立体的', 'Constellations are three-dimensional', { status: 'ready', pre: ['U-C02'], deep: true }],
         ['C05', 'Wie groß sind Sterne? Zwerge und Riesen im Vergleich', '恒星有多大？矮星与巨星的比较', 'How big are stars? Dwarfs and giants compared', { status: 'ready', pre: ['U-C03'], deep: true }],
         ['C04', 'Funkkontakt zum Mars: Auch Licht braucht Zeit', '与火星通信：光也需要时间', 'Radio contact with Mars: light takes time too', { status: 'ready', pre: ['U-B03'], deep: true }],
-        ['D01', 'Die Schleifenbewegung der Planeten', '行星的逆行', 'The retrograde motion of the planets', { status: 'ready', pre: ['U-C02', 'M-D05'] }],
+        ['D01', 'Die Schleifenbewegung der Planeten', '行星的逆行', 'The retrograde motion of the planets', { status: 'ready', deep: true, pre: ['U-C02', 'M-D05'] }],
         ['D02', 'Die Sternparallaxe', '恒星视差', 'Stellar parallax', { status: 'ready', pre: ['U-C01'] }],
         ['D03', 'Warum nicht jeden Monat eine Finsternis?', '为什么不是每个月都有交食？', 'Why not an eclipse every month?', { status: 'ready', pre: ['U-B02'] }],
         ['D04', 'Das Hertzsprung-Russell-Diagramm', '赫罗图', 'The Hertzsprung–Russell diagram', { status: 'ready', pre: ['U-D02'] }],

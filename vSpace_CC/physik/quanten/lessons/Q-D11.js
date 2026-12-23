@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('las') && s.seen.some(x => /^l:3:0\.99:/.test(x)),
       done: {
-        de: 'Ab W ≈ 1 überholt N₂ die 50 % – **Besetzungsinversion** – und der Laser springt an. Jetzt passiert etwas Überraschendes: Pumpt man stärker, bleibt N₂ bei 50,5 % stehen. Jede zusätzliche Anregung wird sofort als Laserlicht abgerufen; die Leistung wächst, die Besetzung nicht.',
-        zh: '从 W ≈ 1 起 N₂ 超过 50 %——**粒子数反转**——激光器开始工作。接着发生了出人意料的事：抽运再强，N₂ 也停在 50.5 %。每一个新增的激发都立刻被激光取走；功率增大，粒子数却不变。',
-        en: 'From W ≈ 1 on, N₂ overtakes 50 % – **population inversion** – and the laser starts. Then something surprising happens: if you pump harder, N₂ stays at 50.5 %. Every extra excitation is immediately taken away as laser light; the power grows, the population does not.'
+        de: 'Ab W ≈ 1 überholt N₂ die 50 % – **Besetzungsinversion** – und der Laser springt an. Jetzt passiert etwas Überraschendes: Pumpt man stärker, bleibt N₂ knapp über 50 % stehen. Jede zusätzliche Anregung wird sofort als Laserlicht abgerufen; die Leistung wächst, die Besetzung nicht.',
+        zh: '从 W ≈ 1 起 N₂ 超过 50 %——**粒子数反转**——激光器开始工作。接着发生了出人意料的事：抽运再强，N₂ 也停在略高于 50 % 处。每一个新增的激发都立刻被激光取走；功率增大，粒子数却不变。',
+        en: 'From W ≈ 1 on, N₂ overtakes 50 % – **population inversion** – and the laser starts. Then something surprising happens: if you pump harder, N₂ stays just above 50 %. Every extra excitation is immediately taken away as laser light; the power grows, the population does not.'
       }
     },
     {
@@ -83,9 +83,9 @@ Lab.lesson({
       },
       goal: s => s.seen.some(x => /^l:3:0\.9:/.test(x) && parseFloat(x.split(':')[3]) >= 1.3),
       done: {
-        de: 'Bei W = 1,1 bleibt der Laser jetzt aus; er springt erst bei W ≈ 1,2 an, und die Inversion muss auf 55 % steigen. Es geht mehr Licht pro Umlauf verloren, also muss die Verstärkung größer sein. Dafür wird mehr Licht ausgekoppelt.',
-        zh: 'W = 1.1 时激光器现在不工作；直到 W ≈ 1.2 才开始工作，反转必须升到 55 %。每次往返损失的光更多，所以增益必须更大。作为回报，输出的光也更多。',
-        en: 'At W = 1.1 the laser now stays off; it only starts at W ≈ 1.2, and the inversion has to rise to 55 %. More light is lost per round trip, so the gain must be larger. In return more light is coupled out.'
+        de: 'Bei W = 1,1 bleibt der Laser jetzt aus; er springt erst knapp über W = 1,2 an, und die Inversion muss auf 55 % steigen. Es geht mehr Licht pro Umlauf verloren, also muss die Verstärkung größer sein. Pro Umlauf wird zwar ein größerer Teil des Lichts ausgekoppelt, aber in diesem Modell ist die Laserleistung bei gleicher Pumprate trotzdem kleiner als mit 99 % Reflexion.',
+        zh: 'W = 1.1 时激光器现在不工作；直到略高于 W = 1.2 才开始工作，反转必须升到 55 %。每次往返损失的光更多，所以增益必须更大。虽然每次往返输出的光所占比例更大，但在这个模型里，抽运速率相同时激光功率仍比反射率 99 % 时小。',
+        en: 'At W = 1.1 the laser now stays off; it only starts just above W = 1.2, and the inversion has to rise to 55 %. More light is lost per round trip, so the gain must be larger. A larger share of the light is coupled out per round trip, but in this model the laser power at the same pump rate is still smaller than with 99 % reflection.'
       }
     },
     {

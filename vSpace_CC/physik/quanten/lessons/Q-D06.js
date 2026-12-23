@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('sweep'),
       done: {
-        de: 'Der Strom steigt an, bricht kurz vor 4,9 V ein, steigt wieder, bricht kurz vor 9,8 V wieder ein, und so weiter. Die Minima liegen bei etwa 5,5 V, 10,4 V, 15,4 V, 20,3 V und 25,2 V: immer **4,9 V** auseinander.',
-        zh: '电流先增大，在略低于 4.9 V 处骤降，然后再增大，在略低于 9.8 V 处又骤降，依此类推。极小值大约在 5.5 V、10.4 V、15.4 V、20.3 V 和 25.2 V：相邻两个总是相差 **4.9 V**。',
-        en: 'The current rises, collapses just below 4.9 V, rises again, collapses again just below 9.8 V, and so on. The minima lie at about 5.5 V, 10.4 V, 15.4 V, 20.3 V and 25.2 V: always **4.9 V** apart.'
+        de: 'Der Strom steigt an, bricht kurz vor 4,9 V ein, steigt wieder, bricht kurz vor 9,8 V wieder ein, und so weiter. Die Minima liegen bei etwa 5,5 V, 10,4 V, 15,3 V, 20,2 V und 25,1 V: immer **4,9 V** auseinander.',
+        zh: '电流先增大，在略低于 4.9 V 处骤降，然后再增大，在略低于 9.8 V 处又骤降，依此类推。极小值大约在 5.5 V、10.4 V、15.3 V、20.2 V 和 25.1 V：相邻两个总是相差 **4.9 V**。',
+        en: 'The current rises, collapses just below 4.9 V, rises again, collapses again just below 9.8 V, and so on. The minima lie at about 5.5 V, 10.4 V, 15.3 V, 20.2 V and 25.1 V: always **4.9 V** apart.'
       }
     },
     {
