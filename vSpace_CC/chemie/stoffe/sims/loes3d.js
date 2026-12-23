@@ -167,7 +167,7 @@ function createView(container, flat) {
       const r = keep(st.K, st.nP), q = 1 / (1 + st.K / st.nP);
       const vio = 0x7d3c98, op = c => 0.12 + 0.8 * Math.min(1, c / 1.6);
       lathe(0.22, 0.62, liquid(0xdcd3f0, st.hide ? 0.3 : op(r)), 0.97);
-      const tOrg = 0.62 + 0.2 / st.nP; lathe(0.62, tOrg, liquid(0xf7e9a8, 0.35), 0.97);
+      const tOrg = 0.62 + 0.2 / st.nP; lathe(0.62, tOrg, liquid(st.hide ? 0xf7e9a8 : vio, st.hide ? 0.35 : op((1 - q) * st.nP)), 0.97);
       const stand = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.012, 8, 40), mat(0x555a60, { metalness: 0.5 })); stand.rotation.x = Math.PI / 2; stand.position.set(-0.35, 0.3 + 0.6 * 1.1, 0); dyn.add(stand);
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 10), mat(0x555a60, { metalness: 0.5 })); rod.position.set(-0.65, 0.75, -0.15); dyn.add(rod);
       label(0, V(-0.05, 0.3 + 0.42 * 1.1, 0), T(STR.water)); label(1, V(-0.05, 0.3 + 0.72 * 1.1, 0), T(STR.hept));
@@ -191,7 +191,7 @@ function createView(container, flat) {
       const pis = new THREE.Mesh(new THREE.CylinderGeometry(0.275, 0.275, 0.04, 40), mat(0x7f8c8d, { metalness: 0.4 })); pis.position.set(0, 0.95, 0); dyn.add(pis);
       const gc = { O2: 0xc0392b, CO2: 0x2c3e50, N2: 0x2f6fae }[st.gas], r = rnd(3), gas = [], dis = [];
       for (let i = 0; i < Math.round(st.p * 14); i++) { const a = r() * 2 * Math.PI, rad = Math.sqrt(r()) * 0.25; gas.push(V(Math.cos(a) * rad, 0.48 + r() * 0.44, Math.sin(a) * rad)); }
-      if (!st.hide) for (let i = 0; i < Math.min(160, Math.round(c * 600)); i++) { const a = r() * 2 * Math.PI, rad = Math.sqrt(r()) * 0.25; dis.push(V(Math.cos(a) * rad, 0.02 + r() * 0.42, Math.sin(a) * rad)); }
+      if (!st.hide) for (let i = 0; i < Math.min(160, Math.max(c > 0 ? 1 : 0, Math.round(c * 600))); i++) { const a = r() * 2 * Math.PI, rad = Math.sqrt(r()) * 0.25; dis.push(V(Math.cos(a) * rad, 0.02 + r() * 0.42, Math.sin(a) * rad)); }
       balls(gas, gc, 0.016); balls(dis, gc, 0.012);
       label(0, V(0.36, 0.7, 0), T(STR.piston) + ': ' + T(STR.gasO[st.gas]) + ', ' + N(st.p, 1) + ' bar'); label(1, V(0.36, 0.25, 0), T(STR.water) + ', ' + N(st.T, 0) + ' °C');
     } else {

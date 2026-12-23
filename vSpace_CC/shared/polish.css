@@ -124,6 +124,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .lesson-crumbs a { color: var(--field); text-decoration: none; }
 .lesson-crumbs a:hover { text-decoration: underline; }
 .lesson-head h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.06; letter-spacing: -.02em; margin-top: 8px; }
+@media (max-width: 400px) { .lesson-head h1 { font-size: 26px; overflow-wrap: break-word; } }
 .lesson-meta { margin-top: 10px; gap: 6px 14px; font-size: 13.5px; }
 .lesson-meta:empty { display: none; }
 .meta-pre { color: var(--muted); }

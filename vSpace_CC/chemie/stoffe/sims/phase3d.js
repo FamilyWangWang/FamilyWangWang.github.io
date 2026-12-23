@@ -8,7 +8,7 @@
        Feed x0 = 0.05 … 0.95 (benzene mole fraction), n = 0 … 6 theoretical plates: x_{k+1} = y(x_k).
    mode 'osm': semipermeable membrane, solution right: sugar (i = 1) or NaCl (i = 2), c = 0 … 1 mol/L (step 0.05), T = 298 K;
        π = i·c·R·T (R = 0.08314 L·bar/(mol·K)); piston pressure pext = 0 … 40 bar (step 0.1). Net water flow into the solution if pext < π.
-   mode 'coll': particle diameter d = 10^ld nm, ld = −0.5 … 4 (step 0.1), laser 450 | 650 nm; scattering per mass S ~ x³/(1 + (x/2)⁴), x = πd/λ;
+   mode 'coll': particle diameter d = 10^ld nm, ld = −0.5 … 4 (step 0.1), laser 450 | 650 nm; scattering per mass S ~ (x³/λ)/(1 + (x/2)⁴), x = πd/λ (small: d³/λ⁴, large: 1/d for every colour);
        beam brightness b = clamp((log₁₀(S/Smax) + 6)/5); solution d < 1 nm, colloid 1 nm … 1 µm, suspension > 1 µm.
        Stokes settling (Δρ = 1000 kg/m³, η = 1 mPa·s): v = Δρ·g·d²/(18η).
    apply(cfg) keys: mode, sub, T, lp, x0, n, solute, c, pext, ld, laser, hide, reset, locked
@@ -53,7 +53,7 @@ export function stages(x0, n) { const X = [x0]; for (let k = 0; k < n; k++) X.pu
 /* ---------- osmosis ---------- */
 export const piOsm = (solute, c) => (solute === 'NaCl' ? 2 : 1) * c * 0.08314 * 298;
 /* ---------- colloids ---------- */
-const Sraw = (d, l) => { const x = Math.PI * d / l; return x * x * x / (1 + Math.pow(x / 2, 4)); };
+const Sraw = (d, l) => { const x = Math.PI * d / l; return x * x * x * (450 / l) / (1 + Math.pow(x / 2, 4)); };
 let SMAX = 0; for (let ld = -1; ld <= 4.5; ld += 0.01) SMAX = Math.max(SMAX, Sraw(Math.pow(10, ld), 450));
 export const scat = (ld, l) => Sraw(Math.pow(10, ld), l) / SMAX;
 export const beamB = (ld, l) => Math.max(0, Math.min(1, (Math.log10(scat(ld, l)) + 6) / 5));
@@ -149,7 +149,7 @@ function makeFlat(init) {
       s.el('circle', { cx: X(S.Tt), cy: Y(Math.log10(S.pt)), r: 2.5, style: 'fill:#222' }); s.el('circle', { cx: X(S.Tc), cy: Y(Math.log10(S.pc)), r: 2.5, style: 'fill:#222' });
       if (st.hide) return; s.el('circle', { cx: X(st.T), cy: Y(st.lp), r: 4, style: 'fill:#c0392b;stroke:#fff;stroke-width:1' });
     } else if (M === 'dist') {
-      s.txt(170, 13, T_(STR.tD), 9.5, 'middle', 'var(--muted)', 600); const X = x => 44 + x * 280, Y = t => 150 - (t - 78) / 35 * 125; ax(44, 324, 150, 22, 'x (Benzol)');
+      s.txt(170, 13, T_(STR.tD), 9.5, 'middle', 'var(--muted)', 600); const X = x => 44 + x * 280, Y = t => 150 - (t - 78) / 35 * 125; ax(44, 324, 150, 22, T_({ de: 'x (Benzol)', zh: 'x（苯）', en: 'x (benzene)' }));
       [0, 0.25, 0.5, 0.75, 1].forEach(x => s.txt(X(x), 160, N(x * 100, 0) + ' %', 7.5, 'middle', 'var(--muted)', 500)); [80, 90, 100, 110].forEach(t => s.txt(40, Y(t) + 3, t + ' °C', 7.5, 'end', 'var(--muted)', 500));
       const B = [], D = []; for (let k = 0; k <= 50; k++) { const x = k / 50; B.push([X(x), Y(bubbleT(x))]); D.push([X(x), Y(dewT(x))]); }
       path(B, 'fill:none;stroke:#2f6fae;stroke-width:1.8'); path(D, 'fill:none;stroke:#c0392b;stroke-width:1.8');
