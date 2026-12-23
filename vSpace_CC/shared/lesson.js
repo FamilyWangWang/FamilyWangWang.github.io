@@ -386,7 +386,8 @@
       if (d.why) parts.push(sec('why', prose(d.why)));
       if (d.formula) {
         const f = d.formula, box = el('div', { class: 'deep-formula' });
-        box.append(el('div', { class: 'deep-eq formula', text: T(f.eq) }));
+        // Several formulas in one string are separated by 2+ spaces: keep each one together, so lines break only between them.
+        box.append(el('div', { class: 'deep-eq formula' }, ...T(f.eq).trim().split(/\s{2,}/).flatMap(p => [el('span', { class: 'deep-eq-part', text: p }), ' '])));
         if (f.read) box.append(el('div', { class: 'deep-read' }, el('strong', { text: D('read') + ' ' }), el('span', { html: R(f.read).replace(/^<p>|<\/p>$/g, '') })));
         if (f.symbols && f.symbols.length) box.append(el('dl', { class: 'deep-symbols' },
           ...f.symbols.flatMap(([s, t]) => [el('dt', { class: 'formula', text: T(s) }), el('dd', { html: R(t).replace(/^<p>|<\/p>$/g, '') })])));
