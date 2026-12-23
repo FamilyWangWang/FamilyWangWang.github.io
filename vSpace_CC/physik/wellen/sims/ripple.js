@@ -40,6 +40,7 @@
     back:   { de: 'Beobachter hinten', zh: '后方的观察者', en: 'Observer behind' },
     waiting:{ de: 'wartet …', zh: '等待中……', en: 'waiting …' },
     boom:   { de: 'alle Wellenberge kommen gleichzeitig an – Knall!', zh: '所有波峰同时到达——“轰”！', en: 'all crests arrive at once – bang!' },
+    boomSuper: { de: 'Überschall: Knall, danach kommen die Wellenberge in umgekehrter Reihenfolge an', zh: '超音速：先“轰”的一声，随后波峰按相反的顺序到达', en: 'supersonic: bang, then the crests arrive in reverse order' },
     mach:   { de: 'Machkegel', zh: '马赫锥', en: 'Mach cone' },
     probe:  { de: 'Messfühler', zh: '探针', en: 'Probe' },
     amp:    { de: 'Ausschlag (eine Quelle allein = 100 %)', zh: '振幅（只有一个波源时 = 100 %）', en: 'Amplitude (one source alone = 100 %)' },
@@ -302,7 +303,7 @@
 
       let s = '';
       if (st.mode === 'doppler') {
-        s = `v = ${st.v} cm/s, c = ${C} cm/s, f = 2 Hz  ·  ${T_(STR.front)}: ` + (r.ff === Infinity ? T_(STR.boom) : fmtF(r.ff)) + `  ·  ${T_(STR.back)}: ${fmtF(r.fb)}`
+        s = `v = ${st.v} cm/s, c = ${C} cm/s, f = 2 Hz  ·  ${T_(STR.front)}: ` + (r.ff === Infinity ? T_(st.v > C ? STR.boomSuper : STR.boom) : fmtF(r.ff)) + `  ·  ${T_(STR.back)}: ${fmtF(r.fb)}`
           + (r.mach != null ? `  ·  ${T_(STR.mach)}: α = ${N_(r.mach, 1)}°` : '');
       }
       if (st.mode === 'slit') s = `λ = ${N_(lam(), 1)} cm  ·  ${T_(STR.w)} = ${N_(st.w, 1)} cm  ·  w / λ = ${N_(st.w / lam(), 1)}`;

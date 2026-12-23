@@ -241,7 +241,7 @@
         ['D13', 'Glühende Körper: Planck und Wien', '炽热的物体：普朗克与维恩', 'Glowing bodies: Planck and Wien', { status: 'ready', deep: true, pre: ['W-C04'] }],
         ['D14', 'Die Feuerspritze: adiabatische Verdichtung', '打火活塞：绝热压缩', 'The fire syringe: adiabatic compression', { status: 'ready', deep: true, pre: ['W-D01', 'W-D03'] }],
         ['D15', 'Wärmedämmung: der U-Wert einer Wand', '墙体保温：U 值', 'Thermal insulation: the U-value of a wall', { status: 'ready', deep: true, pre: ['W-C02'] }],
-        ['D16', 'Die Strahlungsbilanz der Erde', '地球的辐射平衡', 'The Earth’s radiation balance', { status: 'ready', pre: ['W-D13'] }]
+        ['D16', 'Die Strahlungsbilanz der Erde', '地球的辐射平衡', 'The Earth’s radiation balance', { status: 'ready', deep: true, pre: ['W-D13'] }]
       ]
     },
     {
@@ -264,15 +264,15 @@
         ['C05', 'Das Xylophon: kürzere Stäbe, höhere Töne', '木琴：音条越短，音越高', 'The xylophone: shorter bars, higher notes', { status: 'ready', pre: ['S-B01'], deep: true }],
         ['C06', 'Die Gitarrensaite: Bünde, Oktave und Quinte', '吉他弦：品、八度与五度', 'The guitar string: frets, octave and fifth', { status: 'ready', pre: ['S-B01'], deep: true }],
         ['C07', 'Der Resonanzkasten: lauter, aber kürzer', '共鸣箱：更响，但更短', 'The resonance box: louder, but shorter', { status: 'ready', pre: ['S-C01'], deep: true }],
-        ['D01', 'Harmonische Schwingungen', '简谐振动', 'Harmonic oscillations', { status: 'ready', pre: ['S-C02'] }],
-        ['D02', 'Mechanische Wellen', '机械波', 'Mechanical waves', { status: 'ready', pre: ['S-D01'] }],
-        ['D03', 'Überlagerung und stehende Wellen', '波的叠加与驻波', 'Superposition and standing waves', { status: 'ready', pre: ['S-D02'] }],
-        ['D04', 'Der Dopplereffekt', '多普勒效应', 'The Doppler effect', { status: 'ready', pre: ['S-D02'] }],
-        ['D05', 'Resonanz', '共振', 'Resonance', { status: 'ready', pre: ['S-D01'] }],
-        ['D06', 'Pfeifen: stehende Schallwellen in Luftsäulen', '管乐：空气柱中的驻声波', 'Pipes: standing sound waves in air columns', { status: 'ready', pre: ['S-D03'] }],
-        ['D07', 'Chladni-Figuren: Eigenschwingungen einer Membran', '克拉德尼图形：薄膜的本征振动', 'Chladni figures: natural modes of a membrane', { status: 'ready', pre: ['S-D03'] }],
-        ['D08', 'Klangfarbe und Fourier-Synthese', '音色与傅里叶合成', 'Timbre and Fourier synthesis', { status: 'ready', pre: ['S-D03'] }],
-        ['D09', 'Überschall und der Machsche Kegel', '超声速与马赫锥', 'Supersonic speed and the Mach cone', { status: 'ready', pre: ['S-D04'] }],
+        ['D01', 'Harmonische Schwingungen', '简谐振动', 'Harmonic oscillations', { status: 'ready', deep: true, pre: ['S-C02'] }],
+        ['D02', 'Mechanische Wellen', '机械波', 'Mechanical waves', { status: 'ready', deep: true, pre: ['S-D01'] }],
+        ['D03', 'Überlagerung und stehende Wellen', '波的叠加与驻波', 'Superposition and standing waves', { status: 'ready', deep: true, pre: ['S-D02'] }],
+        ['D04', 'Der Dopplereffekt', '多普勒效应', 'The Doppler effect', { status: 'ready', deep: true, pre: ['S-D02'] }],
+        ['D05', 'Resonanz', '共振', 'Resonance', { status: 'ready', deep: true, pre: ['S-D01'] }],
+        ['D06', 'Pfeifen: stehende Schallwellen in Luftsäulen', '管乐：空气柱中的驻声波', 'Pipes: standing sound waves in air columns', { status: 'ready', deep: true, pre: ['S-D03'] }],
+        ['D07', 'Chladni-Figuren: Eigenschwingungen einer Membran', '克拉德尼图形：薄膜的本征振动', 'Chladni figures: natural modes of a membrane', { status: 'ready', deep: true, pre: ['S-D03'] }],
+        ['D08', 'Klangfarbe und Fourier-Synthese', '音色与傅里叶合成', 'Timbre and Fourier synthesis', { status: 'ready', deep: true, pre: ['S-D03'] }],
+        ['D09', 'Überschall und der Machsche Kegel', '超声速与马赫锥', 'Supersonic speed and the Mach cone', { status: 'ready', deep: true, pre: ['S-D04'] }],
         ['D10', 'Schwebung: wenn zwei Töne fast gleich sind', '拍：当两个音几乎相同时', 'Beats: when two tones are almost equal', { status: 'ready', pre: ['S-D03'] }],
         ['D11', 'Erdbebenwellen verraten das Erdinnere', '地震波揭示地球内部', 'Earthquake waves reveal the Earth’s interior', { status: 'ready', pre: ['S-D02'] }],
         ['D12', 'Ein Erdbeben orten', '确定地震的位置', 'Locating an earthquake', { status: 'ready', pre: ['S-D11'] }],
