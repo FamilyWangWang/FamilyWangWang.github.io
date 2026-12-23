@@ -46,9 +46,9 @@ Lab.lesson({
       type: 'predict',
       sim: { pick: null, reset: true, locked: ['prop', 'pick'] },
       text: {
-        de: 'Die [[ionisierungsenergie]] ist die Energie, die man braucht, um einem Atom sein äußerstes Elektron wegzunehmen. Wo ist sie in einer Periode am kleinsten?',
-        zh: '[[ionisierungsenergie]]是从原子上拿走最外层一个电子所需要的能量。在一个周期中，它在哪里最小？',
-        en: 'The [[ionisierungsenergie]] is the energy needed to take the outermost electron away from an atom. Where is it smallest within a period?'
+        de: 'Die [[ionisierungsenergie]] ist die Energie, die man braucht, um einem Atom sein äußerstes Elektron wegzunehmen. Wo ist sie in der 2. und 3. Periode jeweils am kleinsten?',
+        zh: '[[ionisierungsenergie]]是从原子上拿走最外层一个电子所需要的能量。在第 2、第 3 周期中，它各在哪里最小？',
+        en: 'The [[ionisierungsenergie]] is the energy needed to take the outermost electron away from an atom. Where is it smallest in period 2 and in period 3?'
       },
       options: [
         { de: 'beim Alkalimetall ganz links', zh: '在最左边的碱金属', en: 'at the alkali metal on the far left' },
@@ -91,9 +91,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('pick|en|9'),
       done: {
-        de: 'Fluor, 3,98. Die EN nimmt in einer Periode nach rechts zu und in einer Gruppe nach oben. Der Unterschied ΔEN zweier Bindungspartner entscheidet über die Art der Bindung: Na und Cl (ΔEN = 3,16 − 0,93 = 2,23) bilden Ionen; bei kleinem ΔEN teilen sich die Atome ein Elektronenpaar – mehr dazu in der nächsten Lektion.',
-        zh: '氟，3.98。在同一周期中电负性从左到右增大，在同一族中从下到上增大。两个成键原子的电负性差 ΔEN 决定了化学键的类型：Na 和 Cl（ΔEN = 3.16 − 0.93 = 2.23）形成离子；ΔEN 小时原子共用电子对——下一课再详细讲。',
-        en: 'Fluorine, 3.98. EN increases to the right within a period and upwards within a group. The difference ΔEN between two bonding partners decides the kind of bond: Na and Cl (ΔEN = 3.16 − 0.93 = 2.23) form ions; with a small ΔEN the atoms share an electron pair – more in the next lesson.'
+        de: 'Fluor, 3,98. Die EN nimmt in einer Periode nach rechts zu und in einer Gruppe nach oben. Der Unterschied ΔEN zweier Bindungspartner entscheidet über die Art der Bindung: Na und Cl (ΔEN = 3,16 − 0,93 = 2,23) bilden Ionen; bei kleinem ΔEN teilen sich die Atome ein Elektronenpaar – mehr dazu in den Lektionen über Bindungen.',
+        zh: '氟，3.98。在同一周期中电负性从左到右增大，在同一族中从下到上增大。两个成键原子的电负性差 ΔEN 决定了化学键的类型：Na 和 Cl（ΔEN = 3.16 − 0.93 = 2.23）形成离子；ΔEN 小时原子共用电子对——后面关于化学键的课会详细讲。',
+        en: 'Fluorine, 3.98. EN increases to the right within a period and upwards within a group. The difference ΔEN between two bonding partners decides the kind of bond: Na and Cl (ΔEN = 3.16 − 0.93 = 2.23) form ions; with a small ΔEN the atoms share an electron pair – more in the lessons on bonding.'
       }
     },
     {

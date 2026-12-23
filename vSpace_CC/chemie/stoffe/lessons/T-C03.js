@@ -120,7 +120,7 @@ Lab.lesson({
         },
         {
           q: { de: 'Bei welcher Wellenlänge misst man eine blaue Kupfersulfat-Lösung am besten?', zh: '测定蓝色硫酸铜溶液时，最好用哪种波长？', en: 'At which wavelength is a blue copper sulfate solution best measured?' },
-          options: [{ de: 'Im Gelb-Roten (sie verschluckt Gelb-Rot)', zh: '黄红光区（它吸收黄红光）', en: 'In the yellow-red (it absorbs yellow-red)' }, { de: 'Im Blauen', zh: '蓝光区', en: 'In the blue' }, { de: 'Egal, ε hängt nicht von λ ab.', zh: '无所谓，ε 与 λ 无关。', en: 'It does not matter, ε does not depend on λ.' }],
+          options: [{ de: 'Im Roten (dort absorbiert sie viel stärker als im Blauen)', zh: '红光区（它在那里的吸收比蓝光区强得多）', en: 'In the red (it absorbs much more there than in the blue)' }, { de: 'Im Blauen', zh: '蓝光区', en: 'In the blue' }, { de: 'Egal, ε hängt nicht von λ ab.', zh: '无所谓，ε 与 λ 无关。', en: 'It does not matter, ε does not depend on λ.' }],
           answer: 0,
           explain: { de: 'Wir sehen die Komplementärfarbe des absorbierten Lichts; die Absorption ist dort am stärksten.', zh: '我们看到的是被吸收光的互补色；吸收在那里最强。', en: 'We see the complementary colour of the absorbed light; the absorption is strongest there.' }
         },

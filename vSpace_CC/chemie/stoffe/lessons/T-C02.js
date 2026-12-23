@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('co:NaK'),
       done: {
-        de: 'Das Glas schluckt die Natriumlinie bei 589 nm, lässt aber die Kaliumlinien bei 766/770 nm (tiefrot) und 404 nm (violett) durch. So wird Kalium neben Natrium nachweisbar.',
-        zh: '钴玻璃吸收了 589 nm 的钠线，却让 766/770 nm（深红）和 404 nm（紫）的钾线通过。这样就能在有钠存在时检出钾。',
-        en: 'The glass absorbs the sodium line at 589 nm but lets the potassium lines at 766/770 nm (deep red) and 404 nm (violet) through. This makes potassium detectable next to sodium.'
+        de: 'Das Glas schluckt die Natriumlinie bei 589 nm, lässt aber die Kaliumlinien bei 767/770 nm (tiefrot) und 404 nm (violett) durch. So wird Kalium neben Natrium nachweisbar.',
+        zh: '钴玻璃吸收了 589 nm 的钠线，却让 767/770 nm（深红）和 404 nm（紫）的钾线通过。这样就能在有钠存在时检出钾。',
+        en: 'The glass absorbs the sodium line at 589 nm but lets the potassium lines at 767/770 nm (deep red) and 404 nm (violet) through. This makes potassium detectable next to sodium.'
       }
     },
     {
