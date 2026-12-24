@@ -18,7 +18,7 @@
     eighth: { de: 'sieben Farben', zh: '七种颜色', en: 'seven colours' },
     k: { de: 'Teile k', zh: '块数 k', en: 'Pieces k' },
     L: { de: 'Stufen', zh: '层数', en: 'Levels' },
-    halfInfo: { de: '{k} Teile: Summe = 1 − 1/{p} = {s} · es fehlen noch 1/{p}', zh: '{k} 块：和 = 1 − 1/{p} = {s} · 还差 1/{p}', en: '{k} pieces: sum = 1 − 1/{p} = {s} · still missing 1/{p}' },
+    halfInfo: { de: 'k = {k}: Summe = 1 − 1/{p} = {s} · es fehlen noch 1/{p}', zh: '{k} 块：和 = 1 − 1/{p} = {s} · 还差 1/{p}', en: 'k = {k}: sum = 1 − 1/{p} = {s} · still missing 1/{p}' },
     halfNone: { de: 'Der Würfel ist noch leer.', zh: '正方体还是空的。', en: 'The cube is still empty.' },
     eighthInfo: { de: 'Jede Farbe: {terms} = {s} · noch offen: {g}', zh: '每种颜色：{terms} = {s} · 还剩：{g}', en: 'Each colour: {terms} = {s} · still open: {g}' }
   };

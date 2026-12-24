@@ -17,6 +17,7 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const RAD = Math.PI / 180;
 const rd = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
 const fx = (x, d = 1) => { const r = rd(x, d); return N(r, Number.isInteger(r) ? 0 : (Number.isInteger(r * 10) ? 1 : d)); };
+const eqV = a => Math.abs(Math.round(a ** 3 * 1000) % 100) ? '≈' : '=';   // V is shown with 1 decimal
 export const parts = (form, p) => ({
   haus: [8 * 6 * 5, 0.5 * 6 * p * 8], silo: [Math.PI * 4 * 8, Math.PI * 4 * p / 3], turm: [64, 16 * p / 3], loch: [400, -Math.PI * p * p * 4]
 })[form];
@@ -30,7 +31,7 @@ const STR = {
   zer: L3('in Teilkörper zerlegen', '拆成几部分', 'Split into parts'),
   c: L3('Leiterlänge', '梯子长度', 'Length of the ladder'), al: L3('Anstellwinkel α (zum Boden)', '倾角 α（与地面）', 'Angle α (to the ground)'),
   roQ: L3('Quadrat: a = {a} cm, A = a² = {A} cm² · also a = √{A}', '正方形：a = {a} cm，A = a² = {A} cm² · 所以 a = √{A}', 'Square: a = {a} cm, A = a² = {A} cm² · so a = √{A}'),
-  roW: L3('Würfel: a = {a} cm, V = a³ = {V} cm³ · also a = ∛{V}', '正方体：a = {a} cm，V = a³ = {V} cm³ · 所以 a = ∛{V}', 'Cube: a = {a} cm, V = a³ = {V} cm³ · so a = ∛{V}'),
+  roW: L3('Würfel: a = {a} cm, V = a³ {g} {V} cm³ · also a {g} ∛{V}', '正方体：a = {a} cm，V = a³ {g} {V} cm³ · 所以 a {g} ∛{V}', 'Cube: a = {a} cm, V = a³ {g} {V} cm³ · so a {g} ∛{V}'),
   roS: L3('Steigung = {h} m : {x} m = {m} % · Steigungswinkel {w}°', '坡度 = {h} m ÷ {x} m = {m} % · 坡角 {w}°', 'Gradient = {h} m ÷ {x} m = {m} % · angle {w}°'),
   roV: L3('{f}: {a} {s} {b} = {V} {u}', '{f}：{a} {s} {b} = {V} {u}', '{f}: {a} {s} {b} = {V} {u}'),
   roT: L3('Leiter {c} m, α = {a}°: Höhe h = {c} m · sin {a}° = {h} m · Abstand x = {c} m · cos {a}° = {x} m', '梯子 {c} m，α = {a}°：高度 h = {c} m · sin {a}° = {h} m · 距离 x = {c} m · cos {a}° = {x} m', 'Ladder {c} m, α = {a}°: height h = {c} m · sin {a}° = {h} m · distance x = {c} m · cos {a}° = {x} m'),
@@ -63,7 +64,7 @@ function makeFlat(init) {
     Object.keys(ctl).forEach(k => { ctl[k].el.style.display = VIS.includes(k) && !locked(k) ? '' : 'none'; ctl[k].set(st[k]); if (ctl[k].relabel) ctl[k].relabel(); });
     let ro = '';
     if (Mo === 'wurzel') { see(`w:${st.art}:${st.a}`); const a = N(st.a, Number.isInteger(st.a) ? 0 : 1);
-      ro = st.art === 'quadrat' ? T(STR.roQ).replace('{a}', a).replace(/\{A\}/g, fx(st.a ** 2, 2)) : T(STR.roW).replace('{a}', a).replace(/\{V\}/g, fx(st.a ** 3, 1)); }
+      ro = st.art === 'quadrat' ? T(STR.roQ).replace('{a}', a).replace(/\{A\}/g, fx(st.a ** 2, 2)) : T(STR.roW).replace('{a}', a).replace(/\{V\}/g, fx(st.a ** 3, 1)).replace(/\{g\}/g, eqV(st.a)); }
     else if (Mo === 'steig') { see(`s:${st.x}:${st.h}`); ro = T(STR.roS).replace('{h}', N(st.h, 0)).replace('{x}', N(st.x, 0)).replace('{m}', fx(st.h / st.x * 100, 1)).replace('{w}', fx(Math.atan(st.h / st.x) / RAD, 1)); }
     else if (Mo === 'verbund') { see(`v:${st.form}:${st.p}`); const [a, b] = parts(st.form, st.p);
       ro = T(STR.roV).replace('{f}', T(STR.formO[st.form])).replace('{a}', fx(a, 1)).replace('{s}', b < 0 ? '−' : '+').replace('{b}', fx(Math.abs(b), 1)).replace('{V}', fx(vol(st.form, st.p), 1)).replace('{u}', UNIT[st.form]); }
@@ -156,8 +157,8 @@ function createView(container, flat) {
         g.push(V3(q, th + 0.0005, 0), V3(q, th + 0.0005, a), V3(0, th + 0.0005, q), V3(a, th + 0.0005, q));
         if (st.art === 'wuerfel') g.push(V3(q, 0, a + 0.0005), V3(q, th, a + 0.0005), V3(0, q, a + 0.0005), V3(a, q, a + 0.0005), V3(a + 0.0005, 0, q), V3(a + 0.0005, th, q), V3(a + 0.0005, q, 0), V3(a + 0.0005, q, a)); }
       if (!st.hide) { segs(g, 0xffffff, 0.55); label(0, V3(a / 2, 0, a + 0.02), 'a = ' + N(st.a, Number.isInteger(st.a) ? 0 : 1) + ' cm'); }
-      else label(1, V3(a / 2, th + 0.03, a / 2), st.art === 'quadrat' ? 'A = ' + fx(st.a ** 2, 2) + ' cm²' : 'V = ' + fx(st.a ** 3, 1) + ' cm³');
-      if (!st.hide) label(1, V3(a / 2, th + 0.03, a / 2), st.art === 'quadrat' ? 'A = ' + fx(st.a ** 2, 2) + ' cm²' : 'V = ' + fx(st.a ** 3, 1) + ' cm³');
+      else label(1, V3(a / 2, th + 0.03, a / 2), st.art === 'quadrat' ? 'A = ' + fx(st.a ** 2, 2) + ' cm²' : 'V ' + eqV(st.a) + ' ' + fx(st.a ** 3, 1) + ' cm³');
+      if (!st.hide) label(1, V3(a / 2, th + 0.03, a / 2), st.art === 'quadrat' ? 'A = ' + fx(st.a ** 2, 2) + ' cm²' : 'V ' + eqV(st.a) + ' ' + fx(st.a ** 3, 1) + ' cm³');
     } else if (Mo === 'steig') {
       const u = 0.006, X = st.x * u, Hh = st.h * u, sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(X, 0); sh.lineTo(X, Hh); sh.lineTo(0, 0);
       const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: false }); geo.translate(0, 0, -0.04);

@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'odd', n: 4, join: 0, reset: true, locked: ['mode', 'n', 'join'] },
       text: {
-        de: 'Manche Summen haben eine überraschend einfache Formel – und man kann sie bauen. Auf dem Tisch liegen Winkel aus Würfeln: 1, 3, 5 und 7 Würfel, also die ersten vier [[ungerade_zahl]]en.',
+        de: 'Manche Summen haben eine überraschend einfache Formel – und man kann sie bauen. Auf dem Tisch liegen Winkel aus Würfeln: 1, 3, 5 und 7 Würfel, also die ersten vier [[ungerade_zahl|ungeraden Zahlen]].',
         zh: '有些求和有出奇简单的公式——而且可以搭出来。桌上放着用小方块拼成的直角：1、3、5、7 块，也就是前四个[[ungerade_zahl]]。',
-        en: 'Some sums have a surprisingly simple formula – and you can build them. On the table lie angles made of cubes: 1, 3, 5 and 7 cubes, the first four [[ungerade_zahl]]s.'
+        en: 'Some sums have a surprisingly simple formula – and you can build them. On the table lie angles made of cubes: 1, 3, 5 and 7 cubes, the first four [[ungerade_zahl|odd numbers]].'
       }
     },
     {

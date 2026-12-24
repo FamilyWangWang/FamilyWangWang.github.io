@@ -42,7 +42,7 @@ function makeFlat(init) {
     const sg = (k, opts, lab) => Controls.segmented({ label: () => T(STR[k]), value: st[k], options: opts.map(o => ({ value: o, label: () => lab(o) })), onChange: guard(k, v => { st[k] = typeof opts[0] === 'number' ? +v : v; }) });
     ctl.von = sl('von', -3, 6, 1, v => sgn(v)); ctl.d = sl('d', -9, 9, 1, v => sgn(v));
     ctl.G = sg('G', [200, 250, 500], o => N(o, 0) + ' ml'); ctl.p = sl('p', 0, 100, 10, v => N(v, 0) + ' %');
-    ctl.k = sg('k', [-3, -2, -1, 0], o => '1 ' + UNIT[o]); ctl.t = sg('t', [-3, -2, -1, 0], o => '1 ' + UNIT[o] + '³');
+    ctl.k = sg('k', [-3, -2, -1, 0], o => '1 ' + UNIT[o]); ctl.t = sg('t', [-3, -2, -1, 0], o => '1 ' + UNIT[o]);
     ctl.n = sg('n', [0, 1, 2, 3, 4, 5, 6], o => 'A' + o); ctl.m = sg('m', [0, 1, 2, 3, 4, 5, 6], o => 'A' + o);
     readout = el('p', { class: 'sim-readout ray-readout' });
     controls.append(...Object.keys(ctl).map(k => ctl[k].el), readout);
@@ -146,7 +146,7 @@ function createView(container, flat) {
       const big = add(new THREE.BoxGeometry(B, B, B), mat(0x6f9fd8, { transparent: true, opacity: 0.18, depthWrite: false }), 0, B / 2, 0); edges(big);
       if (st.t < st.k && !st.hide) {
         const g = new THREE.BoxGeometry(small, small, small), m = mat(0xd0632c);
-        if (ratio === 10) { for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { const c = add(g, m, -B / 2 + small * (i + 0.5), small / 2, -B / 2 + small * (j + 0.5)); edges(c, 0x8a3a1a); } for (let i = 0; i < 10; i++) { const c = add(g, m, -B / 2 + small / 2, small * (i + 1.5), -B / 2 + small / 2); edges(c, 0x8a3a1a); } }
+        if (ratio === 10) { for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { const c = add(g, m, -B / 2 + small * (i + 0.5), small / 2, -B / 2 + small * (j + 0.5)); edges(c, 0x8a3a1a); } for (let i = 0; i < 9; i++) { const c = add(g, m, -B / 2 + small / 2, small * (i + 1.5), -B / 2 + small / 2); edges(c, 0x8a3a1a); } }
         else { const c = add(new THREE.BoxGeometry(Math.max(small, 0.002), Math.max(small, 0.002), Math.max(small, 0.002)), m, -B / 2 + small / 2, small / 2, B / 2 - small / 2); }
       }
       label(0, V3(0, B + 0.01, 0), '1 ' + UNIT[st.k]); if (!st.hide && st.t < st.k) label(1, V3(-B / 2 - 0.03, 0.01, B / 2), '1 ' + UNIT[st.t]);

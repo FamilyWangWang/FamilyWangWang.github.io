@@ -32,7 +32,7 @@ const STR = {
   roF: L3('{f} Faltungen · {l} Lagen · Dicke {t}', '对折 {f} 次 · {l} 层 · 厚度 {t}', '{f} folds · {l} layers · thickness {t}'),
   tB: L3('Boxplot der Wurfweiten', '投掷距离的箱线图', 'Box plot of the throws'), tG: L3('Wahrscheinlichkeit eines gemeinsamen Geburtstags', '有人同一天生日的概率', 'Probability of a shared birthday'),
   tS: L3('Sichtweite d = √(2Rh)', '视距 d = √(2Rh)', 'Sight distance d = √(2Rh)'), tF: L3('Dicke nach n Faltungen (logarithmische Skala)', 'n 次对折后的厚度（对数刻度）', 'Thickness after n folds (logarithmic scale)'),
-  lms: [[1000, L3('1 m', '1 m', '1 m')], [3.3e5, L3('Eiffelturm', '埃菲尔铁塔', 'Eiffel Tower')], [8.85e6, L3('Mount Everest', '珠穆朗玛峰', 'Mount Everest')], [4e8, L3('ISS', '国际空间站', 'ISS')], [3.844e14, L3('Mond', '月球', 'Moon')]],
+  lms: [[1000, L3('1 m', '1 m', '1 m')], [3.3e5, L3('Eiffelturm', '埃菲尔铁塔', 'Eiffel Tower')], [8.85e6, L3('Mount Everest', '珠穆朗玛峰', 'Mount Everest')], [4e8, L3('ISS', '国际空间站', 'ISS')], [3.844e11, L3('Mond', '月球', 'Moon')]],
   hint: L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'), schem: L3('Diagramm', '图表', 'Diagram')
 };
 

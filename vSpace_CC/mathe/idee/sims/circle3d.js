@@ -120,7 +120,7 @@ function createView(container, flat) {
       const alpha = 2 * Math.PI / st.m;
       labW.retarget(V3(0, 0, R - R / 2 * Math.cos(alpha / 2) + 0.06));
       labW.el.style.color = '#1f4f80';
-      labW.text = `≈ πr ≈ ${N_(Math.PI * r)} cm`;
+      labW.text = `πr ≈ ${N_(Math.PI * r)} cm`;
     }
     labW.show(done && st.mode === 'sectors');
   }

@@ -46,9 +46,9 @@ Lab.lesson({
       type: 'task',
       sim: { locked: ['mode', 'explode'] },
       text: {
-        de: 'Lege die gleichen Teile nebeneinander. Probiere danach andere Werte für a und b – das Bild bleibt immer dasselbe.',
-        zh: '把相同的块排在一起。然后试试 a 和 b 取别的值——图的结构总是一样的。',
-        en: 'Line up the equal pieces. Then try other values of a and b – the picture always stays the same.'
+        de: 'Lege die gleichen Teile nebeneinander. Setze das Quadrat danach wieder zusammen und probiere andere Werte für a und b – das Bild bleibt immer dasselbe.',
+        zh: '把相同的块排在一起。然后重新拼回去，试试 a 和 b 取别的值——图的结构总是一样的。',
+        en: 'Line up the equal pieces. Then put the square back together and try other values of a and b – the picture always stays the same.'
       },
       goal: s => s.seen.includes('sort-sq'),
       done: {
@@ -120,9 +120,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: 'Die Zahlen vor den Teilen – **1, 2, 1** beim Quadrat und **1, 3, 3, 1** beim Würfel – zählen nur, in wie viele Richtungen die Kante b zeigen kann. Sie sind die Zeilen des Pascalschen Dreiecks.\n\nProbiere selbst andere Werte für a und b aus: Sortieren, Zählen, Probe.',
-        zh: '每种块前面的系数——正方形的 **1、2、1** 和正方体的 **1、3、3、1**——数的只是棱 b 能朝几个方向。它们正是杨辉三角（帕斯卡三角）的行。\n\n自己试试别的 a 和 b：排一排、数一数、验算一下。',
-        en: 'The numbers in front of the pieces – **1, 2, 1** for the square and **1, 3, 3, 1** for the cube – only count how many directions the edge b can point in. They are the rows of Pascal’s triangle.\n\nTry other values of a and b yourself: sort, count, check.'
+        de: 'Die Zahlen vor den Teilen – **1, 2, 1** beim Quadrat und **1, 3, 3, 1** beim Würfel – zählen nur, auf wie viele Arten man die Kante b auf die Richtungen verteilen kann. Sie sind die Zeilen des Pascalschen Dreiecks.\n\nProbiere selbst andere Werte für a und b aus: Sortieren, Zählen, Probe.',
+        zh: '每种块前面的系数——正方形的 **1、2、1** 和正方体的 **1、3、3、1**——数的只是把棱 b 分配到各个方向上有几种方式。它们正是杨辉三角（帕斯卡三角）的行。\n\n自己试试别的 a 和 b：排一排、数一数、验算一下。',
+        en: 'The numbers in front of the pieces – **1, 2, 1** for the square and **1, 3, 3, 1** for the cube – only count in how many ways the edge b can be assigned to the directions. They are the rows of Pascal’s triangle.\n\nTry other values of a and b yourself: sort, count, check.'
       }
     },
     {
@@ -152,9 +152,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'cube', a: 3, b: 2, explode: 0, sort: 1, locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>(a + b)² ist die Fläche eines Quadrats der Seite a + b: zwei Quadrate a², b² und **zwei** Rechtecke ab.</li><li>(a + b)³ ist das Volumen eines Würfels der Kante a + b: a³, b³, **drei** Quader a²b und **drei** Quader ab².</li><li>Die Vorzahlen 1, 2, 1 und 1, 3, 3, 1 zählen die Richtungen, in die die Kante b zeigen kann (Pascalsches Dreieck).</li><li>(a + b)² ≠ a² + b² – man sieht sofort, was fehlt.</li></ul>',
-        zh: '**小结**\n\n<ul><li>(a + b)² 是边长 a + b 的正方形的面积：两个正方形 a²、b²，再加**两个**长方形 ab。</li><li>(a + b)³ 是棱长 a + b 的正方体的体积：a³、b³、**三个**长方体 a²b 和**三个**长方体 ab²。</li><li>系数 1、2、1 和 1、3、3、1 数的是棱 b 能朝几个方向（杨辉三角）。</li><li>(a + b)² ≠ a² + b²——一眼就能看出少了什么。</li></ul>',
-        en: '**Summary**\n\n<ul><li>(a + b)² is the area of a square with side a + b: two squares a², b² and **two** rectangles ab.</li><li>(a + b)³ is the volume of a cube with edge a + b: a³, b³, **three** cuboids a²b and **three** cuboids ab².</li><li>The coefficients 1, 2, 1 and 1, 3, 3, 1 count the directions in which the edge b can point (Pascal’s triangle).</li><li>(a + b)² ≠ a² + b² – you can see at once what is missing.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>(a + b)² ist die Fläche eines Quadrats der Seite a + b: zwei Quadrate a², b² und **zwei** Rechtecke ab.</li><li>(a + b)³ ist das Volumen eines Würfels der Kante a + b: a³, b³, **drei** Quader a²b und **drei** Quader ab².</li><li>Die Vorzahlen 1, 2, 1 und 1, 3, 3, 1 zählen, auf wie viele Arten man b auf die Richtungen verteilen kann (Pascalsches Dreieck).</li><li>(a + b)² ≠ a² + b² – man sieht sofort, was fehlt.</li></ul>',
+        zh: '**小结**\n\n<ul><li>(a + b)² 是边长 a + b 的正方形的面积：两个正方形 a²、b²，再加**两个**长方形 ab。</li><li>(a + b)³ 是棱长 a + b 的正方体的体积：a³、b³、**三个**长方体 a²b 和**三个**长方体 ab²。</li><li>系数 1、2、1 和 1、3、3、1 数的是把棱 b 分配到各个方向上有几种方式（杨辉三角）。</li><li>(a + b)² ≠ a² + b²——一眼就能看出少了什么。</li></ul>',
+        en: '**Summary**\n\n<ul><li>(a + b)² is the area of a square with side a + b: two squares a², b² and **two** rectangles ab.</li><li>(a + b)³ is the volume of a cube with edge a + b: a³, b³, **three** cuboids a²b and **three** cuboids ab².</li><li>The coefficients 1, 2, 1 and 1, 3, 3, 1 count in how many ways b can be assigned to the directions (Pascal’s triangle).</li><li>(a + b)² ≠ a² + b² – you can see at once what is missing.</li></ul>'
       }
     }
   ]

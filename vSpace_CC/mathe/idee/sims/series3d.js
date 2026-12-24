@@ -87,7 +87,7 @@ function createView(container, flat) {
       if (k >= 1) drop = null;
     }
     lab.show(true);
-    lab.text = st.mode === 'half' ? (st.k ? `1 − 1/${2 ** st.k}` : '0') : `7 × (1/8 + … ) = ${'1 − 1/' + 8 ** st.L}`;
+    lab.text = st.mode === 'half' ? (st.k ? `1 − 1/${2 ** st.k}` : '0') : `7 × (${Array.from({ length: st.L }, (_, i) => '1/' + 8 ** (i + 1)).join(' + ')}) = 1 − 1/${8 ** st.L}`;
   }
   bench.onFrame(() => { if (drop) sync(); });
   return { sync, bench };
