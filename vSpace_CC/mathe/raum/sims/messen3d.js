@@ -174,11 +174,11 @@ function createView(container, flat) {
     } else if (M === 'tan') {
       const u = 0.01, H = H_T * u, xT = st.d * u;
       add(new THREE.BoxGeometry(1.4, 0.004, 0.5), mat(0x7fa35a), 0.45, 0.002, 0);
-      add(new THREE.BoxGeometry(0.06, H, 0.06), mat(0xb8a68a), xT + 0.03, H / 2, 0); const roof = add(new THREE.ConeGeometry(0.05, 0.08, 4), mat(0x8a3b2a), xT + 0.03, H + 0.04, 0); roof.rotation.y = Math.PI / 4;
-      add(new THREE.CylinderGeometry(0.004, 0.004, 0.03, 8), mat(0x333333), 0, 0.015, 0); add(new THREE.BoxGeometry(0.02, 0.008, 0.008), mat(0x333333), 0, 0.03, 0).rotation.z = st.al * RAD;
-      if (!st.hide) { const h = Math.min(st.d * Math.tan(st.al * RAD), 75) * u, len = Math.hypot(xT, h);
-        const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0.03, 0), V(xT, 0.03 + h, 0)]), new THREE.LineBasicMaterial({ color: 0xd0632c })); dyn.add(ln); void len;
-        if (h <= 0.6) label(1, V(xT + 0.12, 0.03 + h, 0.04), f1(st.d * Math.tan(st.al * RAD)) + ' m'); }
+      add(new THREE.BoxGeometry(0.06, H - 0.08, 0.06), mat(0xb8a68a), xT, (H - 0.08) / 2, 0); const roof = add(new THREE.ConeGeometry(0.05, 0.08, 4), mat(0x8a3b2a), xT, H - 0.04, 0); roof.rotation.y = Math.PI / 4;
+      add(new THREE.CylinderGeometry(0.004, 0.004, 0.006, 8), mat(0x333333), 0, 0.003, 0); add(new THREE.BoxGeometry(0.02, 0.006, 0.006), mat(0x333333), 0, 0.006, 0).rotation.z = st.al * RAD;
+      if (!st.hide) { const h0 = st.d * Math.tan(st.al * RAD), f = Math.min(1, 75 / h0), h = h0 * f * u;
+        const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0.004, 0), V(xT * f, 0.004 + h, 0)]), new THREE.LineBasicMaterial({ color: 0xd0632c })); dyn.add(ln);
+        if (h <= 0.6) label(1, V(xT + 0.12, 0.004 + h, 0.04), f1(st.d * Math.tan(st.al * RAD)) + ' m'); }
       label(0, V(xT - 0.08, H + 0.1, 0), T(STR.turm)); label(2, V(xT / 2, 0.01, 0.06), 'd = ' + N(st.d, 0) + ' m'); label(3, V(-0.04, 0.05, 0), 'α = ' + N(st.al, 0) + '°');
     } else {
       const u = 0.01, R = st.s * u, ph = st.phi * RAD, r = R * st.phi / 360, h = Math.sqrt(R * R - r * r);

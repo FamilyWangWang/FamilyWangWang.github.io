@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('full|sph|1') && s.seen.includes('pour|sph|cone'),
       done: {
-        de: 'Genau voll! Ein Kegel fasst ein Drittel des Zylinders mit gleicher Grundfläche und Höhe (das kennst du aus G-C02). Also:\n\n<span class="formula">Halbkugel + Kegel = Zylinder</span>\n\nDiesen Zusammenhang war Archimedes so wichtig, dass er sich Kugel und Zylinder auf seinen Grabstein wünschte.',
-        zh: '正好装满！底面和高都相同时，圆锥的容积是圆柱的三分之一（G-C02 里学过）。所以：\n\n<span class="formula">半球 + 圆锥 = 圆柱</span>\n\n阿基米德认为这个关系非常重要，他希望在自己的墓碑上刻上球和圆柱。',
-        en: 'Exactly full! A cone holds one third of the cylinder with the same base and height (you know that from G-C02). So:\n\n<span class="formula">hemisphere + cone = cylinder</span>\n\nArchimedes found this so important that he wanted a sphere and a cylinder on his tombstone.'
+        de: 'Genau voll! Ein Kegel fasst ein Drittel des Zylinders mit gleicher Grundfläche und Höhe (das kennst du aus G-C02). Also:\n\n<span class="formula">Halbkugel + Kegel = Zylinder</span>\n\nDer Zusammenhang zwischen Kugel und Zylinder war Archimedes so wichtig, dass er sich Kugel und Zylinder auf seinen Grabstein wünschte.',
+        zh: '正好装满！底面和高都相同时，圆锥的容积是圆柱的三分之一（G-C02 里学过）。所以：\n\n<span class="formula">半球 + 圆锥 = 圆柱</span>\n\n阿基米德认为球和圆柱之间的关系非常重要，他希望在自己的墓碑上刻上球和圆柱。',
+        en: 'Exactly full! A cone holds one third of the cylinder with the same base and height (you know that from G-C02). So:\n\n<span class="formula">hemisphere + cone = cylinder</span>\n\nArchimedes found the link between sphere and cylinder so important that he wanted a sphere and a cylinder on his tombstone.'
       }
     },
     {

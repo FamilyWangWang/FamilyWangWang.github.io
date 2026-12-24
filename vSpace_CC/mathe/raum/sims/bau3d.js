@@ -47,7 +47,7 @@ function makeFlat(init) {
   const see = x => { if (!st.seen.includes(x)) st.seen.push(x); };
   function build(stage, controls) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'walk-svg'); stage.append(svg);
-    const guard = (k, fn) => v => { if (locked(k)) { ctl[k].set(st[k]); update(); return; } fn(v); update(); };
+    const guard = (k, fn) => v => { if (locked(k)) { ctl[k].set(st[k]); update(); return; } fn(v); if (st.form === 'loch' && st.p > 4) { st.p = 4; ctl.p.set(4); } /* r = 5 would touch the side faces */ update(); };
     const sl = (k, min, max, step, fmt, lab) => Controls.slider({ label: lab || (() => T(STR[k])), min, max, step, value: st[k], format: fmt, onChange: guard(k, v => { st[k] = Math.round(Math.round(v / step) * step * 1000) / 1000; }) });
     const sg = (k, opts) => Controls.segmented({ label: () => T(STR[k]), value: st[k], options: opts.map(o => ({ value: o, label: () => T(STR[k + 'O'][o]) })), onChange: guard(k, v => { st[k] = v; }) });
     ctl.art = sg('art', ['quadrat', 'wuerfel']); ctl.a = sl('a', 1, 10, 0.1, v => N(v, 1) + ' cm');

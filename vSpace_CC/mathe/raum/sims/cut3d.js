@@ -35,7 +35,7 @@ const STR = {
   },
   info: { de: 'Schnittfläche: {name} ({n} Ecken)', zh: '截面：{name}（{n} 个顶点）', en: 'Cross-section: {name} ({n} corners)' },
   hidden: { de: 'Schnittfläche: ?', zh: '截面：?', en: 'Cross-section: ?' },
-  schem: { de: 'Die Schnittfläche in wahrer Größe', zh: '截面的实际形状', en: 'The cross-section in true shape' }
+  schem: { de: 'Die Schnittfläche in ihrer wahren Form', zh: '截面的实际形状', en: 'The cross-section in true shape' }
 };
 const D2R = Math.PI / 180;
 
