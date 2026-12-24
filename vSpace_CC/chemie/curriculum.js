@@ -193,12 +193,12 @@
         ['D03', 'Säurestärke und Molekülbau', '酸性强弱与分子结构', 'Acid strength and molecular structure', { status: 'ready', deep: true, pre: ['H-D01', 'B-C04'] }],
         ['D04', 'Autoprotolyse und Ionenprodukt des Wassers', '水的自耦电离与离子积', 'Autoprotolysis and the ion product of water', { status: 'ready', deep: true, pre: ['H-C03'] }],
         ['D05', 'Mehrprotonige Säuren', '多元酸', 'Polyprotic acids', { status: 'ready', deep: true, pre: ['H-D01'] }],
-        ['D06', 'Aminosäuren und isoelektrischer Punkt', '氨基酸与等电点', 'Amino acids and the isoelectric point', { status: 'ready', pre: ['H-D05'] }],
-        ['D07', 'Leitfähigkeitstitration', '电导滴定', 'Conductometric titration', { status: 'ready', pre: ['H-C02'] }],
-        ['D08', 'Salzlösungen: sauer, neutral oder basisch?', '盐溶液：酸性、中性还是碱性？', 'Salt solutions: acidic, neutral or basic?', { status: 'ready', pre: ['H-C03', 'H-D04'] }],
-        ['D09', 'Das Ostwaldsche Verdünnungsgesetz', '奥斯特瓦尔德稀释定律', 'Ostwald’s dilution law', { status: 'ready', pre: ['H-D03'] }],
-        ['D10', 'Der Farbwechsel von Phenolphthalein', '酚酞的变色', 'The colour change of phenolphthalein', { status: 'ready', pre: ['H-C01'] }],
-        ['D11', 'Saurer Regen', '酸雨', 'Acid rain', { status: 'ready', pre: ['H-C01', 'H-D08'] }]
+        ['D06', 'Aminosäuren und isoelektrischer Punkt', '氨基酸与等电点', 'Amino acids and the isoelectric point', { status: 'ready', deep: true, pre: ['H-D05'] }],
+        ['D07', 'Leitfähigkeitstitration', '电导滴定', 'Conductometric titration', { status: 'ready', deep: true, pre: ['H-C02'] }],
+        ['D08', 'Salzlösungen: sauer, neutral oder basisch?', '盐溶液：酸性、中性还是碱性？', 'Salt solutions: acidic, neutral or basic?', { status: 'ready', deep: true, pre: ['H-C03', 'H-D04'] }],
+        ['D09', 'Das Ostwaldsche Verdünnungsgesetz', '奥斯特瓦尔德稀释定律', 'Ostwald’s dilution law', { status: 'ready', deep: true, pre: ['H-D03'] }],
+        ['D10', 'Der Farbwechsel von Phenolphthalein', '酚酞的变色', 'The colour change of phenolphthalein', { status: 'ready', deep: true, pre: ['H-C01'] }],
+        ['D11', 'Saurer Regen', '酸雨', 'Acid rain', { status: 'ready', deep: true, pre: ['H-C01', 'H-D08'] }]
       ]
     },
     {
@@ -216,10 +216,10 @@
         ['C04', 'Elektrolyse', '电解', 'Electrolysis', { status: 'ready', deep: true, pre: ['Z-C03'] }],
         ['C06', 'Verkupfern: Galvanisieren', '镀铜：电镀', 'Copper plating: electroplating', { status: 'ready', deep: true, pre: ['Z-C04'] }],
         ['C07', 'Silber putzen mit Alufolie', '用铝箔清洁银器', 'Cleaning silver with aluminium foil', { status: 'ready', deep: true, pre: ['Z-C02'] }],
-        ['D01', 'Korrosion und Korrosionsschutz', '腐蚀与防腐', 'Corrosion and corrosion protection', { status: 'ready', pre: ['Z-C03'] }],
-        ['D02', 'Die Brennstoffzelle', '燃料电池', 'The fuel cell', { status: 'ready', pre: ['Z-C04'] }],
-        ['D03', 'Standardpotentiale und die Wasserstoffelektrode', '标准电极电势与氢电极', 'Standard potentials and the hydrogen electrode', { status: 'ready', pre: ['Z-C03'] }],
-        ['D04', 'Die Nernst-Gleichung und Konzentrationszellen', '能斯特方程与浓差电池', 'The Nernst equation and concentration cells', { status: 'ready', pre: ['Z-D03'] }],
+        ['D01', 'Korrosion und Korrosionsschutz', '腐蚀与防腐', 'Corrosion and corrosion protection', { status: 'ready', deep: true, pre: ['Z-C03'] }],
+        ['D02', 'Die Brennstoffzelle', '燃料电池', 'The fuel cell', { status: 'ready', deep: true, pre: ['Z-C04'] }],
+        ['D03', 'Standardpotentiale und die Wasserstoffelektrode', '标准电极电势与氢电极', 'Standard potentials and the hydrogen electrode', { status: 'ready', deep: true, pre: ['Z-C03'] }],
+        ['D04', 'Die Nernst-Gleichung und Konzentrationszellen', '能斯特方程与浓差电池', 'The Nernst equation and concentration cells', { status: 'ready', deep: true, pre: ['Z-D03'] }],
         ['D05', 'Der Lithium-Ionen-Akku', '锂离子电池', 'The lithium-ion battery', { status: 'ready', pre: ['Z-D03'] }],
         ['D06', 'Elektrolyse quantitativ: die Faraday-Gesetze', '定量电解：法拉第定律', 'Quantitative electrolysis: Faraday’s laws', { status: 'ready', pre: ['Z-C04', 'R-C01'] }],
         ['D07', 'Der Bleiakku', '铅酸蓄电池', 'The lead–acid battery', { status: 'ready', pre: ['Z-D03'] }],
