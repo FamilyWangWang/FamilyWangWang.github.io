@@ -89,10 +89,12 @@ function makeFlat(init) {
       dot(X(st.x), Y(pathA(st.x)), f2(pathA(st.x)) + ' m²');
     } else if (Mo === 'dreh') {
       const cx = 170, cy = 90, R = 55; s.el('circle', { cx, cy, r: R, style: 'fill:none;stroke:var(--muted)' });
-      const k = ORD[st.body];
-      for (let a = 0; a < 360; a += 15) { const r = a * Math.PI / 180, on = hit(st.body, a); s.el('circle', { cx: cx + R * Math.sin(r), cy: cy - R * Math.cos(r), r: on ? 4 : 1.6, style: 'fill:' + (on && !st.hide ? '#2a9d5a' : 'var(--muted)') }); if (on && !st.hide) tx(cx + (R + 13) * Math.sin(r), cy - (R + 13) * Math.cos(r) + 3, N(a, 0) + '°', 7, 'middle', 'var(--text)', 600); }
+      // only positions already found are marked, so the diagram does not give the tasks away
+      const k = ORD[st.body], found = a => st.seen.includes(`d:${st.body}:${a}:1`);
+      const all = Array.from({ length: k - 1 }, (_, i) => (i + 1) * 360 / k).every(found);
+      for (let a = 0; a < 360; a += 15) { const r = a * Math.PI / 180, on = hit(st.body, a) && (a === 0 || found(a)); s.el('circle', { cx: cx + R * Math.sin(r), cy: cy - R * Math.cos(r), r: on ? 4 : 1.6, style: 'fill:' + (on && !st.hide ? '#2a9d5a' : 'var(--muted)') }); if (on && !st.hide) tx(cx + (R + 13) * Math.sin(r), cy - (R + 13) * Math.cos(r) + 3, N(a, 0) + '°', 7, 'middle', 'var(--text)', 600); }
       const r = st.ang * Math.PI / 180; line(cx, cy, cx + R * Math.sin(r), cy - R * Math.cos(r), 'stroke:#d0632c;stroke-width:2');
-      if (st.hide) tx(cx, cy + 4, '?', 14, 'middle', 'var(--text)', 700); else tx(cx, cy + 4, k + '×', 12, 'middle', 'var(--text)', 700);
+      if (st.hide) tx(cx, cy + 4, '?', 14, 'middle', 'var(--text)', 700); else if (all) tx(cx, cy + 4, k + '×', 12, 'middle', 'var(--text)', 700);
     } else {
       axes(); const X = n => x0 + n / 10 * W, Y = f => y0 - f / 45 * H;
       [0, 2, 4, 6, 8, 10].forEach(n => tx(X(n), y0 + 11, N(n, 0), 7)); [0, 15, 30, 45].forEach(f => tx(x0 - 4, Y(f) + 3, N(f, 0), 7, 'end'));

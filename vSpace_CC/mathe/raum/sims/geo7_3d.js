@@ -71,7 +71,7 @@ function makeFlat(init) {
     Object.keys(ctl).forEach(k => { ctl[k].el.style.display = VIS.includes(k) && !locked(k) ? '' : 'none'; ctl[k].set(st[k]); if (ctl[k].relabel) ctl[k].relabel(); });
     let ro = '';
     if (Mo === 'kong') { see(`k:${st.typ}:${st.t}`); const g = tri(st.typ, st.t); ro = T(STR.roK).replace('{a}', f1(g.a)).replace('{b}', f1(g.b)).replace('{c}', f1(g.c)).replace('{al}', f1(g.al)).replace('{be}', f1(g.be)).replace('{ga}', f1(g.ga)); }
-    else if (Mo === 'eck') { see(`v:${st.n}`); const s = (st.n - 2) * 180; ro = T(STR.roV).replace('{n}', N(st.n, 0)).replace('{d}', N(st.n - 2, 0)).replace('{s}', N(s, 0)).replace('{w}', f1(s / st.n)); }
+    else if (Mo === 'eck') { see(`v:${st.n}`); const s = (st.n - 2) * 180; ro = T(STR.roV).replace('{n}', N(st.n, 0)).replace('{d}', N(st.n - 2, 0)).replace('{s}', N(s, 0)).replace('{w}', f1(s / st.n)); if (st.n === 3) ro = ro.replace('1 Dreiecke', '1 Dreieck').replace('1 triangles', '1 triangle'); }
     else if (Mo === 'wippe') { see(`w:${st.p}:${st.stuetze}`); const m = mean(st.p), d = median(st.p), sup = st.stuetze === 'mittel' ? m : d, diff = m - sup;
       ro = T(STR.roW).replace('{m}', f1(m)).replace('{d}', N(d, 0)).replace('{z}', T(Math.abs(diff) < 1e-9 ? STR.bal : diff > 0 ? STR.tiltR : STR.tiltL)); }
     else { see(`h:${st.A}:${st.k}`); const [x, y] = heron(st.A, st.k); ro = T(STR.roH).replace('{k}', N(st.k, 0)).replace('{x}', N(x, 4)).replace('{y}', N(y, 4)).replace('{A}', N(st.A, 0)); }

@@ -81,7 +81,7 @@ Lab.lesson({
       text: {
         de: 'Ein [[schraegbild]] zeichnet man (in der Kavalierperspektive) so:\n\n<ul><li>Die Vorderseite in wahrer Größe.</li><li>Alle Kanten, die nach hinten laufen, unter 45° schräg nach rechts oben.</li><li>Diese Kanten nur **halb so lang** zeichnen.</li></ul>Dann wirkt der Körper räumlich, und man kann trotzdem Maße abmessen.',
         zh: '[[schraegbild]]（斜二测画法）是这样画的：\n\n<ul><li>正面按真实大小画。</li><li>所有向后伸的棱，都画成向右上方倾斜 45°。</li><li>这些棱只画**一半长**。</li></ul>这样立体看起来有空间感，同时还能量出尺寸。',
-        en: 'An [[schraegbild]] (cavalier projection) is drawn like this:\n\n<ul><li>The front face at true size.</li><li>All edges running backwards at 45°, slanting up to the right.</li><li>These edges drawn only **half as long**.</li></ul>Then the solid looks three-dimensional and you can still measure lengths.'
+        en: 'An [[schraegbild]] (cabinet projection) is drawn like this:\n\n<ul><li>The front face at true size.</li><li>All edges running backwards at 45°, slanting up to the right.</li><li>These edges drawn only **half as long**.</li></ul>Then the solid looks three-dimensional and you can still measure lengths.'
       }
     },
     {
@@ -103,15 +103,15 @@ Lab.lesson({
       type: 'task',
       sim: { views: ['front', 'top', 'right'], locked: [] },
       text: {
-        de: 'Schau die Treppe von oben und von rechts an (oder drehe sie frei) und zähle die Würfel.',
-        zh: '从上面和右面看这段台阶（或自由旋转），数一数小正方体。',
-        en: 'Look at the staircase from above and from the right (or turn it freely) and count the cubes.'
+        de: 'Schau die Treppe von oben und von rechts an, drehe sie dann frei und zähle die Würfel.',
+        zh: '从上面和右面看这段台阶，再自由旋转，数一数小正方体。',
+        en: 'Look at the staircase from above and from the right, then turn it freely and count the cubes.'
       },
       goal: s => s.seen.includes('cam|top|stairs') && s.seen.includes('cam|right|stairs'),
       done: {
-        de: 'Die Treppe ist 2 Würfel tief: 2 · (3 + 2 + 1) = 12 Würfel. Die Vorderansicht zeigt nur 6 Quadrate – die hintere Reihe ist verdeckt. Erst mehrere Ansichten zusammen legen einen Körper fest.',
-        zh: '台阶有 2 个小正方体那么深：2 × (3 + 2 + 1) = 12 个。主视图只显示 6 个正方形——后面一排被挡住了。只有把几个视图合起来，才能确定一个立体。',
-        en: 'The staircase is 2 cubes deep: 2 · (3 + 2 + 1) = 12 cubes. The front view shows only 6 squares – the back row is hidden. Only several views together pin down a solid.'
+        de: 'Die Treppe ist 2 Würfel tief: 2 · (3 + 2 + 1) = 12 Würfel. Die Vorderansicht zeigt nur 6 Quadrate – die hintere Reihe ist verdeckt. Mehrere Ansichten zusammen verraten viel mehr als eine – ganz sicher bist du erst, wenn du die Treppe auch von hinten siehst.',
+        zh: '台阶有 2 个小正方体那么深：2 × (3 + 2 + 1) = 12 个。主视图只显示 6 个正方形——后面一排被挡住了。几个视图合起来比一个视图说明的多得多——但只有从后面也看过，才能完全确定。',
+        en: 'The staircase is 2 cubes deep: 2 · (3 + 2 + 1) = 12 cubes. The front view shows only 6 squares – the back row is hidden. Several views together tell you much more than one – but you can only be quite sure once you have seen the staircase from behind too.'
       }
     },
     {
@@ -141,9 +141,9 @@ Lab.lesson({
       type: 'explain',
       sim: { build: 'P', views: ['front', 'top', 'right', 'oblique'], cam: 'free', locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Drei [[ansicht]]en: Vorderansicht (Breite × Höhe), Draufsicht (Breite × Tiefe), Seitenansicht (Tiefe × Höhe).</li><li>Jede Ansicht verdeckt etwas; erst mehrere zusammen legen den Körper fest.</li><li>[[schraegbild]]: Vorderseite in wahrer Größe, Tiefe unter 45° und halb so lang.</li></ul>',
-        zh: '**小结**\n\n<ul><li>三个[[ansicht]]：主视图（宽 × 高），俯视图（宽 × 深），右视图（深 × 高）。</li><li>每个视图都会挡住一些东西；只有几个视图合起来才能确定立体。</li><li>[[schraegbild]]：正面按真实大小，深度画成 45° 且长度减半。</li></ul>',
-        en: '**Summary**\n\n<ul><li>Three [[ansicht]]s: front view (width × height), top view (width × depth), side view (depth × height).</li><li>Each view hides something; only several together pin down the solid.</li><li>[[schraegbild]]: front face at true size, depth at 45° and half as long.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Drei [[ansicht]]en: Vorderansicht (Breite × Höhe), Draufsicht (Breite × Tiefe), Seitenansicht (Tiefe × Höhe).</li><li>Jede Ansicht verdeckt etwas; mehrere zusammen verraten viel mehr (aber nicht immer alles).</li><li>[[schraegbild]]: Vorderseite in wahrer Größe, Tiefe unter 45° und halb so lang.</li></ul>',
+        zh: '**小结**\n\n<ul><li>三个[[ansicht]]：主视图（宽 × 高），俯视图（宽 × 深），右视图（深 × 高）。</li><li>每个视图都会挡住一些东西；几个视图合起来说明的多得多（但不一定是全部）。</li><li>[[schraegbild]]：正面按真实大小，深度画成 45° 且长度减半。</li></ul>',
+        en: '**Summary**\n\n<ul><li>Three [[ansicht]]s: front view (width × height), top view (width × depth), side view (depth × height).</li><li>Each view hides something; several together tell you much more (but not always everything).</li><li>[[schraegbild]]: front face at true size, depth at 45° and half as long.</li></ul>'
       }
     }
   ]

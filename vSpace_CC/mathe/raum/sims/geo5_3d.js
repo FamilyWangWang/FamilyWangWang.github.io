@@ -151,8 +151,8 @@ function createView(container, flat) {
     if (Mo === 'stab') {
       const s = 0.033, k = triKind(st.a, st.b, st.c);
       if (st.hide) { [[st.a, CA], [st.b, CB], [st.c, CC]].forEach(([L, c], i) => { rod(P(-L * s / 2, 0.03 - i * 0.03, 0.006), P(L * s / 2, 0.03 - i * 0.03, 0.006), 0.004, c); label(i, P(L * s / 2 + 0.015, 0.03 - i * 0.03), ['a', 'b', 'c'][i] + ' = ' + N(L, 0) + ' cm'); }); }
-      else if (k === 1 || k === 2 && st.c === st.a + st.b) {
-        const [A, B, C] = k === 1 ? triPts(st.a, st.b, st.c, s) : [[-st.c * s / 2, 0], [st.c * s / 2, 0], [-st.c * s / 2 + st.b * s, 0]];
+      else if (k === 1 || k === 2) {
+        const [A, B, C] = k === 1 ? triPts(st.a, st.b, st.c, s) : [[-st.c * s / 2, 0], [st.c * s / 2, 0], [-st.c * s / 2 + (st.c === st.a - st.b ? -st.b : st.b) * s, 0]];
         rod(P(...A, 0.006), P(...B, 0.006), 0.004, CC); rod(P(...A, 0.012), P(...C, 0.012), 0.004, CB); rod(P(...B, 0.018), P(...C, 0.018), 0.004, CA);
         label(0, P((A[0] + B[0]) / 2, -0.012), 'c'); label(1, P((A[0] + C[0]) / 2 - 0.01, (A[1] + C[1]) / 2 + 0.01), 'b'); label(2, P((B[0] + C[0]) / 2 + 0.01, (B[1] + C[1]) / 2 + 0.01), 'a');
       } else {
