@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'explain',
       sim: { R: 5, M: 7, T: 40, t: 80, hide: false, locked: [] },
       text: {
-        de: 'Als Formel: **h(t) = M + R · sin(360° · t / T)**.\n\nDer Sinus selbst ist das kleinste Riesenrad: Radius 1, Achse auf Höhe 0, eine Runde = 360°. sin(α) ist die Höhe eines Punktes, der sich auf dem Einheitskreis um den Winkel α gedreht hat. Jede Drehbewegung, von der Seite betrachtet, ergibt eine solche [[sinusfunktion]] – Riesenrad, Fahrradventil, Mondphase, Ebbe und Flut.',
-        zh: '写成公式：**h(t) = M + R · sin(360° · t / T)**。\n\n正弦本身就是最小的摩天轮：半径 1，轴在高度 0，一圈 = 360°。sin(α) 就是单位圆上一个点转过角 α 后的高度。任何转动从侧面看，都给出这样一个[[sinusfunktion]]——摩天轮、自行车气门嘴、月相、潮汐。',
-        en: 'As a formula: **h(t) = M + R · sin(360° · t / T)**.\n\nThe sine itself is the smallest Ferris wheel: radius 1, hub at height 0, one turn = 360°. sin(α) is the height of a point that has turned by the angle α on the unit circle. Any rotation, seen from the side, gives such a [[sinusfunktion]] – Ferris wheel, bicycle valve, phases of the moon, tides.'
+        de: 'Als Formel: **h(t) = M + R · sin(360° · t / T)**.\n\nDer Sinus selbst ist das kleinste Riesenrad: Radius 1, Achse auf Höhe 0, eine Runde = 360°. sin(α) ist die Höhe eines Punktes, der sich auf dem Einheitskreis um den Winkel α gedreht hat. Jede gleichmäßige Drehbewegung, von der Seite betrachtet, ergibt eine solche [[sinusfunktion]] – beim Riesenrad ebenso wie bei einem Rad, das sich auf der Stelle dreht. Auch Ebbe und Flut verlaufen ungefähr so.',
+        zh: '写成公式：**h(t) = M + R · sin(360° · t / T)**。\n\n正弦本身就是最小的摩天轮：半径 1，轴在高度 0，一圈 = 360°。sin(α) 就是单位圆上一个点转过角 α 后的高度。任何匀速转动从侧面看，都给出这样一个[[sinusfunktion]]——摩天轮是这样，在原地转动的轮子也是这样。潮汐的涨落也大致如此。',
+        en: 'As a formula: **h(t) = M + R · sin(360° · t / T)**.\n\nThe sine itself is the smallest Ferris wheel: radius 1, hub at height 0, one turn = 360°. sin(α) is the height of a point that has turned by the angle α on the unit circle. Any uniform rotation, seen from the side, gives such a [[sinusfunktion]] – a Ferris wheel just like a wheel turning on the spot. The tides also follow roughly this pattern.'
       }
     },
     {

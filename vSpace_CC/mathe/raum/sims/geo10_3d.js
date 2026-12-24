@@ -81,7 +81,7 @@ function makeFlat(init) {
       let d = ''; for (let i = 0; i <= 40; i++) { const x = -r + i * r / 20; d += (i ? 'L' : 'M') + (cx + x * sc) + ',' + (by - x * x / (4 * st.f) * sc); }
       s.el('path', { d, style: 'fill:none;stroke:#2f6fae;stroke-width:2' });
       line(cx - r * sc, by - t * sc, cx + r * sc, by - t * sc, 'stroke:var(--muted);stroke-dasharray:3 2');
-      if (st.f * sc < 130) { s.el('circle', { cx, cy: by - st.f * sc, r: 3, style: 'fill:#d0632c' }); tx(cx + 6, by - st.f * sc + 3, T(STR.fokus), 7, 'start', '#d0632c', 600); }
+      if (st.f * sc < 135) { s.el('circle', { cx, cy: by - st.f * sc, r: 3, style: 'fill:#d0632c' }); tx(cx + 6, by - st.f * sc + 3, T(STR.fokus), 7, 'start', '#d0632c', 600); }
       if (!st.hide) tx(cx + r * sc + 4, by - t * sc / 2, N(t, 1) + ' cm', 7.5, 'start', 'var(--text)', 600); else tx(300, 80, '?', 16, 'middle', 'var(--text)', 700);
     } else if (Mo === 'streck') {
       const sc = 6.5, ax = 110, ay = 22, k = st.s / 18, hb = st.fo === 'q' ? 6 : 6;

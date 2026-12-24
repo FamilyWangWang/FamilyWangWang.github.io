@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => ['a:30', 'a:45', 'a:60'].every(k => s.seen.includes(k)),
       done: {
-        de: 'Bei 45° fliegt der Strahl am weitesten (5,0 m). 30° und 60° landen an **derselben Stelle** (4,3 m): Der steile Strahl geht höher, ist aber kürzer unterwegs nach vorn. Das gilt für jedes Paar von Winkeln, die zusammen 90° ergeben.',
-        zh: '45° 时水柱喷得最远（5.0 m）。30° 和 60° 落在**同一个位置**（4.3 m）：陡的水柱喷得更高，但向前走得更少。凡是两个角加起来等于 90°，都是这样。',
-        en: 'At 45° the jet reaches farthest (5.0 m). 30° and 60° land at **the same spot** (4.3 m): the steep jet goes higher but travels less far forwards. This holds for every pair of angles that add up to 90°.'
+        de: 'Bei 45° fliegt der Strahl am weitesten (5,0 m). 30° und 60° landen an **derselben Stelle** (4,3 m): Der steile Strahl steigt höher und ist länger in der Luft, kommt dabei aber langsamer nach vorn. Das gilt für jedes Paar von Winkeln, die zusammen 90° ergeben.',
+        zh: '45° 时水柱喷得最远（5.0 m）。30° 和 60° 落在**同一个位置**（4.3 m）：陡的水柱喷得更高、在空中的时间更长，但向前的速度更慢。凡是两个角加起来等于 90°，都是这样。',
+        en: 'At 45° the jet reaches farthest (5.0 m). 30° and 60° land at **the same spot** (4.3 m): the steep jet goes higher and stays in the air longer, but it moves forwards more slowly. This holds for every pair of angles that add up to 90°.'
       }
     },
     {
@@ -77,9 +77,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('av:45:5') && s.seen.includes('av:45:10'),
       done: {
-        de: 'Doppelte Geschwindigkeit, **vierfache** Weite: 2,5 m → 10,2 m. Die Weite wächst mit v², nicht mit v – auch die Scheitelhöhe wird viermal so groß. Deshalb ist schnelles Fahren beim Bremsweg so gefährlich: Auch er wächst mit dem Quadrat der Geschwindigkeit.',
+        de: 'Doppelte Geschwindigkeit, **vierfache** Weite: 2,5 m → 10,2 m. Die Weite wächst mit v², nicht mit v – auch die Scheitelhöhe wird viermal so groß. Auch der Bremsweg eines Autos wächst mit dem Quadrat der Geschwindigkeit. Darum ist schnelles Fahren so gefährlich.',
         zh: '速度加倍，射程变成**四倍**：2.5 m → 10.2 m。射程随 v² 增长，而不是随 v——顶点的高度也变成四倍。这也是开快车危险的原因：刹车距离同样随速度的平方增长。',
-        en: 'Double the speed, **four times** the distance: 2.5 m → 10.2 m. The distance grows with v², not with v – the height of the vertex also becomes four times as large. That is why driving fast is so dangerous for the braking distance: it, too, grows with the square of the speed.'
+        en: 'Double the speed, **four times** the distance: 2.5 m → 10.2 m. The distance grows with v², not with v – the height of the vertex also becomes four times as large. The braking distance of a car also grows with the square of the speed. That is why driving fast is so dangerous.'
       }
     },
     {

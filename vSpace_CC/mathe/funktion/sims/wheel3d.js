@@ -30,7 +30,7 @@ function makeFlat(init) {
   let api = null, ctl = {}, svg, readout, btnTurn, btnZero;
   const locked = k => st.locked.includes(k);
   const see = x => { if (!st.seen.includes(x)) st.seen.push(x); };
-  const anim = animator(st, 't', () => st.T / 4, () => update()); // one turn takes 4 s
+  const anim = animator(st, 't', () => 10, () => update()); // 10 model seconds per real second: a larger T turns more slowly
   let turnStart = null;
   function compute() {
     if (st.target == null && turnStart != null && st.t >= turnStart + st.T - 1e-6) {
