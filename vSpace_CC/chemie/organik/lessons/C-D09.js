@@ -23,14 +23,14 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('add:2'),
       done: {
-        de: '**Polarisierung:** Die Elektronen der Doppelbindung stoßen die Elektronen des Br₂ ab. Das nähere Br-Atom wird dadurch leicht positiv (δ+), das fernere leicht negativ (δ−).\n\nDas positive Ende ist ein **[[elektrophil]]** („elektronenliebend“): Es wird vom Elektronenpaar der Doppelbindung angegriffen (voller Pfeil = ein Elektronenpaar wandert). Gleichzeitig geht das Bindungspaar Br–Br ganz an das untere Br: Es entsteht ein Bromid-Ion Br⁻ und ein ringförmiges **Bromonium-Ion**, in dem das Br⁺ beide C-Atome überbrückt.',
-        zh: '**极化：**双键中的电子排斥 Br₂ 的电子。于是较近的 Br 原子带少量正电（δ+），较远的带少量负电（δ−）。\n\n带正电的一端是**[[elektrophil]]**（“亲电子的”）：双键的电子对进攻它（全箭头 = 一对电子移动）。与此同时，Br–Br 的成键电子对完全归于下方的 Br：生成溴离子 Br⁻ 和环状的**溴鎓离子**，其中 Br⁺ 同时连接两个 C 原子。',
-        en: '**Polarisation:** the electrons of the double bond repel the electrons of Br₂. The nearer Br atom becomes slightly positive (δ+), the further one slightly negative (δ−).\n\nThe positive end is an **[[elektrophil]]** (“electron-loving”): it is attacked by the electron pair of the double bond (full arrow = an electron pair moves). At the same time the Br–Br bonding pair goes entirely to the lower Br: a bromide ion Br⁻ forms, and a ring-shaped **bromonium ion** in which Br⁺ bridges both C atoms.'
+        de: '**Polarisierung:** Die Elektronen der Doppelbindung stoßen die Elektronen des Br₂ ab. Das nähere Br-Atom wird dadurch leicht positiv (δ+), das fernere leicht negativ (δ−).\n\nDas positive Ende ist ein **[[elektrophil]]** („elektronenliebend“): Es wird vom Elektronenpaar der Doppelbindung angegriffen (voller Pfeil = ein Elektronenpaar wandert). Gleichzeitig geht das Bindungspaar Br–Br ganz an das fernere Br: Es entsteht ein Bromid-Ion Br⁻ und ein ringförmiges **Bromonium-Ion**, in dem das Br⁺ beide C-Atome überbrückt.',
+        zh: '**极化：**双键中的电子排斥 Br₂ 的电子。于是较近的 Br 原子带少量正电（δ+），较远的带少量负电（δ−）。\n\n带正电的一端是**[[elektrophil]]**（“亲电子的”）：双键的电子对进攻它（全箭头 = 一对电子移动）。与此同时，Br–Br 的成键电子对完全归于较远的 Br：生成溴离子 Br⁻ 和环状的**溴鎓离子**，其中 Br⁺ 同时连接两个 C 原子。',
+        en: '**Polarisation:** the electrons of the double bond repel the electrons of Br₂. The nearer Br atom becomes slightly positive (δ+), the further one slightly negative (δ−).\n\nThe positive end is an **[[elektrophil]]** (“electron-loving”): it is attacked by the electron pair of the double bond (full arrow = an electron pair moves). At the same time the Br–Br bonding pair goes entirely to the farther Br: a bromide ion Br⁻ forms, and a ring-shaped **bromonium ion** in which Br⁺ bridges both C atoms.'
       }
     },
     {
       type: 'predict',
-      sim: { scheme: 'add', f: 2, locked: ['nav'] },
+      sim: { scheme: 'add', f: 2, noArrows: true, locked: ['nav'] },
       text: {
         de: 'Das Br⁻-Ion greift nun eines der beiden C-Atome an. Von welcher Seite der Molekülebene kommt es?',
         zh: '现在 Br⁻ 离子进攻两个 C 原子中的一个。它从分子平面的哪一侧进攻？',

@@ -104,7 +104,7 @@ function makeFlat(init) {
     s.txt(10, 50, `φ = ${st.fold === 'helix' ? '−57' : '180'}°   ψ = ${st.fold === 'helix' ? '−47' : '180'}°`, 15, 'start', 'var(--text)', 700);
     s.txt(10, 78, `${I18N.num(C.len / 10, 1)} nm`, 15, 'start', 'var(--text)', 700);
     s.txt(10, 106, `${T(STR.hb)}: ${C.hb.length}`, 13, 'start', st.fold === 'helix' ? '#2f6fae' : 'var(--muted)', 700);
-    if (st.fold === 'helix') s.txt(10, 132, '3,6 / ' + (I18N.lang === 'de' ? 'Windung' : I18N.lang === 'zh' ? '圈' : 'turn') + ' · 0,54 nm', 13, 'start', 'var(--muted)', 600);
+    if (st.fold === 'helix') s.txt(10, 132, (I18N.lang === 'de' ? '3,6 / ' : '3.6 / ') + (I18N.lang === 'de' ? 'Windung' : I18N.lang === 'zh' ? '圈' : 'turn') + (I18N.lang === 'de' ? ' · 0,54 nm' : ' · 0.54 nm'), 13, 'start', 'var(--muted)', 600);
   }
   function update() {
     const b = busy();

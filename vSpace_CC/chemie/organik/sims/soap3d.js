@@ -36,7 +36,7 @@ const STR = {
 /** how the A particles are distributed */
 export function layout(A, oil, washed) {
   let left = A;
-  const coat = oil && washed && A >= WASHMIN ? COAT : 0; left -= coat;
+  const coat = oil && washed && A >= WASHMIN ? Math.min(COAT, A) : 0; left -= coat;
   const stain = oil && !washed ? Math.min(STAIN, left) : 0; left -= stain;
   const surf = Math.min(SURF, left); left -= surf;
   const mic = Math.floor(left / MIC); left -= mic * MIC;
@@ -167,7 +167,7 @@ function createView(container, flat) {
     for (let i = 0; i < L.single; i++) particle(V(-0.55 + i * 0.37, 0.16 + (i % 2) * 0.08, 0.1), V(1, 0.4, 0).normalize());
     // particles at the stain (tails into the oil) or around the droplet
     if (L.stain) for (let i = 0; i < L.stain; i++) { const a = (i / L.stain - 0.5) * 2.4; particle(V(Math.sin(a) * 0.2, Y0 + 0.13 + 0.02 * Math.cos(a * 2), (i % 2 ? 0.05 : -0.05)), V(-Math.sin(a) * 0.4, -1, 0).normalize()); }
-    if (L.coat) for (let i = 0; i < COAT; i++) { const d = fib(COAT, i); particle(oilBlob.position.clone().addScaledVector(d, R + 0.1), d.clone().negate()); }
+    if (L.coat) for (let i = 0; i < L.coat; i++) { const d = fib(L.coat, i); particle(oilBlob.position.clone().addScaledVector(d, R + 0.1), d.clone().negate()); }
   }
   bench.onFrame(() => { if (flat.state.target != null) sync(); });
   return { sync, bench };

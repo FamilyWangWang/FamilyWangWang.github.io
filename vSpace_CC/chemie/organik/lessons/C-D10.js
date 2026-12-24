@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { scheme: 'sn1', schemes: ['sn2', 'sn1'], f: 0, locked: ['nav', 'scheme'] },
+      sim: { scheme: 'sn1', schemes: ['sn2', 'sn1'], f: 0, noArrows: true, locked: ['nav', 'scheme'] },
       text: {
         de: 'Beim tert-Butylbromid (CH₃)₃C–Br versperren drei Methylgruppen die Rückseite. Hier löst sich zuerst das Bromid-Ion Br⁻ ab und zurück bleibt das Kation (CH₃)₃C⁺. Welche Form hat das Gerüst um das positive C-Atom?',
         zh: '在叔丁基溴 (CH₃)₃C–Br 中，三个甲基挡住了背面。这里溴离子 Br⁻ 先离去，留下阳离子 (CH₃)₃C⁺。带正电的 C 原子周围的骨架是什么形状？',
@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('sn2:1') && s.seen.includes('sn1:1'),
       done: {
-        de: '**SN2:** ein Schritt, Angriff von der Rückseite, Umklappen des Gerüsts. Typisch für primäre Halogenalkane wie CH₃Br, deren Rückseite frei ist.\n\n**SN1:** zwei Schritte über ein ebenes Carbokation. Typisch für tertiäre Halogenalkane. Ist das C-Atom ein Stereozentrum, entstehen beide Spiegelbilder in gleicher Menge – ein Racemat.',
-        zh: '**SN2：**一步完成，从背面进攻，骨架翻转。典型的是伯卤代烷，例如 CH₃Br，它的背面是空出来的。\n\n**SN1：**两步，经过平面形的碳正离子。典型的是叔卤代烷。如果该 C 原子是手性中心，两种镜像异构体会等量生成——得到外消旋体。',
-        en: '**SN2:** one step, attack from the back, the framework flips over. Typical of primary halogenoalkanes such as CH₃Br, whose back side is free.\n\n**SN1:** two steps via a flat carbocation. Typical of tertiary halogenoalkanes. If the C atom is a stereocentre, both mirror images form in equal amounts – a racemate.'
+        de: '**SN2:** ein Schritt, Angriff von der Rückseite, Umklappen des Gerüsts. Typisch für primäre Halogenalkane wie CH₃Br, deren Rückseite frei ist.\n\n**SN1:** zwei Schritte über ein ebenes Carbokation. Typisch für tertiäre Halogenalkane. Ist das C-Atom ein Stereozentrum, entstehen im Idealfall beide Spiegelbilder in gleicher Menge – ein Racemat.',
+        zh: '**SN2：**一步完成，从背面进攻，骨架翻转。典型的是伯卤代烷，例如 CH₃Br，它的背面是空出来的。\n\n**SN1：**两步，经过平面形的碳正离子。典型的是叔卤代烷。如果该 C 原子是手性中心，理想情况下两种镜像异构体等量生成——得到外消旋体。',
+        en: '**SN2:** one step, attack from the back, the framework flips over. Typical of primary halogenoalkanes such as CH₃Br, whose back side is free.\n\n**SN1:** two steps via a flat carbocation. Typical of tertiary halogenoalkanes. If the C atom is a stereocentre, ideally both mirror images form in equal amounts – a racemate.'
       }
     },
     {

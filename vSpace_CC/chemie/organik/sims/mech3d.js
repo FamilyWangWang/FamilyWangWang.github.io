@@ -13,7 +13,7 @@
    Arrows: full head = electron pair moves; one-barbed head ("fishhook") = one electron moves.
    Bonds: order 1, 2, 3 or 0.5 (partial bond in a transition state, dashed).
    apply(cfg) keys: scheme, f (jump to frame), light (radsub: frame 0 → 1 needs light), reset,
-   locked (any of 'scheme', 'light', 'nav', 'pick'), schemes (list offered in the scheme switch), noArrows (hide the arrows and the equations of later steps – for predictions),
+   locked (any of 'scheme', 'light', 'nav', 'pick'), schemes (list offered in the scheme switch), noArrows (hide the arrows and the titles and equations of later steps – for predictions),
    pick (true: choose halogenoalkane sub = 'me' | 'pr' | 'te' and route way = 'S' | 'E' instead of a scheme – see PICK), sub, way
    seen: '<scheme>:<frame>' when a frame is reached, 'pick:<sub>-<way>' when a combination is chosen. Registers window.Sims.mech3d(init). */
 import { THREE, createBench } from '../../../shared/bench3d.js';
@@ -416,8 +416,9 @@ function makeFlat(init) {
       if (i < n - 1) s.el('line', { x1: 16, y1: y + 10, x2: 16, y2: y + rh + 2, style: 'stroke:var(--muted);stroke-width:1.2;stroke-opacity:0.5' });
       s.el('circle', { cx: 16, cy: y + 10, r: 9, style: `fill:${on ? '#d0632c' : done ? '#2f6fae' : 'var(--surface, #fff)'};stroke:${on ? '#d0632c' : done ? '#2f6fae' : 'var(--muted)'};stroke-width:1.4` });
       s.txt(16, y + 14, String(i + 1), 10, 'middle', on || done ? '#fff' : 'var(--muted)', 700);
-      s.txt(32, y + 11, T(x.t), 11, 'start', on ? 'var(--text)' : 'var(--muted)', on ? 800 : 600);
-      s.txt(32, y + 25, st.noArrows && i > cur ? '?' : EQ(x.eq), 10, 'start', on ? '#b4521f' : 'var(--muted)', 600);
+      const hid = st.noArrows && i > cur;
+      s.txt(32, y + 11, hid ? '?' : T(x.t), 11, 'start', on ? 'var(--text)' : 'var(--muted)', on ? 800 : 600);
+      s.txt(32, y + 25, hid ? '' : EQ(x.eq), 10, 'start', on ? '#b4521f' : 'var(--muted)', 600);
     });
   }
   function update() {

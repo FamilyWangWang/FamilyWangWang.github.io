@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { scheme: 'radsub', f: 0, light: false, reset: true, locked: ['nav', 'light'] },
+      sim: { scheme: 'radsub', f: 0, light: false, reset: true, noArrows: true, locked: ['nav', 'light'] },
       text: {
         de: 'Alkane gelten als reaktionsträge. Mit Chlor reagieren sie aber doch – Methan zum Beispiel zu Chlormethan und Chlorwasserstoff:\n\n<span class="formula">CH₄ + Cl₂ → CH₃Cl + HCl</span>\n\nEin H-Atom wird gegen ein Cl-Atom ausgetauscht: eine **[[substitution]]**. Im Modell siehst du ein Methan-Molekül und zwei Chlor-Moleküle. Wie die Reaktion Schritt für Schritt abläuft, nennt man den **Reaktionsmechanismus**.',
         zh: '烷烃通常被认为不活泼。但它们确实能和氯气反应——例如甲烷生成一氯甲烷和氯化氢：\n\n<span class="formula">CH₄ + Cl₂ → CH₃Cl + HCl</span>\n\n一个 H 原子被一个 Cl 原子替换：这是**[[substitution]]**。模型中有一个甲烷分子和两个氯分子。反应一步一步进行的过程叫做**反应机理**。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { scheme: 'radsub', f: 0, light: false, locked: ['nav', 'light'] },
+      sim: { scheme: 'radsub', f: 0, light: false, noArrows: true, locked: ['nav', 'light'] },
       text: {
         de: 'Man mischt Methan und Chlor bei Raumtemperatur im Dunkeln. Was passiert?',
         zh: '在室温和黑暗中把甲烷和氯气混合。会发生什么？',
@@ -60,7 +60,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { scheme: 'radsub', f: 3, light: true, locked: ['nav', 'light'] },
+      sim: { scheme: 'radsub', f: 3, light: true, noArrows: true, locked: ['nav', 'light'] },
       text: {
         de: 'Wodurch endet eine einzelne Reaktionskette?',
         zh: '单条反应链是如何终止的？',

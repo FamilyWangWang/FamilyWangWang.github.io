@@ -107,9 +107,9 @@ Lab.lesson({
       type: 'explain',
       sim: { A: 32, oil: true, washed: true, locked: [] },
       text: {
-        de: 'Seife hat Nachteile: In hartem, kalkhaltigem Wasser bilden die Seifen-Anionen mit Ca²⁺-Ionen schwer lösliche Kalkseife (grauer Belag), und Seifenlösungen sind leicht alkalisch.\n\nModerne Waschmittel enthalten deshalb synthetische [[tensid]]e. Sie sind genauso gebaut – ein hydrophober Schwanz und ein hydrophiler Kopf –, bilden aber mit Kalk keinen Niederschlag.',
-        zh: '肥皂也有缺点：在含钙多的硬水中，肥皂阴离子与 Ca²⁺ 离子生成难溶的钙皂（灰色的垢），而且肥皂溶液呈弱碱性。\n\n因此现代洗涤剂含有合成的[[tensid]]。它们的结构相同——一条疏水的尾和一个亲水的头——但不会与钙离子生成沉淀。',
-        en: 'Soap has drawbacks: in hard, chalky water the soap anions form poorly soluble lime soap with Ca²⁺ ions (a grey deposit), and soap solutions are slightly alkaline.\n\nModern detergents therefore contain synthetic [[tensid]]s. They are built the same way – a hydrophobic tail and a hydrophilic head – but do not form a precipitate with lime.'
+        de: 'Seife hat Nachteile: In hartem, kalkhaltigem Wasser bilden die Seifen-Anionen mit Ca²⁺-Ionen schwer lösliche Kalkseife (grauer Belag), und Seifenlösungen sind leicht alkalisch.\n\nModerne Waschmittel enthalten deshalb synthetische [[tensid]]e. Sie sind genauso gebaut – ein hydrophober Schwanz und ein hydrophiler Kopf –, fallen mit Kalk aber viel weniger leicht aus.',
+        zh: '肥皂也有缺点：在含钙多的硬水中，肥皂阴离子与 Ca²⁺ 离子生成难溶的钙皂（灰色的垢），而且肥皂溶液呈弱碱性。\n\n因此现代洗涤剂含有合成的[[tensid]]。它们的结构相同——一条疏水的尾和一个亲水的头——但与钙离子生成沉淀要难得多。',
+        en: 'Soap has drawbacks: in hard, chalky water the soap anions form poorly soluble lime soap with Ca²⁺ ions (a grey deposit), and soap solutions are slightly alkaline.\n\nModern detergents therefore contain synthetic [[tensid]]s. They are built the same way – a hydrophobic tail and a hydrophilic head – but precipitate with lime much less readily.'
       }
     },
     {

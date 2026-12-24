@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { view: 'poly', n: 1, reset: true, locked: ['view', 'add', 'type', 'T'] },
       text: {
-        de: 'Kunststoffe bestehen aus riesigen Kettenmolekülen, den [[polymer]]en (griech. poly = viele). Sie werden aus vielen kleinen Bausteinen aufgebaut, den [[monomer]]en.\n\nDer einfachste Kunststoff ist Polyethen (PE, Folien und Tüten). Sein Monomer ist Ethen CH₂=CH₂. Die Kette beginnt an einem Startradikal R• – einem Teilchen mit einem ungepaarten Elektron (gelb). Rechts daneben wartet das nächste Ethen-Molekül.',
-        zh: '塑料由巨大的链状分子——[[polymer]]（希腊语 poly = 多）构成。它们由许多小的结构单元——[[monomer]]连接而成。\n\n最简单的塑料是聚乙烯（PE，用来做薄膜和塑料袋）。它的单体是乙烯 CH₂=CH₂。链从一个引发自由基 R• 开始——这是一个带有未成对电子（黄色）的粒子。右边是下一个等待加入的乙烯分子。',
-        en: 'Plastics consist of huge chain molecules, the [[polymer]]s (Greek poly = many). They are built from many small building blocks, the [[monomer]]s.\n\nThe simplest plastic is polyethene (PE, films and bags). Its monomer is ethene CH₂=CH₂. The chain starts at a starting radical R• – a particle with an unpaired electron (yellow). On the right the next ethene molecule is waiting.'
+        de: 'Kunststoffe bestehen aus riesigen Kettenmolekülen, den [[polymer]]en (griech. poly = viele). Sie werden aus vielen kleinen Bausteinen aufgebaut, den [[monomer]]en.\n\nDer einfachste Kunststoff ist Polyethen (PE, Folien und Tüten). Sein Monomer ist Ethen CH₂=CH₂. Die Kette beginnt an einem Startradikal R• – einem Teilchen mit einem ungepaarten Elektron (gelb). Im Bild hängt an R• schon ein Ethen-Baustein, das ungepaarte Elektron sitzt jetzt am Kettenende. Rechts daneben wartet das nächste Ethen-Molekül.',
+        zh: '塑料由巨大的链状分子——[[polymer]]（希腊语 poly = 多）构成。它们由许多小的结构单元——[[monomer]]连接而成。\n\n最简单的塑料是聚乙烯（PE，用来做薄膜和塑料袋）。它的单体是乙烯 CH₂=CH₂。链从一个引发自由基 R• 开始——这是一个带有未成对电子（黄色）的粒子。图中 R• 上已经连着一个乙烯单元，未成对电子现在位于链端。右边是下一个等待加入的乙烯分子。',
+        en: 'Plastics consist of huge chain molecules, the [[polymer]]s (Greek poly = many). They are built from many small building blocks, the [[monomer]]s.\n\nThe simplest plastic is polyethene (PE, films and bags). Its monomer is ethene CH₂=CH₂. The chain starts at a starting radical R• – a particle with an unpaired electron (yellow). In the picture one ethene unit is already attached to R•, and the unpaired electron now sits at the chain end. On the right the next ethene molecule is waiting.'
       }
     },
     {
@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => s.n >= 5,
       done: {
-        de: 'Bei jedem Schritt klappt die C=C-Doppelbindung des Ethens auf: Ein Elektron bildet mit dem Radikal die neue C–C-Bindung, das andere bleibt ungepaart am neuen Kettenende. Das Radikal wandert so immer weiter – eine Kettenreaktion, die [[polymerisation]]. In echtem Polyethen hängen Zehntausende Ethen-Bausteine aneinander.\n\nn CH₂=CH₂ → –(CH₂–CH₂)ₙ–',
+        de: 'Bei jedem Schritt klappt die C=C-Doppelbindung des Ethens auf: Ein Elektron bildet mit dem Radikal die neue C–C-Bindung, das andere bleibt ungepaart am neuen Kettenende. Das Radikal wandert so immer weiter – eine Kettenreaktion, die [[polymerisation]]. In echtem Polyethen hängen meist Tausende Ethen-Bausteine aneinander.\n\nn CH₂=CH₂ → –(CH₂–CH₂)ₙ–',
         zh: '每一步，乙烯的 C=C 双键都会打开：一个电子与自由基形成新的 C–C 键，另一个电子未成对，留在新的链端。自由基就这样不断前移——这是一种链式反应，即[[polymerisation]]。真实的聚乙烯中有成千上万个乙烯单元连在一起。\n\nn CH₂=CH₂ → –(CH₂–CH₂)ₙ–',
-        en: 'At every step the C=C double bond of the ethene opens: one electron forms the new C–C bond with the radical, the other stays unpaired at the new chain end. The radical thus moves on and on – a chain reaction, the [[polymerisation]]. In real polyethene tens of thousands of ethene units are joined together.\n\nn CH₂=CH₂ → –(CH₂–CH₂)ₙ–'
+        en: 'At every step the C=C double bond of the ethene opens: one electron forms the new C–C bond with the radical, the other stays unpaired at the new chain end. The radical thus moves on and on – a chain reaction, the [[polymerisation]]. In real polyethene usually thousands of ethene units are joined together.\n\nn CH₂=CH₂ → –(CH₂–CH₂)ₙ–'
       }
     },
     {
