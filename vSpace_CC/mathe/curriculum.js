@@ -100,11 +100,11 @@
         ['D02', 'Archimedische Körper: Ecken abschneiden', '阿基米德立体：截去顶点', 'Archimedean solids: cutting off corners', { status: 'ready', deep: true, pre: ['G-C08'] }],
         ['D03', 'Duale Polyeder', '对偶多面体', 'Dual polyhedra', { status: 'ready', deep: true, pre: ['G-D02'] }],
         ['D04', 'Sternkörper: die Kepler-Poinsot-Körper', '星形立体：开普勒-潘索立体', 'Star solids: the Kepler–Poinsot solids', { status: 'ready', deep: true, pre: ['G-D03'] }],
-        ['D05', 'Raumfüllende Körper', '填满空间的立体', 'Space-filling solids', { status: 'ready', pre: ['G-D02'] }],
-        ['D06', 'Kartenprojektionen: die Erde auf Papier', '地图投影：把地球画到纸上', 'Map projections: the Earth on paper', { status: 'ready', pre: ['G-C03', 'I-C07'] }],
-        ['D07', 'Kreise im Torus: Villarceau', '环面中的圆：维拉尔索', 'Circles in the torus: Villarceau', { status: 'ready', pre: ['I-C04'] }],
-        ['D08', 'Die 24 Drehungen des Würfels', '正方体的 24 种旋转', 'The 24 rotations of the cube', { status: 'ready', pre: ['G-C08'] }],
-        ['D09', 'Der Schwerpunkt von Kegel und Pyramide', '圆锥和棱锥的重心', 'The centre of mass of cone and pyramid', { status: 'ready', pre: ['G-C02', 'G-C07'] }]
+        ['D05', 'Raumfüllende Körper', '填满空间的立体', 'Space-filling solids', { status: 'ready', deep: true, pre: ['G-D02'] }],
+        ['D06', 'Kartenprojektionen: die Erde auf Papier', '地图投影：把地球画到纸上', 'Map projections: the Earth on paper', { status: 'ready', deep: true, pre: ['G-C03', 'I-C07'] }],
+        ['D07', 'Kreise im Torus: Villarceau', '环面中的圆：维拉尔索', 'Circles in the torus: Villarceau', { status: 'ready', deep: true, pre: ['I-C04'] }],
+        ['D08', 'Die 24 Drehungen des Würfels', '正方体的 24 种旋转', 'The 24 rotations of the cube', { status: 'ready', deep: true, pre: ['G-C08'] }],
+        ['D09', 'Der Schwerpunkt von Kegel und Pyramide', '圆锥和棱锥的重心', 'The centre of mass of cone and pyramid', { status: 'ready', deep: true, pre: ['G-C02', 'G-C07'] }]
       ]
     },
     {
@@ -114,11 +114,11 @@
               zh: '从运动中长出来的图像：容器注水、轮子转动、弹簧振动。',
               en: 'Graphs that grow out of motion: vessels fill, wheels turn, springs swing.' },
       lessons: [
-        ['B02', 'Proportional und antiproportional', '正比例与反比例', 'Proportional and inversely proportional', { status: 'ready' }],
-        ['B04', 'Die Kerze brennt ab: lineare Funktionen', '蜡烛燃烧：一次函数', 'The burning candle: linear functions', { status: 'ready', pre: ['F-B02'] }],
-        ['B05', 'Zwei Kerzen: ein lineares Gleichungssystem', '两支蜡烛：线性方程组', 'Two candles: a system of linear equations', { status: 'ready', pre: ['F-B04'] }],
-        ['B03', 'Steigung in Prozent', '用百分数表示坡度', 'Gradient in percent', { status: 'ready', pre: ['F-B02'] }],
-        ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready' }],
+        ['B02', 'Proportional und antiproportional', '正比例与反比例', 'Proportional and inversely proportional', { status: 'ready', deep: true }],
+        ['B04', 'Die Kerze brennt ab: lineare Funktionen', '蜡烛燃烧：一次函数', 'The burning candle: linear functions', { status: 'ready', deep: true, pre: ['F-B02'] }],
+        ['B05', 'Zwei Kerzen: ein lineares Gleichungssystem', '两支蜡烛：线性方程组', 'Two candles: a system of linear equations', { status: 'ready', deep: true, pre: ['F-B04'] }],
+        ['B03', 'Steigung in Prozent', '用百分数表示坡度', 'Gradient in percent', { status: 'ready', deep: true, pre: ['F-B02'] }],
+        ['B01', 'Füllgraphen', '注水图像', 'Filling graphs', { status: 'ready', deep: true }],
         ['C01', 'Riesenrad und Sinusfunktion', '摩天轮与正弦函数', 'Ferris wheel and the sine function', { status: 'ready', pre: ['F-B01'] }],
         ['C02', 'Wasserstrahl und Parabel', '水柱与抛物线', 'Water jet and parabola', { status: 'ready', pre: ['F-B01'] }],
         ['C08', 'Die Parabolschüssel: eine gedrehte Parabel', '抛物面碟：旋转的抛物线', 'The parabolic dish: a rotated parabola', { status: 'ready', pre: ['F-C02'] }],

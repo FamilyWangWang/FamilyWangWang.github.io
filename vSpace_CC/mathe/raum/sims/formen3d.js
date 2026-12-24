@@ -66,7 +66,7 @@ function makeFlat(init) {
   const st = Object.assign({ mode: 'karte', proj: 'merc', lat: 0, th: 0, ax: 'f', ang: 0, body: 'pyr', h: 0.5, hide: false, seen: [], locked: [] }, init);
   let api = null, svg, readout; const ctl = {};
   const locked = k => st.locked.includes(k);
-  const showCs = () => !st.hide && (st.locked.includes('h') || Math.abs(st.h - ZS[st.body]) < 1e-9);
+  const showCs = () => !st.hide && Math.abs(st.h - ZS[st.body]) < 1e-9;
   const see = x => { if (!st.seen.includes(x)) st.seen.push(x); };
   function build(stage, controls) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'walk-svg'); stage.append(svg);

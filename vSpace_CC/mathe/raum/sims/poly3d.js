@@ -237,7 +237,7 @@ function makeFlat(init) {
       s.txt(170, 13, T(STR.dihT), 9.5, 'middle', 'var(--muted)', 600);
       const rows = st.sshape === 'trunc' ? [['6 | 6', 109.47], ['6 | 4', 125.26]] : [[st.sshape === 'cube' ? '4 | 4' : '◇ | ◇', DIH[st.sshape]]];
       rows.forEach(([lab, d], i) => { const y = 44 + i * 30; s.txt(110, y + 11, lab, 9, 'end', 'var(--text)', 600); s.el('rect', { x: 116, y, width: d / 180 * 190, height: 15, style: 'fill:#4f8fc8' }); s.txt(122 + d / 180 * 190, y + 11, N(d, 1) + '°', 9, 'start', 'var(--text)', 700); });
-      if (st.sshape === 'trunc') s.txt(170, 140, '125,3° + 125,3° + 109,5° = 360°'.replace(/,/g, I18N.lang === 'de' ? ',' : '.'), 9.5, 'middle', 'var(--text)', 700); else s.txt(170, 140, (st.sshape === 'cube' ? '4 · 90°' : '3 · 120°') + ' = 360°', 9.5, 'middle', 'var(--text)', 700);
+      if (st.sshape === 'trunc') s.txt(170, 140, '125,3° + 125,3° + 109,5° ≈ 360°'.replace(/,/g, I18N.lang === 'de' ? ',' : '.'), 9.5, 'middle', 'var(--text)', 700); else s.txt(170, 140, (st.sshape === 'cube' ? '4 · 90°' : '3 · 120°') + ' = 360°', 9.5, 'middle', 'var(--text)', 700);
     }
   }
   return {
