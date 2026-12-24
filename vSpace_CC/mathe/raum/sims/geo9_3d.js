@@ -93,7 +93,7 @@ function makeFlat(init) {
       const sc = 17, O = [100, 150], P = (x, y) => [O[0] + x * sc, O[1] - y * sc];
       poly([P(0, 0), P(8, 0), P(0, 6)], 'fill:#8fb07a;fill-opacity:0.35;stroke:var(--text);stroke-width:2');
       for (let x = 0; x <= 8; x++) for (let y = 0; y <= 6; y++) s.el('circle', { cx: P(x, y)[0], cy: P(x, y)[1], r: 0.9, style: 'fill:var(--muted)' });
-      if (st.hilfe && !st.hide) { [[[0, 0], [2, 2]], [[8, 0], [2, 2]], [[0, 6], [2, 2]]].forEach(([a, b]) => { const d = [b[0] - a[0], b[1] - a[1]]; line(...P(...a), ...P(a[0] + d[0] * 1.6, a[1] + d[1] * 1.6), 'stroke:#2a9d5a;stroke-dasharray:3 2'); }); }
+      if (st.hilfe && !st.hide) { [[[0, 0], [2, 2], 12 / 7], [[8, 0], [2, 2], 4 / 3], [[0, 6], [2, 2], 1.5]].forEach(([a, b, k]) => { const d = [b[0] - a[0], b[1] - a[1]]; line(...P(...a), ...P(a[0] + d[0] * k, a[1] + d[1] * k), 'stroke:#2a9d5a;stroke-dasharray:3 2'); }); }
       const q = pool(st.qx, st.qy);
       if (!st.hide && q.r > 0) s.el('circle', { cx: P(st.qx, st.qy)[0], cy: P(st.qx, st.qy)[1], r: q.r * sc, style: 'fill:#4aa3d8;fill-opacity:0.5;stroke:#2f6fae' });
       s.el('circle', { cx: P(st.qx, st.qy)[0], cy: P(st.qx, st.qy)[1], r: 2.5, style: 'fill:#2f6fae' });
@@ -160,7 +160,7 @@ function createView(container, flat) {
       const q = pool(st.qx, st.qy), c = V(st.qx, st.qy, 0.004);
       if (!st.hide && q.r > 0) { add(new THREE.CylinderGeometry(q.r * s, q.r * s, 0.006, 40), mat(0x4aa3d8, { roughness: 0.2 }), c.x, 0.004, c.z); label(0, V(st.qx, st.qy, 0.02), 'r = ' + f1(q.r) + ' m'); }
       add(new THREE.CylinderGeometry(0.003, 0.003, 0.02, 8), mat(0x2f6fae), c.x, 0.012, c.z);
-      if (st.hilfe && !st.hide) [[[0, 0], [2, 2]], [[8, 0], [2, 2]], [[0, 6], [2, 2]]].forEach(([a, b]) => { const d = [b[0] - a[0], b[1] - a[1]]; lineP([V(...a, 0.006), V(a[0] + d[0] * 1.6, a[1] + d[1] * 1.6, 0.006)], 0x2a9d5a, true); });
+      if (st.hilfe && !st.hide) [[[0, 0], [2, 2], 12 / 7], [[8, 0], [2, 2], 4 / 3], [[0, 6], [2, 2], 1.5]].forEach(([a, b, k]) => { const d = [b[0] - a[0], b[1] - a[1]]; lineP([V(...a, 0.006), V(a[0] + d[0] * k, a[1] + d[1] * k, 0.006)], 0x2a9d5a, true); });
     } else if (Mo === 'schwer') {
       const s = 0.025, P = (x, y) => [(x - 4.5) * s, -(y - 3) * s], c = centroid(st.cx), ok = c[0] === st.nx && c[1] === st.ny, H = 0.06;
       add(new THREE.BoxGeometry(0.3, 0.002, 0.22), mat(0xb08a60, { roughness: 0.8 }), 0, 0.001, 0);
@@ -169,7 +169,7 @@ function createView(container, flat) {
       const pts = [[0, 0], [6, 0], [st.cx, 6]].map(([x, y]) => P(x, y)).map(([x, z]) => [x - nd[0], z - nd[1]]);
       const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))), geo = new THREE.ExtrudeGeometry(sh, { depth: 0.004, bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
       const plate = new THREE.Mesh(geo, mat(0xc9a86a)); grp.add(plate);
-      if (!ok && !st.hide) { const off = [c[0] - st.nx, c[1] - st.ny], ax = V3(-off[1], 0, -off[0]).normalize(); grp.setRotationFromAxisAngle(ax, -0.35); }
+      if (!ok && !st.hide) { const off = [c[0] - st.nx, c[1] - st.ny], ax = V3(-off[1], 0, -off[0]).normalize(); grp.setRotationFromAxisAngle(ax, 0.35); }
       if (st.sh && !st.hide) { const V = [[0, 0], [6, 0], [st.cx, 6]]; V.forEach((v, i) => { const o = [V[(i + 1) % 3], V[(i + 2) % 3]], m = [(o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2], a = P(...v), b = P(...m); const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(a[0] - nd[0], 0.005, a[1] - nd[1]), V3(b[0] - nd[0], 0.005, b[1] - nd[1])]), new THREE.LineBasicMaterial({ color: 0x2f6fae })); grp.add(l); }); }
       label(0, V3(P(0, 0)[0], 0.01, P(0, 0)[1]), 'A'); label(1, V3(P(6, 0)[0], 0.01, P(6, 0)[1]), 'B'); label(2, V3(P(st.cx, 6)[0], 0.01, P(st.cx, 6)[1]), 'C');
     } else {

@@ -88,12 +88,12 @@ function makeFlat(init) {
       line(x0 - 10, y0, 320, y0, 'stroke:var(--muted)');
       ['3', '2', '1', '0'].forEach((k, i) => { const x = x0 + i * 65, h = st.hide ? 0 : P[k] / mx * H, on = st.sel === 'alle' || st.sel === k;
         s.el('rect', { x, y: y0 - h, width: 40, height: h, style: `fill:${cols[k]};opacity:${on ? 0.9 : 0.3}` });
-        tx(x + 20, y0 + 12, T(STR.selO[k]), 7.5); tx(x + 20, y0 + 22, ['8', '12 · (n − 2)', '6 · (n − 2)²', '(n − 2)³'][i], 7);
+        tx(x + 20, y0 + 12, T(STR.selO[k]), 7.5); tx(x + 20, y0 + 22, st.hide ? '' : ['8', '12 · (n − 2)', '6 · (n − 2)²', '(n − 2)³'][i], 7);
         tx(x + 20, y0 - h - 4, st.hide ? '?' : N(P[k], 0), 9, 'middle', 'var(--text)', 700); });
     } else if (Mo === 'umfang') {
-      const x0 = 30, y0 = 120, sc = 0.45, D = st.d * sc, dist = st.n * Math.PI * st.d * sc;
+      const x0 = 30, y0 = 120, sc = st.n * Math.PI * st.d > 600 ? 0.36 : 0.45, D = st.d * sc, dist = st.n * Math.PI * st.d * sc;
       line(10, y0, 330, y0, 'stroke:var(--muted)');
-      for (let m = 0; m <= 6; m++) { const x = x0 + m * 100 * sc; line(x, y0, x, y0 + 5, 'stroke:var(--muted)'); tx(x, y0 + 14, N(m, 0) + ' m', 7); }
+      for (let m = 0; m <= (sc < 0.4 ? 8 : 6); m++) { const x = x0 + m * 100 * sc; line(x, y0, x, y0 + 5, 'stroke:var(--muted)'); tx(x, y0 + 14, N(m, 0) + ' m', 7); }
       const cx = x0 + (st.hide ? 0 : dist); s.el('circle', { cx, cy: y0 - D / 2, r: D / 2, style: 'fill:none;stroke:#2f6fae;stroke-width:2' });
       if (!st.hide && dist > 0) { s.el('rect', { x: x0, y: y0 - 3, width: dist, height: 3, style: 'fill:#d0632c' }); tx(x0 + dist, y0 - D - 6, N(rd(st.n * Math.PI * st.d / 100, 2), 2) + ' m', 8, 'middle', 'var(--text)', 700); }
       if (st.hide) tx(200, 80, '?', 16, 'middle', 'var(--text)', 700);

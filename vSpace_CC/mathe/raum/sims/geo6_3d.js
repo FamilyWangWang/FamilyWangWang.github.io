@@ -83,7 +83,7 @@ function makeFlat(init) {
     } else if (Mo === 'mitte') {
       const X = u => 170 + u * 15, Y = v => 90 - v * 15;
       for (let u = -4; u <= 4; u++) for (let v = -4; v <= 4; v++) s.el('circle', { cx: X(u), cy: Y(v), r: 0.9, style: 'fill:var(--muted)' });
-      if (st.hilfe && !st.hide) { line(X(0), Y(-5), X(0), Y(5), 'stroke:#2a9d5a;stroke-dasharray:3 2'); s.el('circle', { cx: X(0), cy: Y(0), r: Math.sqrt(20) * 15, style: 'fill:none;stroke:#2a9d5a;opacity:0.6' }); }
+      if (st.hilfe && !st.hide) { [[0, 5], [4.5, 1.5], [-3.5, 3.5]].forEach(([dx, dy]) => line(X(-dx), Y(-dy), X(dx), Y(dy), 'stroke:#2a9d5a;stroke-dasharray:3 2')); s.el('circle', { cx: X(0), cy: Y(0), r: Math.sqrt(20) * 15, style: 'fill:none;stroke:#2a9d5a;opacity:0.6' }); }
       Object.entries(HOUSES).forEach(([k, [u, v]]) => { s.el('rect', { x: X(u) - 5, y: Y(v) - 5, width: 10, height: 10, style: 'fill:#a0522d' }); tx(X(u) + 9, Y(v) + 3, k, 8, 'start', 'var(--text)', 700); });
       s.el('circle', { cx: X(st.px), cy: Y(st.py), r: 5, style: 'fill:#2f6fae' }); tx(X(st.px) - 8, Y(st.py) + 3, 'P', 8, 'end', '#2f6fae', 700);
       if (!st.hide) Object.values(HOUSES).forEach(([u, v]) => line(X(st.px), Y(st.py), X(u), Y(v), 'stroke:#2f6fae;opacity:0.5'));
