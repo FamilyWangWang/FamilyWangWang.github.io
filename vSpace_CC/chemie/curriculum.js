@@ -122,14 +122,14 @@
         ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', deep: true, pre: ['B-D05', 'R-D02'] }],
         ['D08', 'Orbitale: Formen und Knotenflächen', '原子轨道：形状与节面', 'Orbitals: shapes and nodes', { status: 'ready', deep: true, pre: ['B-D03'] }],
         ['D09', 'Elektronenkonfiguration und Ionisierungsenergien', '电子排布与逐级电离能', 'Electron configuration and ionisation energies', { status: 'ready', deep: true, pre: ['B-D08', 'B-B02'] }],
-        ['D10', 'Kohlenstoff: Diamant, Graphit, Fulleren', '碳：金刚石、石墨、富勒烯', 'Carbon: diamond, graphite, fullerene', { status: 'ready', pre: ['B-D03'] }],
-        ['D11', 'Silicate: vom Tetraeder zum Quarz', '硅酸盐：从四面体到石英', 'Silicates: from tetrahedron to quartz', { status: 'ready', pre: ['B-C03'] }],
-        ['D12', 'Eis: warum es schwimmt', '冰为什么会浮起来', 'Ice: why it floats', { status: 'ready', pre: ['B-C04'] }],
-        ['D13', 'Radienverhältnis und Koordinationszahl', '半径比与配位数', 'Radius ratio and coordination number', { status: 'ready', pre: ['B-D02'] }],
-        ['D14', 'Molekülorbitale: warum es H₂ gibt, aber kein He₂', '分子轨道：为什么有 H₂ 却没有 He₂', 'Molecular orbitals: why H₂ exists but He₂ does not', { status: 'ready', pre: ['B-D08'] }],
-        ['D15', 'Sauerstoff ist magnetisch: das MO-Schema von O₂', '氧有磁性：O₂ 的分子轨道能级图', 'Oxygen is magnetic: the MO diagram of O₂', { status: 'ready', pre: ['B-D14', 'B-D09'] }],
-        ['D16', 'Benzol im MO-Bild: aromatisch nach Hückel', '分子轨道中的苯：休克尔芳香性', 'Benzene in the MO picture: Hückel aromaticity', { status: 'ready', pre: ['B-D15', 'C-D02'] }],
-        ['D17', 'Woodward-Hoffmann: die Diels-Alder-Reaktion', '伍德沃德–霍夫曼规则：狄尔斯–阿尔德反应', 'Woodward–Hoffmann: the Diels–Alder reaction', { status: 'ready', pre: ['B-D16', 'C-D20'] }]
+        ['D10', 'Kohlenstoff: Diamant, Graphit, Fulleren', '碳：金刚石、石墨、富勒烯', 'Carbon: diamond, graphite, fullerene', { status: 'ready', deep: true, pre: ['B-D03'] }],
+        ['D11', 'Silicate: vom Tetraeder zum Quarz', '硅酸盐：从四面体到石英', 'Silicates: from tetrahedron to quartz', { status: 'ready', deep: true, pre: ['B-C03'] }],
+        ['D12', 'Eis: warum es schwimmt', '冰为什么会浮起来', 'Ice: why it floats', { status: 'ready', deep: true, pre: ['B-C04'] }],
+        ['D13', 'Radienverhältnis und Koordinationszahl', '半径比与配位数', 'Radius ratio and coordination number', { status: 'ready', deep: true, pre: ['B-D02'] }],
+        ['D14', 'Molekülorbitale: warum es H₂ gibt, aber kein He₂', '分子轨道：为什么有 H₂ 却没有 He₂', 'Molecular orbitals: why H₂ exists but He₂ does not', { status: 'ready', deep: true, pre: ['B-D08'] }],
+        ['D15', 'Sauerstoff ist magnetisch: das MO-Schema von O₂', '氧有磁性：O₂ 的分子轨道能级图', 'Oxygen is magnetic: the MO diagram of O₂', { status: 'ready', deep: true, pre: ['B-D14', 'B-D09'] }],
+        ['D16', 'Benzol im MO-Bild: aromatisch nach Hückel', '分子轨道中的苯：休克尔芳香性', 'Benzene in the MO picture: Hückel aromaticity', { status: 'ready', deep: true, pre: ['B-D15', 'C-D02'] }],
+        ['D17', 'Woodward-Hoffmann: die Diels-Alder-Reaktion', '伍德沃德–霍夫曼规则：狄尔斯–阿尔德反应', 'Woodward–Hoffmann: the Diels–Alder reaction', { status: 'ready', deep: true, pre: ['B-D16', 'C-D20'] }]
       ]
     },
     {
@@ -147,8 +147,8 @@
         ['C04', 'Oxidation der Alkohole', '醇的氧化', 'Oxidation of alcohols', { status: 'ready', deep: true, pre: ['C-C03'] }],
         ['C05', 'Ester', '酯', 'Esters', { status: 'ready', deep: true, pre: ['C-C04', 'R-D01'] }],
         ['C06', 'Carbonsäuren', '羧酸', 'Carboxylic acids', { status: 'ready', deep: true, pre: ['C-C04'] }],
-        ['D01', 'Chiralität: Moleküle und ihr Spiegelbild', '手性：分子和它的镜像', 'Chirality: molecules and their mirror images', { status: 'ready', pre: ['C-C03', 'B-C03'] }],
-        ['D02', 'Benzol und die Aromaten', '苯与芳香族化合物', 'Benzene and aromatic compounds', { status: 'ready', pre: ['C-C02'] }],
+        ['D01', 'Chiralität: Moleküle und ihr Spiegelbild', '手性：分子和它的镜像', 'Chirality: molecules and their mirror images', { status: 'ready', deep: true, pre: ['C-C03', 'B-C03'] }],
+        ['D02', 'Benzol und die Aromaten', '苯与芳香族化合物', 'Benzene and aromatic compounds', { status: 'ready', deep: true, pre: ['C-C02'] }],
         ['D03', 'Kunststoffe: vom Monomer zum Polymer', '塑料：从单体到聚合物', 'Plastics: from monomer to polymer', { status: 'ready', pre: ['C-C02'] }],
         ['D04', 'Seifen und Tenside', '肥皂与表面活性剂', 'Soaps and surfactants', { status: 'ready', pre: ['C-C05'] }],
         ['D05', 'Aminosäuren und Proteine', '氨基酸与蛋白质', 'Amino acids and proteins', { status: 'ready', pre: ['C-C06', 'C-D01'] }],

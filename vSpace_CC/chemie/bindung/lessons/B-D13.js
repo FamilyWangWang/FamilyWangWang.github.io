@@ -62,9 +62,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('r:8:0.92:ok'),
       done: {
-        de: '0,92 ≥ 0,732: Das große Cs⁺-Ion berührt alle 8 Cl⁻-Ionen in den Ecken eines Würfels. Tatsächlich hat CsCl die KZ 8, wie in der Elementarzelle zu sehen.',
-        zh: '0.92 ≥ 0.732：较大的 Cs⁺ 与位于立方体顶点的全部 8 个 Cl⁻ 接触。CsCl 的配位数确实是 8，正如在晶胞中看到的那样。',
-        en: '0.92 ≥ 0.732: the large Cs⁺ ion touches all 8 Cl⁻ ions at the corners of a cube. CsCl does indeed have CN 8, as seen in the unit cell.'
+        de: '0,92 ≥ 0,732: Das große Cs⁺-Ion berührt alle 8 Cl⁻-Ionen in den Ecken eines Würfels. Tatsächlich hat CsCl die KZ 8, wie du es in der Lektion „Elementarzellen“ gesehen hast.',
+        zh: '0.92 ≥ 0.732：较大的 Cs⁺ 与位于立方体顶点的全部 8 个 Cl⁻ 接触。CsCl 的配位数确实是 8，正如在“晶胞”一课中看到的那样。',
+        en: '0.92 ≥ 0.732: the large Cs⁺ ion touches all 8 Cl⁻ ions at the corners of a cube. CsCl does indeed have CN 8, as you saw in the lesson “Unit cells”.'
       }
     },
     {

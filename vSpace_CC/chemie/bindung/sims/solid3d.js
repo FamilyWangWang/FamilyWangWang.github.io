@@ -256,7 +256,7 @@ function makeFlat(init) {
     if (api) api.changed();
   }
   function draw() {
-    svg.innerHTML = ''; const s = svgKit(svg), M = st.mode, H = st.hide, hl = '#fbeec4';
+    svg.innerHTML = ''; const s = svgKit(svg), M = st.mode, H = st.hide, hl = 'var(--accent-soft)';
     if (M === 'carbon') {
       svg.setAttribute('viewBox', '0 0 340 150');
       const cols = ['diamond', 'graphite', 'c60'], X = [170, 235, 300];

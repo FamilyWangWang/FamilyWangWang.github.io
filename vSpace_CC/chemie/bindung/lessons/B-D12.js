@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { mode: 'ice', state: 'ice', hb: true, nb: false, locked: ['state', 'hb', 'nb'] },
+      sim: { mode: 'ice', state: 'ice', hb: true, nb: false, hide: true, locked: ['state', 'hb', 'nb'] },
       text: {
         de: 'Fast alle Stoffe sind im festen Zustand dichter als im flüssigen. Wasser ist die bekannteste Ausnahme: Eis schwimmt.\n\nDer Grund liegt im Aufbau. Jedes H₂O-Molekül (O rot, H weiß) bildet [[wasserstoffbruecke|Wasserstoffbrücken]] (blau gestrichelt) zu seinen Nachbarn. Im Eis ordnen sich diese Brücken zu einem regelmäßigen Netz. Von oben gesehen erkennt man sechseckige Kanäle, daher auch die sechseckige Form der Schneeflocken.',
         zh: '几乎所有物质在固态时都比液态时密度大。水是最著名的例外：冰会浮在水面上。\n\n原因在于结构。每个 H₂O 分子（O 红色，H 白色）与相邻分子形成[[wasserstoffbruecke|氢键]]（蓝色虚线）。在冰中，这些氢键排列成规则的网络。从上方看能认出六边形的通道，雪花的六角形也由此而来。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { mode: 'ice', state: 'ice', hb: true, nb: false, reset: true, locked: ['state'] },
+      sim: { mode: 'ice', state: 'ice', hb: true, nb: false, hide: true, reset: true, locked: ['state'] },
       text: {
         de: 'Markiere ein Molekül und seine nächsten Nachbarn. Wie viele sind es?',
         zh: '标出一个分子及其最近的相邻分子。一共有几个？',
@@ -32,9 +32,9 @@ Lab.lesson({
       type: 'predict',
       sim: { mode: 'ice', state: 'ice', hb: true, nb: false, hide: true, locked: ['state', 'hb', 'nb'] },
       text: {
-        de: 'Beim Schmelzen (bei 0 °C) brechen viele Wasserstoffbrücken, und das starre Netz fällt teilweise zusammen. Was passiert mit dem Volumen einer bestimmten Masse?',
-        zh: '熔化时（0 °C），许多氢键断裂，刚性网络部分塌陷。一定质量的物质体积会怎样变化？',
-        en: 'On melting (at 0 °C) many hydrogen bonds break and the rigid network partly collapses. What happens to the volume of a given mass?'
+        de: 'Beim Schmelzen (bei 0 °C) bricht ein Teil der Wasserstoffbrücken, und das starre Netz fällt teilweise zusammen. Was passiert mit dem Volumen einer bestimmten Masse?',
+        zh: '熔化时（0 °C），一部分氢键断裂，刚性网络部分塌陷。一定质量的物质体积会怎样变化？',
+        en: 'On melting (at 0 °C) some of the hydrogen bonds break and the rigid network partly collapses. What happens to the volume of a given mass?'
       },
       options: [
         { de: 'Es wird kleiner.', zh: '变小。', en: 'It decreases.' },

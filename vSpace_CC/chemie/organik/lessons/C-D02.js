@@ -48,7 +48,7 @@ Lab.lesson({
       sim: { mol: 'benzol', hide: false, locked: ['mol', 'test'] },
       text: {
         de: 'Jedes C-Atom im Ring hat ein p-Orbital, das senkrecht zur Ringebene steht. Diese sechs p-Orbitale überlappen nicht paarweise, sondern **rundherum**. Die sechs π-Elektronen gehören deshalb dem ganzen Ring: Sie sind [[delokalisiert]] und bilden je einen Elektronenring über und unter dem Molekül.\n\nMan zeichnet Benzol deshalb oft als Sechseck mit einem Kreis darin. Die beiden Kekulé-Formeln (Doppelbindungen „links herum“ oder „rechts herum“) sind nur Grenzformeln; die Wirklichkeit liegt dazwischen. Das nennt man [[mesomerie]].',
-        zh: '环中每个 C 原子都有一个垂直于环平面的 p 轨道。这六个 p 轨道不是两两重叠，而是**首尾相接地连成一圈**重叠。因此六个 π 电子属于整个环：它们是[[delokalisiert]]的，在分子的上方和下方各形成一个电子环。\n\n因此苯常画成内含一个圆圈的六边形。两个凯库勒式（双键位置不同）只是极限式；真实情况介于两者之间。这称为[[mesomerie]]。',
+        zh: '环中每个 C 原子都有一个垂直于环平面的 p 轨道。这六个 p 轨道不是两两重叠，而是**首尾相接地连成一圈**重叠。因此六个 π 电子属于整个环：它们是[[delokalisiert|离域]]的，在分子的上方和下方各形成一个电子环。\n\n因此苯常画成内含一个圆圈的六边形。两个凯库勒式（双键位置不同）只是极限式；真实情况介于两者之间。这称为[[mesomerie]]。',
         en: 'Each C atom in the ring has a p orbital standing perpendicular to the ring plane. These six p orbitals do not overlap in pairs but **all the way round**. The six π electrons therefore belong to the whole ring: they are [[delokalisiert]] and form an electron ring above and below the molecule.\n\nThat is why benzene is often drawn as a hexagon with a circle inside. The two Kekulé formulas (double bonds in one position or the other) are only limiting structures; reality lies in between. This is called [[mesomerie]].'
       }
     },
@@ -134,7 +134,7 @@ Lab.lesson({
       sim: { mol: 'benzol', hide: false, locked: [] },
       text: {
         de: '**Zusammenfassung**\n\n<ul><li>[[benzol]] C₆H₆: ebener Sechsring, alle C–C-Bindungen 139 pm.</li><li>Die sechs π-Elektronen sind über den ganzen Ring [[delokalisiert]]; die Kekulé-Formeln sind nur Grenzformeln ([[mesomerie]]).</li><li>Der Ring ist besonders stabil (Mesomerieenergie ≈ 150 kJ/mol): Benzol entfärbt Bromwasser nicht und reagiert eher durch Substitution als durch Addition.</li><li>Verbindungen mit diesem Ring heißen [[aromat]]en.</li></ul>',
-        zh: '**小结**\n\n<ul><li>[[benzol]] C₆H₆：平面六元环，所有 C–C 键长 139 pm。</li><li>六个 π 电子[[delokalisiert]]在整个环上；凯库勒式只是极限式（[[mesomerie]]）。</li><li>这个环特别稳定（共振能 ≈ 150 kJ/mol）：苯不能使溴水褪色，更容易发生取代反应而不是加成反应。</li><li>含有这种环的化合物叫作[[aromat]]。</li></ul>',
+        zh: '**小结**\n\n<ul><li>[[benzol]] C₆H₆：平面六元环，所有 C–C 键长 139 pm。</li><li>六个 π 电子[[delokalisiert|离域]]在整个环上；凯库勒式只是极限式（[[mesomerie]]）。</li><li>这个环特别稳定（共振能 ≈ 150 kJ/mol）：苯不能使溴水褪色，更容易发生取代反应而不是加成反应。</li><li>含有这种环的化合物叫作[[aromat]]。</li></ul>',
         en: '**Summary**\n\n<ul><li>[[benzol]] C₆H₆: flat six-membered ring, all C–C bonds 139 pm.</li><li>The six π electrons are [[delokalisiert]] over the whole ring; the Kekulé formulas are only limiting structures ([[mesomerie]]).</li><li>The ring is particularly stable (resonance energy ≈ 150 kJ/mol): benzene does not decolourise bromine water and reacts by substitution rather than addition.</li><li>Compounds with this ring are called [[aromat]]s.</li></ul>'
       }
     }

@@ -250,7 +250,7 @@ function makeFlat(init) {
     if (M === 'h2') {
       const H = H2[st.mol], eb = Math.min(2, H.e), ea = Math.max(0, H.e - 2);
       s.txt(10, 12, T(STR.Eaxis) + ' ↑', 9, 'start', 'var(--muted)', 600);
-      const yA = 95, yB = 130, yS = 60, xL = 25, xR = 125, xM = 75;
+      const yA = 95, yB = 127, yS = 48, xL = 25, xR = 125, xM = 75;
       lev(xL, yA, 24); lev(xR, yA, 24); lev(xM, yB, 28, true); lev(xM, yS, 28, true);
       dash(xL + 12, yA, xM - 14, yB); dash(xR - 12, yA, xM + 14, yB); dash(xL + 12, yA, xM - 14, yS); dash(xR - 12, yA, xM + 14, yS);
       s.txt(xL, yA + 13, '1s', 9, 'middle', 'var(--muted)', 600); s.txt(xR, yA + 13, '1s', 9, 'middle', 'var(--muted)', 600);

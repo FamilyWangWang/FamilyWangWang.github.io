@@ -4,7 +4,7 @@
    horizontal x axis (tilt), both in 30° steps, and laid over the original (overlay). It coincides with the original
    if every atom meets an atom of the same element (distance < 0.3 Å).
      CHBrClF: four different substituents → chiral, no rotation works.
-     CH2BrCl: two H → mirror symmetric; the mirror image coincides after turning by 120° or 240°.
+     CH2BrCl: two H → mirror symmetric; the mirror image coincides after turning by 120°.
      lactic acid CH3–CH(OH)–COOH: the original is L-(S)-lactic acid (from muscles), the mirror image D-(R).
    CIP sense from the triple product of the three highest-priority directions a, b, c: (a × b) · c > 0 → S.
    apply(cfg) keys: mol ('bcf' | 'ch2' | 'milch'), turn, tilt (deg), overlay (bool), hide (no match verdict and no
