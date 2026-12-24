@@ -27,6 +27,7 @@ const STR = {
   roPa: L3('α = {a}° · {t} = {b}°', 'α = {a}° · {t} = {b}°', 'α = {a}° · {t} angle = {b}°'),
   roMi: L3('Abstände: zu A {a} m, zu B {b} m, zu C {c} m', '距离：到 A {a} m，到 B {b} m，到 C {c} m', 'Distances: to A {a} m, to B {b} m, to C {c} m'),
   roH: L3('{n} Personen · {h} Handschläge', '{n} 人 · 握手 {h} 次', '{n} people · {h} handshakes'),
+  roG1: L3('Ziel {m} nach Osten, {k} nach Norden · 1 kürzester Weg', '目标：向东 {m}，向北 {k} · 1 条最短路线', 'Target {m} east, {k} north · 1 shortest route'),
   roG: L3('Ziel {m} nach Osten, {k} nach Norden · {w} kürzeste Wege', '目标：向东 {m}，向北 {k} · {w} 条最短路线', 'Target {m} east, {k} north · {w} shortest routes'),
   tPa: L3('Winkel an der Kreuzung', '交叉口处的角', 'Angles at the crossing'), tMi: L3('Lageplan', '位置图', 'Site plan'), tH: L3('Handschläge', '握手次数', 'Handshakes'), tG: L3('Anzahl der Wege an jeder Kreuzung', '每个路口的路线数', 'Number of routes at each crossing'),
   hint: L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'), schem: L3('Diagramm', '图表', 'Diagram')
@@ -57,7 +58,7 @@ function makeFlat(init) {
     if (Mo === 'para') { see(`pa:${st.al}:${st.typ}`); ro = T(STR.roPa).replace('{a}', N(st.al, 0)).replace('{t}', T(STR.typO[st.typ])).replace('{b}', N(pairAng(st.al, st.typ), 0)); }
     else if (Mo === 'mitte') { see(`mi:${st.px}:${st.py}`); const P = [st.px, st.py]; ro = T(STR.roMi).replace('{a}', f1(dist(P, HOUSES.A))).replace('{b}', f1(dist(P, HOUSES.B))).replace('{c}', f1(dist(P, HOUSES.C))); }
     else if (Mo === 'hand') { see(`h:${st.n}`); ro = T(STR.roH).replace('{n}', N(st.n, 0)).replace('{h}', N(hands(st.n), 0)); }
-    else { see(`g:${st.gm}:${st.gn}`); ro = T(STR.roG).replace('{m}', N(st.gm, 0)).replace('{k}', N(st.gn, 0)).replace('{w}', N(binom(st.gm + st.gn, st.gm), 0)); }
+    else { see(`g:${st.gm}:${st.gn}`); ro = T(st.gm && st.gn ? STR.roG : STR.roG1).replace('{m}', N(st.gm, 0)).replace('{k}', N(st.gn, 0)).replace('{w}', N(binom(st.gm + st.gn, st.gm), 0)); }
     if (st.hide) ro = '';
     readout.textContent = ro; readout.style.display = ro ? '' : 'none';
     draw();

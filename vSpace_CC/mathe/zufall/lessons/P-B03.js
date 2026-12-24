@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.total >= 1000,
       done: {
-        de: 'Die Säulen bilden ein Dach: Die 7 ist am häufigsten (etwa jeder sechste Wurf), nach außen werden die Säulen gleichmäßig kleiner. Die 2 und die 12 kommen nur selten vor – jeweils nur etwa in einem von 36 Würfen.',
-        zh: '柱子排成一个屋顶的形状：7 出现得最多（大约每六次一次），向两边柱子均匀地变矮。2 和 12 很少出现——各自大约 36 次才有一次。',
-        en: 'The bars form a roof: 7 is the most frequent (about one throw in six), and the bars shrink evenly towards both ends. 2 and 12 are rare – each only about once in 36 throws.'
+        de: 'Die Säulen bilden ungefähr ein Dach: Die 7 ist meist am häufigsten (etwa jeder sechste Wurf), nach außen werden die Säulen kleiner – mit kleinen Zufallsschwankungen. Die 2 und die 12 kommen nur selten vor – jeweils nur etwa in einem von 36 Würfen.',
+        zh: '柱子大致排成一个屋顶的形状：7 通常出现得最多（大约每六次一次），向两边柱子逐渐变矮——会有一些小的随机波动。2 和 12 很少出现——各自大约 36 次才有一次。',
+        en: 'The bars roughly form a roof: 7 is usually the most frequent (about one throw in six), and the bars shrink towards both ends – with small random fluctuations. 2 and 12 are rare – each only about once in 36 throws.'
       }
     },
     {
@@ -113,9 +113,9 @@ Lab.lesson({
       },
       goal: s => s.theory && s.total >= 5000,
       done: {
-        de: 'Je mehr Würfe, desto näher liegen die relativen Häufigkeiten an den Wahrscheinlichkeiten – ganz genau treffen sie sie aber fast nie. Wahrscheinlichkeiten sagen nichts über den nächsten Wurf, aber viel über sehr viele Würfe.',
-        zh: '掷得越多，频率就越接近概率——但几乎从来不会完全相等。概率不能预言下一次的结果，却能很好地描述很多很多次的结果。',
-        en: 'The more throws, the closer the relative frequencies get to the probabilities – but they almost never hit them exactly. Probabilities say nothing about the next throw, but a lot about very many throws.'
+        de: 'Je mehr Würfe, desto näher liegen die relativen Häufigkeiten in der Regel an den Wahrscheinlichkeiten – ganz genau treffen sie sie aber fast nie. Wahrscheinlichkeiten sagen nichts über den nächsten Wurf, aber viel über sehr viele Würfe.',
+        zh: '掷得越多，频率通常就越接近概率——但几乎从来不会完全相等。概率不能预言下一次的结果，却能很好地描述很多很多次的结果。',
+        en: 'The more throws, the closer the relative frequencies usually get to the probabilities – but they almost never hit them exactly. Probabilities say nothing about the next throw, but a lot about very many throws.'
       }
     },
     {

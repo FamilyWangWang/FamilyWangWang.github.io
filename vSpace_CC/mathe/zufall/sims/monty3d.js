@@ -56,14 +56,15 @@ function makeFlat(init) {
     if (st.n === 3) see('hand:' + strat);
   }
   function auto() {
-    const s = st.stats[st.n][st.strat];
+    const s = st.stats[st.n][st.strat]; let last;
     for (let g = 0; g < 100; g++) {
       const car = rnd(st.n), pick = rnd(st.n);
       const win = st.strat === 'stay' ? pick === car : pick !== car; // switching wins exactly when the first pick was wrong
       s[0]++; if (win) s[1]++;
+      last = [car, pick];
     }
     // show the last game of the batch on the stage
-    newGame(); choose(rnd(st.n)); st.final = st.strat === 'stay' ? st.pick : st.other; st.phase = 'done';
+    newGame(); st.car = last[0]; choose(last[1]); st.final = st.strat === 'stay' ? st.pick : st.other; st.phase = 'done';
   }
   function compute() { for (const n of [3, 10]) for (const k of ['stay', 'sw']) if (st.stats[n][k][0] >= 100) see('auto:' + n + ':' + k); }
   function makeDoorButtons() {

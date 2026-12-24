@@ -62,9 +62,9 @@ Lab.lesson({
       },
       goal: s => s.prev === 20,
       done: {
-        de: 'Jetzt sind 80 krank: 72 positive Kranke, und 10 % von 320 Gesunden = 32 falsch Positive. P(krank | positiv) = 72 : 104 ≈ 0,69. Derselbe Test ist viel aussagekräftiger, wenn die Krankheit häufig ist. Deshalb testet man bei seltenen Krankheiten nach einem positiven Ergebnis noch einmal genauer nach.',
-        zh: '现在有 80 人患病：72 个阳性患者；另外 320 个健康人的 10 % = 32 个假阳性。P(患病 | 阳性) = 72 ÷ 104 ≈ 0.69。同一种检测，在疾病常见时可信得多。所以对罕见病，检测阳性后还要再做更准确的检查。',
-        en: 'Now 80 are ill: 72 ill and positive, and 10 % of 320 healthy = 32 false positives. P(ill | positive) = 72 ÷ 104 ≈ 0.69. The same test tells you much more when the illness is common. That is why, for rare illnesses, a positive result is followed by a more precise second test.'
+        de: 'Jetzt sind 80 krank: 72 positive Kranke, und 10 % von 320 Gesunden = 32 falsch Positive. P(krank | positiv) = 72 : 104 ≈ 0,69. Dasselbe positive Ergebnis sagt viel mehr aus, wenn die Krankheit häufig ist. Deshalb testet man bei seltenen Krankheiten nach einem positiven Ergebnis noch einmal genauer nach.',
+        zh: '现在有 80 人患病：72 个阳性患者；另外 320 个健康人的 10 % = 32 个假阳性。P(患病 | 阳性) = 72 ÷ 104 ≈ 0.69。同样是阳性结果，在疾病常见时可信得多。所以对罕见病，检测阳性后还要再做更准确的检查。',
+        en: 'Now 80 are ill: 72 ill and positive, and 10 % of 320 healthy = 32 false positives. P(ill | positive) = 72 ÷ 104 ≈ 0.69. The same positive result tells you much more when the illness is common. That is why, for rare illnesses, a positive result is followed by a more precise second test.'
       }
     },
     {

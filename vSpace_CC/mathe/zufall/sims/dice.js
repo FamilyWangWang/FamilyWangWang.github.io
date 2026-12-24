@@ -61,7 +61,7 @@
       txt(gx, 14, T(STR.trace), 13, 'start', 'var(--muted)');
       S_('line', { x1: gx, x2: gx + gw, y1: Y(1 / 6), y2: Y(1 / 6), style: 'stroke:#e3b552;stroke-width:3;stroke-dasharray:8 5' });
       txt(gx + gw - 4, Y(1 / 6) - 6, '1/6', 13, 'end', '#b07c14');
-      const line = (pts, color, w) => { if (pts.length < 2) return; S_('polyline', { points: pts.map(([n, v]) => `${X(n).toFixed(1)},${Y(v).toFixed(1)}`).join(' '), style: `fill:none;stroke:${color};stroke-width:${w}` }); };
+      const line = (all, color, w) => { const pts = all.filter(p => p[0] <= nmax); if (pts.length < 2) return; S_('polyline', { points: pts.map(([n, v]) => `${X(n).toFixed(1)},${Y(v).toFixed(1)}`).join(' '), style: `fill:none;stroke:${color};stroke-width:${w}` }); };
       st.old.forEach(p => line(p, 'var(--muted)', 1.5));
       line(st.series, '#2f6fae', 2.5);
     }

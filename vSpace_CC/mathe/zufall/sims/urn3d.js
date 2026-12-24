@@ -1,7 +1,7 @@
 /* Wahrscheinlichkeit – Urne in 3D (ES module). Logic, controls and tree diagram from sims/urn.js.
    A glass jar with red and blue balls; next to it a tray with two numbered hollows for the 1st and 2nd draw.
-   An animated run lifts a ball out of the jar into hollow 1, then one into hollow 2. Without replacement the first
-   ball stays out of the jar until the run is over. Registers window.Sims.urn3d(init). */
+   An animated run lifts a ball out of the jar into hollow 1, then one into hollow 2. Without replacement the
+   drawn balls stay out of the jar until the next run. Registers window.Sims.urn3d(init). */
 import { THREE, RoundedBoxGeometry, createBench, makeCanvasTexture } from '../../../shared/bench3d.js';
 
 const { I18N, el } = window.CC;
@@ -81,16 +81,19 @@ function createView(container, flat) {
       if (u < 1) { b.mesh.position.copy(arc(b.home, slots[s], u)); }
       else {
         resultBalls[s].material = mats[anim.res[s]]; resultBalls[s].visible = true;
-        // without replacement the first ball stays out until the run ends; with replacement it is back in the jar
+        // without replacement a drawn ball stays out of the jar until the next run; with replacement it is back in the jar
         b.mesh.position.copy(b.home);
-        b.mesh.visible = !(s === 0 && !anim.replace);
+        b.mesh.visible = anim.replace;
       }
     }
-    if (t >= 2 * D) { anim = null; balls.forEach(b => { b.mesh.visible = true; b.mesh.position.copy(b.home); }); showResult(); }
+    if (t >= 2 * D) { anim = null; showResult(); }
   }
   function showResult() {
     const st = flat.state;
     resultBalls.forEach((m, s) => { m.visible = !!st.last; if (st.last) m.material = mats[st.last[s]]; });
+    // without replacement the two balls on the tray are missing from the jar
+    const need = st.last && !st.replace ? st.last.slice() : [];
+    balls.forEach(b => { const k = need.indexOf(b.c); b.mesh.position.copy(b.home); b.mesh.visible = k < 0; if (k >= 0) need.splice(k, 1); });
   }
   bench.onFrame(frame);
   function sync() {

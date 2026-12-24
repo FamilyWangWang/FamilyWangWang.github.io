@@ -67,7 +67,7 @@ Lab.lesson({
         zh: '每一组试验都是这样吗？再开始**两组新的试验**，每组至少掷 1000 次。旧的几组会以灰色留在图上。',
         en: 'Is that so for every series? Start **two new series** and throw at least 1000 times in each. The old series stay in grey.'
       },
-      goal: s => s.seen.includes('series|3') && s.total >= 1000,
+      goal: s => s.seen.includes('series|3') && s.total >= 1000 && s.old.length > 1 && (s.old[s.old.length - 1].slice(-1)[0] || [0])[0] >= 1000,
       done: {
         de: 'Am Anfang gehen die Reihen ganz verschiedene Wege – jede ist anders. Mit wachsender Zahl der Würfe laufen aber alle wie in einem Trichter auf 1/6 zu.',
         zh: '一开始各组走的路完全不同——每组都不一样。但随着投掷次数增加，它们都像进了漏斗一样，向 1/6 靠拢。',
