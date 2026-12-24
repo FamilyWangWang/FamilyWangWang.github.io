@@ -87,12 +87,12 @@ Lab.lesson({
       questions: [
         {
           q: { de: 'Wann ist der Schnitt eines Kegels eine Parabel?', zh: '圆锥的截线什么时候是抛物线？', en: 'When is the section of a cone a parabola?' },
-          options: [{ de: 'Wenn die Ebene parallel zur Grundfläche ist.', zh: '平面平行于底面时。', en: 'When the plane is parallel to the base.' }, { de: 'Wenn die Ebene parallel zu einer Mantellinie ist.', zh: '平面平行于一条母线时。', en: 'When the plane is parallel to a generator.' }, { de: 'Wenn die Ebene durch die Spitze geht.', zh: '平面经过顶点时。', en: 'When the plane passes through the apex.' }],
+          options: [{ de: 'Wenn die Ebene parallel zur Grundfläche ist.', zh: '平面平行于底面时。', en: 'When the plane is parallel to the base.' }, { de: 'Wenn die Ebene parallel zu einer Mantellinie ist und nicht durch die Spitze geht.', zh: '平面平行于一条母线且不经过顶点时。', en: 'When the plane is parallel to a generator and does not pass through the apex.' }, { de: 'Wenn die Ebene durch die Spitze geht.', zh: '平面经过顶点时。', en: 'When the plane passes through the apex.' }],
           answer: 1,
           explain: { de: 'Parallel zur Grundfläche entsteht ein Kreis, durch die Spitze nur ein Punkt oder Geraden. Parallel zu einer Mantellinie schließt sich die Kurve nie – eine Parabel.', zh: '平行于底面得到圆，经过顶点只得到一个点或直线。平行于一条母线时曲线永远不闭合——是抛物线。', en: 'Parallel to the base gives a circle, through the apex only a point or lines. Parallel to a generator the curve never closes – a parabola.' }
         },
         {
-          q: { de: 'Ein Gärtner schlägt zwei Pflöcke ein, bindet eine 10 m lange Schnur an beide und zieht mit einem Stab, der die Schnur straff hält, eine Linie. Welche Form hat das Beet?', zh: '园丁钉下两根木桩，把一根 10 m 长的绳子两端系在木桩上，用一根棍子把绳子绷紧并画线。花坛是什么形状？', en: 'A gardener drives in two pegs, ties a 10 m string to both and draws a line with a stick that keeps the string taut. What shape is the flower bed?' },
+          q: { de: 'Ein Gärtner schlägt zwei Pflöcke weniger als 10 m voneinander entfernt ein, bindet eine 10 m lange Schnur an beide und zieht mit einem Stab, der die Schnur straff hält, eine Linie. Welche Form hat das Beet?', zh: '园丁钉下两根相距不到 10 m 的木桩，把一根 10 m 长的绳子两端系在木桩上，用一根棍子把绳子绷紧并画线。花坛是什么形状？', en: 'A gardener drives in two pegs less than 10 m apart, ties a 10 m string to both and draws a line with a stick that keeps the string taut. What shape is the flower bed?' },
           options: [{ de: 'Ein Kreis', zh: '圆', en: 'A circle' }, { de: 'Eine Ellipse', zh: '椭圆', en: 'An ellipse' }, { de: 'Eine Hyperbel', zh: '双曲线', en: 'A hyperbola' }],
           answer: 1,
           explain: { de: 'Für jeden Punkt der Linie ist die Summe der Abstände zu den Pflöcken 10 m – das ist genau die Ellipse mit den Pflöcken als Brennpunkten.', zh: '线上每一点到两根木桩的距离之和都是 10 m——这正是以木桩为焦点的椭圆。', en: 'For every point of the line the sum of the distances to the pegs is 10 m – exactly the ellipse with the pegs as foci.' }

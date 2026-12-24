@@ -246,6 +246,7 @@ function makeFlat(init) {
     apply(cfg) {
       if (cfg.reset) st.seen = [];
       ['mode', 'fam', 't', 'base', 'dual', 'size', 'mid', 'k', 'hl', 'view', 'eshape', 'n', 'sshape', 'gap'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
+      if (st.mode === 'arch') { const q = archSpecial(st.fam).find(x => Math.abs(x - st.t) < 0.02); if (q != null) st.t = q; }
       st.hide = !!cfg.hide; st.locked = cfg.locked ? cfg.locked.slice() : [];
       update();
     },

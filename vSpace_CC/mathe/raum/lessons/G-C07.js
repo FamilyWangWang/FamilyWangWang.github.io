@@ -92,9 +92,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('sph-sweep'),
       done: {
-        de: 'Auf der Höhe y hat der Kreis der Halbkugel den Radius √(r² − y²), also die Fläche π(r² − y²). Der Ring ist π r² minus der Kegelkreis π y² – genau dasselbe. Nach Cavalieri gilt also:\n\n<span class="formula">V<sub>Halbkugel</sub> = V<sub>Zylinder</sub> − V<sub>Kegel</sub> = π r³ − ⅓ π r³ = ⅔ π r³</span>\n\nund für die ganze [[kugel]] V = 4/3 · π · r³ – dasselbe Ergebnis wie beim Umfüllen in G-C03.',
-        zh: '在高度 y 处，半球截面圆的半径是 √(r² − y²)，面积为 π(r² − y²)。圆环是 π r² 减去圆锥截面 π y²——完全一样。由祖暅原理得：\n\n<span class="formula">V<sub>半球</sub> = V<sub>圆柱</sub> − V<sub>圆锥</sub> = π r³ − ⅓ π r³ = ⅔ π r³</span>\n\n整个[[kugel]]的体积 V = 4/3 · π · r³——和 G-C03 中倒水得到的结果一样。',
-        en: 'At height y the hemisphere’s disc has radius √(r² − y²), so area π(r² − y²). The ring is π r² minus the cone’s disc π y² – exactly the same. So by Cavalieri:\n\n<span class="formula">V<sub>hemisphere</sub> = V<sub>cylinder</sub> − V<sub>cone</sub> = π r³ − ⅓ π r³ = ⅔ π r³</span>\n\nand for the whole [[kugel]] V = 4/3 · π · r³ – the same result as pouring in G-C03.'
+        de: 'Auf der Höhe y hat der Kreis der Halbkugel den Radius √(r² − y²), also die Fläche π(r² − y²). Der Ring ist π r² minus der Kegelkreis π y² – genau dasselbe. Nach Cavalieri gilt also:\n\n<span class="formula">V<sub>Halbkugel</sub> = V<sub>Zylinder</sub> − V<sub>Kegel</sub> = π r³ − ⅓ π r³ = ⅔ π r³</span>\n\nund für die ganze [[kugel]] V = 4/3 · π · r³ – dasselbe Ergebnis wie beim Umfüllen in der Lektion „Die Kugel“.',
+        zh: '在高度 y 处，半球截面圆的半径是 √(r² − y²)，面积为 π(r² − y²)。圆环是 π r² 减去圆锥截面 π y²——完全一样。由祖暅原理得：\n\n<span class="formula">V<sub>半球</sub> = V<sub>圆柱</sub> − V<sub>圆锥</sub> = π r³ − ⅓ π r³ = ⅔ π r³</span>\n\n整个[[kugel]]的体积 V = 4/3 · π · r³——和“球”那一课中倒水得到的结果一样。',
+        en: 'At height y the hemisphere’s disc has radius √(r² − y²), so area π(r² − y²). The ring is π r² minus the cone’s disc π y² – exactly the same. So by Cavalieri:\n\n<span class="formula">V<sub>hemisphere</sub> = V<sub>cylinder</sub> − V<sub>cone</sub> = π r³ − ⅓ π r³ = ⅔ π r³</span>\n\nand for the whole [[kugel]] V = 4/3 · π · r³ – the same result as pouring in the lesson “The sphere”.'
       }
     },
     {

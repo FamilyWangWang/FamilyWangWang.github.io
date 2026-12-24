@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => ['edges', 'diag', 'net'].every(r => s.seen.includes('cube:' + r)),
       done: {
-        de: 'Im aufgeklappten Netz ist der kürzeste Weg eine **gerade Strecke**: 1 nach rechts, 2 nach oben, also √(1² + 2²) = √5 ≈ 2,24. Die Diagonale + Kante (≈ 2,41) hat einen Knick, der Weg an den Kanten (3) zwei.',
-        zh: '在展开图里，最短的路是一条**线段**：向右 1，向上 2，所以长 √(1² + 2²) = √5 ≈ 2.24。对角线 + 棱（≈ 2.41）有一个拐弯，沿棱走（3）有两个。',
-        en: 'In the unfolded net the shortest route is a **straight segment**: 1 to the right, 2 up, so √(1² + 2²) = √5 ≈ 2.24. Diagonal + edge (≈ 2.41) has one bend, the route along the edges (3) has two.'
+        de: 'Im aufgeklappten Netz ist der kürzeste Weg eine **gerade Strecke**: 1 nach rechts, 2 nach oben, also √(1² + 2²) = √5 ≈ 2,24. Die Diagonale + Kante (≈ 2,41) hat einen Knick, und auch der Weg an den Kanten (3) ist nicht gerade.',
+        zh: '在展开图里，最短的路是一条**线段**：向右 1，向上 2，所以长 √(1² + 2²) = √5 ≈ 2.24。对角线 + 棱（≈ 2.41）有一个拐弯，沿棱走（3）也不是直的。',
+        en: 'In the unfolded net the shortest route is a **straight segment**: 1 to the right, 2 up, so √(1² + 2²) = √5 ≈ 2.24. Diagonal + edge (≈ 2.41) has one bend, and the route along the edges (3) is not straight either.'
       }
     },
     {

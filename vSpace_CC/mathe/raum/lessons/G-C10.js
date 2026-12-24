@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'zone', a: -0.3, h: 0.6, hide: true, reset: true, locked: ['mode', 'a', 'h'] },
       text: {
-        de: 'Eine Kugel mit Radius r steckt genau in einem Zylinder: gleicher Radius r, Höhe 2r. Diese Figur ließ sich Archimedes auf seinen Grabstein meißeln.\n\nWir schneiden beide mit zwei waagrechten Ebenen im Abstand h. Aus der Kugel wird eine **Kugelzone** (orange), aus dem Zylinder ein **Band** (blau).',
-        zh: '一个半径为 r 的球正好装在一个圆柱里：半径同为 r，高 2r。阿基米德让人把这个图形刻在了他的墓碑上。\n\n我们用两个相距 h 的水平面同时去截它们。从球上截下一条**球带**（橙色），从圆柱上截下一条**圆柱带**（蓝色）。',
-        en: 'A sphere of radius r fits exactly inside a cylinder: same radius r, height 2r. Archimedes had this figure carved on his tombstone.\n\nWe cut both with two horizontal planes a distance h apart. From the sphere we get a **spherical zone** (orange), from the cylinder a **band** (blue).'
+        de: 'Eine Kugel mit Radius r steckt genau in einem Zylinder: gleicher Radius r, Höhe 2r. Diese Figur soll sich Archimedes für seinen Grabstein gewünscht haben.\n\nWir schneiden beide mit zwei waagrechten Ebenen im Abstand h. Aus der Kugel wird eine **Kugelzone** (orange), aus dem Zylinder ein **Band** (blau).',
+        zh: '一个半径为 r 的球正好装在一个圆柱里：半径同为 r，高 2r。据说阿基米德希望把这个图形刻在自己的墓碑上。\n\n我们用两个相距 h 的水平面同时去截它们。从球上截下一条**球带**（橙色），从圆柱上截下一条**圆柱带**（蓝色）。',
+        en: 'A sphere of radius r fits exactly inside a cylinder: same radius r, height 2r. Archimedes is said to have wished for this figure on his tombstone.\n\nWe cut both with two horizontal planes a distance h apart. From the sphere we get a **spherical zone** (orange), from the cylinder a **band** (blue).'
       }
     },
     {
@@ -38,24 +38,24 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('same-h'),
       done: {
-        de: 'Erstaunlich: Die Kugelzone hat **überall** dieselbe Fläche – und genau so viel wie das Zylinderband: **2π · r · h**. Am Pol ist die Zone schmaler, dafür steiler und darum länger.',
-        zh: '真奇妙：球带在**任何位置**面积都一样——而且正好等于圆柱带：**2π · r · h**。在极点附近球带更窄，但更陡，所以更长。',
-        en: 'Amazing: the spherical zone has the same area **everywhere** – exactly as much as the cylinder band: **2π · r · h**. Near the pole the zone is narrower, but steeper and therefore longer.'
+        de: 'Erstaunlich: Die Kugelzone hat **überall** dieselbe Fläche – und genau so viel wie das Zylinderband: **2π · r · h**. Am Pol sind die Kreise kleiner, dafür liegt die Kugelfläche dort flacher: Bei gleicher Höhe h ist die Zone, entlang der Kugel gemessen, breiter.',
+        zh: '真奇妙：球带在**任何位置**面积都一样——而且正好等于圆柱带：**2π · r · h**。在极点附近圆更小，但那里的球面更平缓：高度 h 相同时，沿球面量，球带更宽。',
+        en: 'Amazing: the spherical zone has the same area **everywhere** – exactly as much as the cylinder band: **2π · r · h**. Near the pole the circles are smaller, but the surface is less steep there: for the same height h the zone is wider when measured along the sphere.'
       }
     },
     {
       type: 'task',
       sim: { mode: 'patch', lat: 0, hide: false, locked: ['mode'] },
       text: {
-        de: 'Warum ist das so? Ein kleiner Fleck auf der Kugel wird waagrecht nach außen auf den Zylinder projiziert. Vergleiche die beiden Flecken am Äquator und weit oben (φ ≥ 60°).',
-        zh: '为什么会这样？把球面上的一小块沿水平方向向外投影到圆柱面上。比较赤道处和很高处（φ ≥ 60°）的两小块。',
-        en: 'Why is that? A small patch on the sphere is projected horizontally outwards onto the cylinder. Compare the two patches at the equator and far up (φ ≥ 60°).'
+        de: 'Warum ist das so? Ein kleiner Fleck auf der Kugel wird waagrecht nach außen auf den Zylinder projiziert. Vergleiche jeweils den Fleck auf der Kugel mit seinem Bild auf dem Zylinder: einmal am Äquator und einmal weit oben (φ ≥ 60°).',
+        zh: '为什么会这样？把球面上的一小块沿水平方向向外投影到圆柱面上。把球面上的小块和它在圆柱面上的像作比较：先在赤道处，再在很高处（φ ≥ 60°）。',
+        en: 'Why is that? A small patch on the sphere is projected horizontally outwards onto the cylinder. Compare the patch on the sphere with its image on the cylinder: once at the equator and once far up (φ ≥ 60°).'
       },
       goal: s => s.seen.includes('patch-eq') && s.seen.includes('patch-high'),
       done: {
-        de: 'Weit oben ist der Kugelfleck **schmaler** (die Breitenkreise werden kürzer, Faktor cos φ), aber auf dem Zylinder wird er **flacher** (die Kugel ist dort schräg, Faktor cos φ). Beide Effekte heben sich genau auf – die Flächen sind gleich.',
-        zh: '在高处，球面上的小块变**窄**了（纬线圈变短，乘以 cos φ），但投到圆柱面上它变**矮**了（那里球面是斜的，也乘以 cos φ）。两个效应正好抵消——面积相等。',
-        en: 'Far up the sphere patch is **narrower** (the circles of latitude get shorter, factor cos φ), but on the cylinder it becomes **lower** (the sphere is slanted there, factor cos φ). The two effects cancel exactly – the areas are equal.'
+        de: 'Weit oben ist der Kugelfleck **schmaler** (die Breitenkreise werden kürzer, Faktor cos φ), aber auf dem Zylinder wird er **flacher** (die Kugel ist dort schräg, Faktor cos φ). Beide Effekte heben sich genau auf – der Fleck und sein Bild sind gleich groß.',
+        zh: '在高处，球面上的小块变**窄**了（纬线圈变短，乘以 cos φ），但投到圆柱面上它变**矮**了（那里球面是斜的，也乘以 cos φ）。两个效应正好抵消——小块和它的像面积相等。',
+        en: 'Far up the sphere patch is **narrower** (the circles of latitude get shorter, factor cos φ), but on the cylinder it becomes **lower** (the sphere is slanted there, factor cos φ). The two effects cancel exactly – the patch and its image have equal areas.'
       }
     },
     {
@@ -115,9 +115,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'zone', a: -1, h: 2, hide: false, locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Kugelzone der Höhe h: A = 2π · r · h – egal, wo sie liegt (Archimedes).</li><li>Grund: Weiter oben wird ein Fleck schmaler, aber im gleichen Maß steiler.</li><li>Ganze [[kugel]]: O = 4 · π · r² = Mantel des umhüllenden Zylinders = 4 Kreisflächen.</li></ul>',
-        zh: '**小结**\n\n<ul><li>高为 h 的球带：A = 2π · r · h——不管它在哪里（阿基米德）。</li><li>原因：越往上，小块越窄，但同样程度地越陡。</li><li>整个[[kugel]]：O = 4 · π · r² = 外切圆柱的侧面积 = 4 个圆面积。</li></ul>',
-        en: '**Summary**\n\n<ul><li>Spherical zone of height h: A = 2π · r · h – no matter where it lies (Archimedes).</li><li>Reason: further up a patch gets narrower, but steeper by the same factor.</li><li>Whole [[kugel]]: A = 4 · π · r² = curved surface of the enclosing cylinder = 4 circle areas.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Kugelzone der Höhe h: A = 2π · r · h – egal, wo sie liegt (Archimedes).</li><li>Grund: Weiter oben ist ein Fleck auf der Kugel schmaler und sein Bild auf dem Zylinder flacher, beides um denselben Faktor.</li><li>Ganze [[kugel]]: O = 4 · π · r² = Mantel des umhüllenden Zylinders = 4 Kreisflächen.</li></ul>',
+        zh: '**小结**\n\n<ul><li>高为 h 的球带：A = 2π · r · h——不管它在哪里（阿基米德）。</li><li>原因：越往上，球面上的小块越窄，它在圆柱面上的像越矮，两者的倍数相同。</li><li>整个[[kugel]]：O = 4 · π · r² = 外切圆柱的侧面积 = 4 个圆面积。</li></ul>',
+        en: '**Summary**\n\n<ul><li>Spherical zone of height h: A = 2π · r · h – no matter where it lies (Archimedes).</li><li>Reason: further up a patch on the sphere is narrower and its image on the cylinder is lower, both by the same factor.</li><li>Whole [[kugel]]: A = 4 · π · r² = curved surface of the enclosing cylinder = 4 circle areas.</li></ul>'
       }
     }
   ]

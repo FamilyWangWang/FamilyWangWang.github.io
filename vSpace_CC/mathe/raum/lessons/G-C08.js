@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { p: 4, n: 3, fold: 1, reset: true, locked: ['p', 'n', 'fold'] },
       text: {
-        de: 'Ein Würfel ist besonders regelmäßig: Alle Flächen sind gleiche regelmäßige Vielecke (Quadrate), und an jeder Ecke treffen gleich viele Flächen zusammen (3). Einen solchen Körper nennt man einen [[platonisch]].\n\nWie viele solche Körper gibt es? Wir bauen sie Ecke für Ecke.',
-        zh: '正方体特别规整：所有的面都是相同的正多边形（正方形），每个顶点处汇聚的面数也相同（3 个）。这样的立体叫做[[platonisch]]。\n\n这样的立体一共有多少种？我们一个顶点一个顶点地来搭。',
-        en: 'A cube is especially regular: all its faces are equal regular polygons (squares), and the same number of faces meets at every corner (3). Such a solid is called a [[platonisch]].\n\nHow many such solids are there? We build them corner by corner.'
+        de: 'Ein Würfel ist besonders regelmäßig: Alle Flächen sind gleiche regelmäßige Vielecke (Quadrate), an jeder Ecke treffen gleich viele Flächen zusammen (3), und nichts ist nach innen eingedellt (er ist **konvex**). Einen solchen Körper nennt man einen [[platonisch]].\n\nWie viele solche Körper gibt es? Wir bauen sie Ecke für Ecke.',
+        zh: '正方体特别规整：所有的面都是相同的正多边形（正方形），每个顶点处汇聚的面数也相同（3 个），而且没有往里凹的地方（它是**凸**的）。这样的立体叫做[[platonisch]]。\n\n这样的立体一共有多少种？我们一个顶点一个顶点地来搭。',
+        en: 'A cube is especially regular: all its faces are equal regular polygons (squares), the same number of faces meets at every corner (3), and nothing is dented inwards (it is **convex**). Such a solid is called a [[platonisch]].\n\nHow many such solids are there? We build them corner by corner.'
       }
     },
     {
@@ -94,9 +94,9 @@ Lab.lesson({
       type: 'explain',
       sim: { p: 3, n: 5, fold: 1, all: true, locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>[[platonisch]]: alle Flächen gleiche regelmäßige Vielecke, an jeder Ecke gleich viele.</li><li>An einer Ecke: mindestens 3 Flächen, Winkelsumme unter 360°.</li><li>Deshalb gibt es genau fünf: Tetraeder, Oktaeder, Ikosaeder, Würfel, Dodekaeder.</li></ul>',
-        zh: '**小结**\n\n<ul><li>[[platonisch]]：所有的面都是相同的正多边形，每个顶点处的面数相同。</li><li>一个顶点处：至少 3 个面，角度和小于 360°。</li><li>所以正好有五种：正四面体、正八面体、正二十面体、正方体、正十二面体。</li></ul>',
-        en: '**Summary**\n\n<ul><li>[[platonisch]]: all faces equal regular polygons, the same number at every corner.</li><li>At a corner: at least 3 faces, angle sum below 360°.</li><li>So there are exactly five: tetrahedron, octahedron, icosahedron, cube, dodecahedron.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>[[platonisch]]: konvex, alle Flächen gleiche regelmäßige Vielecke, an jeder Ecke gleich viele.</li><li>An einer Ecke: mindestens 3 Flächen, Winkelsumme unter 360°.</li><li>Deshalb gibt es genau fünf: Tetraeder, Oktaeder, Ikosaeder, Würfel, Dodekaeder.</li></ul>',
+        zh: '**小结**\n\n<ul><li>[[platonisch]]：凸的，所有的面都是相同的正多边形，每个顶点处的面数相同。</li><li>一个顶点处：至少 3 个面，角度和小于 360°。</li><li>所以正好有五种：正四面体、正八面体、正二十面体、正方体、正十二面体。</li></ul>',
+        en: '**Summary**\n\n<ul><li>[[platonisch]]: convex, all faces equal regular polygons, the same number at every corner.</li><li>At a corner: at least 3 faces, angle sum below 360°.</li><li>So there are exactly five: tetrahedron, octahedron, icosahedron, cube, dodecahedron.</li></ul>'
       }
     }
   ]

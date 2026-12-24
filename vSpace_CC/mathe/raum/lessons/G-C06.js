@@ -60,13 +60,13 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { shape: 'L', k: 1, view: 'cubes', hide: [], locked: ['view'] },
+      sim: { shape: 'L', k: 1, view: 'cubes', hide: [], locked: [] },
       text: {
         de: 'Vergrößere die L-Form auf k = 2 und k = 3. Probiere danach auch die anderen Figuren und schalte zwischen Würfeln und Oberfläche um.',
         zh: '把 L 形放大到 k = 2 和 k = 3。然后也试试别的图形，并在"小方块"和"表面"之间切换。',
         en: 'Enlarge the L shape to k = 2 and k = 3. Then try the other figures too and switch between cubes and surface.'
       },
-      goal: s => s.seen.includes('L:cubes-2') && s.seen.includes('L:cubes-3'),
+      goal: s => [2, 3].every(k => s.seen.includes('L:cubes-' + k) || s.seen.includes('L:skin-' + k)),
       done: {
         de: 'Jeder Würfel der Figur wird zu k × k × k Würfeln: 4 · 8 = 32 und 4 · 27 = 108. Das Volumen wächst mit **k³** – für jede Figur, nicht nur für Würfel.',
         zh: '图形里的每个小方块都变成 k × k × k 个：4 × 8 = 32，4 × 27 = 108。体积按 **k³** 增长——对任何图形都成立，不只是正方体。',
