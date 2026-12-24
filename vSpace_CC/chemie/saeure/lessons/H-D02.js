@@ -52,9 +52,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('naoh'),
       done: {
-        de: 'Auch Lauge puffert er ab: Die Essigsäure-Moleküle neutralisieren die OH⁻-Ionen.\n\n<span class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>\n\nDas Wasser dagegen springt bei der ersten Zugabe ins stark Basische.',
-        zh: '它也能缓冲碱：醋酸分子中和了 OH⁻ 离子。\n\n<span class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>\n\n而水在第一次加入碱时就跳到了强碱性。',
-        en: 'It buffers base too: the acetic acid molecules neutralise the OH⁻ ions.\n\n<span class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>\n\nThe water, on the other hand, jumps into strongly basic territory with the first addition.'
+        de: 'Auch Lauge puffert er ab: Die Essigsäure-Moleküle neutralisieren die OH⁻-Ionen.\n\n<span class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>\n\nIm Wasser neutralisiert der erste Milliliter die Salzsäure von vorhin (pH 7,00). Schon der nächste lässt es ins stark Basische springen (pH 11,99), der Puffer steigt dabei nur auf 4,85.',
+        zh: '它也能缓冲碱：醋酸分子中和了 OH⁻ 离子。\n\n<span class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>\n\n在水中，第一毫升先中和了刚才的盐酸（pH 7.00）。再加一毫升，水就跳到强碱性（pH 11.99），而缓冲溶液只升到 4.85。',
+        en: 'It buffers base too: the acetic acid molecules neutralise the OH⁻ ions.\n\n<span class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>\n\nIn the water, the first millilitre neutralises the hydrochloric acid from before (pH 7.00). The very next one makes it jump into strongly basic territory (pH 11.99), while the buffer rises only to 4.85.'
       }
     },
     {

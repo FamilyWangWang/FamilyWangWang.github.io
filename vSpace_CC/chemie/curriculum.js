@@ -169,11 +169,11 @@
         ['D20', 'Konjugierte Doppelbindungen und Farbe', '共轭双键与颜色', 'Conjugated double bonds and colour', { status: 'ready', deep: true, pre: ['C-D02', 'B-D03'] }],
         ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', deep: true, pre: ['C-D03', 'C-D08'] }],
         ['D22', 'IR-Spektroskopie', '红外光谱', 'IR spectroscopy', { status: 'ready', deep: true, pre: ['C-C06', 'B-C04'] }],
-        ['D23', '¹H-NMR-Spektroskopie', '核磁共振氢谱', '¹H NMR spectroscopy', { status: 'ready', pre: ['C-D22'] }],
-        ['D24', 'Cyclohexan: Sessel- und Wannenform', '环己烷：椅式与船式', 'Cyclohexane: chair and boat', { status: 'ready', pre: ['C-C01'] }],
-        ['D25', 'Die CIP-Regeln: R oder S?', 'CIP 规则：R 还是 S？', 'The CIP rules: R or S?', { status: 'ready', pre: ['C-D01'] }],
-        ['D26', 'Zwei Stereozentren: Diastereomere und die meso-Form', '两个手性中心：非对映体与内消旋体', 'Two stereocentres: diastereomers and the meso form', { status: 'ready', pre: ['C-D25'] }],
-        ['D27', 'Optische Aktivität: das Polarimeter', '旋光性：旋光仪', 'Optical activity: the polarimeter', { status: 'ready', pre: ['C-D01'] }]
+        ['D23', '¹H-NMR-Spektroskopie', '核磁共振氢谱', '¹H NMR spectroscopy', { status: 'ready', deep: true, pre: ['C-D22'] }],
+        ['D24', 'Cyclohexan: Sessel- und Wannenform', '环己烷：椅式与船式', 'Cyclohexane: chair and boat', { status: 'ready', deep: true, pre: ['C-C01'] }],
+        ['D25', 'Die CIP-Regeln: R oder S?', 'CIP 规则：R 还是 S？', 'The CIP rules: R or S?', { status: 'ready', deep: true, pre: ['C-D01'] }],
+        ['D26', 'Zwei Stereozentren: Diastereomere und die meso-Form', '两个手性中心：非对映体与内消旋体', 'Two stereocentres: diastereomers and the meso form', { status: 'ready', deep: true, pre: ['C-D25'] }],
+        ['D27', 'Optische Aktivität: das Polarimeter', '旋光性：旋光仪', 'Optical activity: the polarimeter', { status: 'ready', deep: true, pre: ['C-D01'] }]
       ]
     },
     {
@@ -188,11 +188,11 @@
         ['C02', 'Neutralisation und Titration', '中和与滴定', 'Neutralisation and titration', { status: 'ready', deep: true, pre: ['H-C01'] }],
         ['C04', 'Kalk und Säure: Entkalken', '石灰石与酸：除水垢', 'Lime and acid: descaling', { status: 'ready', deep: true, pre: ['H-C01', 'R-C04'] }],
         ['C03', 'Säuren und Basen nach Brønsted', '布朗斯特酸碱理论', 'Brønsted acids and bases', { status: 'ready', deep: true, pre: ['H-C02', 'B-C04'] }],
-        ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', pre: ['H-C02'] }],
-        ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', pre: ['H-D01'] }],
-        ['D03', 'Säurestärke und Molekülbau', '酸性强弱与分子结构', 'Acid strength and molecular structure', { status: 'ready', pre: ['H-D01', 'B-C04'] }],
-        ['D04', 'Autoprotolyse und Ionenprodukt des Wassers', '水的自耦电离与离子积', 'Autoprotolysis and the ion product of water', { status: 'ready', pre: ['H-C03'] }],
-        ['D05', 'Mehrprotonige Säuren', '多元酸', 'Polyprotic acids', { status: 'ready', pre: ['H-D01'] }],
+        ['D01', 'Titrationskurven schwacher Säuren', '弱酸的滴定曲线', 'Titration curves of weak acids', { status: 'ready', deep: true, pre: ['H-C02'] }],
+        ['D02', 'Puffer', '缓冲溶液', 'Buffers', { status: 'ready', deep: true, pre: ['H-D01'] }],
+        ['D03', 'Säurestärke und Molekülbau', '酸性强弱与分子结构', 'Acid strength and molecular structure', { status: 'ready', deep: true, pre: ['H-D01', 'B-C04'] }],
+        ['D04', 'Autoprotolyse und Ionenprodukt des Wassers', '水的自耦电离与离子积', 'Autoprotolysis and the ion product of water', { status: 'ready', deep: true, pre: ['H-C03'] }],
+        ['D05', 'Mehrprotonige Säuren', '多元酸', 'Polyprotic acids', { status: 'ready', deep: true, pre: ['H-D01'] }],
         ['D06', 'Aminosäuren und isoelektrischer Punkt', '氨基酸与等电点', 'Amino acids and the isoelectric point', { status: 'ready', pre: ['H-D05'] }],
         ['D07', 'Leitfähigkeitstitration', '电导滴定', 'Conductometric titration', { status: 'ready', pre: ['H-C02'] }],
         ['D08', 'Salzlösungen: sauer, neutral oder basisch?', '盐溶液：酸性、中性还是碱性？', 'Salt solutions: acidic, neutral or basic?', { status: 'ready', pre: ['H-C03', 'H-D04'] }],

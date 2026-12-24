@@ -39,7 +39,7 @@ const STR = {
   roH: L3('Kein Strom: An der Kathode fehlt der Sauerstoff, der die Elektronen aufnehmen könnte', '没有电流：正极缺少能接受电子的氧气', 'No current: at the cathode there is no oxygen to take up the electrons'),
   roO: L3('Kein Strom: An der Anode fehlt der Wasserstoff, der Elektronen abgeben könnte', '没有电流：负极缺少能给出电子的氢气', 'No current: at the anode there is no hydrogen to give away electrons'),
   ro0: L3('Beide Ventile geschlossen – kein Strom', '两个阀门都关着——没有电流', 'Both valves closed – no current'),
-  view: L3('Ziehen: drehen · gelb Elektronen, rot H⁺, blau OH⁻', '拖动：旋转 · 黄色为电子，红色为 H⁺，蓝色为 OH⁻', 'Drag: rotate · yellow electrons, red H⁺, blue OH⁻'),
+  view: L3('Ziehen: drehen · gelb Elektronen, rot H⁺, blau OH⁻ · Paare: weiß H₂, rot O₂', '拖动：旋转 · 黄色为电子，红色为 H⁺，蓝色为 OH⁻ · 成对小球：白色 H₂，红色 O₂', 'Drag: rotate · yellow electrons, red H⁺, blue OH⁻ · pairs: white H₂, red O₂'),
   schem: L3('Elektrodenreaktionen', '电极反应', 'Electrode reactions')
 };
 

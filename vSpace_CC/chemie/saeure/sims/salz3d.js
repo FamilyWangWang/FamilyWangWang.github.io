@@ -86,7 +86,7 @@ function makeFlat(init) {
     else if (M === 'php') { see('p:' + st.ph); const f = pinkShare(st.ph);
       ro = T(STR.roP).replace('{p}', N(st.ph, 1)).replace('{f}', N(f * 100, 0)).replace('{k}', T(f < 0.08 ? STR.farblos : f < 0.85 ? STR.rosa : STR.pink)) + ' · ' + T(STR.modell) + ': ' + T(f >= 0.5 ? STR.chinoid : STR.lacton); }
     else { see(`r:${st.s}:${st.boden}`); const r = rainPH(st.s), l = lakePH(st.s, st.boden), n = fishN(l);
-      ro = T(STR.roR).replace('{r}', N(r, 1)).replace('{b}', T(STR.bodenO[st.boden])).replace('{l}', N(l, 1)).replace('{f}', T(n === 3 ? STR.f3 : n === 1 ? STR.f1 : STR.f0)); }
+      ro = T(STR.roR).replace('{r}', N(r, 2)).replace('{b}', T(STR.bodenO[st.boden])).replace('{l}', N(l, 2)).replace('{f}', T(n === 3 ? STR.f3 : n === 1 ? STR.f1 : STR.f0)); }
     if (st.hide) ro = '';
     readout.textContent = ro; readout.style.display = ro ? '' : 'none';
     draw();
@@ -193,7 +193,7 @@ function createView(container, flat) {
       [[-0.12, 0], [0, 0.03], [0.12, 0], [0.05, -0.02], [-0.05, -0.02]].forEach(([x, y]) => ball(V(x, 0.62 + y, 0), 0.08, gc, cloud));
       for (let i = 0; i < 18; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.04, 6), mat(0x6fa8dc)); d.position.set(-0.18 + R() * 0.36, 0.2 + R() * 0.35, -0.05 + R() * 0.1); dyn.add(d); }
       const nf = st.hide ? 0 : fishN(l); for (let i = 0; i < nf; i++) { const fg = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), mat(0xe39b3a)); b.scale.set(1.6, 0.8, 0.6); fg.add(b); const t = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.035, 8), mat(0xe39b3a)); t.rotation.z = Math.PI / 2; t.position.x = -0.06; fg.add(t); fg.position.set(-0.15 + i * 0.15, 0.115, 0.05 - 0.05 * i); fg.rotation.y = 0.5 * i; dyn.add(fg); }
-      label(0, V(0, 0.82, 0), (st.hide ? '' : 'pH ' + N(r, 1) + ' · ') + 'H₃O⁺ (Säure) ' + N(st.s, 0) + ' µmol/L'); if (!st.hide) label(1, V(0.32, 0.12, 0.2), T(STR.lake) + ' pH ' + N(l, 1));
+      label(0, V(0, 0.82, 0), (st.hide ? '' : 'pH ' + N(r, 2) + ' · ') + 'H₃O⁺ (' + T(L3('Säure', '酸', 'acid')) + ') ' + N(st.s, 0) + ' µmol/L'); if (!st.hide) label(1, V(0.32, 0.12, 0.2), T(STR.lake) + ' pH ' + N(l, 2));
     }
   }
   return { sync, bench };

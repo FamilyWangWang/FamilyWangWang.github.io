@@ -25,7 +25,7 @@ const STR = {
   mol: L3('Säure', '酸', 'Acid'),
   ro: L3('{n} · pKs = {p} · Ks = {k} mol/L · bei c = 0,1 mol/L protolysiert: {a} %', '{n} · pKa = {p} · Ka = {k} mol/L · c = 0.1 mol/L 时电离度：{a} %', '{n} · pKa = {p} · Ka = {k} mol/L · protolysed at c = 0.1 mol/L: {a} %'),
   axis: L3('pKs', 'pKa', 'pKa'), stronger: L3('← stärkere Säure', '← 酸性更强', '← stronger acid'),
-  hint: L3('Ziehen: drehen · orange Kegel: Elektronen werden zum Halogen gezogen (−I) · blau: Alkylgruppe schiebt Elektronen (+I) · Leuchten um das saure H-Atom', '拖动：旋转 · 橙色锥：电子被拉向卤素（−I）· 蓝色：烷基推电子（+I）· 酸性 H 原子周围的光晕', 'Drag: rotate · orange cones: electrons pulled towards the halogen (−I) · blue: alkyl group pushes electrons (+I) · glow around the acidic H atom'),
+  hint: L3('Ziehen: drehen · orange Kegel: Elektronen werden zum Halogen (−I) oder zum O gezogen · blau: Alkylgruppe schiebt Elektronen (+I) · Leuchten um das saure H-Atom', '拖动：旋转 · 橙色锥：电子被拉向卤素（−I）或 O· 蓝色：烷基推电子（+I）· 酸性 H 原子周围的光晕', 'Drag: rotate · orange cones: electrons pulled towards the halogen (−I) or the O · blue: alkyl group pushes electrons (+I) · glow around the acidic H atom'),
   schem: L3('pKs-Skala', 'pKa 标尺', 'pKa scale')
 };
 

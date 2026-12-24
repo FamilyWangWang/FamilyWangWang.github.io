@@ -35,6 +35,7 @@ const STR = {
   graph: L3('Graphit (−)', '石墨（−）', 'graphite (−)'), lco: L3('LiCoO₂ (+)', 'LiCoO₂（+）', 'LiCoO₂ (+)'), sep: L3('Separator', '隔膜', 'separator'),
   lamp: L3('Lampe', '灯泡', 'lamp'), charger: L3('Ladegerät', '充电器', 'charger'),
   anode: L3('Anode (+)', '阳极（+）', 'anode (+)'), cath: L3('Kathode (−): ', '阴极（−）：', 'cathode (−): '), mass: L3('abgeschiedene Masse', '析出的质量', 'mass deposited'),
+  hint0: L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'),
   hint: L3('Ziehen: drehen · gelb: Elektronen im Draht', '拖动：旋转 · 黄色：导线中的电子', 'Drag: rotate · yellow: electrons in the wire'),
   schem: L3('Messwerte', '测量值', 'Measurements')
 };
@@ -95,7 +96,7 @@ function makeFlat(init) {
       s.txt(150, 12, T(STR.series), 10, 'middle', 'var(--muted)', 600);
       s.el('line', { x1: X, y1: py(1.0), x2: X, y2: py(-2.5), style: 'stroke:var(--muted);stroke-width:1.2' });
       s.el('line', { x1: X - 6, y1: py(0), x2: X + 6, y2: py(0), style: 'stroke:var(--ink);stroke-width:1.6' });
-      s.txt(X - 10, py(0) + 4, '0,00   H₂ / H⁺', 10, 'end', 'var(--ink)', 700);
+      s.txt(X - 10, py(0) + 4, I18N.num(0, 2) + '   H₂ / H⁺', 10, 'end', 'var(--ink)', 700);
       Object.keys(E0).forEach((m, i) => {
         const known = st.seen.includes('E:' + m) && !(st.hideE && m === st.metal), on = m === st.metal, y = py(E0[m]);
         s.el('line', { x1: X - 5, y1: y, x2: X + 5, y2: y, style: `stroke:${on ? '#2f6fae' : 'var(--muted)'};stroke-width:${on ? 2 : 1.2}` });
@@ -316,4 +317,4 @@ function createView(container, flat) {
 }
 
 window.Sims = window.Sims || {};
-window.Sims.echem3d = init => wrap3d(makeFlat(init), createView, () => STR.schem, STR.hint);
+window.Sims.echem3d = init => wrap3d(makeFlat(init), createView, () => STR.schem, st => st.mode === 'she' ? STR.hint0 : STR.hint);

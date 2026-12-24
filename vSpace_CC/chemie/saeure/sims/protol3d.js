@@ -197,7 +197,7 @@ function createView(container, flat) {
   const gel = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.02, 0.36), new THREE.MeshStandardMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.85 })); gel.position.y = 0.01; G.ephor.add(gel);
   const elM = (c) => new THREE.MeshStandardMaterial({ color: c, metalness: 0.4, roughness: 0.4 });
   const eL = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.04, 0.38), elM(0x2e4a7a)), eR = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.04, 0.38), elM(0xb03a2e)); eL.position.set(-0.53, 0.02, 0); eR.position.set(0.53, 0.02, 0); G.ephor.add(eL, eR);
-  const lMinus = bench.label(V(-0.53, 0.04, 0), { offset: V(0, 0.05, 0) }), lPlus = bench.label(V(0.53, 0.04, 0), { offset: V(0, 0.05, 0) }); lMinus.text = '− (Kathode)'; lPlus.text = '+ (Anode)';
+  const lMinus = bench.label(V(-0.53, 0.04, 0), { offset: V(0, 0.05, 0) }), lPlus = bench.label(V(0.53, 0.04, 0), { offset: V(0, 0.05, 0) }); const poles = () => { lMinus.text = '− (' + T(L3('Kathode', '阴极', 'cathode')) + ')'; lPlus.text = '+ (' + T(L3('Anode', '阳极', 'anode')) + ')'; }; poles();
   const wells = new THREE.Group(); G.ephor.add(wells);
   const bands = {}, bandL = {};
   Object.keys(AMINO).forEach((aa, i) => { const z = -0.11 + i * 0.11; const w = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.022, 0.07), new THREE.MeshStandardMaterial({ color: 0x9aa4ad })); w.position.set(0, 0.012, z); wells.add(w);
@@ -220,7 +220,7 @@ function createView(container, flat) {
     const st = flat.state, M = st.mode;
     if (M !== mode0) { mode0 = M; camera.position.copy(CAM[M][0]); controls.target.copy(CAM[M][1]); controls.update(); }
     Object.keys(G).forEach(k => { G[k].visible = k === M; });
-    [lH, lO, lB].forEach(l => l.show(M === 'auto' && !st.hide)); lS.show(M === 'spec' && !st.hide); [lMinus, lPlus].forEach(l => l.show(M === 'ephor')); Object.values(bandL).forEach(l => l.show(M === 'ephor' && !st.hide)); lMeter.show(M === 'cond' && !st.hide);
+    poles(); [lH, lO, lB].forEach(l => l.show(M === 'auto' && !st.hide)); lS.show(M === 'spec' && !st.hide); [lMinus, lPlus].forEach(l => l.show(M === 'ephor')); Object.values(bandL).forEach(l => l.show(M === 'ephor' && !st.hide)); lMeter.show(M === 'cond' && !st.hide);
     const key = JSON.stringify([M, st.sol, st.k, st.T, st.acid, st.pH, st.ep, st.cacid, st.v, st.hide, I18N.lang]); if (key === k0) return; k0 = key;
     if (M === 'auto') {
       const a = autoState(st.sol, st.k, st.T), hH = (Math.log10(a.h) + 15) * UH, hO = (Math.log10(a.oh) + 15) * UH;

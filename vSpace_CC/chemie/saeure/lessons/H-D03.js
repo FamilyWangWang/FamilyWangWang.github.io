@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { series: 'cl', idx: 0, hide: true, reset: true, locked: ['series', 'mol'] },
       text: {
-        de: 'Essigsäure ist eine schwache Säure: Ihr [[pks_wert]] beträgt 4,76. In einer Lösung mit c = 0,1 mol/L hat nur etwa jedes 75. Molekül sein H⁺ abgegeben.\n\n<span class="formula">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</span>\n\nAndere [[carbonsaeure]]n haben dieselbe COOH-Gruppe – und sind trotzdem bis zu zehntausendmal stärker. Entscheidend ist, was am Rest des Moleküls hängt.',
+        de: 'Essigsäure ist eine schwache Säure: Ihr [[pks_wert]] beträgt 4,76. In einer Lösung mit c = 0,1 mol/L hat nur etwa jedes 75. Molekül sein H⁺ abgegeben.\n\n<span class="formula">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</span>\n\nAndere [[carbonsaeure]]n haben dieselbe COOH-Gruppe – und trotzdem kann ihre Säurekonstante mehr als zehntausendmal so groß sein. Entscheidend ist, was am Rest des Moleküls hängt.',
         zh: '乙酸是一种弱酸：它的[[pks_wert]]是 4.76。在 c = 0.1 mol/L 的溶液中，大约每 75 个分子中只有一个放出了 H⁺。\n\n<span class="formula">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</span>\n\n其他[[carbonsaeure]]也有同样的 COOH 基团——却可以强上万倍。关键在于分子其余部分连着什么。',
-        en: 'Acetic acid is a weak acid: its [[pks_wert]] is 4.76. In a solution with c = 0.1 mol/L only about one molecule in 75 has given away its H⁺.\n\n<span class="formula">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</span>\n\nOther [[carbonsaeure]]s have the same COOH group – and yet are up to ten thousand times stronger. What matters is what hangs on the rest of the molecule.'
+        en: 'Acetic acid is a weak acid: its [[pks_wert]] is 4.76. In a solution with c = 0.1 mol/L only about one molecule in 75 has given away its H⁺.\n\n<span class="formula">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</span>\n\nOther [[carbonsaeure]]s have the same COOH group – and yet their acid constant can be more than ten thousand times as large. What matters is what hangs on the rest of the molecule.'
       }
     },
     {

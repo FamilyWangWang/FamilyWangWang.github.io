@@ -160,7 +160,7 @@ function makeFlat(init) {
         .replace('{m}', t === 'M' ? T(STR.same) : T(STR.enan).replace('{c}', `2${mk[0]},3${mk[1]}`)).replace('{r}', t === 'L' ? '+12°' : t === 'D' ? '−12°' : '0°');
     } else {
       const a = alphaOf(st.sp, st.c, st.l), I = Math.cos((st.an - a) * R) ** 2; if (Math.abs(st.an - a) <= 1 + 1e-9) see(`br:${st.sp}:${st.c}:${st.l}`); if (st.ev) see('ev');
-      ro = T(STR.roPol).replace('{p}', N(I * 100, 0));
+      ro = T(STR.roPol).replace('{p}', N(I * 100, 1));
     }
     if (st.hide) ro = M === 'cip' ? ro : '';
     readout.textContent = ro; readout.style.display = ro ? '' : 'none';
