@@ -118,7 +118,7 @@ function makeFlat(init) {
       s.txt(150, 16, T(STR.skI), 10, 'middle', 'var(--muted)', 600);
       s.el('line', { x1: X0, y1: Y0, x2: 290, y2: Y0, style: 'stroke:var(--muted)' }); s.el('line', { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: 'stroke:var(--muted)' });
       [100, 1000, 10000, 100000].forEach(t => { s.el('line', { x1: X0 - 3, y1: py(t), x2: X0, y2: py(t), style: 'stroke:var(--muted)' }); s.txt(X0 - 5, py(t) + 3, N(t), 7.5, 'end', 'var(--muted)', 600); });
-      v.forEach((x, i) => { const bx = X0 + 12 + i * 40; s.el('rect', { x: bx, y: py(x), width: 26, height: Y0 - py(x), style: 'fill:#5a4fb3;opacity:0.75' }); s.txt(bx + 13, Y0 + 12, 'I' + '₁₂₃₄₅₆'[i], 9, 'middle', 'var(--muted)', 700); if (!st.hide) s.txt(bx + 13, py(x) - 3, N(x), 7.5, 'middle', 'var(--muted)', 600); });
+      v.forEach((x, i) => { const bx = X0 + 12 + i * 40; s.el('rect', { x: bx, y: py(x), width: 26, height: Y0 - py(x), style: (i >= bigJump(st.el).b - 1 ? 'fill:#c44832' : 'fill:#5a4fb3') + ';opacity:0.75' }); s.txt(bx + 13, Y0 + 12, 'I' + '₁₂₃₄₅₆'[i], 9, 'middle', 'var(--muted)', 700); if (!st.hide) s.txt(bx + 13, py(x) - 3, N(x), 7.5, 'middle', 'var(--muted)', 600); });
     }
   }
   function update() {

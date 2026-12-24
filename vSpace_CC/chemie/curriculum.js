@@ -91,7 +91,7 @@
         ['D17', 'Stoßtheorie: Energie und Orientierung', '碰撞理论：能量与取向', 'Collision theory: energy and orientation', { status: 'ready', deep: true, pre: ['R-C03'] }],
         ['D18', 'Heterogene Katalyse im Autokatalysator', '汽车尾气催化器中的多相催化', 'Heterogeneous catalysis in the catalytic converter', { status: 'ready', deep: true, pre: ['R-C03'] }],
         ['D19', 'Autokatalyse: eine Reaktion beschleunigt sich selbst', '自催化：反应自我加速', 'Autocatalysis: a reaction speeds itself up', { status: 'ready', deep: true, pre: ['R-D09'] }],
-        ['D20', 'Kinetische und thermodynamische Kontrolle', '动力学控制与热力学控制', 'Kinetic and thermodynamic control', { status: 'ready', pre: ['R-D01', 'R-D11'] }]
+        ['D20', 'Kinetische und thermodynamische Kontrolle', '动力学控制与热力学控制', 'Kinetic and thermodynamic control', { status: 'ready', deep: true, pre: ['R-D01', 'R-D11'] }]
       ]
     },
     {
@@ -113,15 +113,15 @@
         ['C03', 'Die räumliche Gestalt von Molekülen', '分子的空间构型', 'The shape of molecules', { status: 'ready', deep: true, pre: ['B-C02'] }],
         ['C04', 'Polare Bindungen und Wasserstoffbrücken', '极性键和氢键', 'Polar bonds and hydrogen bonds', { status: 'ready', deep: true, pre: ['B-C03', 'B-B02'] }],
         ['C05', 'Kohlenwasserstoffe: die Alkane', '烃：烷烃', 'Hydrocarbons: the alkanes', { status: 'ready', deep: true, pre: ['B-C03'] }],
-        ['D01', 'Metallbindung und dichteste Kugelpackungen', '金属键与最密堆积', 'Metallic bonding and close packing', { status: 'ready', pre: ['B-C01'] }],
-        ['D02', 'Elementarzellen: Metall- und Salzkristalle', '晶胞：金属晶体与盐晶体', 'Unit cells: metal and salt crystals', { status: 'ready', pre: ['B-D01'] }],
-        ['D03', 'Orbitalmodell und Hybridisierung', '轨道模型与杂化', 'Orbital model and hybridisation', { status: 'ready', pre: ['B-C03'] }],
-        ['D04', 'Komplexverbindungen: Aufbau und Gestalt', '配位化合物：组成与构型', 'Coordination compounds: structure and shape', { status: 'ready', pre: ['B-C03', 'H-C03'] }],
-        ['D05', 'Chelatkomplexe und der Chelateffekt', '螯合物与螯合效应', 'Chelate complexes and the chelate effect', { status: 'ready', pre: ['B-D04', 'R-D07'] }],
-        ['D06', 'Warum Komplexe farbig sind', '配合物为什么有颜色', 'Why complexes are coloured', { status: 'ready', pre: ['B-D04', 'B-D03'] }],
-        ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', pre: ['B-D05', 'R-D02'] }],
-        ['D08', 'Orbitale: Formen und Knotenflächen', '原子轨道：形状与节面', 'Orbitals: shapes and nodes', { status: 'ready', pre: ['B-D03'] }],
-        ['D09', 'Elektronenkonfiguration und Ionisierungsenergien', '电子排布与逐级电离能', 'Electron configuration and ionisation energies', { status: 'ready', pre: ['B-D08', 'B-B02'] }],
+        ['D01', 'Metallbindung und dichteste Kugelpackungen', '金属键与最密堆积', 'Metallic bonding and close packing', { status: 'ready', deep: true, pre: ['B-C01'] }],
+        ['D02', 'Elementarzellen: Metall- und Salzkristalle', '晶胞：金属晶体与盐晶体', 'Unit cells: metal and salt crystals', { status: 'ready', deep: true, pre: ['B-D01'] }],
+        ['D03', 'Orbitalmodell und Hybridisierung', '轨道模型与杂化', 'Orbital model and hybridisation', { status: 'ready', deep: true, pre: ['B-C03'] }],
+        ['D04', 'Komplexverbindungen: Aufbau und Gestalt', '配位化合物：组成与构型', 'Coordination compounds: structure and shape', { status: 'ready', deep: true, pre: ['B-C03', 'H-C03'] }],
+        ['D05', 'Chelatkomplexe und der Chelateffekt', '螯合物与螯合效应', 'Chelate complexes and the chelate effect', { status: 'ready', deep: true, pre: ['B-D04', 'R-D07'] }],
+        ['D06', 'Warum Komplexe farbig sind', '配合物为什么有颜色', 'Why complexes are coloured', { status: 'ready', deep: true, pre: ['B-D04', 'B-D03'] }],
+        ['D07', 'Ligandenaustausch und Komplexstabilität', '配体交换与配合物稳定性', 'Ligand exchange and complex stability', { status: 'ready', deep: true, pre: ['B-D05', 'R-D02'] }],
+        ['D08', 'Orbitale: Formen und Knotenflächen', '原子轨道：形状与节面', 'Orbitals: shapes and nodes', { status: 'ready', deep: true, pre: ['B-D03'] }],
+        ['D09', 'Elektronenkonfiguration und Ionisierungsenergien', '电子排布与逐级电离能', 'Electron configuration and ionisation energies', { status: 'ready', deep: true, pre: ['B-D08', 'B-B02'] }],
         ['D10', 'Kohlenstoff: Diamant, Graphit, Fulleren', '碳：金刚石、石墨、富勒烯', 'Carbon: diamond, graphite, fullerene', { status: 'ready', pre: ['B-D03'] }],
         ['D11', 'Silicate: vom Tetraeder zum Quarz', '硅酸盐：从四面体到石英', 'Silicates: from tetrahedron to quartz', { status: 'ready', pre: ['B-C03'] }],
         ['D12', 'Eis: warum es schwimmt', '冰为什么会浮起来', 'Ice: why it floats', { status: 'ready', pre: ['B-C04'] }],

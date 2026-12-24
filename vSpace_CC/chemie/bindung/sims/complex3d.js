@@ -32,7 +32,7 @@ const STR = {
   c_none: L3('farblos', '无色', 'colourless'), c_red: L3('rotbraun', '红棕色', 'red-brown'), c_or: L3('gelborange', '橙黄色', 'yellow-orange'), c_ye: L3('hellgelb', '浅黄色', 'pale yellow'),
   c_bv: L3('blauviolett', '蓝紫色', 'blue-violet'), c_vi: L3('violett', '紫色', 'violet'), c_bl: L3('blau', '蓝色', 'blue'), c_lb: L3('hellblau', '浅蓝色', 'light blue'),
   c_db: L3('tiefblau', '深蓝色', 'deep blue'), c_gr: L3('grün', '绿色', 'green'),
-  a500: L3('blaugrün', '蓝绿光', 'blue-green'), a600: L3('orange', '橙光', 'orange'), a800: L3('rot', '红光', 'red'),
+  a500: L3('blaugrün', '蓝绿光', 'blue-green'), a600: L3('orange', '橙光', 'orange'), a800: L3('rot/infrarot', '红光/红外', 'red/infrared'),
   free: L3('freies Ion', '自由离子', 'free ion'), inOct: L3('im Oktaederfeld', '在八面体场中', 'in an octahedral field'),
   spec: L3('sichtbares Licht', '可见光', 'visible light'), absb: L3('absorbiert', '被吸收', 'absorbed'), seen: L3('man sieht', '看到的颜色', 'you see'),
   stab: L3('Stabilität (lg β)', '稳定性（lg β）', 'Stability (lg β)'),
@@ -222,7 +222,7 @@ function makeFlat(init) {
         s.txt(x + 20, 41, l === 'edta' ? 'edta' : LIG[l].f, 10.5, 'middle', c, 700);
         s.txt(x + 20, 62, T(i === 2 || i === 3 ? STR.ax : STR.eq), 8.5, 'middle', 'var(--muted)', 600);
       });
-      s.txt(150, 92, st.edta ? '[Cu(NH₃)₄(H₂O)₂]²⁺ + edta⁴⁻ → [Cu(edta)]²⁻ + 4 NH₃ + 2 H₂O' : '[Cu(H₂O)₆]²⁺ + n NH₃ → [Cu(NH₃)ₙ(H₂O)₆₋ₙ]²⁺ + n H₂O', 9.5, 'middle', 'var(--ink)', 600);
+      s.txt(150, 92, st.edta ? exchF(st.n) + ' + edta⁴⁻ → [Cu(edta)]²⁻' + (st.n ? ' + ' + (st.n > 1 ? st.n + ' ' : '') + 'NH₃' : '') + ' + ' + (6 - st.n) + ' H₂O' : '[Cu(H₂O)₆]²⁺ + n NH₃ → [Cu(NH₃)ₙ(H₂O)₆₋ₙ]²⁺ + n H₂O', 9.5, 'middle', 'var(--ink)', 600);
       s.el('rect', { x: 110, y: 110, width: 80, height: 40, rx: 6, style: `fill:#${new THREE.Color(exchCol(st.n, st.edta)).getHexString()};stroke:var(--muted)` });
       s.txt(150, 166, T(STR[exchName(st.n, st.edta)]), 10.5, 'middle', 'var(--ink)', 700);
     }

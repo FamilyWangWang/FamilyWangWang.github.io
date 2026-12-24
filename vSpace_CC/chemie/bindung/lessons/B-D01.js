@@ -77,9 +77,9 @@ Lab.lesson({
       },
       goal: s => s.seen.some(x => /^stack:hcp:[34]$/.test(x)) && s.seen.some(x => /^stack:fcc:[34]$/.test(x)),
       done: {
-        de: 'Beide Stapel sind gleich dicht. Bei **A B A B …** liegt jede dritte Schicht genau über der ersten: die **hexagonal dichteste Packung** (z. B. Magnesium, Zink, Titan). Bei **A B C A B C …** wiederholt sich erst die vierte Schicht: die **kubisch dichteste Packung** (z. B. Kupfer, Aluminium, Silber, Gold).',
-        zh: '两种堆积同样紧密。按照 **A B A B …** 时，每隔一层就正好重叠在第一层上方：这是**六方最密堆积**（例如镁、锌、钛）。按照 **A B C A B C …** 时，第四层才和第一层重复：这是**立方最密堆积**（例如铜、铝、银、金）。',
-        en: 'Both stacks are equally dense. With **A B A B …** every third layer lies exactly over the first: the **hexagonal close packing** (e.g. magnesium, zinc, titanium). With **A B C A B C …** only the fourth layer repeats the first: the **cubic close packing** (e.g. copper, aluminium, silver, gold).'
+        de: 'Beide Stapel sind gleich dicht. Bei **A B A B …** liegt schon die dritte Schicht wieder genau über der ersten: die **hexagonal dichteste Packung** (z. B. Magnesium, Zink, Titan). Bei **A B C A B C …** wiederholt sich erst die vierte Schicht: die **kubisch dichteste Packung** (z. B. Kupfer, Aluminium, Silber, Gold).',
+        zh: '两种堆积同样紧密。按照 **A B A B …** 时，第三层就又正好在第一层的正上方：这是**六方最密堆积**（例如镁、锌、钛）。按照 **A B C A B C …** 时，第四层才和第一层重复：这是**立方最密堆积**（例如铜、铝、银、金）。',
+        en: 'Both stacks are equally dense. With **A B A B …** the third layer already lies exactly over the first again: the **hexagonal close packing** (e.g. magnesium, zinc, titanium). With **A B C A B C …** only the fourth layer repeats the first: the **cubic close packing** (e.g. copper, aluminium, silver, gold).'
       }
     },
     {

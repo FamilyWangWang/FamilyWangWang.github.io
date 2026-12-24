@@ -101,7 +101,7 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'shape', orb: '3dz2', cut: true, locked: ['orb', 'cut'] },
       text: {
-        de: 'Ab n = 3 gibt es **d-Orbitale** (l = 2) mit zwei winkelabhängigen Knotenflächen. Es gibt fünf d-Orbitale; vier davon sehen aus wie ein vierblättriges Kleeblatt mit zwei Knotenebenen.\n\nDas hier gezeigte **3d_z²** ist anders: zwei Lappen entlang der z-Achse und ein Ring um den Kern mit dem anderen Vorzeichen. Seine beiden Knotenflächen sind **Kegel** (Öffnungswinkel 54,7° zur z-Achse). d-Orbitale sind wichtig für die Übergangsmetalle und ihre Komplexe.',
+        de: 'Ab n = 3 gibt es **d-Orbitale** (l = 2) mit zwei winkelabhängigen Knotenflächen. Es gibt fünf d-Orbitale; vier davon sehen aus wie ein vierblättriges Kleeblatt mit zwei Knotenebenen.\n\nDas hier gezeigte **3d_z²** ist anders: zwei Lappen entlang der z-Achse und ein Ring um den Kern mit dem anderen Vorzeichen. Seine beiden Knotenflächen sind **Kegel** (ihr Mantel ist um 54,7° gegen die z-Achse geneigt). d-Orbitale sind wichtig für die Übergangsmetalle und ihre Komplexe.',
         zh: '从 n = 3 开始有 **d 轨道**（l = 2），它们有两个角向节面。d 轨道共有五个；其中四个看起来像四叶草，有两个节平面。\n\n这里显示的 **3d_z²** 与众不同：沿 z 轴的两瓣，以及环绕原子核、符号相反的一个环。它的两个节面是**圆锥面**（与 z 轴夹角 54.7°）。d 轨道对过渡金属及其配合物很重要。',
         en: 'From n = 3 on there are **d orbitals** (l = 2) with two angular nodes. There are five d orbitals; four of them look like a four-leaf clover with two nodal planes.\n\nThe **3d_z²** shown here is different: two lobes along the z-axis and a ring around the nucleus with the opposite sign. Its two nodes are **cones** (54.7° to the z-axis). d orbitals matter for transition metals and their complexes.'
       }

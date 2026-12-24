@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('cx:ag') && s.seen.includes('cx:zn') && s.seen.includes('cx:pt'),
       done: {
-        de: '• KZ 2: [Ag(NH₃)₂]⁺ ist **linear**.\n• KZ 4: [Zn(NH₃)₄]²⁺ ist **tetraedrisch**, [PtCl₄]²⁻ dagegen **quadratisch-planar**. Welche der beiden Formen entsteht, hängt vom Zentralion ab (Pt²⁺, Pd²⁺ und Ni²⁺ mit CN⁻ bilden quadratisch-planare Komplexe).\n• KZ 6: oktaedrisch.',
-        zh: '• 配位数 2：[Ag(NH₃)₂]⁺ 是**直线形**。\n• 配位数 4：[Zn(NH₃)₄]²⁺ 是**正四面体**，而 [PtCl₄]²⁻ 是**平面正方形**。形成哪种构型取决于中心离子（Pt²⁺、Pd²⁺ 以及 Ni²⁺ 与 CN⁻ 形成平面正方形配合物）。\n• 配位数 6：八面体。',
-        en: '• KZ 2: [Ag(NH₃)₂]⁺ is **linear**.\n• KZ 4: [Zn(NH₃)₄]²⁺ is **tetrahedral**, but [PtCl₄]²⁻ is **square planar**. Which of the two shapes forms depends on the central ion (Pt²⁺, Pd²⁺ and Ni²⁺ with CN⁻ form square planar complexes).\n• KZ 6: octahedral.'
+        de: '• KZ 2: [Ag(NH₃)₂]⁺ ist **linear**.\n• KZ 4: [Zn(NH₃)₄]²⁺ ist **tetraedrisch**, [PtCl₄]²⁻ dagegen **quadratisch-planar**. Welche der beiden Formen entsteht, hängt vom Zentralion und von den Liganden ab (Pt²⁺, Pd²⁺ und Ni²⁺ mit CN⁻ bilden quadratisch-planare Komplexe).\n• KZ 6: oktaedrisch.',
+        zh: '• 配位数 2：[Ag(NH₃)₂]⁺ 是**直线形**。\n• 配位数 4：[Zn(NH₃)₄]²⁺ 是**正四面体**，而 [PtCl₄]²⁻ 是**平面正方形**。形成哪种构型取决于中心离子和配体（Pt²⁺、Pd²⁺ 以及 Ni²⁺ 与 CN⁻ 形成平面正方形配合物）。\n• 配位数 6：八面体。',
+        en: '• KZ 2: [Ag(NH₃)₂]⁺ is **linear**.\n• KZ 4: [Zn(NH₃)₄]²⁺ is **tetrahedral**, but [PtCl₄]²⁻ is **square planar**. Which of the two shapes forms depends on the central ion and the ligands (Pt²⁺, Pd²⁺ and Ni²⁺ with CN⁻ form square planar complexes).\n• KZ 6: octahedral.'
       }
     },
     {

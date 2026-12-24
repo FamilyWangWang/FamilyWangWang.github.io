@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('exc:ti'),
       done: {
-        de: 'Das Elektron springt vom t₂g- in ein e_g-Orbital. Dazu nimmt es genau die Energie Δ ≈ 239 kJ/mol auf – das entspricht Licht der Wellenlänge 500 nm (blaugrün). Dieser Teil fehlt im durchgelassenen Licht. Das übrige Licht – vor allem Rot und Blau – sehen wir zusammen als **Violett**, die Komplementärfarbe.',
-        zh: '电子从 t₂g 轨道跃迁到 e_g 轨道。为此它正好吸收能量 Δ ≈ 239 kJ/mol——相当于波长 500 nm 的光（蓝绿色）。透过的光中缺少这一部分。剩下的光——主要是红光和蓝光——在我们看来合起来是**紫色**，即互补色。',
-        en: 'The electron jumps from a t₂g into an e_g orbital. For this it takes up exactly the energy Δ ≈ 239 kJ/mol – which corresponds to light of wavelength 500 nm (blue-green). This part is missing from the light that passes through. We see the rest – mainly red and blue – together as **violet**, the complementary colour.'
+        de: 'Das Elektron springt vom t₂g- in ein e_g-Orbital. Dazu nimmt es genau die Energie Δ ≈ 239 kJ/mol auf – das entspricht Licht der Wellenlänge 500 nm (blaugrün). Die Absorption ist breit und reicht bis ins Gelbe. Dieser Teil fehlt im durchgelassenen Licht. Das übrige Licht – vor allem Rot und Blau – sehen wir zusammen als **Violett**, die Komplementärfarbe.',
+        zh: '电子从 t₂g 轨道跃迁到 e_g 轨道。为此它正好吸收能量 Δ ≈ 239 kJ/mol——相当于波长 500 nm 的光（蓝绿色）。这个吸收带很宽，一直延伸到黄光。透过的光中缺少这一部分。剩下的光——主要是红光和蓝光——在我们看来合起来是**紫色**，即互补色。',
+        en: 'The electron jumps from a t₂g into an e_g orbital. For this it takes up exactly the energy Δ ≈ 239 kJ/mol – which corresponds to light of wavelength 500 nm (blue-green). The absorption band is broad and reaches into the yellow. This part is missing from the light that passes through. We see the rest – mainly red and blue – together as **violet**, the complementary colour.'
       }
     },
     {
@@ -83,9 +83,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('exc:cuw') && s.seen.includes('exc:cua'),
       done: {
-        de: '[Cu(H₂O)₆]²⁺: Δ ≈ 150 kJ/mol, absorbiert wird rotes Licht um 800 nm → hellblau.\n[Cu(NH₃)₄(H₂O)₂]²⁺: Δ ≈ 199 kJ/mol, absorbiert wird orangefarbenes Licht um 600 nm → tiefblau.\n\nLiganden kann man nach der Größe von Δ ordnen (**spektrochemische Reihe**): Cl⁻ < H₂O < NH₃ < en < CN⁻. Dass bei Cu²⁺ die beiden axialen Liganden weiter entfernt sind, ist im Modell zu sehen.',
-        zh: '[Cu(H₂O)₆]²⁺：Δ ≈ 150 kJ/mol，吸收约 800 nm 的红光 → 浅蓝色。\n[Cu(NH₃)₄(H₂O)₂]²⁺：Δ ≈ 199 kJ/mol，吸收约 600 nm 的橙光 → 深蓝色。\n\n配体可以按 Δ 的大小排序（**光谱化学序列**）：Cl⁻ < H₂O < NH₃ < en < CN⁻。在模型中可以看到 Cu²⁺ 的两个轴向配体离得更远。',
-        en: '[Cu(H₂O)₆]²⁺: Δ ≈ 150 kJ/mol, red light around 800 nm is absorbed → light blue.\n[Cu(NH₃)₄(H₂O)₂]²⁺: Δ ≈ 199 kJ/mol, orange light around 600 nm is absorbed → deep blue.\n\nLigands can be ordered by the size of Δ (**spectrochemical series**): Cl⁻ < H₂O < NH₃ < en < CN⁻. The model shows that for Cu²⁺ the two axial ligands are further away.'
+        de: '[Cu(H₂O)₆]²⁺: Δ ≈ 150 kJ/mol, absorbiert wird rotes und infrarotes Licht um 800 nm → hellblau.\n[Cu(NH₃)₄(H₂O)₂]²⁺: Δ ≈ 199 kJ/mol, absorbiert wird orangefarbenes Licht um 600 nm → tiefblau.\n\nLiganden kann man nach der Größe von Δ ordnen (**spektrochemische Reihe**): Cl⁻ < H₂O < NH₃ < en < CN⁻. Dass bei Cu²⁺ die beiden axialen Liganden weiter entfernt sind, ist im Modell zu sehen.',
+        zh: '[Cu(H₂O)₆]²⁺：Δ ≈ 150 kJ/mol，吸收约 800 nm 的红光和红外线 → 浅蓝色。\n[Cu(NH₃)₄(H₂O)₂]²⁺：Δ ≈ 199 kJ/mol，吸收约 600 nm 的橙光 → 深蓝色。\n\n配体可以按 Δ 的大小排序（**光谱化学序列**）：Cl⁻ < H₂O < NH₃ < en < CN⁻。在模型中可以看到 Cu²⁺ 的两个轴向配体离得更远。',
+        en: '[Cu(H₂O)₆]²⁺: Δ ≈ 150 kJ/mol, red and infrared light around 800 nm is absorbed → light blue.\n[Cu(NH₃)₄(H₂O)₂]²⁺: Δ ≈ 199 kJ/mol, orange light around 600 nm is absorbed → deep blue.\n\nLigands can be ordered by the size of Δ (**spectrochemical series**): Cl⁻ < H₂O < NH₃ < en < CN⁻. The model shows that for Cu²⁺ the two axial ligands are further away.'
       }
     },
     {
