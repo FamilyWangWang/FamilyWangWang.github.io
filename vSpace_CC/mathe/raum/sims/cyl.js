@@ -64,14 +64,14 @@
       const S_ = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
       const txt = (x, y, str, size = 13, anchor = 'middle', fill = 'var(--text)') => { const t = S_('text', { x, y, 'text-anchor': anchor }); t.textContent = str; t.style.cssText = `font-size:${size}px;fill:${fill};font-family:var(--font);font-weight:600`; };
       svg.innerHTML = '';
-      const { r, h } = st, k = 12, W = 2 * Math.PI * 3 * k + 60, H = (8 + 12) * k + 30;
+      const { r, h } = st, k = 12, W = 2 * Math.PI * 3 * k + 130, H = (8 + 12) * k + 30;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const rw = 2 * Math.PI * r * k, x0 = (W - rw) / 2, y0 = 15 + 2 * r * k;
       S_('rect', { x: x0, y: y0, width: rw, height: h * k, style: 'fill:#e9c46a;stroke:#24302c;stroke-width:1.5' });
       S_('circle', { cx: W / 2, cy: y0 - r * k, r: r * k, style: 'fill:#7fb3d5;stroke:#24302c;stroke-width:1.5' });
       S_('circle', { cx: W / 2, cy: y0 + h * k + r * k, r: r * k, style: 'fill:#7fb3d5;stroke:#24302c;stroke-width:1.5' });
       txt(W / 2, y0 + h * k / 2 + 5, `2πr ≈ ${N_(st.res.u, 2)} cm`, 13, 'middle', '#3a2d10');
-      txt(x0 + rw + 6, y0 + h * k / 2 + 5, `h = ${h}`, 13, 'start', 'var(--muted)');
+      txt(x0 + rw + 6, y0 + h * k / 2 + 5, `h = ${h} cm`, 13, 'start', 'var(--muted)');
     }
 
     function update() {

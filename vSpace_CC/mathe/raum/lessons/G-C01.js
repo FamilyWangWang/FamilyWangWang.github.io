@@ -75,9 +75,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('dims|1|8') && s.seen.includes('dims|2|2'),
       done: {
-        de: 'Schlanke Dose: O = 2π + 16π = 18π cm² ≈ 56,5 cm². Breite Dose: O = 8π + 8π = 16π cm² ≈ 50,3 cm². Die schlanke braucht mehr Blech. Am wenigsten Material braucht eine Dose, die so hoch wie breit ist (h = 2r) – viele Dosen sind trotzdem schlanker, weil sie besser in der Hand liegen.',
-        zh: '细高的罐子：O = 2π + 16π = 18π cm² ≈ 56.5 cm²。矮胖的罐子：O = 8π + 8π = 16π cm² ≈ 50.3 cm²。细高的需要更多铁皮。高和直径一样（h = 2r）的罐子最省材料——不过很多罐子还是做得细一些，因为拿在手里更方便。',
-        en: 'Slim tin: S = 2π + 16π = 18π cm² ≈ 56.5 cm². Wide tin: S = 8π + 8π = 16π cm² ≈ 50.3 cm². The slim one needs more tin plate. A tin that is as high as it is wide (h = 2r) uses the least material – yet many tins are slimmer because they sit better in the hand.'
+        de: 'Schlanke Dose: O = 2π + 16π = 18π cm² ≈ 56,5 cm². Breite Dose: O = 8π + 8π = 16π cm² ≈ 50,3 cm². Die schlanke braucht mehr Blech. Bei festem Volumen braucht eine Dose am wenigsten Material, wenn sie so hoch wie breit ist (h = 2r) – viele Dosen sind trotzdem schlanker, weil sie besser in der Hand liegen.',
+        zh: '细高的罐子：O = 2π + 16π = 18π cm² ≈ 56.5 cm²。矮胖的罐子：O = 8π + 8π = 16π cm² ≈ 50.3 cm²。细高的需要更多铁皮。体积固定时，高和直径一样（h = 2r）的罐子最省材料——不过很多罐子还是做得细一些，因为拿在手里更方便。',
+        en: 'Slim tin: S = 2π + 16π = 18π cm² ≈ 56.5 cm². Wide tin: S = 8π + 8π = 16π cm² ≈ 50.3 cm². The slim one needs more tin plate. For a fixed volume, a tin that is as high as it is wide (h = 2r) uses the least material – yet many tins are slimmer because they sit better in the hand.'
       }
     },
     {

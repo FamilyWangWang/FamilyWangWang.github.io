@@ -101,12 +101,12 @@ function makeFlat(init) {
       s.el('path', { d: `M${X0 + 22} ${G} A22 22 0 0 0 ${X0 + 22 * Math.cos(st.al * RAD)} ${G - 22 * Math.sin(st.al * RAD)}`, style: 'fill:none;stroke:var(--text)' });
       tx(X0 + 26, G - 6, 'α', 8, 'start', 'var(--text)', 700); tx((X0 + xT) / 2, G + 12, 'd = ' + N(st.d, 0) + ' m', 7.5); tx(xT + 12, yS(H_T) + 8, '45 m', 7.5, 'start');
     } else {
-      tx(170, 13, T(STR.tK), 9.5, 'middle', 'var(--muted)', 600); const R = st.s * 3.2, cx = 90, cy = 92;
+      tx(170, 13, T(STR.tK), 9.5, 'middle', 'var(--muted)', 600); const k = Math.min(3.2, 66 / st.s), R = st.s * k, cx = 90, cy = 90;
       const a1 = -Math.PI / 2 - st.phi * RAD / 2, a2 = -Math.PI / 2 + st.phi * RAD / 2;
       s.el('circle', { cx, cy, r: R, style: 'fill:none;stroke:var(--muted);stroke-dasharray:3 3' });
       s.el('path', { d: `M${cx} ${cy} L${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} A${R} ${R} 0 ${st.phi > 180 ? 1 : 0} 1 ${cx + R * Math.cos(a2)} ${cy + R * Math.sin(a2)} Z`, style: 'fill:#e0b23a;opacity:0.85;stroke:#8a6a10' });
       tx(cx, cy + R + 10, 'φ = ' + N(st.phi, 0) + '°', 7.5);
-      if (!st.hide) { const r = st.s * st.phi / 360, h = Math.sqrt(st.s * st.s - r * r), k = 3.2, bx = 250, by = 145;
+      if (!st.hide) { const r = st.s * st.phi / 360, h = Math.sqrt(st.s * st.s - r * r), bx = 250, by = 145;
         s.el('path', { d: `M${bx - r * k} ${by} L${bx} ${by - h * k} L${bx + r * k} ${by} Z`, style: 'fill:#e0b23a;opacity:0.85;stroke:#8a6a10' });
         tx(bx, by + 11, 'r = ' + f1(r) + ' cm', 7.5); tx(bx + 6, by - h * k / 2, 'h', 8, 'start', 'var(--text)', 700); }
       else tx(250, 100, '?', 16, 'middle', 'var(--text)', 700);

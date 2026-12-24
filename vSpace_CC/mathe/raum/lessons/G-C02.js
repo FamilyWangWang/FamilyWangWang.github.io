@@ -10,7 +10,7 @@ Lab.lesson({
       sim: { mode: 'pyr', modes: ['pyr'], k: 1, ks: [1], reset: true, locked: LOCK_ALL },
       text: {
         de: 'Rechts steht ein gläsernes [[prisma_k]] mit quadratischer [[grundflaeche]]: 6 cm × 6 cm, also G = 36 cm², und der [[koerperhoehe]] h = 10 cm. Sein Volumen kennst du:\n\n<span class="formula">V = G · h = 36 cm² · 10 cm = 360 cm³</span>\n\nLinks hängt eine hohle [[pyramide]] mit **derselben Grundfläche und derselben Höhe**, unten offen. Damit man sie füllen kann, steht sie auf dem Kopf in einem Halter unter dem Wasserhahn.',
-        zh: '右边是一个玻璃[[prisma_k]]，[[grundflaeche]]是正方形：6 cm × 6 cm，即 G = 36 cm²，[[koerperhoehe]] h = 10 cm。它的体积你已经会算：\n\n<span class="formula">V = G · h = 36 cm² · 10 cm = 360 cm³</span>\n\n左边是一个空心的[[pyramide]]，**底面和高都与棱柱相同**，底面是敞开的。为了能往里灌水，它倒立在水龙头下的支架上。',
+        zh: '右边是一个玻璃[[prisma_k]]，[[grundflaeche|底面]]是正方形：6 cm × 6 cm，即 G = 36 cm²，[[koerperhoehe]] h = 10 cm。它的体积你已经会算：\n\n<span class="formula">V = G · h = 36 cm² · 10 cm = 360 cm³</span>\n\n左边是一个空心的[[pyramide]]，**底面和高都与棱柱相同**，底面是敞开的。为了能往里灌水，它倒立在水龙头下的支架上。',
         en: 'On the right stands a glass [[prisma_k]] with a square [[grundflaeche]]: 6 cm × 6 cm, so G = 36 cm², and the [[koerperhoehe]] h = 10 cm. You know its volume:\n\n<span class="formula">V = G · h = 36 cm² · 10 cm = 360 cm³</span>\n\nOn the left hangs a hollow [[pyramide]] with **the same base and the same height**, open at the base. So that it can be filled, it stands upside down in a holder under the tap.'
       }
     },
