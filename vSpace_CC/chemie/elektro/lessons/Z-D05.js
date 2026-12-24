@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('soc:100'),
       done: {
-        de: 'Beim Laden laufen beide Reaktionen rückwärts – erzwungen durch die Spannung des Ladegeräts (eine Elektrolyse). Die Lithium-Ionen werden wieder zwischen die Graphit-Schichten eingelagert. Weil dabei keine neuen Stoffe entstehen und sich die Elektroden kaum verändern, übersteht ein Akku viele hundert Ladezyklen.',
-        zh: '充电时两个反应都逆向进行——由充电器的电压强制驱动（一种电解）。锂离子重新嵌入石墨层之间。由于过程中不生成新物质，电极也几乎不变，所以电池能承受数百次充放电循环。',
-        en: 'On charging both reactions run backwards – forced by the voltage of the charger (an electrolysis). The lithium ions are stored between the graphite layers again. Because no new substances form and the electrodes hardly change, a battery survives many hundreds of charging cycles.'
+        de: 'Beim Laden laufen beide Reaktionen rückwärts – erzwungen durch die Spannung des Ladegeräts (eine Elektrolyse). Die Lithium-Ionen werden wieder zwischen die Graphit-Schichten eingelagert. Weil dabei nur Lithium-Ionen ein- und ausgelagert werden und die Schichtgerüste der Elektroden erhalten bleiben, übersteht ein Akku viele hundert Ladezyklen.',
+        zh: '充电时两个反应都逆向进行——由充电器的电压强制驱动（一种电解）。锂离子重新嵌入石墨层之间。由于过程中只是锂离子嵌入和脱出，电极的层状骨架保持不变，所以电池能承受数百次充放电循环。',
+        en: 'On charging both reactions run backwards – forced by the voltage of the charger (an electrolysis). The lithium ions are stored between the graphite layers again. Because only lithium ions move in and out and the layered frameworks of the electrodes stay intact, a battery survives many hundreds of charging cycles.'
       }
     },
     {

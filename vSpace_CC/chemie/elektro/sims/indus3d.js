@@ -102,7 +102,7 @@ function makeFlat(init) {
       [0, 50, 100].forEach(q => s.txt(X(q), 156, q + ' %', 7.5, 'middle', 'var(--muted)', 500)); [1.95, 2.05].forEach(u => s.txt(46, Y(u) + 3, N(u, 2), 7.5, 'end', 'var(--muted)', 500));
       if (st.hide) return; line(X(0), Y(lead(0).u), X(100), Y(lead(100).u), 'stroke:#2f6fae;stroke-width:1.6'); s.el('circle', { cx: X(st.soc), cy: Y(lead(st.soc).u), r: 4, style: 'fill:#c0392b' });
     } else if (M === 'chlor') {
-      title('tC'); const C = chlor(st.t), n = [C.c / 70.90, C.h / 2.016, C.n / 40.00], lab = ['Cl₂', 'H₂', 'NaOH'], col = ['#9acd32', '#9fb8d8', '#8e44ad'], mx = chlor(60).n / 40;
+      title('tC'); const C = chlor(st.t), n = [C.c / 70.90, C.h / 2.016, st.memb ? C.n / 40.00 : C.c / 70.90], lab = ['Cl₂', 'H₂', st.memb ? 'NaOH' : 'NaOCl'], col = ['#9acd32', '#9fb8d8', '#8e44ad'], mx = chlor(60).n / 40;
       lab.forEach((l, i) => { const y = 34 + i * 36; s.txt(60, y + 13, l, 10, 'end', col[i], 700); const show = !st.hide && (st.memb || i > 0); const w = show ? n[i] / mx * 220 : 0;
         s.el('rect', { x: 66, y, width: Math.max(w, 0.5), height: 18, style: `fill:${col[i]};fill-opacity:0.8` }); if (show && st.t > 0) s.txt(72 + w, y + 13, nn(n[i], 3) + ' mol', 8.5, 'start', 'var(--text)', 600); });
     } else if (M === 'alu') {

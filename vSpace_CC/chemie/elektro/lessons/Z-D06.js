@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('m:Cu:1:30'),
       done: {
-        de: 'Q = 1,0 A · 1800 s = 1800 C\nn(e⁻) = Q / F = 1800 C / 96 485 C/mol = 0,0187 mol\nn(Cu) = n(e⁻) / 2 = 0,0093 mol\nm(Cu) = n · M = 0,0093 mol · 63,55 g/mol ≈ 0,593 g\n\nZusammengefasst: <span class="formula">m = M · I · t / (z · F)</span> – die Masse ist proportional zur Ladung (**1. Faraday-Gesetz**).',
-        zh: 'Q = 1.0 A · 1800 s = 1800 C\nn(e⁻) = Q / F = 1800 C / 96 485 C/mol = 0.0187 mol\nn(Cu) = n(e⁻) / 2 = 0.0093 mol\nm(Cu) = n · M = 0.0093 mol · 63.55 g/mol ≈ 0.593 g\n\n归纳起来：<span class="formula">m = M · I · t / (z · F)</span>——质量与电荷量成正比（**法拉第第一定律**）。',
-        en: 'Q = 1.0 A · 1800 s = 1800 C\nn(e⁻) = Q / F = 1800 C / 96,485 C/mol = 0.0187 mol\nn(Cu) = n(e⁻) / 2 = 0.0093 mol\nm(Cu) = n · M = 0.0093 mol · 63.55 g/mol ≈ 0.593 g\n\nIn short: <span class="formula">m = M · I · t / (z · F)</span> – the mass is proportional to the charge (**Faraday’s first law**).'
+        de: 'Q = 1,0 A · 1800 s = 1800 C\nn(e⁻) = Q / F = 1800 C / 96 485 C/mol = 0,01866 mol\nn(Cu) = n(e⁻) / 2 = 0,00933 mol\nm(Cu) = n · M = 0,00933 mol · 63,55 g/mol ≈ 0,593 g\n\nZusammengefasst: <span class="formula">m = M · I · t / (z · F)</span> – die Masse ist proportional zur Ladung (**1. Faraday-Gesetz**).',
+        zh: 'Q = 1.0 A · 1800 s = 1800 C\nn(e⁻) = Q / F = 1800 C / 96 485 C/mol = 0.01866 mol\nn(Cu) = n(e⁻) / 2 = 0.00933 mol\nm(Cu) = n · M = 0.00933 mol · 63.55 g/mol ≈ 0.593 g\n\n归纳起来：<span class="formula">m = M · I · t / (z · F)</span>——质量与电荷量成正比（**法拉第第一定律**）。',
+        en: 'Q = 1.0 A · 1800 s = 1800 C\nn(e⁻) = Q / F = 1800 C / 96,485 C/mol = 0.01866 mol\nn(Cu) = n(e⁻) / 2 = 0.00933 mol\nm(Cu) = n · M = 0.00933 mol · 63.55 g/mol ≈ 0.593 g\n\nIn short: <span class="formula">m = M · I · t / (z · F)</span> – the mass is proportional to the charge (**Faraday’s first law**).'
       }
     },
     {
@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('m:Ag:1:30'),
       done: {
-        de: 'n(Ag) = n(e⁻) = 0,0187 mol, m(Ag) = 0,0187 mol · 107,87 g/mol ≈ 2,01 g – etwa 3,4-mal so viel wie Kupfer. Zwei Gründe: Für ein Silber-Atom braucht man nur ein Elektron (z = 1 statt 2), und ein Silber-Atom ist schwerer.\n\nBei gleicher Ladung verhalten sich die abgeschiedenen Stoffmengen umgekehrt wie die Ionenladungen z: n = Q / (z · F) (**2. Faraday-Gesetz**).',
-        zh: 'n(Ag) = n(e⁻) = 0.0187 mol，m(Ag) = 0.0187 mol · 107.87 g/mol ≈ 2.01 g——大约是铜的 3.4 倍。原因有两个：一个银原子只需要一个电子（z = 1 而不是 2），而且银原子更重。\n\n电荷量相同时，析出物质的量与离子电荷数 z 成反比：n = Q / (z · F)（**法拉第第二定律**）。',
-        en: 'n(Ag) = n(e⁻) = 0.0187 mol, m(Ag) = 0.0187 mol · 107.87 g/mol ≈ 2.01 g – about 3.4 times as much as copper. Two reasons: one silver atom needs only one electron (z = 1 instead of 2), and a silver atom is heavier.\n\nFor the same charge, the amounts deposited are inversely proportional to the ion charges z: n = Q / (z · F) (**Faraday’s second law**).'
+        de: 'n(Ag) = n(e⁻) = 0,01866 mol, m(Ag) = 0,01866 mol · 107,87 g/mol ≈ 2,01 g – etwa 3,4-mal so viel wie Kupfer. Zwei Gründe: Für ein Silber-Atom braucht man nur ein Elektron (z = 1 statt 2), und ein Silber-Atom ist schwerer.\n\nBei gleicher Ladung verhalten sich die abgeschiedenen Stoffmengen umgekehrt wie die Ionenladungen z: n = Q / (z · F) (**2. Faraday-Gesetz**).',
+        zh: 'n(Ag) = n(e⁻) = 0.01866 mol，m(Ag) = 0.01866 mol · 107.87 g/mol ≈ 2.01 g——大约是铜的 3.4 倍。原因有两个：一个银原子只需要一个电子（z = 1 而不是 2），而且银原子更重。\n\n电荷量相同时，析出物质的量与离子电荷数 z 成反比：n = Q / (z · F)（**法拉第第二定律**）。',
+        en: 'n(Ag) = n(e⁻) = 0.01866 mol, m(Ag) = 0.01866 mol · 107.87 g/mol ≈ 2.01 g – about 3.4 times as much as copper. Two reasons: one silver atom needs only one electron (z = 1 instead of 2), and a silver atom is heavier.\n\nFor the same charge, the amounts deposited are inversely proportional to the ion charges z: n = Q / (z · F) (**Faraday’s second law**).'
       }
     },
     {
