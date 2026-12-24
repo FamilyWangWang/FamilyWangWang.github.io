@@ -60,7 +60,8 @@ const STR = {
   x0: L3('Beute zu Beginn x(0)', '初始猎物 x(0)', 'Prey at start x(0)'), ly0: L3('Räuber zu Beginn y(0)', '初始捕食者 y(0)', 'Predators at start y(0)'), e: L3('Fischfang e', '捕捞率 e', 'Fishing e'), proj: L3('Schatten auf die Wände', '投影到墙上', 'Shadows on the walls'),
   a1: L3('Startauslenkung Pendel 1', '摆 1 的初始偏角', 'Start angle pendulum 1'), a2: L3('Startauslenkung Pendel 2', '摆 2 的初始偏角', 'Start angle pendulum 2'), c: L3('Kopplung c (Feder)', '耦合 c（弹簧）', 'Coupling c (spring)'),
   rho: L3('Parameter ρ', '参数 ρ', 'Parameter ρ'), twin: L3('Zwilling mit winzig anderem Start', '初值极微小不同的“双胞胎”', 'Twin with a tiny different start'), le: L3('Startunterschied ε', '初值差 ε', 'Start difference ε'),
-  roS: L3('{f} · y(0) = {y0} · exakt: y(4) = {ye}', '{f} · y(0) = {y0} · 精确值：y(4) = {ye}', '{f} · y(0) = {y0} · exact: y(4) = {ye}'), roE: L3(' · Euler (h = {h}): y(4) ≈ {yh} · Fehler {err}', ' · 欧拉法（h = {h}）：y(4) ≈ {yh} · 误差 {err}', ' · Euler (h = {h}): y(4) ≈ {yh} · error {err}'),
+  roS: L3('{f} · y(0) = {y0} · exakt: y(4) = {ye}', '{f} · y(0) = {y0} · 精确值：y(4) = {ye}', '{f} · y(0) = {y0} · exact: y(4) = {ye}'),
+  roX: L3('{f} · y(0) = {y0} · y fällt schon vor x = 4 über alle Grenzen', '{f} · y(0) = {y0} · y 在 x = 4 之前就已无限下降', '{f} · y(0) = {y0} · y falls without bound before x = 4'), roE: L3(' · Euler (h = {h}): y(4) ≈ {yh} · Fehler {err}', ' · 欧拉法（h = {h}）：y(4) ≈ {yh} · 误差 {err}', ' · Euler (h = {h}): y(4) ≈ {yh} · error {err}'),
   roLV: L3('Gleichgewicht x* = {xs}, y* = {ys} · Periode ≈ {T} · Mittelwerte: Beute {mx}, Räuber {my} · erstes Maximum: Beute bei t = {tx}, Räuber bei t = {ty}', '平衡点 x* = {xs}，y* = {ys} · 周期 ≈ {T} · 平均值：猎物 {mx}，捕食者 {my} · 第一个极大值：猎物在 t = {tx}，捕食者在 t = {ty}', 'equilibrium x* = {xs}, y* = {ys} · period ≈ {T} · means: prey {mx}, predators {my} · first maximum: prey at t = {tx}, predators at t = {ty}'),
   roLV0: L3('Gleichgewicht x* = {xs}, y* = {ys} · Start im Gleichgewicht: beide Populationen bleiben konstant', '平衡点 x* = {xs}，y* = {ys} · 从平衡点出发：两个种群保持不变', 'equilibrium x* = {xs}, y* = {ys} · start at equilibrium: both populations stay constant'),
   roP: L3('ω₁ = {w1} s⁻¹ (gleichphasig, T₁ = {T1} s) · ω₂ = {w2} s⁻¹ (gegenphasig, T₂ = {T2} s) · Schwebungsperiode {Tb}', 'ω₁ = {w1} s⁻¹（同相，T₁ = {T1} s）· ω₂ = {w2} s⁻¹（反相，T₂ = {T2} s）· 拍周期 {Tb}', 'ω₁ = {w1} s⁻¹ (in phase, T₁ = {T1} s) · ω₂ = {w2} s⁻¹ (opposite phase, T₂ = {T2} s) · beat period {Tb}'),
@@ -102,8 +103,9 @@ function makeFlat(init) {
     if (M === 'slope') {
       const E = exact(st.fn, st.y0), ye = E[E.length - 1]; see(`s:${st.fn}:${st.y0}`); cache.ex = E;
       if ((st.fn === 'grow' && st.y0 === 0) || (st.fn === 'logi' && (st.y0 === 0 || st.y0 === 2))) see(`eq:${st.fn}:${st.y0}`);
-      const fin = ye[0] > 3.999; ro = T(STR.roS).replace('{f}', FN[st.fn].tx).replace('{y0}', sg(st.y0)).replace('{ye}', fin ? N(ye[1], 3) : '> 50');
-      if (st.euler) { const P = euler(st.fn, st.y0, st.h), yh = P[P.length - 1]; cache.eu = P; see(`eu:${st.fn}:${st.y0}:${st.h}`); const err = Math.abs(yh[1] - ye[1]); if (fin && err < 0.05) see('acc:' + st.fn);
+      const fin = ye[0] > 3.999; ro = T(fin ? STR.roS : STR.roX).replace('{f}', FN[st.fn].tx.replace('0,5', I18N.lang === 'de' ? '0,5' : '0.5')).replace('{y0}', sg(st.y0)).replace('{ye}', N(ye[1], 3));
+      if (st.euler && !fin) cache.eu = euler(st.fn, st.y0, st.h);
+      else if (st.euler) { const P = euler(st.fn, st.y0, st.h), yh = P[P.length - 1]; cache.eu = P; see(`eu:${st.fn}:${st.y0}:${st.h}`); const err = Math.abs(yh[1] - ye[1]); if (fin && err < 0.05) see('acc:' + st.fn);
         ro += T(STR.roE).replace('{h}', N(st.h, 1)).replace('{yh}', N(yh[1], 3)).replace('{err}', N(err, 3)); }
     } else if (M === 'lv') {
       const xs = (0.6 + st.e) / 0.2, ys = (0.8 - st.e) / 0.4; see(`lv:${st.x0}:${st.ly0}:${st.e}`); if (st.proj) see('proj');
@@ -137,7 +139,7 @@ function makeFlat(init) {
       line(40, Y(0), 320, Y(0), 'stroke:var(--muted)'); line(40, 22, 40, 154, 'stroke:var(--muted)'); s.txt(320, Y(0) - 4, 'x', 8, 'end', 'var(--muted)', 600);
       [1, 2, 3, 4].forEach(x => s.txt(X(x), Y(0) + 10, String(x), 7, 'middle', 'var(--muted)', 500)); [-1, 1, 2, 3].forEach(y => s.txt(36, Y(y) + 3, sg(y), 7, 'end', 'var(--muted)', 500));
       for (let i = 0; i <= 16; i++) for (let j = 0; j <= 16; j++) { const x = i * 0.25, y = -1 + j * 0.25, m = FN[st.fn].f(x, y), a = Math.atan(m * 32 / 70), L = 6; line(X(x) - L * Math.cos(a), Y(y) + L * Math.sin(a), X(x) + L * Math.cos(a), Y(y) - L * Math.sin(a), 'stroke:var(--muted);opacity:0.55'); }
-      path((cache.ex || []).map(p => [X(p[0]), Y(clipY(p[1]))]), `fill:none;stroke:${RED};stroke-width:2`);
+      if (!st.hide || st.euler) path((cache.ex || []).map(p => [X(p[0]), Y(clipY(p[1]))]), `fill:none;stroke:${RED};stroke-width:2`);
       if (st.euler && !st.hide && cache.eu) { path(cache.eu.map(p => [X(p[0]), Y(clipY(p[1]))]), `fill:none;stroke:${BLUE};stroke-width:1.5`); cache.eu.forEach(p => { if (p[1] > -1.3 && p[1] < 3.3) s.el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 2.2, style: `fill:${BLUE}` }); }); }
     } else if (M === 'lv') {
       s.txt(170, 12, T(STR.tLV), 9, 'middle', 'var(--muted)', 600); const X = t => 36 + t * 9.6, Y = v => 160 - v * 16; axes(36, 330, 160, 20, 't');
@@ -226,7 +228,7 @@ function createView(container, flat) {
     if (M === 'slope') {
       let k = 0; for (let i = 0; i <= 16; i++) for (let j = 0; j <= 16; j++) { const x = i * 0.25, y = -1 + j * 0.25, m = FN[st.fn].f(x, y), a = Math.atan(m * 0.2 / 0.4); q.setFromAxisAngle(V3(0, 0, 1), a); mtx.compose(V3(SX(x), SY(y), 0.004), q, one); bars.setMatrixAt(k++, mtx); }
       bars.instanceMatrix.needsUpdate = true; dispose(sDyn);
-      const E = flat.cache.ex.filter(p => inS(p[1])).map(p => V3(SX(p[0]), SY(p[1]), 0.012)); if (E.length > 1) sDyn.add(tube(E, 0xc44832, 0.006));
+      const E = flat.cache.ex.filter(p => inS(p[1])).map(p => V3(SX(p[0]), SY(p[1]), 0.012)); if (E.length > 1 && (!st.hide || st.euler)) sDyn.add(tube(E, 0xc44832, 0.006));
       if (st.euler && !st.hide && flat.cache.eu) { const P = flat.cache.eu.filter(p => inS(p[1])).map(p => V3(SX(p[0]), SY(p[1]), 0.02)); if (P.length > 1) sDyn.add(polyline(P, 0x2f6fae)); P.forEach(p => sDyn.add(ball(p, 0x2f6fae, 0.011))); }
     } else if (M === 'lv') {
       dispose(lvDyn); const P = flat.cache.lv, pts = P.filter((p, i) => i % 3 === 0).map(p => V3(LX(p[1] > 9 ? NaN : p[0]), LYv(Math.min(7, p[2])), LZ(Math.min(9, p[1])))).filter(v => !isNaN(v.x));
@@ -243,7 +245,7 @@ function createView(container, flat) {
   }
   bench.onFrame(dt => {
     const st = flat.state, M = st.mode; tim += dt;
-    if (M === 'slope') { const E = flat.cache.ex || [], u = (tim % 6) / 5, idx = Math.min(E.length - 1, Math.floor(u * (E.length - 1))), p = E[idx]; marble.visible = !!p && inS(p[1]); if (p) marble.position.set(SX(p[0]), SY(Math.max(-1, Math.min(3, p[1]))), 0.03); }
+    if (M === 'slope') { const E = flat.cache.ex || [], u = (tim % 6) / 5, idx = Math.min(E.length - 1, Math.floor(u * (E.length - 1))), p = E[idx]; marble.visible = !!p && inS(p[1]) && (!st.hide || st.euler); if (p) marble.position.set(SX(p[0]), SY(Math.max(-1, Math.min(3, p[1]))), 0.03); }
     else if (M === 'lv') { const P = flat.cache.lv || [], t = (tim * 3) % 30, i = Math.min(P.length - 1, Math.round(t / 0.02)), p = P[i]; if (p) { lvHead.visible = p[1] <= 9 && p[2] <= 7; lvHead.position.set(LX(p[0]), LYv(p[2]), LZ(p[1])); } }
     else if (M === 'pend') { const t = tim, [p1, p2] = angles(st.a1, st.a2, st.c, t).map(a => a * Math.PI / 180); pends[0].rotation.z = p1; pends[1].rotation.z = p2;
       const A = V3(PXs[0] + SD * Math.sin(p1), PY - SD * Math.cos(p1), 0), B = V3(PXs[1] + SD * Math.sin(p2), PY - SD * Math.cos(p2), 0), pa = spring.geometry.attributes.position;

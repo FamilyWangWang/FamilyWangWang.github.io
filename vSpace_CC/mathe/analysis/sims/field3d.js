@@ -18,7 +18,7 @@ import { THREE, createBench } from '../../../shared/bench3d.js';
 import { wrap3d, svgKit } from '../../idee/sims/wrap3d.js';
 
 const { I18N, el } = window.CC;
-const T = I18N.t, N = (x, d = 2) => I18N.num(x, d);
+const T = I18N.t, N = (x, d = 2) => I18N.num(Math.abs(x) < 0.5 * 10 ** -d ? 0 : x, d);
 const L3 = (de, zh, en) => ({ de, zh, en });
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const R = Math.PI / 180;
@@ -62,7 +62,7 @@ const STR = {
   grad: L3('Gradient zeigen', '显示梯度', 'Show gradient'),
   dfn: L3('Funktion', '函数', 'Function'), dfnO: { dome: L3('Kuppel 4 − x² − y² über [0; 1]²', '穹顶 4 − x² − y²，区域 [0; 1]²', 'dome 4 − x² − y² over [0; 1]²'), bil: L3('Sattel 1 + x·y über [0; 2]²', '马鞍 1 + x·y，区域 [0; 2]²', 'saddle 1 + x·y over [0; 2]²') },
   n: L3('Säulen pro Richtung n', '每个方向的柱数 n', 'Columns per direction n'), slice: L3('Schnitt bei festem x zeigen', '显示固定 x 处的截面', 'Show slice at fixed x'), xs: L3('Schnitt bei x =', '截面位置 x =', 'Slice at x ='),
-  field: L3('Vektorfeld', '向量场', 'Vector field'), fieldO: { rot: L3('Wirbel (−y, x, 0)', '涡旋 (−y, x, 0)', 'vortex (−y, x, 0)'), src: L3('Quelle (x, y, z)', '源 (x, y, z)', 'source (x, y, z)'), grad: L3('Gradient des Hügels', '小山的梯度', 'gradient of the hill'), helix: L3('Schraube (−y, x; 0,3)', '螺旋 (−y, x, 0.3)', 'screw (−y, x, 0.3)') },
+  field: L3('Vektorfeld', '向量场', 'Vector field'), fieldO: { rot: L3('Wirbel (−y, x, 0)', '涡旋 (−y, x, 0)', 'vortex (−y, x, 0)'), src: L3('Quelle (x, y, z)', '源 (x, y, z)', 'source (x, y, z)'), grad: L3('Gradient des Hügels', '小山的梯度', 'gradient of the hill'), helix: L3('Schraube (−y; x; 0,3)', '螺旋 (−y, x, 0.3)', 'screw (−y, x, 0.3)') },
   sx: L3('Startpunkt x₀ (auf der x-Achse)', '起点 x₀（在 x 轴上）', 'Start point x₀ (on the x-axis)'), trace: L3('Feldlinie zeichnen', '画出场线', 'Draw field line'),
   roC: L3('t = {t}° = {tr} · r(t) = ({x} | {y} | {z}) · Bogenlänge ab t = 0: s = {s}', 't = {t}° = {tr} · r(t) = ({x} | {y} | {z}) · 从 t = 0 起的弧长：s = {s}', 't = {t}° = {tr} · r(t) = ({x} | {y} | {z}) · arc length from t = 0: s = {s}'),
   roV: L3(' · r′(t) = ({a} | {b} | {c}), Tempo |r′(t)| = {v}', ' · r′(t) = ({a} | {b} | {c})，速率 |r′(t)| = {v}', ' · r′(t) = ({a} | {b} | {c}), speed |r′(t)| = {v}'),

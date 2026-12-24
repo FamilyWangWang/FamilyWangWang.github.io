@@ -3,7 +3,7 @@
    mode 'quad': fam 'ell' (x²/a² + y² + z² = 1, a = 0.5 … 2), 'hyp' (x² + y² − z² = d, d = −1 … 1; d greater than 0:
        hyperboloid of one sheet, d = 0: cone, d less than 0: two sheets), 'par' (z = x² + s·y², s = −1 … 1, over the disc
        x² + y² ≤ 1.44). cut 'none' | 'z' (plane z = h) | 'x' (plane x = h), h = −1.5 … 1.5. The section is classified:
-       circle, ellipse, hyperbola, parabola, lines2 (two crossing lines), parallel (two parallel lines), line, point, empty.
+       circle, ellipse, hyperbola, parabola, lines2 (two crossing lines), parallel (two parallel lines), line, point, empty, outside (only beyond the drawn region).
    mode 'rule': surf 'hyp': two unit circles at z = ±1 joined by 24 straight rods from angle θ to θ + τ (τ = 0 … 180°);
        the rods sweep x² + y² = r0² + (1 − r0²)·z² with waist radius r0 = cos(τ/2) (τ = 0 cylinder, τ = 180° double cone).
        fam2 adds the second family (θ → θ − τ). surf 'sad': z = x·y over [−1, 1]², lines x = const (and y = const with fam2).
@@ -45,7 +45,7 @@ const STR = {
   th: L3('Richtung des Normalschnitts (Grad)', '法截面的方向（度）', 'Direction of the normal section (degrees)'),
   beta: L3('Startwinkel β (Grad)', '出发角 β（度）', 'Launch angle β (degrees)'), half: L3('halber Öffnungswinkel des Kegels (Grad)', '圆锥的半顶角（度）', 'Half the opening angle of the cone (degrees)'),
   w: L3('abwickeln', '展开', 'unroll'),
-  type: { circle: L3('Kreis', '圆', 'circle'), ellipse: L3('Ellipse', '椭圆', 'ellipse'), hyperbola: L3('Hyperbel', '双曲线', 'hyperbola'), parabola: L3('Parabel', '抛物线', 'parabola'), lines2: L3('zwei sich schneidende Geraden', '两条相交直线', 'two crossing lines'), parallel: L3('zwei parallele Geraden', '两条平行直线', 'two parallel lines'), line: L3('eine Gerade', '一条直线', 'one line'), point: L3('ein Punkt', '一个点', 'a point'), empty: L3('leer – die Ebene trifft die Fläche nicht', '空——平面与曲面不相交', 'empty – the plane does not meet the surface') },
+  type: { circle: L3('Kreis', '圆', 'circle'), ellipse: L3('Ellipse', '椭圆', 'ellipse'), hyperbola: L3('Hyperbel', '双曲线', 'hyperbola'), parabola: L3('Parabel', '抛物线', 'parabola'), lines2: L3('zwei sich schneidende Geraden', '两条相交直线', 'two crossing lines'), parallel: L3('zwei parallele Geraden', '两条平行直线', 'two parallel lines'), line: L3('eine Gerade', '一条直线', 'one line'), point: L3('ein Punkt', '一个点', 'a point'), empty: L3('leer – die Ebene trifft die Fläche nicht', '空——平面与曲面不相交', 'empty – the plane does not meet the surface'), outside: L3('Schnitt außerhalb des gezeichneten Bereichs', '截线在所画范围之外', 'section outside the drawn region') },
   name: { ell: L3('Ellipsoid', '椭球面', 'ellipsoid'), sph: L3('Kugel', '球面', 'sphere'), h1: L3('einschaliges Hyperboloid', '单叶双曲面', 'hyperboloid of one sheet'), cone: L3('Doppelkegel', '双圆锥面', 'double cone'), h2: L3('zweischaliges Hyperboloid', '双叶双曲面', 'hyperboloid of two sheets'),
     ep: L3('Paraboloid', '抛物面', 'paraboloid'), pc: L3('parabolischer Zylinder', '抛物柱面', 'parabolic cylinder'), hp: L3('hyperbolisches Paraboloid (Sattel)', '双曲抛物面（马鞍面）', 'hyperbolic paraboloid (saddle)') },
   roQ: L3('{n} · Schnitt: {t}', '{n} · 截线：{t}', '{n} · section: {t}'), roQ0: L3('{n}', '{n}', '{n}'),
@@ -77,19 +77,19 @@ export function section(fam, p, cut, h) {   // { type, curves: [[ [x,y,z], … ]
     const q = p - h * h, Z = 1.5;
     if (Math.abs(q) < E) return { type: 'lines2', curves: [[[h, -Z, -Z], [h, Z, Z]], [[h, -Z, Z], [h, Z, -Z]]] };
     if (q > 0) { const a = Math.sqrt(q), tm = Math.asinh(Z / a); return { type: 'hyperbola', curves: [C(t => [h, a * Math.cosh(t), a * Math.sinh(t)], -tm, tm), C(t => [h, -a * Math.cosh(t), a * Math.sinh(t)], -tm, tm)] }; }
-    const a = Math.sqrt(-q); if (a >= Z) return { type: 'empty', curves: [] }; const tm = Math.acosh(Z / a);
+    const a = Math.sqrt(-q); if (a >= Z) return { type: 'outside', curves: [] }; const tm = Math.acosh(Z / a);
     return { type: 'hyperbola', curves: [C(t => [h, a * Math.sinh(t), a * Math.cosh(t)], -tm, tm), C(t => [h, a * Math.sinh(t), -a * Math.cosh(t)], -tm, tm)] };
   }
   const s = p, inD = q => q[0] * q[0] + q[1] * q[1] <= PAR_R * PAR_R + 1e-6, clip = c => { const out = []; let cur = []; c.forEach(q => { if (inD(q)) cur.push(q); else { if (cur.length) out.push(cur); cur = []; } }); if (cur.length) out.push(cur); return out; };
-  if (cut === 'x') { if (Math.abs(h) > PAR_R) return { type: 'empty', curves: [] }; const ym = Math.sqrt(PAR_R * PAR_R - h * h); return { type: s === 0 ? 'line' : 'parabola', curves: [C(y => [h, y, h * h + s * y * y], -ym, ym)] }; }
+  if (cut === 'x') { if (Math.abs(h) > PAR_R) return { type: 'outside', curves: [] }; const ym = Math.sqrt(PAR_R * PAR_R - h * h); return { type: s === 0 ? 'line' : 'parabola', curves: [C(y => [h, y, h * h + s * y * y], -ym, ym)] }; }
   const L = PAR_R;
-  if (s > 0) { if (h < -E) return { type: 'empty', curves: [] }; if (h < E) return { type: 'point', curves: [[[0, 0, 0]]] }; const cv = clip(C(t => [Math.sqrt(h) * Math.cos(t), Math.sqrt(h / s) * Math.sin(t), h], 0, TAU)); return cv.length ? { type: s === 1 ? 'circle' : 'ellipse', curves: cv } : { type: 'empty', curves: [] }; }
-  if (s === 0) { if (h < -E) return { type: 'empty', curves: [] }; if (h < E) return { type: 'line', curves: clip(C(y => [0, y, 0], -L, L)) }; const x0 = Math.sqrt(h); if (x0 > L) return { type: 'empty', curves: [] }; return { type: 'parallel', curves: [...clip(C(y => [x0, y, h], -L, L)), ...clip(C(y => [-x0, y, h], -L, L))] }; }
+  if (s > 0) { if (h < -E) return { type: 'empty', curves: [] }; if (h < E) return { type: 'point', curves: [[[0, 0, 0]]] }; const cv = clip(C(t => [Math.sqrt(h) * Math.cos(t), Math.sqrt(h / s) * Math.sin(t), h], 0, TAU)); return cv.length ? { type: s === 1 ? 'circle' : 'ellipse', curves: cv } : { type: 'outside', curves: [] }; }
+  if (s === 0) { if (h < -E) return { type: 'empty', curves: [] }; if (h < E) return { type: 'line', curves: clip(C(y => [0, y, 0], -L, L)) }; const x0 = Math.sqrt(h); if (x0 > L) return { type: 'outside', curves: [] }; return { type: 'parallel', curves: [...clip(C(y => [x0, y, h], -L, L)), ...clip(C(y => [-x0, y, h], -L, L))] }; }
   const m = Math.sqrt(-s);
   if (Math.abs(h) < E) return { type: 'lines2', curves: [...clip(C(y => [m * y, y, 0], -L, L)), ...clip(C(y => [-m * y, y, 0], -L, L))] };
   const a = Math.sqrt(Math.abs(h)), tm = 2.5, cv = h > 0 ? [...clip(C(t => [a * Math.cosh(t), a / m * Math.sinh(t), h], -tm, tm)), ...clip(C(t => [-a * Math.cosh(t), a / m * Math.sinh(t), h], -tm, tm))]
     : [...clip(C(t => [a * Math.sinh(t), a / m * Math.cosh(t), h], -tm, tm)), ...clip(C(t => [a * Math.sinh(t), -a / m * Math.cosh(t), h], -tm, tm))];
-  return cv.length ? { type: 'hyperbola', curves: cv } : { type: 'empty', curves: [] };
+  return cv.length ? { type: 'hyperbola', curves: cv } : { type: 'outside', curves: [] };
 }
 export function quadName(fam, p) { if (fam === 'ell') return p === 1 ? 'sph' : 'ell'; if (fam === 'hyp') return p > 0 ? 'h1' : p === 0 ? 'cone' : 'h2'; return p > 0 ? 'ep' : p === 0 ? 'pc' : 'hp'; }
 const TR = 1, Tr = 0.45;
