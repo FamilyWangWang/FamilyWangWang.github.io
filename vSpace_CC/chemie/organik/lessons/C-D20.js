@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('mol:car'),
       done: {
-        de: 'Mit 11 konjugierten Doppelbindungen liegt das Absorptionsmaximum bei etwa 450 nm, im sichtbaren Bereich. β-Carotin absorbiert blaues (bis blaugrünes) Licht und erscheint deshalb **orange**.\n\nAb etwa 7–8 konjugierten Doppelbindungen sind Polyene farbig. Viele Naturfarbstoffe sind so gebaut: Lycopin (Tomate, rot), Retinal (Sehpurpur im Auge).',
-        zh: '有 11 个共轭双键时，最大吸收波长约为 450 nm，位于可见光区。β-胡萝卜素吸收蓝光（到蓝绿光），因此呈**橙色**。\n\n大约从 7–8 个共轭双键起，多烯就有颜色了。许多天然色素都是这样的结构：番茄红素（番茄，红色）、视黄醛（眼睛中的视紫红质）。',
-        en: 'With 11 conjugated double bonds the absorption maximum lies at about 450 nm, in the visible range. β-carotene absorbs blue (to blue-green) light and therefore looks **orange**.\n\nFrom about 7–8 conjugated double bonds on, polyenes are coloured. Many natural pigments are built like this: lycopene (tomato, red), retinal (visual purple in the eye).'
+        de: 'Mit 11 konjugierten Doppelbindungen liegt das Absorptionsmaximum bei etwa 450 nm, im sichtbaren Bereich. β-Carotin absorbiert blaues (bis blaugrünes) Licht und erscheint deshalb **orange**.\n\nAb etwa 7–8 konjugierten Doppelbindungen sind Polyene farbig. Viele Naturfarbstoffe sind so gebaut, zum Beispiel Lycopin (Tomate, rot). Auch das Retinal im Sehpurpur des Auges ist ein Polyen; dort verschiebt zusätzlich das Protein die Absorption ins Sichtbare.',
+        zh: '有 11 个共轭双键时，最大吸收波长约为 450 nm，位于可见光区。β-胡萝卜素吸收蓝光（到蓝绿光），因此呈**橙色**。\n\n大约从 7–8 个共轭双键起，多烯就有颜色了。许多天然色素都是这样的结构，例如番茄红素（番茄，红色）。眼睛视紫红质中的视黄醛也是多烯；那里还有蛋白质把吸收进一步移到可见光区。',
+        en: 'With 11 conjugated double bonds the absorption maximum lies at about 450 nm, in the visible range. β-carotene absorbs blue (to blue-green) light and therefore looks **orange**.\n\nFrom about 7–8 conjugated double bonds on, polyenes are coloured. Many natural pigments are built like this, for example lycopene (tomato, red). The retinal in the visual purple of the eye is a polyene too; there the protein additionally shifts the absorption into the visible range.'
       }
     },
     {

@@ -8,7 +8,7 @@
    3D: planar zigzag carbon chain (C=C 1.34 Å, C–C 1.46 Å conjugated / 1.54 Å sp3, 120°), π clouds above and below each conjugated
    section (one cloud per conjugated system – the isolated diene gets two separate clouds), a test tube in the colour of the
    solution and a light beam.
-   SVG: electron-in-a-box energy levels of the conjugated system (free-electron model, schematic: E_n ∝ n²/L², L ∝ 2k),
+   SVG: electron-in-a-box energy levels of the conjugated system (free-electron model, schematic: E_n ∝ n²/L², L ∝ 2k+1),
    HOMO → LUMO arrow, spectrum bar 150–750 nm with λ_max, perceived colour (complementary to the absorbed one).
    apply(cfg) keys: mol, hideL (hide λ, colour and level gap – for predictions), reset, locked ('mol')
    seen: 'mol:<m>' (only when not hidden). Registers window.Sims.conj3d(init). */

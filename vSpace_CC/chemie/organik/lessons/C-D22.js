@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('b:CD'),
       done: {
-        de: 'μ steigt von 0,92 auf 1,71 u, ν̃ sinkt von 3030 auf 2220 cm⁻¹. Schwerere Atome schwingen langsamer. Darum liegen alle Schwingungen mit dem leichten H-Atom (C–H, O–H, N–H) ganz links im Spektrum, oberhalb von 2500 cm⁻¹.',
-        zh: 'μ 从 0.92 u 增至 1.71 u，ν̃ 从 3030 降至 2220 cm⁻¹。原子越重，振动越慢。所以所有含轻原子 H 的振动（C–H、O–H、N–H）都位于光谱最左边，在 2500 cm⁻¹ 以上。',
-        en: 'μ rises from 0.92 to 1.71 u, ν̃ falls from 3030 to 2220 cm⁻¹. Heavier atoms vibrate more slowly. That is why all vibrations involving the light H atom (C–H, O–H, N–H) lie at the far left of the spectrum, above 2500 cm⁻¹.'
+        de: 'μ steigt von 0,92 auf 1,71 u, ν̃ sinkt von 3030 auf 2220 cm⁻¹. Schwerere Atome schwingen langsamer. Darum liegen alle Streckschwingungen mit dem leichten H-Atom (C–H, O–H, N–H) ganz links im Spektrum, oberhalb von 2500 cm⁻¹.',
+        zh: 'μ 从 0.92 u 增至 1.71 u，ν̃ 从 3030 降至 2220 cm⁻¹。原子越重，振动越慢。所以所有含轻原子 H 的伸缩振动（C–H、O–H、N–H）都位于光谱最左边，在 2500 cm⁻¹ 以上。',
+        en: 'μ rises from 0.92 to 1.71 u, ν̃ falls from 3030 to 2220 cm⁻¹. Heavier atoms vibrate more slowly. That is why all stretching vibrations involving the light H atom (C–H, O–H, N–H) lie at the far left of the spectrum, above 2500 cm⁻¹.'
       }
     },
     {
@@ -77,9 +77,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'spec', mol: 'hexane', locked: ['mol'] },
       text: {
-        de: 'Ein IR-Spektrum zeigt die Transmission (durchgelassenes Licht) über der Wellenzahl, traditionell von 4000 cm⁻¹ links nach 500 cm⁻¹ rechts. Jede Absorption ist eine Bande nach unten.\n\nDie Skizze zeigt die Bereiche: X–H-Schwingungen (über 2500), Dreifachbindungen (um 2100), Doppelbindungen (1600–1850) und unterhalb von 1500 den **Fingerabdruckbereich** mit vielen, für jedes Molekül typischen Banden.\n\nHexan hat nur C–H- und C–C-Bindungen: starke C–H-Bande knapp unter 3000 cm⁻¹, sonst fast nichts.',
-        zh: '红外光谱显示透过率（透过的光）随波数的变化，习惯上从左边的 4000 cm⁻¹ 到右边的 500 cm⁻¹。每一处吸收都是一个向下的吸收带。\n\n示意图标出了各区域：X–H 振动（2500 以上）、三键（2100 左右）、双键（1600–1850），以及 1500 以下的**指纹区**，那里有许多每种分子特有的吸收带。\n\n己烷只有 C–H 键和 C–C 键：在略低于 3000 cm⁻¹ 处有很强的 C–H 吸收带，其他地方几乎没有吸收。',
-        en: 'An IR spectrum shows the transmission (light let through) against the wavenumber, traditionally from 4000 cm⁻¹ on the left to 500 cm⁻¹ on the right. Every absorption is a band pointing down.\n\nThe sketch shows the regions: X–H vibrations (above 2500), triple bonds (around 2100), double bonds (1600–1850) and below 1500 the **fingerprint region** with many bands typical of each molecule.\n\nHexane has only C–H and C–C bonds: a strong C–H band just below 3000 cm⁻¹, otherwise almost nothing.'
+        de: 'Ein IR-Spektrum zeigt die Transmission (durchgelassenes Licht) über der Wellenzahl, traditionell von 4000 cm⁻¹ links nach 500 cm⁻¹ rechts. Jede Absorption ist eine Bande nach unten.\n\nDie Skizze zeigt die Bereiche: X–H-Schwingungen (über 2500), Dreifachbindungen (um 2100), Doppelbindungen (1600–1850) und unterhalb von 1500 den **Fingerabdruckbereich** mit vielen, für jedes Molekül typischen Banden.\n\nHexan hat nur C–H- und C–C-Bindungen: starke C–H-Bande knapp unter 3000 cm⁻¹, sonst nur schwächere Banden unterhalb von 1500.',
+        zh: '红外光谱显示透过率（透过的光）随波数的变化，习惯上从左边的 4000 cm⁻¹ 到右边的 500 cm⁻¹。每一处吸收都是一个向下的吸收带。\n\n示意图标出了各区域：X–H 振动（2500 以上）、三键（2100 左右）、双键（1600–1850），以及 1500 以下的**指纹区**，那里有许多每种分子特有的吸收带。\n\n己烷只有 C–H 键和 C–C 键：在略低于 3000 cm⁻¹ 处有很强的 C–H 吸收带，此外只有 1500 以下较弱的吸收带。',
+        en: 'An IR spectrum shows the transmission (light let through) against the wavenumber, traditionally from 4000 cm⁻¹ on the left to 500 cm⁻¹ on the right. Every absorption is a band pointing down.\n\nThe sketch shows the regions: X–H vibrations (above 2500), triple bonds (around 2100), double bonds (1600–1850) and below 1500 the **fingerprint region** with many bands typical of each molecule.\n\nHexane has only C–H and C–C bonds: a strong C–H band just below 3000 cm⁻¹, otherwise only weaker bands below 1500.'
       }
     },
     {
@@ -92,9 +92,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('m:ethanol'),
       done: {
-        de: 'Eine breite O–H-Bande um 3350 cm⁻¹ und eine starke C–O-Bande bei 1050 cm⁻¹. Die O–H-Bande ist breit, weil die Moleküle über Wasserstoffbrücken verbunden sind: Jede O–H-Bindung ist etwas anders gestärkt oder geschwächt, die Wellenzahlen streuen.',
-        zh: '约 3350 cm⁻¹ 处有一个宽的 O–H 吸收带，1050 cm⁻¹ 处有一个强的 C–O 吸收带。O–H 带很宽，是因为分子之间通过氢键相连：每个 O–H 键被加强或削弱的程度都略有不同，所以波数分散。',
-        en: 'A broad O–H band around 3350 cm⁻¹ and a strong C–O band at 1050 cm⁻¹. The O–H band is broad because the molecules are linked by hydrogen bonds: each O–H bond is strengthened or weakened a little differently, so the wavenumbers spread.'
+        de: 'Eine breite O–H-Bande um 3350 cm⁻¹ und eine starke C–O-Bande bei 1050 cm⁻¹. Die O–H-Bande ist breit, weil die Moleküle über Wasserstoffbrücken verbunden sind: Sie schwächen jede O–H-Bindung verschieden stark, die Wellenzahlen streuen.',
+        zh: '约 3350 cm⁻¹ 处有一个宽的 O–H 吸收带，1050 cm⁻¹ 处有一个强的 C–O 吸收带。O–H 带很宽，是因为分子之间通过氢键相连：氢键使各个 O–H 键减弱的程度不同，所以波数分散。',
+        en: 'A broad O–H band around 3350 cm⁻¹ and a strong C–O band at 1050 cm⁻¹. The O–H band is broad because the molecules are linked by hydrogen bonds: they weaken each O–H bond to a different degree, so the wavenumbers spread.'
       }
     },
     {

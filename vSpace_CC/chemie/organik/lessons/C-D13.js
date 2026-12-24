@@ -9,8 +9,8 @@ Lab.lesson({
       sim: { pick: true, sub: 'pr', way: 'S', f: 0, reset: true, noArrows: false, locked: ['pick', 'nav'] },
       text: {
         de: 'Halogenalkan und Hydroxid-Ion – zwei mögliche Wege vom selben Start:\n\n• Das OH⁻ greift als **[[nukleophil]]** das C-Atom mit dem Br an → **Substitution**, ein Alkohol entsteht.\n• Das OH⁻ nimmt als **Base** ein H⁺ vom Nachbar-C-Atom → **[[eliminierung]]**, ein Alken entsteht.\n\nIn dieser Lektion reagiert jedes Halogenalkan mit Kaliumhydroxid KOH, gelöst in Ethanol, unter Erwärmen. Welcher Weg gewinnt, hängt dann vor allem vom Bau des Halogenalkans ab.',
-        zh: '卤代烷和氢氧根离子——从同一起点出发有两条可能的途径：\n\n• OH⁻ 作为**[[nukleophil]]**进攻连着 Br 的 C 原子 → **取代**，生成醇。\n• OH⁻ 作为**碱**从相邻 C 原子上夺取 H⁺ → **[[eliminierung]]**，生成烯烃。\n\n本课中，每种卤代烷都与浓氢氧化钾的乙醇溶液在加热下反应。哪条途径占优势，主要取决于卤代烷的结构。',
-        en: 'Halogenoalkane and hydroxide ion – two possible routes from the same start:\n\n• The OH⁻ attacks the C atom carrying the Br as a **[[nukleophil]]** → **substitution**, an alcohol forms.\n• The OH⁻ takes an H⁺ from the neighbouring C atom as a **base** → **[[eliminierung]]**, an alkene forms.\n\nIn this lesson each halogenoalkane reacts with concentrated potassium hydroxide KOH in ethanol on warming. Which route wins then depends mainly on how the halogenoalkane is built.'
+        zh: '卤代烷和氢氧根离子——从同一起点出发有两条可能的途径：\n\n• OH⁻ 作为**[[nukleophil]]**进攻连着 Br 的 C 原子 → **取代**，生成醇。\n• OH⁻ 作为**碱**从相邻 C 原子上夺取 H⁺ → **[[eliminierung]]**，生成烯烃。\n\n本课中，每种卤代烷都与氢氧化钾的乙醇溶液在加热下反应。哪条途径占优势，主要取决于卤代烷的结构。',
+        en: 'Halogenoalkane and hydroxide ion – two possible routes from the same start:\n\n• The OH⁻ attacks the C atom carrying the Br as a **[[nukleophil]]** → **substitution**, an alcohol forms.\n• The OH⁻ takes an H⁺ from the neighbouring C atom as a **base** → **[[eliminierung]]**, an alkene forms.\n\nIn this lesson each halogenoalkane reacts with potassium hydroxide KOH in ethanol on warming. Which route wins then depends mainly on how the halogenoalkane is built.'
       }
     },
     {

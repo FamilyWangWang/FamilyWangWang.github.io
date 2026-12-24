@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('sub:wrong'),
       done: {
-        de: 'Das Molekül passt nicht ins aktive Zentrum – es wird nicht umgesetzt. Enzyme sind **substratspezifisch**: Die Urease spaltet nur Harnstoff, die Amylase nur Stärke. Außerdem sind sie **wirkungsspezifisch**: Ein Enzym katalysiert für sein Substrat nur eine bestimmte Reaktion.',
-        zh: '这个分子进不了活性中心——不会被转化。酶具有**底物专一性**：脲酶只分解尿素，淀粉酶只分解淀粉。此外酶还具有**作用专一性**：一种酶对它的底物只催化一种特定的反应。',
-        en: 'The molecule does not fit the active site – it is not converted. Enzymes are **substrate-specific**: urease splits only urea, amylase only starch. They are also **reaction-specific**: for its substrate an enzyme catalyses only one particular reaction.'
+        de: 'Das Molekül passt nicht ins aktive Zentrum – es wird nicht umgesetzt. Enzyme sind **substratspezifisch**: Die Urease spaltet nur Harnstoff, die Amylase Stärke, aber nicht Cellulose. Außerdem sind sie **wirkungsspezifisch**: Ein Enzym katalysiert für sein Substrat nur eine bestimmte Reaktion.',
+        zh: '这个分子进不了活性中心——不会被转化。酶具有**底物专一性**：脲酶只分解尿素，淀粉酶分解淀粉，但不分解纤维素。此外酶还具有**作用专一性**：一种酶对它的底物只催化一种特定的反应。',
+        en: 'The molecule does not fit the active site – it is not converted. Enzymes are **substrate-specific**: urease splits only urea, amylase splits starch but not cellulose. They are also **reaction-specific**: for its substrate an enzyme catalyses only one particular reaction.'
       }
     },
     {

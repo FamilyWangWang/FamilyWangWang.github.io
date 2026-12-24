@@ -24,7 +24,7 @@ const STR = {
   ez: L3('cis-trans', '顺反', 'cis–trans'), enant: L3('Enantiomere', '对映体', 'enantiomers'),
   isomers: L3('Isomere: gleiche Summenformel', '同分异构体：分子式相同', 'Isomers: same molecular formula'),
   konst: L3('Konstitutionsisomere', '构造异构体', 'Constitutional isomers'), stereo: L3('Stereoisomere', '立体异构体', 'Stereoisomers'),
-  konstSub: L3('andere Verknüpfung der Atome', '原子连接方式不同', 'atoms linked differently'), stereoSub: L3('gleiche Verknüpfung, andere räumliche Anordnung', '连接方式相同，空间排列不同', 'same links, different arrangement in space'),
+  konstSub: L3('andere Verknüpfung der Atome', '原子连接方式不同', 'atoms linked differently'), stereoSub: L3('räumlich anders angeordnet', '空间排列不同', 'arranged differently in space'),
   ro: L3('{f}: {a} (Sdp. {ta} °C) und {b} (Sdp. {tb} °C){v}', '{f}：{a}（沸点 {ta} °C）和 {b}（沸点 {tb} °C）{v}', '{f}: {a} (b.p. {ta} °C) and {b} (b.p. {tb} °C){v}'),
   right: L3(' · Einordnung richtig ✓', ' · 分类正确 ✓', ' · classification correct ✓'), wrong: L3(' · Einordnung stimmt noch nicht', ' · 分类还不对', ' · classification not right yet'),
   hint: L3('Ziehen: drehen · grau C, weiß H, rot O', '拖动：旋转 · 灰色 C，白色 H，红色 O', 'Drag: rotate · grey C, white H, red O'),
@@ -83,19 +83,18 @@ function makeFlat(init) {
     svg.innerHTML = '';
     svg.setAttribute('viewBox', '0 0 300 190');
     const s = svgKit(svg);
-    const box = (x, y, w, h, on, ok) => s.el('rect', { x, y, width: w, height: h, rx: 5, style: `fill:${on ? (ok ? '#d9f0d3' : '#f7dcd5') : 'var(--paper, #fff)'};stroke:${on ? (ok ? '#3f7d3a' : '#c0392b') : 'var(--muted)'};stroke-width:${on ? 1.8 : 1}` });
+    const box = (x, y, w, h, on, ok) => s.el('rect', { x, y, width: w, height: h, rx: 5, style: `fill:${on ? (ok ? 'rgba(63,125,58,0.25)' : 'rgba(192,57,43,0.22)') : 'var(--surface)'};stroke:${on ? (ok ? '#3f7d3a' : '#c0392b') : 'var(--muted)'};stroke-width:${on ? 1.8 : 1}` });
     const g = st.hideCat ? null : st.guess, ok = g === st.pair;
     box(60, 4, 180, 20, false); s.txt(150, 18, T(STR.isomers), 9.5, 'middle', 'var(--ink)', 700);
     const kOn = g && ['chain', 'pos', 'func'].includes(g), sOn = g && !kOn;
     box(6, 44, 160, 32, kOn, ok && kOn); s.txt(86, 57, T(STR.konst), 9.5, 'middle', 'var(--ink)', 700); s.txt(86, 70, T(STR.konstSub), 8, 'middle', 'var(--muted)', 600);
     box(172, 44, 122, 32, sOn, ok && sOn); s.txt(233, 57, T(STR.stereo), 9.5, 'middle', 'var(--ink)', 700);
-    const sub = T(STR.stereoSub), cut = sub.indexOf(',');
-    s.txt(233, 70, cut > 0 ? sub.slice(0, cut + 1) : sub, 7.5, 'middle', 'var(--muted)', 600);
+    s.txt(233, 70, T(STR.stereoSub), 8, 'middle', 'var(--muted)', 600);
     s.el('path', { d: 'M150,24 L86,44 M150,24 L233,44', style: 'stroke:var(--muted);fill:none' });
     const leaf = (c, x, w, parentX) => {
       const on = g === c;
       s.el('line', { x1: parentX, y1: 76, x2: x + w / 2, y2: 110, style: 'stroke:var(--muted)' });
-      box(x, 110, w, 22, on, on && ok); s.txt(x + w / 2, 125, T(STR[c]), 8.5, 'middle', 'var(--ink)', 700);
+      box(x, 110, w, 22, on, on && ok); s.txt(x + w / 2, 125, T(STR[c]), 7.5, 'middle', 'var(--ink)', 700);
     };
     leaf('chain', 4, 52, 86); leaf('pos', 60, 52, 86); leaf('func', 116, 54, 86); leaf('ez', 176, 56, 233); leaf('enant', 236, 60, 233);
     const P = PAIRS[st.pair];

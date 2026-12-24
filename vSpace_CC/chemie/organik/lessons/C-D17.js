@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('iod:amy'),
       done: {
-        de: 'Die Iod-Moleküle (violett) lagern sich als Kette in den Hohlraum der Amylose-Schraube ein. Dieser **Iod-Stärke-Komplex** ist tiefblau – der klassische Nachweis für Stärke.',
-        zh: '碘分子（紫色）排成一串嵌入直链淀粉螺旋的空腔中。这种**碘-淀粉复合物**呈深蓝色——这是检验淀粉的经典方法。',
-        en: 'The iodine molecules (violet) line up as a chain inside the cavity of the amylose helix. This **starch–iodine complex** is deep blue – the classic test for starch.'
+        de: 'Iod (violett) lagert sich als Kette von Polyiodid-Ionen in den Hohlraum der Amylose-Schraube ein. Dieser **Iod-Stärke-Komplex** ist tiefblau – der klassische Nachweis für Stärke.',
+        zh: '碘（紫色）以多碘离子链的形式嵌入直链淀粉螺旋的空腔中。这种**碘-淀粉复合物**呈深蓝色——这是检验淀粉的经典方法。',
+        en: 'The iodine (violet) lines up as a chain of polyiodide ions inside the cavity of the amylose helix. This **starch–iodine complex** is deep blue – the classic test for starch.'
       }
     },
     {
@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'gly', poly: 'cel', iod: false, chains: true, locked: [] },
       text: {
-        de: '**Gleiche Bausteine, verschiedene Aufgaben:**\n\n• **Stärke** (α-1,4, in Amylopektin zusätzlich α-1,6-Verzweigungen) ist der Energiespeicher der Pflanzen. Unsere Amylase spaltet α-glykosidische Bindungen – Stärke ist für uns ein Nahrungsmittel.\n• **Cellulose** (β-1,4) ist das Gerüstmaterial der Pflanzen und die häufigste organische Verbindung der Erde. Menschen besitzen kein Enzym, das β-1,4-Bindungen spaltet. Für uns ist Cellulose Ballaststoff. Wiederkäuer verdauen sie mit Hilfe von Mikroorganismen im Pansen, die das Enzym **Cellulase** bilden.',
-        zh: '**相同的单元，不同的功能：**\n\n• **淀粉**（α-1,4，支链淀粉中还有 α-1,6 分支）是植物的能量储备。我们的淀粉酶能水解 α-糖苷键——淀粉对我们来说是食物。\n• **纤维素**（β-1,4）是植物的骨架材料，也是地球上最丰富的有机化合物。人体没有能水解 β-1,4 键的酶。纤维素对我们来说是膳食纤维。反刍动物借助瘤胃中能产生**纤维素酶**的微生物来消化它。',
-        en: '**Same building blocks, different jobs:**\n\n• **Starch** (α-1,4, with extra α-1,6 branches in amylopectin) is the energy store of plants. Our amylase splits α-glycosidic bonds – starch is food for us.\n• **Cellulose** (β-1,4) is the structural material of plants and the most abundant organic compound on Earth. Humans have no enzyme that splits β-1,4 bonds. For us cellulose is dietary fibre. Ruminants digest it with the help of microorganisms in the rumen that make the enzyme **cellulase**.'
+        de: '**Gleiche Bausteine, verschiedene Aufgaben:**\n\n• **Stärke** (α-1,4, in Amylopektin zusätzlich α-1,6-Verzweigungen) ist der Energiespeicher der Pflanzen. Unsere Amylase spaltet die α-1,4-Bindungen – Stärke ist für uns ein Nahrungsmittel.\n• **Cellulose** (β-1,4) ist das Gerüstmaterial der Pflanzen und die häufigste organische Verbindung der Erde. Menschen besitzen kein Enzym, das β-1,4-Bindungen spaltet. Für uns ist Cellulose Ballaststoff. Wiederkäuer verdauen sie mit Hilfe von Mikroorganismen im Pansen, die das Enzym **Cellulase** bilden.',
+        zh: '**相同的单元，不同的功能：**\n\n• **淀粉**（α-1,4，支链淀粉中还有 α-1,6 分支）是植物的能量储备。我们的淀粉酶能水解 α-1,4 键——淀粉对我们来说是食物。\n• **纤维素**（β-1,4）是植物的骨架材料，也是地球上最丰富的有机化合物。人体没有能水解 β-1,4 键的酶。纤维素对我们来说是膳食纤维。反刍动物借助瘤胃中能产生**纤维素酶**的微生物来消化它。',
+        en: '**Same building blocks, different jobs:**\n\n• **Starch** (α-1,4, with extra α-1,6 branches in amylopectin) is the energy store of plants. Our amylase splits the α-1,4 bonds – starch is food for us.\n• **Cellulose** (β-1,4) is the structural material of plants and the most abundant organic compound on Earth. Humans have no enzyme that splits β-1,4 bonds. For us cellulose is dietary fibre. Ruminants digest it with the help of microorganisms in the rumen that make the enzyme **cellulase**.'
       }
     },
     {

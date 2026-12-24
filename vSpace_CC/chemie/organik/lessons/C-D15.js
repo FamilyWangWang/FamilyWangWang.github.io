@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('flat'),
       done: {
-        de: 'Ohne Verdrillung sieht die DNA aus wie eine **Strickleiter**: Die Holme sind die Zucker-Phosphat-Rückgrate, die Sprossen die **Basenpaare**. In der echten B-DNA ist die Leiter verdreht: Zehn Basenpaare bilden eine Windung von 3,4 nm Höhe, der Durchmesser beträgt 2 nm.',
-        zh: '不扭转时，DNA 看起来像一架**绳梯**：两侧的扶手是糖-磷酸骨架，横档是**碱基对**。真实的 B 型 DNA 中梯子是扭转的：十个碱基对构成高 3.4 nm 的一圈，直径为 2 nm。',
-        en: 'Without the twist the DNA looks like a **rope ladder**: the side rails are the sugar–phosphate backbones, the rungs are the **base pairs**. In real B-DNA the ladder is twisted: ten base pairs make one turn 3.4 nm high, and the diameter is 2 nm.'
+        de: 'Ohne Verdrillung sieht die DNA aus wie eine **Strickleiter**: Die Holme sind die Zucker-Phosphat-Rückgrate, die Sprossen die **Basenpaare**. In der echten B-DNA ist die Leiter verdreht: Etwa zehn Basenpaare bilden eine Windung von 3,4 nm Höhe, der Durchmesser beträgt 2 nm.',
+        zh: '不扭转时，DNA 看起来像一架**绳梯**：两侧的扶手是糖-磷酸骨架，横档是**碱基对**。真实的 B 型 DNA 中梯子是扭转的：约十个碱基对构成高 3.4 nm 的一圈，直径为 2 nm。',
+        en: 'Without the twist the DNA looks like a **rope ladder**: the side rails are the sugar–phosphate backbones, the rungs are the **base pairs**. In real B-DNA the ladder is twisted: about ten base pairs make one turn 3.4 nm high, and the diameter is 2 nm.'
       }
     },
     {

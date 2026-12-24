@@ -118,7 +118,7 @@ function makeFlat(init) {
         for (let k = 0; k < 3; k++) {
           s.el('line', { x1: 30, y1: y(k), x2: 270, y2: y(k), style: 'stroke:#5a8fd0;stroke-width:3' });
           const dir = k % 2 === 0; s.el('path', { d: dir ? `M270,${y(k)} l-8,-5 v10 Z` : `M30,${y(k)} l8,-5 v10 Z`, style: 'fill:#5a8fd0' });
-          s.txt(dir ? 18 : 282, y(k) + 4, dir ? 'N' : 'C', 9, 'middle', 'var(--muted)', 700); s.txt(dir ? 282 : 18, y(k) + 4, dir ? 'C' : 'N', 9, 'middle', 'var(--muted)', 700);
+          s.txt(dir ? 18 : 282, y(k) + 4, 'N', 9, 'middle', 'var(--muted)', 700); s.txt(dir ? 282 : 18, y(k) + 4, 'C', 9, 'middle', 'var(--muted)', 700);
         }
         if (st.hb) for (let k = 0; k < 2; k++) for (let i = 0; i < 6; i++) { const xx = 50 + i * 40; s.el('line', { x1: xx, y1: y(k) + 4, x2: xx, y2: y(k + 1) - 4, style: 'stroke:#e0a020;stroke-dasharray:3 2;stroke-width:1.4' }); }
       }
@@ -248,7 +248,8 @@ function createView(container, flat) {
       const dir = k % 2 === 0 ? 1 : -1, tip = pts[dir > 0 ? N - 1 : 0], cone = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.06, 12), tubeM);
       cone.position.copy(tip).add(V(0.03 * dir, 0, 0)); cone.rotation.z = -dir * Math.PI / 2; beta.add(cone);
       pts.forEach((p, i) => { const m = new THREE.Mesh(sph, caM); m.scale.setScalar(0.022); m.position.copy(p); beta.add(m); const sc = p.clone().add(V(0, i % 2 ? 0.09 : -0.09, 0)); stick(p, sc, 0.006, scM, beta); const s = new THREE.Mesh(sph, scM); s.scale.setScalar(0.026); s.position.copy(sc); beta.add(s); });
-      if (k < 2) for (let i = 0; i < N - 1; i += 2) { const a = V((i + 0.5 - (N - 1) / 2) * 0.11, 0, z + 0.035), b = V((i + 0.5 - (N - 1) / 2) * 0.11, 0, z + 0.2 - 0.035); dash(a, b, hbB); const mo = new THREE.Mesh(sph, oM); mo.scale.setScalar(0.012); mo.position.copy(a); hbB.add(mo); const mn = new THREE.Mesh(sph, nM); mn.scale.setScalar(0.012); mn.position.copy(b); hbB.add(mn); }
+      if (k < 2) for (let i = 0; i < N - 1; i += 2) { const a = V((i + 0.5 - (N - 1) / 2) * 0.11, 0, z + 0.035), b = V((i + 0.5 - (N - 1) / 2) * 0.11, 0, z + 0.2 - 0.035); dash(a, b, hbB); const sw = i % 4 === 2, mo = new THREE.Mesh(sph, oM); mo.scale.setScalar(0.012); mo.position.copy(sw ? b : a);   // donor and acceptor alternate along the strand
+         hbB.add(mo); const mn = new THREE.Mesh(sph, nM); mn.scale.setScalar(0.012); mn.position.copy(sw ? a : b); hbB.add(mn); }
     }
   })();
 
