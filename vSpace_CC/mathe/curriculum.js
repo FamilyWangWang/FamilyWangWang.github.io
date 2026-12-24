@@ -158,12 +158,12 @@
         ['D16', 'Chaos: der Lorenz-Attraktor', '混沌：洛伦兹吸引子', 'Chaos: the Lorenz attractor', { status: 'ready', deep: true, pre: ['A-D14'] }],
         ['D17', 'Quadriken: Flächen zweiten Grades', '二次曲面', 'Quadrics: surfaces of degree two', { status: 'ready', deep: true, pre: ['A-D05', 'V-D11'] }],
         ['D18', 'Regelflächen: gekrümmt aus geraden Linien', '直纹面：由直线构成的曲面', 'Ruled surfaces: curved from straight lines', { status: 'ready', deep: true, pre: ['A-D17'] }],
-        ['D19', 'Die Krümmung von Flächen', '曲面的曲率', 'The curvature of surfaces', { status: 'ready', pre: ['A-D08', 'A-D09'] }],
-        ['D20', 'Geodäten: kürzeste Wege auf Flächen', '测地线：曲面上的最短路径', 'Geodesics: shortest paths on surfaces', { status: 'ready', pre: ['A-D19', 'I-C07'] }],
-        ['D21', 'Krümmung und Torsion: das begleitende Dreibein', '曲率与挠率：弗勒内标架', 'Curvature and torsion: the moving frame', { status: 'ready', pre: ['A-D09'] }],
-        ['D22', 'Die Zykloide: schneller als die Gerade', '摆线：比直线更快', 'The cycloid: faster than the straight line', { status: 'ready', pre: ['A-D09'] }],
-        ['D23', 'Kettenlinie und Katenoid', '悬链线与悬链面', 'Catenary and catenoid', { status: 'ready', pre: ['A-D21'] }],
-        ['D24', 'Lissajous-Figuren und Torusknoten', '李萨如图形与环面纽结', 'Lissajous figures and torus knots', { status: 'ready', pre: ['A-D09'] }]
+        ['D19', 'Die Krümmung von Flächen', '曲面的曲率', 'The curvature of surfaces', { status: 'ready', deep: true, pre: ['A-D08', 'A-D09'] }],
+        ['D20', 'Geodäten: kürzeste Wege auf Flächen', '测地线：曲面上的最短路径', 'Geodesics: shortest paths on surfaces', { status: 'ready', deep: true, pre: ['A-D19', 'I-C07'] }],
+        ['D21', 'Krümmung und Torsion: das begleitende Dreibein', '曲率与挠率：弗勒内标架', 'Curvature and torsion: the moving frame', { status: 'ready', deep: true, pre: ['A-D09'] }],
+        ['D22', 'Die Zykloide: schneller als die Gerade', '摆线：比直线更快', 'The cycloid: faster than the straight line', { status: 'ready', deep: true, pre: ['A-D09'] }],
+        ['D23', 'Kettenlinie und Katenoid', '悬链线与悬链面', 'Catenary and catenoid', { status: 'ready', deep: true, pre: ['A-D21'] }],
+        ['D24', 'Lissajous-Figuren und Torusknoten', '李萨如图形与环面纽结', 'Lissajous figures and torus knots', { status: 'ready', deep: true, pre: ['A-D09'] }]
       ]
     },
     {
@@ -174,10 +174,10 @@
               en: 'Rolling, drawing, counting – from the first chance experiment to the normal distribution.' },
       lessons: [
         ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies', { status: 'ready' }],
-        ['B07', 'Mittelwert und Median auf der Wippe', '跷跷板上的平均数和中位数', 'Mean and median on the seesaw', { status: 'ready', pre: ['P-A01'] }],
-        ['C06', 'Der Boxplot: Wurfweiten beim Sportfest', '箱线图：运动会上的投掷距离', 'The box plot: throws at sports day', { status: 'ready', pre: ['P-B07'] }],
-        ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { status: 'ready', pre: ['P-A01'] }],
-        ['B08', 'Das Glücksrad: Wahrscheinlichkeit als Winkel', '转盘：用角度表示概率', 'The spinner: probability as an angle', { status: 'ready', pre: ['P-B01'] }],
+        ['B07', 'Mittelwert und Median auf der Wippe', '跷跷板上的平均数和中位数', 'Mean and median on the seesaw', { status: 'ready', deep: true, pre: ['P-A01'] }],
+        ['C06', 'Der Boxplot: Wurfweiten beim Sportfest', '箱线图：运动会上的投掷距离', 'The box plot: throws at sports day', { status: 'ready', deep: true, pre: ['P-B07'] }],
+        ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { status: 'ready', deep: true, pre: ['P-A01'] }],
+        ['B08', 'Das Glücksrad: Wahrscheinlichkeit als Winkel', '转盘：用角度表示概率', 'The spinner: probability as an angle', { status: 'ready', deep: true, pre: ['P-B01'] }],
         ['B02', 'Das Gesetz der großen Zahlen', '大数定律', 'The law of large numbers', { status: 'ready', pre: ['P-B01'] }],
         ['B03', 'Zwei Würfel: die Augensumme', '两个骰子：点数之和', 'Two dice: the sum', { status: 'ready' }],
         ['B04', 'Urne und Baumdiagramm', '摸球与树状图', 'Urns and tree diagrams', { status: 'ready', pre: ['P-B03'] }],

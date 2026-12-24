@@ -26,7 +26,7 @@ export function fmtLen(mm) {
 const STR = {
   w: L3('Leas Wurfweite', 'Lea 的投掷距离', 'Lea’s throw'), n: L3('Anzahl Personen', '人数', 'Number of people'),
   h: L3('Augenhöhe über dem Meer', '眼睛离海面的高度', 'Eye height above the sea'), f: L3('Anzahl Faltungen', '对折次数', 'Number of folds'),
-  roB: L3('Min {a} · Q1 {b} · Median {c} · Q3 {d} · Max {e} (m) · Ausreißer ab {o} m', '最小 {a} · Q1 {b} · 中位数 {c} · Q3 {d} · 最大 {e}（m）· 超过 {o} m 为离群值', 'min {a} · Q1 {b} · median {c} · Q3 {d} · max {e} (m) · outlier above {o} m'),
+  roB: L3('Min {a} · Q1 {b} · Median {c} · Q3 {d} · Max {e} (m) · Ausreißer über {o} m', '最小 {a} · Q1 {b} · 中位数 {c} · Q3 {d} · 最大 {e}（m）· 超过 {o} m 为离群值', 'min {a} · Q1 {b} · median {c} · Q3 {d} · max {e} (m) · outlier above {o} m'),
   roG: L3('{n} Personen · Wahrscheinlichkeit für einen gemeinsamen Geburtstag: {p} %', '{n} 人 · 至少两人同一天生日的概率：{p} %', '{n} people · probability of a shared birthday: {p} %'),
   roS: L3('Augenhöhe {h} m · Sichtweite bis zum Horizont {d} km', '眼睛高度 {h} m · 到地平线的视距 {d} km', 'eye height {h} m · distance to the horizon {d} km'),
   roF: L3('{f} Faltungen · {l} Lagen · Dicke {t}', '对折 {f} 次 · {l} 层 · 厚度 {t}', '{f} folds · {l} layers · thickness {t}'),
