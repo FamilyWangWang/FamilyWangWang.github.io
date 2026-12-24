@@ -129,8 +129,8 @@
         ['C07', 'Zinseszins: Wie das Geld von selbst wächst', '复利：钱如何自己增长', 'Compound interest: how money grows by itself', { status: 'ready', deep: true, pre: ['F-C04'] }],
         ['D01', 'Funktionenscharen als Fläche', '函数族构成的曲面', 'Families of functions as a surface', { status: 'ready', deep: true, pre: ['F-C02'] }],
         ['D02', 'Die Umkehrfunktion: Spiegeln an y = x', '反函数：关于 y = x 的反射', 'The inverse function: reflecting in y = x', { status: 'ready', deep: true, pre: ['F-C04'] }],
-        ['D03', 'Die logarithmische Spirale', '对数螺线', 'The logarithmic spiral', { status: 'ready', pre: ['F-C04'] }],
-        ['D04', 'Polarkurven: Herz, Spirale und Rosen', '极坐标曲线：心形线、螺线和玫瑰线', 'Polar curves: heart, spiral and roses', { status: 'ready', pre: ['F-C01'] }]
+        ['D03', 'Die logarithmische Spirale', '对数螺线', 'The logarithmic spiral', { status: 'ready', deep: true, pre: ['F-C04'] }],
+        ['D04', 'Polarkurven: Herz, Spirale und Rosen', '极坐标曲线：心形线、螺线和玫瑰线', 'Polar curves: heart, spiral and roses', { status: 'ready', deep: true, pre: ['F-C01'] }]
       ]
     },
     {
@@ -140,14 +140,14 @@
               zh: '摸得着的斜率与面积：割线变成切线，方块填满面积，面积转成立体。',
               en: 'Slope and area you can touch: secants turn into tangents, blocks fill areas, areas spin into solids.' },
       lessons: [
-        ['D01', 'Von der Sekante zur Tangente', '从割线到切线', 'From secant to tangent', { status: 'ready', pre: ['F-B01'] }],
-        ['D02', 'Die größte Schachtel', '容积最大的纸盒', 'The biggest box', { status: 'ready', pre: ['A-D01'] }],
-        ['D03', 'Flächen aus Streifen: Ober- und Untersumme', '用长条拼面积：上和与下和', 'Areas from strips: upper and lower sums', { status: 'ready', pre: ['I-C01'] }],
-        ['D04', 'Rotationskörper', '旋转体', 'Solids of revolution', { status: 'ready', pre: ['A-D03'] }],
-        ['D05', 'Flächen im Raum: z = f(x, y)', '空间曲面：z = f(x, y)', 'Surfaces in space: z = f(x, y)', { status: 'ready', pre: ['V-D01'] }],
-        ['D06', 'Höhenlinien', '等高线', 'Contour lines', { status: 'ready', pre: ['A-D05'] }],
-        ['D07', 'Partielle Ableitungen und Tangentialebene', '偏导数与切平面', 'Partial derivatives and the tangent plane', { status: 'ready', pre: ['A-D05', 'A-D01', 'V-D03'] }],
-        ['D08', 'Extrem- und Sattelpunkte', '极值点与鞍点', 'Extrema and saddle points', { status: 'ready', pre: ['A-D07'] }],
+        ['D01', 'Von der Sekante zur Tangente', '从割线到切线', 'From secant to tangent', { status: 'ready', deep: true, pre: ['F-B01'] }],
+        ['D02', 'Die größte Schachtel', '容积最大的纸盒', 'The biggest box', { status: 'ready', deep: true, pre: ['A-D01'] }],
+        ['D03', 'Flächen aus Streifen: Ober- und Untersumme', '用长条拼面积：上和与下和', 'Areas from strips: upper and lower sums', { status: 'ready', deep: true, pre: ['I-C01'] }],
+        ['D04', 'Rotationskörper', '旋转体', 'Solids of revolution', { status: 'ready', deep: true, pre: ['A-D03'] }],
+        ['D05', 'Flächen im Raum: z = f(x, y)', '空间曲面：z = f(x, y)', 'Surfaces in space: z = f(x, y)', { status: 'ready', deep: true, pre: ['V-D01'] }],
+        ['D06', 'Höhenlinien', '等高线', 'Contour lines', { status: 'ready', deep: true, pre: ['A-D05'] }],
+        ['D07', 'Partielle Ableitungen und Tangentialebene', '偏导数与切平面', 'Partial derivatives and the tangent plane', { status: 'ready', deep: true, pre: ['A-D05', 'A-D01', 'V-D03'] }],
+        ['D08', 'Extrem- und Sattelpunkte', '极值点与鞍点', 'Extrema and saddle points', { status: 'ready', deep: true, pre: ['A-D07'] }],
         ['D09', 'Raumkurven: die Schraubenlinie', '空间曲线：螺旋线', 'Space curves: the helix', { status: 'ready', pre: ['V-D02', 'A-D01'] }],
         ['D10', 'Gradient und Richtungsableitung', '梯度与方向导数', 'Gradient and directional derivative', { status: 'ready', pre: ['A-D07', 'V-D04'] }],
         ['D11', 'Das Doppelintegral als Volumen', '二重积分与体积', 'The double integral as volume', { status: 'ready', pre: ['A-D05', 'A-D03'] }],

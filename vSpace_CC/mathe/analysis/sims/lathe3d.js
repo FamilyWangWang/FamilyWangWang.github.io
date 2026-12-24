@@ -31,7 +31,7 @@ export const SHAPES = {
 };
 const NAME = {
   kegel: { de: 'Kegel', zh: '圆锥', en: 'Cone' },
-  para: { de: 'Paraboloid', zh: '抛物面', en: 'Paraboloid' },
+  para: { de: 'Paraboloid', zh: '抛物面体', en: 'Paraboloid' },
   zyl: { de: 'Zylinder', zh: '圆柱', en: 'Cylinder' }
 };
 const L = 4;

@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => ['h:1:0.5', 'h:1:0.1', 'h:1:0.01'].every(k => s.seen.includes(k)),
       done: {
-        de: 'Die Steigungen: 1,375 → 1,281 → 1,195 → 1,161 → 1,143 → 1,129. Sie nähern sich immer mehr der Zahl **1,125**. Der Stab dreht sich kaum noch – er liegt am Ende wie eine [[tangente]] an P: Er berührt den Hügel dort, statt ihn zu schneiden.',
-        zh: '斜率依次是：1.375 → 1.281 → 1.195 → 1.161 → 1.143 → 1.129。它们越来越接近 **1.125**。杆子几乎不再转动——最后它就像 P 点的[[tangente]]：在那里贴着山坡，而不是穿过它。',
-        en: 'The slopes: 1.375 → 1.281 → 1.195 → 1.161 → 1.143 → 1.129. They get closer and closer to **1.125**. The rod hardly turns any more – in the end it lies like a [[tangente]] at P: it touches the hill there instead of cutting it.'
+        de: 'Die Steigungen: 1,375 → 1,281 → 1,195 → 1,161 → 1,143 → 1,129. Sie nähern sich immer mehr der Zahl **1,125**. Der Stab dreht sich kaum noch – er liegt am Ende wie eine [[tangente]] an P: Er hat dort dieselbe Richtung wie der Hügel und schmiegt sich an ihn an.',
+        zh: '斜率依次是：1.375 → 1.281 → 1.195 → 1.161 → 1.143 → 1.129。它们越来越接近 **1.125**。杆子几乎不再转动——最后它就像 P 点的[[tangente]]：在那里与山坡方向相同，紧贴着它。',
+        en: 'The slopes: 1.375 → 1.281 → 1.195 → 1.161 → 1.143 → 1.129. They get closer and closer to **1.125**. The rod hardly turns any more – in the end it lies like a [[tangente]] at P: there it has the same direction as the hill and lies snugly against it.'
       }
     },
     {
@@ -77,9 +77,9 @@ Lab.lesson({
       },
       goal: s => s.seen.filter(k => k.startsWith('x:')).length >= 6 && s.seen.includes('x:2') && s.seen.includes('x:4'),
       done: {
-        de: 'Am steilsten ist es bei x = 2 mit f′(2) = 1,5. Am Anfang (x = 0) und auf dem Gipfel (x = 4) ist die Tangente **waagerecht**: f′ = 0. Hinter dem Gipfel geht es bergab – die Steigung ist negativ, f′(5) = −1,875.\n\nDie grünen Punkte bilden selbst einen Graphen: den Graphen der **Ableitungsfunktion f′**.',
-        zh: '最陡的地方在 x = 2，f′(2) = 1.5。在起点（x = 0）和山顶（x = 4），切线是**水平的**：f′ = 0。过了山顶就是下坡——斜率是负的，f′(5) = −1.875。\n\n这些绿点本身也组成一个图像：**导函数 f′** 的图像。',
-        en: 'It is steepest at x = 2 with f′(2) = 1.5. At the start (x = 0) and on the top (x = 4) the tangent is **horizontal**: f′ = 0. Beyond the top the road goes downhill – the slope is negative, f′(5) = −1.875.\n\nThe green dots form a graph themselves: the graph of the **derivative function f′**.'
+        de: 'Im Anstieg ist es bei x = 2 am steilsten, mit f′(2) = 1,5. Am Anfang (x = 0) und auf dem Gipfel (x = 4) ist die Tangente **waagerecht**: f′ = 0. Hinter dem Gipfel geht es bergab – die Steigung ist negativ, f′(5) = −1,875.\n\nDie grünen Punkte bilden selbst einen Graphen: den Graphen der **Ableitungsfunktion f′**.',
+        zh: '上坡段最陡的地方在 x = 2，f′(2) = 1.5。在起点（x = 0）和山顶（x = 4），切线是**水平的**：f′ = 0。过了山顶就是下坡——斜率是负的，f′(5) = −1.875。\n\n这些绿点本身也组成一个图像：**导函数 f′** 的图像。',
+        en: 'On the way up it is steepest at x = 2, with f′(2) = 1.5. At the start (x = 0) and on the top (x = 4) the tangent is **horizontal**: f′ = 0. Beyond the top the road goes downhill – the slope is negative, f′(5) = −1.875.\n\nThe green dots form a graph themselves: the graph of the **derivative function f′**.'
       }
     },
     {

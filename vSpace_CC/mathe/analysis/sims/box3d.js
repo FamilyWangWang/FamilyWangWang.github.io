@@ -59,7 +59,7 @@ function makeFlat(init) {
     s.el('line', { x1: X0, y1: Y0, x2: X0, y2: Y(VMAX), style: 'stroke:var(--text);stroke-width:1.2' });
     s.txt(X0 + W, Y0 + 14, T(STR.xAx), 10, 'end', 'var(--muted)', 600); s.txt(X0 + 4, 12, T(STR.vAx), 10, 'start', 'var(--muted)', 600);
     if (st.curve) {
-      const P = []; for (let i = 0; i <= 96; i++) { const x = st.a / 2 * i / 96; P.push(X(x).toFixed(1) + ',' + Y(vol(st.a, x)).toFixed(1)); }
+      const P = []; for (let i = 0; i <= 96; i++) { const x = Math.min(st.a / 2, XMAX) * i / 96; P.push(X(x).toFixed(1) + ',' + Y(vol(st.a, x)).toFixed(1)); }
       s.el('polyline', { points: P.join(' '), style: 'fill:none;stroke:#a0436e;stroke-width:1.8' });
       const v = vol(st.a, st.x), m = dvol(st.a, st.x), a = Math.max(0, st.x - 2), b = Math.min(XMAX, st.x + 2);
       const cl = x => Math.max(-VMAX * 0.05, Math.min(VMAX * 1.05, v + m * (x - st.x)));
