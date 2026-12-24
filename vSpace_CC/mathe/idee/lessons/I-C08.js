@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.mode === 'coat' && s.seen.includes('coat-5'),
       done: {
-        de: 'Jeder Abschnitt hat fast dieselbe Oberfläche, etwa 4,36 dm² (nur der erste etwas mehr): Er ist halb so dünn, aber doppelt so lang. Weil es unendlich viele Abschnitte gibt und keiner weniger als etwa 4,36 dm² beiträgt, wächst die Oberfläche **über jede Grenze**.',
-        zh: '每一段的表面积几乎一样，大约 4.36 dm²（只有第一段多一点）：它细了一半，却长了一倍。因为有无穷多段，而每一段都至少贡献约 4.36 dm²，表面积会**超过任何界限**。',
-        en: 'Every piece has almost the same surface, about 4.36 dm² (only the first one a bit more): it is half as thin but twice as long. Since there are infinitely many pieces and none adds less than about 4.36 dm², the surface grows **beyond every bound**.'
+        de: 'Jeder Abschnitt hat fast dieselbe Oberfläche, etwa 4,36 dm² (nur die ersten etwas mehr): Er ist halb so dünn, aber doppelt so lang. Weil es unendlich viele Abschnitte gibt und keiner weniger als etwa 4,36 dm² beiträgt, wächst die Oberfläche **über jede Grenze**.',
+        zh: '每一段的表面积几乎一样，大约 4.36 dm²（只有最前面几段多一点）：它细了一半，却长了一倍。因为有无穷多段，而每一段都至少贡献约 4.36 dm²，表面积会**超过任何界限**。',
+        en: 'Every piece has almost the same surface, about 4.36 dm² (only the first few a bit more): it is half as thin but twice as long. Since there are infinitely many pieces and none adds less than about 4.36 dm², the surface grows **beyond every bound**.'
       }
     },
     {

@@ -28,16 +28,16 @@
         ['C01', 'Summen aus Bauklötzen', '积木搭出来的求和公式', 'Sums built from blocks', { status: 'ready', deep: true }],
         ['C02', 'Warum die Kreisfläche πr² ist', '圆面积为什么是 πr²', 'Why the area of a circle is πr²', { status: 'ready', deep: true }],
         ['C03', 'Unendlich viele Teile, endliche Summe', '无穷多块，有限的和', 'Infinitely many pieces, a finite sum', { status: 'ready', deep: true, pre: ['I-C01'] }],
-        ['C04', 'Möbiusband und Torus', '莫比乌斯带与环面', 'Möbius strip and torus', { status: 'ready' }],
-        ['C05', 'Die vierte Dimension', '第四维', 'The fourth dimension', { status: 'ready' }],
-        ['C06', 'Der Menger-Schwamm', '门格海绵', 'The Menger sponge', { status: 'ready', pre: ['I-C03'] }],
-        ['C07', 'Geometrie auf der Kugel', '球面上的几何', 'Geometry on the sphere', { status: 'ready' }],
-        ['C08', 'Gabriels Horn', '加百利号角', 'Gabriel’s horn', { status: 'ready', pre: ['I-C03'] }],
-        ['C09', 'Seifenhäute rechnen mit', '肥皂膜会算数', 'Soap films do the maths', { status: 'ready' }],
-        ['D01', 'Löcher zählen: V − E + F = 2 − 2g', '数洞：V − E + F = 2 − 2g', 'Counting holes: V − E + F = 2 − 2g', { status: 'ready', pre: ['I-C04'] }],
-        ['D02', 'Die Kleinsche Flasche', '克莱因瓶', 'The Klein bottle', { status: 'ready', pre: ['I-C04'] }],
-        ['D03', 'Die Pseudosphäre: Dreiecke unter 180°', '伪球面：内角和小于 180° 的三角形', 'The pseudosphere: triangles under 180°', { status: 'ready', pre: ['I-C07'] }],
-        ['D04', 'Gauß-Bonnet: Krümmung zählt Löcher', '高斯-博内：曲率数出洞的个数', 'Gauss–Bonnet: curvature counts holes', { status: 'ready', pre: ['I-D01', 'A-D19'] }]
+        ['C04', 'Möbiusband und Torus', '莫比乌斯带与环面', 'Möbius strip and torus', { status: 'ready', deep: true }],
+        ['C05', 'Die vierte Dimension', '第四维', 'The fourth dimension', { status: 'ready', deep: true }],
+        ['C06', 'Der Menger-Schwamm', '门格海绵', 'The Menger sponge', { status: 'ready', deep: true, pre: ['I-C03'] }],
+        ['C07', 'Geometrie auf der Kugel', '球面上的几何', 'Geometry on the sphere', { status: 'ready', deep: true }],
+        ['C08', 'Gabriels Horn', '加百利号角', 'Gabriel’s horn', { status: 'ready', deep: true, pre: ['I-C03'] }],
+        ['C09', 'Seifenhäute rechnen mit', '肥皂膜会算数', 'Soap films do the maths', { status: 'ready', deep: true }],
+        ['D01', 'Löcher zählen: V − E + F = 2 − 2g', '数洞：V − E + F = 2 − 2g', 'Counting holes: V − E + F = 2 − 2g', { status: 'ready', deep: true, pre: ['I-C04'] }],
+        ['D02', 'Die Kleinsche Flasche', '克莱因瓶', 'The Klein bottle', { status: 'ready', deep: true, pre: ['I-C04'] }],
+        ['D03', 'Die Pseudosphäre: Dreiecke unter 180°', '伪球面：内角和小于 180° 的三角形', 'The pseudosphere: triangles under 180°', { status: 'ready', deep: true, pre: ['I-C07'] }],
+        ['D04', 'Gauß-Bonnet: Krümmung zählt Löcher', '高斯-博内：曲率数出洞的个数', 'Gauss–Bonnet: curvature counts holes', { status: 'ready', deep: true, pre: ['I-D01', 'A-D19'] }]
       ]
     },
     {

@@ -92,9 +92,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('gc'),
       done: {
-        de: 'Entlang des Breitenkreises sind es etwa 8 577 km, entlang des Großkreises nur etwa 7 523 km. Der Breitenkreis (außer dem Äquator) ist **kein** Großkreis – er ist ein kleinerer Kreis und biegt ständig ab. Deshalb fliegen Flugzeuge von Europa nach Nordamerika über Grönland. Auf der flachen Karte sieht der kürzeste Weg gebogen aus.',
-        zh: '沿纬线大约 8 577 km，沿大圆只有大约 7 523 km。纬线（赤道除外）**不是**大圆——它是一个更小的圆，一直在拐弯。所以从欧洲飞往北美的飞机会经过格陵兰。在平面地图上，最短的路看起来是弯的。',
-        en: 'Along the parallel it is about 8,577 km, along the great circle only about 7,523 km. The parallel (except the equator) is **not** a great circle – it is a smaller circle and keeps turning. That is why planes from Europe to North America fly over Greenland. On the flat map the shortest path looks curved.'
+        de: 'Entlang des Breitenkreises sind es etwa 8 577 km, entlang des Großkreises nur etwa 7 523 km. Der Breitenkreis (außer dem Äquator) ist **kein** Großkreis – er ist ein kleinerer Kreis und biegt ständig ab. Deshalb fliegen viele Flugzeuge von Europa nach Nordamerika einen Bogen weit nach Norden, manche sogar über Grönland. Auf der flachen Karte sieht der kürzeste Weg gebogen aus.',
+        zh: '沿纬线大约 8 577 km，沿大圆只有大约 7 523 km。纬线（赤道除外）**不是**大圆——它是一个更小的圆，一直在拐弯。所以许多从欧洲飞往北美的飞机会向北绕一个弧，有些甚至经过格陵兰。在平面地图上，最短的路看起来是弯的。',
+        en: 'Along the parallel it is about 8,577 km, along the great circle only about 7,523 km. The parallel (except the equator) is **not** a great circle – it is a smaller circle and keeps turning. That is why many planes from Europe to North America fly in an arc far to the north, some even over Greenland. On the flat map the shortest path looks curved.'
       }
     },
     {

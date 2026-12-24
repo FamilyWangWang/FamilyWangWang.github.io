@@ -83,9 +83,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('area-3'),
       done: {
-        de: 'Die Oberfläche wächst: 6; 8; 13,0; 24,8 … Bei jedem Schritt wird sie ungefähr mit 20/9 ≈ 2,2 multipliziert, weil 20 Würfel mit je 1/9 der Fläche entstehen. Also wächst sie über jede Grenze. Der Menger-Schwamm hat am Ende **Volumen 0, aber unendlich große Oberfläche**.',
-        zh: '表面积在增长：6、8、13.0、24.8……每一步它大约乘以 20/9 ≈ 2.2，因为会出现 20 个小正方体，每个的面积是原来的 1/9。所以它会超过任何界限。门格海绵最终**体积为 0，表面积却无穷大**。',
-        en: 'The surface grows: 6, 8, 13.0, 24.8 … At each step it is multiplied by roughly 20/9 ≈ 2.2, because 20 cubes appear, each with 1/9 of the area. So it grows beyond every bound. In the end the Menger sponge has **volume 0 but infinite surface area**.'
+        de: 'Die Oberfläche wächst: 6; 8; 13,0; 24,8 … Der Faktor pro Schritt wächst dabei (1,33; 1,63; 1,90 …) und nähert sich 20/9 ≈ 2,2: Es entstehen 20 Würfel mit je 1/9 der Fläche, nur die Klebeflächen zwischen ihnen zählen nicht mit. Also wächst sie über jede Grenze. Der Menger-Schwamm hat am Ende **Volumen 0, aber unendlich große Oberfläche**.',
+        zh: '表面积在增长：6、8、13.0、24.8……每一步的倍数也在变大（1.33、1.63、1.90……），并趋近 20/9 ≈ 2.2：会出现 20 个小正方体，每个的面积是原来的 1/9，只是它们之间贴在一起的面不算。所以它会超过任何界限。门格海绵最终**体积为 0，表面积却无穷大**。',
+        en: 'The surface grows: 6, 8, 13.0, 24.8 … The factor per step grows too (1.33, 1.63, 1.90 …) and approaches 20/9 ≈ 2.2: 20 cubes appear, each with 1/9 of the area, only the faces glued together between them do not count. So it grows beyond every bound. In the end the Menger sponge has **volume 0 but infinite surface area**.'
       }
     },
     {
@@ -124,9 +124,9 @@ Lab.lesson({
       type: 'explain',
       sim: { n: 3, area: true, locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Regel: in 27 Teile zerlegen, 7 herausnehmen, mit jedem Rest wiederholen.</li><li>Stufe n: 20ⁿ Würfel, Volumen (20/27)ⁿ → 0.</li><li>Die Oberfläche wächst etwa mit dem Faktor 20/9 pro Schritt → unendlich.</li><li>Der Schwamm ist ein [[fraktal]] mit Dimension D ≈ 2,73 (3ᴰ = 20).</li></ul>',
-        zh: '**小结**\n\n<ul><li>规则：切成 27 份，拿掉 7 份，对剩下的每一份重复。</li><li>第 n 步：20ⁿ 个小正方体，体积 (20/27)ⁿ → 0。</li><li>表面积每步大约乘以 20/9 → 无穷大。</li><li>海绵是维数 D ≈ 2.73（3ᴰ = 20）的[[fraktal]]。</li></ul>',
-        en: '**Summary**\n\n<ul><li>Rule: cut into 27 parts, take out 7, repeat with every remaining one.</li><li>Level n: 20ⁿ cubes, volume (20/27)ⁿ → 0.</li><li>The surface grows by about a factor 20/9 per step → infinity.</li><li>The sponge is a [[fraktal]] of dimension D ≈ 2.73 (3ᴰ = 20).</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Regel: in 27 Teile zerlegen, 7 herausnehmen, mit jedem Rest wiederholen.</li><li>Stufe n: 20ⁿ Würfel, Volumen (20/27)ⁿ → 0.</li><li>Die Oberfläche wächst bei jedem Schritt, der Faktor nähert sich 20/9 → unendlich.</li><li>Der Schwamm ist ein [[fraktal]] mit Dimension D ≈ 2,73 (3ᴰ = 20).</li></ul>',
+        zh: '**小结**\n\n<ul><li>规则：切成 27 份，拿掉 7 份，对剩下的每一份重复。</li><li>第 n 步：20ⁿ 个小正方体，体积 (20/27)ⁿ → 0。</li><li>表面积每步都增大，倍数趋近 20/9 → 无穷大。</li><li>海绵是维数 D ≈ 2.73（3ᴰ = 20）的[[fraktal]]。</li></ul>',
+        en: '**Summary**\n\n<ul><li>Rule: cut into 27 parts, take out 7, repeat with every remaining one.</li><li>Level n: 20ⁿ cubes, volume (20/27)ⁿ → 0.</li><li>The surface grows at every step, the factor approaches 20/9 → infinity.</li><li>The sponge is a [[fraktal]] of dimension D ≈ 2.73 (3ᴰ = 20).</li></ul>'
       }
     }
   ]

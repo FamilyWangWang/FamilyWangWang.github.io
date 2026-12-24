@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'pins', net: 'x', w: 1, h: 0.5, reset: true, locked: ['mode', 'net', 'w', 'h'] },
       text: {
-        de: 'Eine Seifenhaut ist gespannt wie ein Gummituch: Sie zieht sich zusammen, so weit es geht. Deshalb nimmt sie von allen möglichen Formen die mit der **kleinsten Fläche** an – eine [[minimalflaeche]]. Die Seifenhaut löst damit Aufgaben, für die man sonst rechnen müsste.\n\nVersuch 1: Zwischen zwei durchsichtigen Platten stecken vier Stifte an den Ecken eines Quadrats mit 10 cm Seitenlänge. Taucht man das Ganze in Seifenlauge, bilden sich senkrechte Seifenwände, die alle Stifte verbinden. Weil die Wände überall gleich hoch sind, ist die kleinste Fläche dasselbe wie die **kürzeste Gesamtlänge**.',
-        zh: '肥皂膜像绷紧的橡皮布：它会尽量收缩。所以在所有可能的形状中，它会取**面积最小**的那一个——[[minimalflaeche]]。肥皂膜就这样解决了本来要靠计算才能解决的问题。\n\n实验 1：两块透明板之间，在边长 10 cm 的正方形四个角上插着四根小棍。把整个装置浸到肥皂水里，就会形成竖直的肥皂膜墙，把所有小棍连起来。因为墙到处一样高，面积最小就等于**总长度最短**。',
-        en: 'A soap film is stretched like a rubber sheet: it pulls together as far as it can. So of all possible shapes it takes the one with the **smallest area** – a [[minimalflaeche]]. In this way the soap film solves problems you would otherwise have to calculate.\n\nExperiment 1: between two clear plates there are four pins at the corners of a square with side 10 cm. Dip it all into soap solution and upright film walls form that connect all the pins. Since the walls are equally high everywhere, the smallest area is the same as the **shortest total length**.'
+        de: 'Eine Seifenhaut ist gespannt wie ein Gummituch: Sie zieht sich zusammen, so weit es geht. Deshalb nimmt sie eine Form mit **möglichst kleiner Fläche** an – eine [[minimalflaeche]]. Die Seifenhaut löst damit Aufgaben, für die man sonst rechnen müsste.\n\nVersuch 1: Zwischen zwei durchsichtigen Platten stecken vier Stifte an den Ecken eines Quadrats mit 10 cm Seitenlänge. Taucht man das Ganze in Seifenlauge, bilden sich senkrechte Seifenwände, die alle Stifte verbinden. Weil die Wände überall gleich hoch sind, ist die kleinste Fläche dasselbe wie die **kürzeste Gesamtlänge**.',
+        zh: '肥皂膜像绷紧的橡皮布：它会尽量收缩。所以它会取一个**面积尽可能小**的形状——[[minimalflaeche]]。肥皂膜就这样解决了本来要靠计算才能解决的问题。\n\n实验 1：两块透明板之间，在边长 10 cm 的正方形四个角上插着四根小棍。把整个装置浸到肥皂水里，就会形成竖直的肥皂膜墙，把所有小棍连起来。因为墙到处一样高，面积最小就等于**总长度最短**。',
+        en: 'A soap film is stretched like a rubber sheet: it pulls together as far as it can. So it takes a shape with an area **as small as possible** – a [[minimalflaeche]]. In this way the soap film solves problems you would otherwise have to calculate.\n\nExperiment 1: between two clear plates there are four pins at the corners of a square with side 10 cm. Dip it all into soap solution and upright film walls form that connect all the pins. Since the walls are equally high everywhere, the smallest area is the same as the **shortest total length**.'
       }
     },
     {
@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('wide') && s.seen.includes('narrow'),
       done: {
-        de: 'Der Steg liegt immer in Richtung der **längeren** Seite, und die Winkel bleiben 120°. Die Länge ist dann: längere Seite + √3 · kürzere Seite. Das Netz heißt Steiner-Baum; Planer suchen solche kürzesten Netze z. B. für Leitungen und Straßen.',
-        zh: '中间那段总是沿着**较长**的边方向，夹角仍然是 120°。总长等于：长边 + √3 × 短边。这种网叫斯坦纳树；规划管线和道路时，人们就会寻找这种最短的网。',
-        en: 'The bridge always lies along the **longer** side, and the angles stay 120°. The length is then: longer side + √3 · shorter side. Such a network is called a Steiner tree; planners look for such shortest networks, e.g. for pipes and roads.'
+        de: 'Beim kürzesten Netz liegt der Steg immer in Richtung der **längeren** Seite, und die Winkel bleiben 120°. Die Länge ist dann: längere Seite + √3 · kürzere Seite. Das Netz heißt Steiner-Baum; Planer suchen solche kürzesten Netze z. B. für Leitungen und Straßen.',
+        zh: '在最短的网里，中间那段总是沿着**较长**的边方向，夹角仍然是 120°。总长等于：长边 + √3 × 短边。这种网叫斯坦纳树；规划管线和道路时，人们就会寻找这种最短的网。',
+        en: 'In the shortest network the bridge always lies along the **longer** side, and the angles stay 120°. The length is then: longer side + √3 · shorter side. Such a network is called a Steiner tree; planners look for such shortest networks, e.g. for pipes and roads.'
       }
     },
     {
@@ -116,7 +116,7 @@ Lab.lesson({
           q: { de: 'Warum ist die Haut zwischen den Ringen in der Mitte eingeschnürt?', zh: '为什么两环之间的肥皂膜中间会收细？', en: 'Why is the film between the rings pinched in the middle?' },
           options: [{ de: 'Weil die Schwerkraft sie nach innen zieht.', zh: '因为重力把它往里拉。', en: 'Because gravity pulls it inwards.' }, { de: 'Weil sie so eine kleinere Fläche hat als ein gerades Rohr.', zh: '因为这样它的面积比直圆筒小。', en: 'Because that way it has a smaller area than a straight tube.' }, { de: 'Weil innen ein geringerer Luftdruck herrscht.', zh: '因为里面的气压更低。', en: 'Because the air pressure inside is lower.' }],
           answer: 1,
-          explain: { de: 'Die Haut ist an beiden Enden offen, innen und außen ist derselbe Luftdruck. Sie zieht sich einfach so weit zusammen, wie die Ringe es zulassen – auf die kleinstmögliche Fläche.', zh: '肥皂膜两端开口，里外气压相同。它只是在两个环允许的范围内尽量收缩——收缩到尽可能小的面积。', en: 'The film is open at both ends, so the air pressure is the same inside and outside. It simply pulls together as far as the rings allow – to the smallest possible area.' }
+          explain: { de: 'Die Haut ist an beiden Enden offen, innen und außen ist derselbe Luftdruck. Sie zieht sich einfach so weit zusammen, wie die Ringe es zulassen: Jede kleine Verformung würde ihre Fläche vergrößern.', zh: '肥皂膜两端开口，里外气压相同。它只是在两个环允许的范围内尽量收缩：任何微小的变形都会使面积变大。', en: 'The film is open at both ends, so the air pressure is the same inside and outside. It simply pulls together as far as the rings allow: any small change of shape would make its area larger.' }
         }
       ]
     },

@@ -112,7 +112,7 @@
           if (c) { Object.assign(merged, c); if (!c.locked) merged.locked = []; }
         }
         // 'hide' belongs to a single step (predict steps); never carry it over from earlier steps.
-        merged.hide = !!(step.sim && step.sim.hide);
+        merged.hide = (step.sim && step.sim.hide) || false; // true, or a list for sims that hide single values
         this.sim.apply(merged);
       }
       // A task whose goal already holds on entry (e.g. "read the value") counts as done.

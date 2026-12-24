@@ -8,7 +8,7 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'band', tw: 0, ant: 0, cut: 0, reset: true, locked: ['mode', 'tw', 'ant', 'cut'] },
       text: {
-        de: 'Nimm einen Papierstreifen und klebe die Enden zusammen – es entsteht ein Ring. Er hat zwei Seiten (innen und außen) und zwei Ränder (oben und unten).\n\nDreht man ein Ende vor dem Kleben um eine halbe Drehung, entsteht das [[moebiusband]]. Ein Unterschied von nur einer halben Drehung – mit erstaunlichen Folgen. Fächer der Mathematik, die solche Eigenschaften untersuchen, heißen [[topologie]].',
+        de: 'Nimm einen Papierstreifen und klebe die Enden zusammen – es entsteht ein Ring. Er hat zwei Seiten (innen und außen) und zwei Ränder (oben und unten).\n\nDreht man ein Ende vor dem Kleben um eine halbe Drehung, entsteht das [[moebiusband]]. Ein Unterschied von nur einer halben Drehung – mit erstaunlichen Folgen. Das Teilgebiet der Mathematik, das solche Eigenschaften untersucht, heißt [[topologie]].',
         zh: '拿一张纸条，把两端粘起来——就成了一个圆环。它有两个面（里面和外面）和两条边（上边和下边）。\n\n如果粘之前把一端扭半圈，就得到[[moebiusband]]。只差半圈——结果却令人吃惊。研究这类性质的数学分支叫[[topologie]]。',
         en: 'Take a strip of paper and glue the ends together – you get a ring. It has two sides (inside and outside) and two edges (top and bottom).\n\nIf you give one end a half twist before gluing, you get the [[moebiusband]]. Only half a turn of difference – with astonishing consequences. The branch of maths that studies such properties is called [[topologie]].'
       }
@@ -83,9 +83,9 @@ Lab.lesson({
       },
       goal: s => s.mode === 'band' && s.seen.includes('cut-1'),
       done: {
-        de: 'Es bleibt **ein** Stück – die Farbe läuft einmal durch, von Blau nach Gelb. Weil das Möbiusband nur einen Rand hat, trennt der Schnitt es nicht. Das neue Band ist doppelt so lang und hat zwei ganze Drehungen – es ist kein Möbiusband mehr, sondern hat wieder zwei Seiten. (Ein gewöhnlicher Ring dagegen zerfällt in zwei Ringe – probiere es aus.)',
-        zh: '只剩**一**条——颜色从蓝到黄一路连下来。因为莫比乌斯带只有一条边，这一剪不能把它分开。新带子长度是原来的两倍，扭了两整圈——它不再是莫比乌斯带，又有两个面了。（普通圆环则会变成两个圆环——试试看。）',
-        en: 'There is **one** piece – the colour runs through once, from blue to yellow. Because the Möbius band has only one edge, the cut does not separate it. The new band is twice as long and has two full twists – it is no longer a Möbius band but has two sides again. (An ordinary ring, by contrast, falls apart into two rings – try it.)'
+        de: 'Es bleibt **ein** Stück – die Farbe läuft einmal durch, von Blau nach Gelb. Weil das Möbiusband nur einen Rand hat, trennt der Schnitt es nicht. Das neue Band ist doppelt so lang und hat zwei ganze Drehungen – es ist kein Möbiusband mehr, sondern hat wieder zwei Seiten. (Ein gewöhnlicher Ring dagegen zerfällt in zwei Ringe – am Ende kannst du es ausprobieren.)',
+        zh: '只剩**一**条——颜色从蓝到黄一路连下来。因为莫比乌斯带只有一条边，这一剪不能把它分开。新带子长度是原来的两倍，扭了两整圈——它不再是莫比乌斯带，又有两个面了。（普通圆环则会变成两个圆环——最后你可以自己试试。）',
+        en: 'There is **one** piece – the colour runs through once, from blue to yellow. Because the Möbius band has only one edge, the cut does not separate it. The new band is twice as long and has two full twists – it is no longer a Möbius band but has two sides again. (An ordinary ring, by contrast, falls apart into two rings – you can try it at the end.)'
       }
     },
     {
