@@ -32,9 +32,9 @@ Lab.lesson({
       type: 'explain',
       sim: { obj: null, locked: ['mode', 'flip', 'run', 'obj'] },
       text: {
-        de: 'Nur wenige Stoffe werden von Magneten angezogen: **Eisen** (und Stahl), **Nickel** und **Cobalt**. Man nennt sie [[ferromagnetisch]].\n\nJetzt zu zwei Magneten: Auf dem Wagen liegt ein zweiter Stabmagnet. Sein Nordpol zeigt gerade zum Nordpol des festen Magneten.',
-        zh: '只有少数物质能被磁铁吸引：**铁**（和钢）、**镍**和**钴**。它们叫做[[ferromagnetisch]]。\n\n现在来看两块磁铁：小车上放着第二根条形磁铁。它的北极正对着固定磁铁的北极。',
-        en: 'Only a few substances are attracted by magnets: **iron** (and steel), **nickel** and **cobalt**. Each of them is called a [[ferromagnetisch]].\n\nNow for two magnets: a second bar magnet lies on the car. Its north pole is facing the north pole of the fixed magnet.'
+        de: 'Nur wenige Stoffe werden von Magneten angezogen: **Eisen** (und die meisten Stahlsorten), **Nickel** und **Cobalt**. Man nennt sie [[ferromagnetisch|ferromagnetisch]].\n\nJetzt zu zwei Magneten: Auf dem Wagen liegt ein zweiter Stabmagnet. Sein Nordpol zeigt gerade zum Nordpol des festen Magneten.',
+        zh: '只有少数物质能被磁铁吸引：**铁**（和大多数钢）、**镍**和**钴**。它们叫做[[ferromagnetisch]]。\n\n现在来看两块磁铁：小车上放着第二根条形磁铁。它的北极正对着固定磁铁的北极。',
+        en: 'Only a few substances are attracted by magnets: **iron** (and most kinds of steel), **nickel** and **cobalt**. They are called [[ferromagnetisch|ferromagnetic]].\n\nNow for two magnets: a second bar magnet lies on the car. Its north pole is facing the north pole of the fixed magnet.'
       }
     },
     {
@@ -79,9 +79,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Magnete ziehen Eisen, Stahl, Nickel und Cobalt an ([[ferromagnetisch]]); andere Metalle wie Kupfer, Aluminium und Messing nicht.</li><li>Jeder Magnet hat einen [[nordpol]] und einen [[suedpol]].</li><li>Gleichnamige Pole stoßen sich ab, ungleichnamige ziehen sich an.</li><li>Teilt man einen Magneten, hat jedes Teil wieder zwei Pole.</li></ul>',
-        zh: '**小结**\n\n<ul><li>磁铁能吸引铁、钢、镍和钴（[[ferromagnetisch]]）；铜、铝、黄铜等其他金属不能被吸引。</li><li>每块磁铁都有一个[[nordpol]]和一个[[suedpol]]。</li><li>同名磁极相互排斥，异名磁极相互吸引。</li><li>把磁铁分开，每一段都又有两个磁极。</li></ul>',
-        en: '**Summary**\n\n<ul><li>Magnets attract iron, steel, nickel and cobalt (each is a [[ferromagnetisch]]); other metals such as copper, aluminium and brass are not attracted.</li><li>Every magnet has a [[nordpol]] and a [[suedpol]].</li><li>Like poles repel, unlike poles attract.</li><li>If you divide a magnet, each part again has two poles.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Magnete ziehen Eisen, die meisten Stahlsorten, Nickel und Cobalt an (sie sind [[ferromagnetisch|ferromagnetisch]]); andere Metalle wie Kupfer, Aluminium und Messing nicht.</li><li>Jeder Magnet hat einen [[nordpol]] und einen [[suedpol]].</li><li>Gleichnamige Pole stoßen sich ab, ungleichnamige ziehen sich an.</li><li>Teilt man einen Magneten, hat jedes Teil wieder zwei Pole.</li></ul>',
+        zh: '**小结**\n\n<ul><li>磁铁能吸引铁、大多数钢、镍和钴（[[ferromagnetisch]]）；铜、铝、黄铜等其他金属不能被吸引。</li><li>每块磁铁都有一个[[nordpol]]和一个[[suedpol]]。</li><li>同名磁极相互排斥，异名磁极相互吸引。</li><li>把磁铁分开，每一段都又有两个磁极。</li></ul>',
+        en: '**Summary**\n\n<ul><li>Magnets attract iron, most kinds of steel, nickel and cobalt (they are [[ferromagnetisch|ferromagnetic]]); other metals such as copper, aluminium and brass are not attracted.</li><li>Every magnet has a [[nordpol]] and a [[suedpol]].</li><li>Like poles repel, unlike poles attract.</li><li>If you divide a magnet, each part again has two poles.</li></ul>'
       }
     },
     {
@@ -91,7 +91,7 @@ Lab.lesson({
           q: { de: 'Welcher Gegenstand wird von einem Magneten angezogen?', zh: '哪样东西会被磁铁吸引？', en: 'Which object is attracted by a magnet?' },
           options: [{ de: 'Ein Stahlnagel', zh: '钢钉', en: 'A steel nail' }, { de: 'Eine Aluminiumdose', zh: '铝罐', en: 'An aluminium can' }, { de: 'Ein Kupferkabel', zh: '铜线', en: 'A copper cable' }],
           answer: 0,
-          explain: { de: 'Magnete ziehen nur Eisen (und Stahl), Nickel und Cobalt an. Ein Stahlnagel besteht vor allem aus Eisen. Aluminium und Kupfer werden nicht angezogen.', zh: '磁铁只吸引铁（和钢）、镍和钴。钢钉的主要成分是铁。铝和铜不会被吸引。', en: 'Magnets only attract iron (and steel), nickel and cobalt. A steel nail is mostly iron. Aluminium and copper are not attracted.' }
+          explain: { de: 'Magnete ziehen nur Eisen (und die meisten Stahlsorten), Nickel und Cobalt an. Ein Stahlnagel besteht vor allem aus Eisen. Aluminium und Kupfer werden nicht angezogen.', zh: '磁铁只吸引铁（和大多数钢）、镍和钴。钢钉的主要成分是铁。铝和铜不会被吸引。', en: 'Magnets only attract iron (and most kinds of steel), nickel and cobalt. A steel nail is mostly iron. Aluminium and copper are not attracted.' }
         },
         {
           q: { de: 'Zwei Südpole werden einander genähert. Was passiert?', zh: '把两个南极靠近。会发生什么？', en: 'Two south poles are brought close together. What happens?' },

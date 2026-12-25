@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => ['ns', 'nn', 'horse'].every(a => s.seen.some(k => k.startsWith('field|' + a + '|'))),
       done: {
-        de: 'N gegenüber S: Viele Feldlinien laufen **von einem Magneten zum anderen** – sie ziehen sich an. N gegenüber N: Die Linien **weichen einander aus**; in der Mitte gibt es eine Stelle fast ohne Feld – die Magnete stoßen sich ab. Hufeisenmagnet: Zwischen den Schenkeln verlaufen die Linien fast **parallel**, das Feld ist dort überall gleich stark.',
-        zh: 'N 对 S：很多磁感线**从一根磁铁通向另一根**——它们相互吸引。N 对 N：磁感线**互相避开**；中间有一处几乎没有磁场——两根磁铁相互排斥。蹄形磁铁：两极之间的磁感线几乎**平行**，那里各处磁场一样强。',
-        en: 'N facing S: many field lines run **from one magnet to the other** – they attract. N facing N: the lines **avoid each other**; in the middle there is a spot with almost no field – the magnets repel. Horseshoe magnet: between the legs the lines run almost **parallel**; the field is equally strong everywhere there.'
+        de: 'N gegenüber S: Viele Feldlinien laufen **von einem Magneten zum anderen** – sie ziehen sich an. N gegenüber N: Die Linien **weichen einander aus**; in der Mitte gibt es eine Stelle fast ohne Feld – die Magnete stoßen sich ab. Hufeisenmagnet: Zwischen den Schenkeln verlaufen die Linien fast **parallel**, das Feld ist dort fast überall gleich stark.',
+        zh: 'N 对 S：很多磁感线**从一根磁铁通向另一根**——它们相互吸引。N 对 N：磁感线**互相避开**；中间有一处几乎没有磁场——两根磁铁相互排斥。蹄形磁铁：两极之间的磁感线几乎**平行**，那里各处磁场差不多一样强。',
+        en: 'N facing S: many field lines run **from one magnet to the other** – they attract. N facing N: the lines **avoid each other**; in the middle there is a spot with almost no field – the magnets repel. Horseshoe magnet: between the legs the lines run almost **parallel**; the field there is almost equally strong everywhere.'
       }
     },
     {

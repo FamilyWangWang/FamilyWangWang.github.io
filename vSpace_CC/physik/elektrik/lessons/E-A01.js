@@ -76,9 +76,9 @@ Lab.lesson({
       type: 'explain',
       sim: { present: [true, true, true], locked: ['mode', 'n', 'meters'] },
       text: {
-        de: '**Vorsicht!** Mit Batterien und Netzgeräten bis 24 V darf man im Unterricht experimentieren. Die **Steckdose** dagegen liefert 230 V – das ist **lebensgefährlich**. Niemals selbst etwas in eine Steckdose stecken außer den richtigen Steckern!\n\nAuch eine Batterie darf man nie direkt mit einem Draht von + nach − verbinden (Kurzschluss): Der Draht wird heiß, die Batterie wird zerstört.',
-        zh: '**注意！** 在课堂上可以用电池和 24 V 以下的学生电源做实验。而**插座**的电压是 230 V——这会**危及生命**。除了合适的插头，绝对不要把任何东西插进插座！\n\n也绝不能用一根导线直接把电池的 + 和 − 连起来（短路）：导线会变得很烫，电池会被损坏。',
-        en: '**Careful!** At school you may experiment with batteries and power supplies up to 24 V. The **mains socket**, however, delivers 230 V – that is **life-threatening**. Never put anything into a socket except the proper plugs!\n\nNever connect a battery\'s + and − directly with a wire either (short circuit): the wire gets hot and the battery is destroyed.'
+        de: '**Vorsicht!** Mit Batterien und Netzgeräten bis 24 V darf man im Unterricht experimentieren. Die **Steckdose** dagegen liefert 230 V – das ist **lebensgefährlich**. Niemals selbst etwas in eine Steckdose stecken außer den richtigen Steckern!\n\nAuch eine Batterie darf man nie direkt mit einem Draht von + nach − verbinden (Kurzschluss): Der Draht wird heiß, die Batterie kann kaputtgehen.',
+        zh: '**注意！** 在课堂上可以用电池和 24 V 以下的学生电源做实验。而**插座**的电压是 230 V——这会**危及生命**。除了合适的插头，绝对不要把任何东西插进插座！\n\n也绝不能用一根导线直接把电池的 + 和 − 连起来（短路）：导线会变得很烫，电池可能会损坏。',
+        en: '**Careful!** At school you may experiment with batteries and power supplies up to 24 V. The **mains socket**, however, delivers 230 V – that is **life-threatening**. Never put anything into a socket except the proper plugs!\n\nNever connect a battery\'s + and − directly with a wire either (short circuit): the wire gets hot and the battery can be damaged.'
       }
     },
     {

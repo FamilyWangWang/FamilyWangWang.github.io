@@ -60,9 +60,9 @@ Lab.lesson({
       },
       goal: s => s.d <= 30,
       done: {
-        de: 'Der Streifen wird breiter! Das Licht läuft vom Lampenpunkt aus **geradeaus** durch den Spalt und weiter bis zum Schirm. Steht der Spalt näher an der Lampe, laufen die beiden Ränder schon früher auseinander.',
-        zh: '亮条变宽了！光从灯这个点出发，**沿直线**穿过缝隙，一直射到光屏上。缝离灯越近，两条边缘光线就越早分开。',
-        en: 'The stripe gets wider! The light travels **straight** from the lamp through the slit and on to the screen. If the slit is closer to the lamp, the two edges spread apart earlier.'
+        de: 'Der Streifen wird breiter! Das Licht läuft vom Lampenpunkt aus **geradeaus** durch den Spalt und weiter bis zum Schirm. Steht der Spalt näher an der Lampe, laufen die beiden Ränder weiter auseinander.',
+        zh: '亮条变宽了！光从灯这个点出发，**沿直线**穿过缝隙，一直射到光屏上。缝离灯越近，两条边缘光线就张得越开。',
+        en: 'The stripe gets wider! The light travels **straight** from the lamp through the slit and on to the screen. If the slit is closer to the lamp, the two edges spread further apart.'
       }
     },
     {
