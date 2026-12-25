@@ -17,9 +17,9 @@ Lab.lesson({
       type: 'task',
       sim: { locked: ['mode', 'record'] },
       text: {
-        de: 'Zupfe das Lineal bei **25 cm** Überstand an (Knopf oder Klick auf das Lineal). Schiebe es dann auf **5 cm** und zupfe noch einmal. Was siehst du, was hörst du?',
-        zh: '钢尺伸出 **25 cm** 时拨动它（按按钮或点击钢尺）。然后把它推到只伸出 **5 cm**，再拨动一次。你看到了什么，听到了什么？',
-        en: 'Pluck the ruler with **25 cm** sticking out (button or click the ruler). Then push it in to **5 cm** and pluck again. What do you see, what do you hear?'
+        de: 'Zupfe das Lineal bei **25 cm** Überstand an (Knopf oder Klick auf das Lineal). Schiebe es dann auf **5 cm** und zupfe noch einmal. Was siehst du? Und würde man einen Ton hören? (Das steht in der Anzeige.)',
+        zh: '钢尺伸出 **25 cm** 时拨动它（按按钮或点击钢尺）。然后把它推到只伸出 **5 cm**，再拨动一次。你看到了什么？能听到声音吗？（看显示的数据。）',
+        en: 'Pluck the ruler with **25 cm** sticking out (button or click the ruler). Then push it in to **5 cm** and pluck again. What do you see? And would you hear a tone? (The display tells you.)'
       },
       goal: s => s.seen.includes('ruler|25') && s.seen.includes('ruler|5'),
       done: {

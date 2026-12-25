@@ -140,7 +140,7 @@ function createView(container, flat) {
       if (k < 0) w.position.copy(w.userData.home);
       else { const a = k / 9 * Math.PI * 2 * 1.0; const rr = k ? 0.32 : 0; w.position.set(R.x + Math.cos(a) * rr * (k % 2 ? 0.6 : 1), R.y + 0.03, Math.sin(a) * rr * (k % 2 ? 0.6 : 1)); }
     });
-    labs[0].text = st.left.length ? `${I18N.num(r.mL, 0)} g ?` : '';
+    labs[0].text = st.left.length ? '? g' : '';   // the mass is shown only when the beam is level
     labs[1].text = `${I18N.num(r.mR, 0)} g`;
     labs[0].show(st.left.length > 0 && !r.level);
     if (r.level) { labs[0].show(true); labs[0].text = `= ${I18N.num(r.mL, 0)} g`; }

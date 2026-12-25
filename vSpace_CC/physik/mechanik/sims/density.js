@@ -208,11 +208,11 @@
         if (!locked('sel')) st.sel = k;
         update();
       },
-      /** 3D click: table → balance → cylinder → table. */
+      /** 3D click: table → balance → cylinder → table; a locked balance is skipped. */
       cycle(k) {
         const from = st.onScale === k ? 'scale' : st.inCyl === k ? 'cyl' : 'table';
         if (locked('sel') && k !== st.sel) return;
-        this.place(k, from === 'table' ? 'scale' : from === 'scale' ? 'cyl' : 'table');
+        this.place(k, from === 'table' ? (locked('scale') ? 'cyl' : 'scale') : from === 'scale' ? 'cyl' : 'table');
       },
       togglePin() { if (locked('pin') || !st.inCyl || BODIES[st.inCyl].mat !== 'wood') return; st.pin = !st.pin; update(); },
       record() {

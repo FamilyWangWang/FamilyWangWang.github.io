@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => [[16000, 12], [16000, 40], [8000, 70], [12000, 70]].every(([f, a]) => s.records.some(r => r.f === f && r.age === a && r.L === 60)),
       done: {
-        de: '16 kHz: mit 12 Jahren gehört, mit 40 nicht mehr (40-Jährige hören bei 60 dB noch bis etwa 12 kHz). Mit 70 Jahren: 8 kHz gehört, 12 kHz nicht. Mit dem Alter sterben die Sinneszellen für hohe Töne nach und nach ab – die obere Hörgrenze sinkt. Lauter Lärm beschleunigt das stark.',
-        zh: '16 kHz：12 岁时能听到，40 岁时就听不到了（40 岁的人在 60 dB 时大约能听到 12 kHz）。70 岁时：8 kHz 能听到，12 kHz 听不到。随着年龄增长，感受高音的感觉细胞逐渐死亡——能听到的最高频率下降。强烈的噪声会大大加快这个过程。',
-        en: '16 kHz: heard at 12, no longer at 40 (40-year-olds still hear up to about 12 kHz at 60 dB). At 70: 8 kHz heard, 12 kHz not. With age, the sensory cells for high tones die off one by one – the upper limit of hearing drops. Loud noise speeds this up a lot.'
+        de: '16 kHz: mit 12 Jahren gehört, mit 40 nicht mehr (12 kHz hören 40-Jährige bei 60 dB hier noch). Mit 70 Jahren: 8 kHz gehört, 12 kHz nicht. Mit dem Alter sterben die Sinneszellen für hohe Töne nach und nach ab – die obere Hörgrenze sinkt. Lauter Lärm beschleunigt das stark.',
+        zh: '16 kHz：12 岁时能听到，40 岁时就听不到了（在这里，40 岁的人在 60 dB 时还能听到 12 kHz）。70 岁时：8 kHz 能听到，12 kHz 听不到。随着年龄增长，感受高音的感觉细胞逐渐死亡——能听到的最高频率下降。强烈的噪声会大大加快这个过程。',
+        en: '16 kHz: heard at 12, no longer at 40 (here, 40-year-olds still hear 12 kHz at 60 dB). At 70: 8 kHz heard, 12 kHz not. With age, the sensory cells for high tones die off one by one – the upper limit of hearing drops. Loud noise speeds this up a lot.'
       }
     },
     {

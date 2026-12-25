@@ -2,7 +2,7 @@
    'hands' Three bowls: cold (10 °C), lukewarm (25 °C), hot (40 °C). Each hand sits in a bowl or outside. The skin of a hand
            adapts to its water (time constant 20 s); what we feel is the difference water − skin:
            more than +3 K "warm", less than −3 K "cold", otherwise "neither". A button lets one minute pass.
-   'calib' A liquid thermometer with no scale yet: red-coloured alcohol rises 1.5 mm per kelvin from 20 mm at 0 °C.
+   'calib' A liquid thermometer with no scale yet: a red-coloured liquid rises 1.5 mm per kelvin from 20 mm at 0 °C.
            It is dipped into ice water (0 °C), tap water (18 °C), water at body temperature (37 °C), hot tea (62 °C) or
            boiling water (100 °C). A ruler beside it reads the column height to 0.5 mm.
    This file holds the logic, the controls and the 2D view; sims/thermo3d.js renders 3D.
@@ -176,6 +176,7 @@
         const row = (hd, f) => tbl.append(el('tr', {}, el('th', { text: hd }), ...st.records.map(x => el('td', { text: f(x) }))));
         row(T_(STR.water), x => T_(BATHS[x.bath].name));
         row('h', x => `${N(x.h, 1)} mm`);
+        if (st.records.some(x => x.T != null)) row(T_(STR.thermo), x => x.T != null ? `${N(x.T, 0)} °C` : '–');
         tableBox.append(el('div', { class: 'sim-readout' }, T_(STR.table)), tbl);
       }
       hint.textContent = T_(STR.hint);
@@ -207,7 +208,7 @@
       setBath(b) { if (locked('bath') || !st.baths.includes(b) || b === st.bath) return; st.bath = b; update(); },
       record() {
         if (locked('record') || st.mode !== 'calib') return;
-        const rec = { bath: st.bath, h: st.res.h };
+        const rec = { bath: st.bath, h: st.res.h, T: st.marked ? st.res.T : null };
         st.records = st.records.filter(x => x.bath !== rec.bath).concat(rec).slice(-8);
         update();
       },

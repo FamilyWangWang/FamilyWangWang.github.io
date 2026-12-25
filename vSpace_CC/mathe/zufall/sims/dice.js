@@ -119,9 +119,11 @@
       svg.innerHTML = '';
       if (st.view === 'trace') return drawTrace(S_, txt);
       // histogram of relative frequencies
-      const gx = 46, gy = 30, gw = one() ? W - 70 : narrow ? 410 : 420, gh = 216, ymax = one() ? 0.35 : 0.25;
+      const gx = 46, gy = 30, gw = one() ? W - 70 : narrow ? 410 : 420, gh = 216;
+      // after only a few throws a bar can be higher than the usual axis: then the axis goes up to 1
+      const hMax = st.total ? Math.max(...st.counts) / st.total : 0, base = one() ? 0.35 : 0.25, ymax = hMax > base ? 1 : base;
       const Y = v => gy + gh - Math.min(v, ymax) / ymax * gh;
-      (one() ? [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35] : [0, 0.05, 0.1, 0.15, 0.2, 0.25]).forEach(v => {
+      (ymax === 1 ? [0, 0.2, 0.4, 0.6, 0.8, 1] : one() ? [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35] : [0, 0.05, 0.1, 0.15, 0.2, 0.25]).forEach(v => {
         S_('line', { x1: gx, x2: gx + gw, y1: Y(v), y2: Y(v), stroke: '#8a958f', 'stroke-opacity': v ? 0.25 : 0.8 });
         txt(gx - 6, Y(v) + 5, N_(v, 2), 13, 'end', 'var(--muted)');
       });

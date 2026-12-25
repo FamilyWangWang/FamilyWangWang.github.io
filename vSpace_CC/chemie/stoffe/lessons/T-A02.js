@@ -37,9 +37,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('act|water'),
       done: {
-        de: 'Das Salz löst sich im Wasser, der Sand nicht – das Salz ist nicht mehr zu sehen, aber noch da (Salzwasser schmeckt salzig). Genutzte Eigenschaft: die Löslichkeit.',
-        zh: '盐溶解在水里了，沙子没有——盐看不见了，但它还在（盐水是咸的）。利用的性质：溶解性。',
-        en: 'The salt dissolves in the water, the sand does not – the salt can no longer be seen but is still there (salt water tastes salty). Property used: solubility.'
+        de: 'Das Salz löst sich im Wasser, der Sand nicht – das Salz ist nicht mehr zu sehen, aber noch da (Salzwasser schmeckt salzig – im Labor probiert man aber nie). Genutzte Eigenschaft: die Löslichkeit.',
+        zh: '盐溶解在水里了，沙子没有——盐看不见了，但它还在（盐水是咸的——但在实验室里绝不能尝）。利用的性质：溶解性。',
+        en: 'The salt dissolves in the water, the sand does not – the salt can no longer be seen but is still there (salt water tastes salty – but never taste anything in the lab). Property used: solubility.'
       }
     },
     {

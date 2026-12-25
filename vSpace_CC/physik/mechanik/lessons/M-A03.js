@@ -31,9 +31,9 @@ Lab.lesson({
       type: 'task',
       sim: { locked: ['sel', 'scale', 'pin', 'record'] },
       text: {
-        de: 'Lege den **Stein** in den Messzylinder (Knopf oder im 3D-Bild zweimal auf den Stein klicken) und lies den neuen Wasserstand ab.',
-        zh: '把**石块**放进量筒（用按钮，或者在 3D 画面中点击石块两次），读出新的水位。',
-        en: 'Put the **stone** into the measuring cylinder (button, or click the stone twice in the 3D view) and read the new water level.'
+        de: 'Lege den **Stein** in den Messzylinder (Knopf oder im 3D-Bild auf den Stein klicken) und lies den neuen Wasserstand ab.',
+        zh: '把**石块**放进量筒（用按钮，或者在 3D 画面中点击石块），读出新的水位。',
+        en: 'Put the **stone** into the measuring cylinder (button, or click the stone in the 3D view) and read the new water level.'
       },
       goal: s => s.meas.stone && s.meas.stone.V != null,
       done: {

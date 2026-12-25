@@ -29,6 +29,7 @@
     wrong: {
       filter0: { de: 'Sand und Salz sind beide feste Körnchen – beide bleiben im Filter hängen. Erst muss etwas gelöst werden.', zh: '沙子和盐都是固体颗粒——两者都会留在滤纸上。要先把其中一种溶解。', en: 'Sand and salt are both solid grains – both get stuck in the filter. First something has to be dissolved.' },
       evap: { de: 'Eindampfen würde nur das Wasser entfernen – Sand und Salz blieben zusammen zurück. Erst filtrieren!', zh: '蒸发只能除去水——沙子和盐会一起留下。要先过滤！', en: 'Evaporating would only remove the water – sand and salt would be left together. Filter first!' },
+      evap0: { de: 'Hier ist noch gar kein Wasser, das verdampfen könnte. Erst muss etwas gelöst werden.', zh: '这里还没有水可以蒸发。要先把其中一种溶解。', en: 'There is no water here yet that could evaporate. First something has to be dissolved.' },
       magnet: { de: 'Weder Sand noch Salz ist magnetisch. Ein Magnet trennt nur Eisen (oder Nickel, Cobalt) aus einem Gemisch.', zh: '沙子和盐都没有磁性。磁铁只能从混合物中分离出铁（或镍、钴）。', en: 'Neither sand nor salt is magnetic. A magnet only separates iron (or nickel, cobalt) from a mixture.' },
       done: { de: 'Das ist schon erledigt.', zh: '这一步已经做过了。', en: 'That has already been done.' }
     },
@@ -48,7 +49,7 @@
       st.msg = null;
       if (a === 'magnet') { st.msg = 'magnet'; see('wrong'); return update(); }
       // too early: explain why; already past this step: say so; otherwise run it
-      if (st.stage < NEED[a]) { st.msg = a === 'filter' ? 'filter0' : 'evap'; see('wrong'); return update(); }
+      if (st.stage < NEED[a]) { st.msg = a === 'filter' ? 'filter0' : st.stage === 0 ? 'evap0' : 'evap'; see('wrong'); return update(); }
       if (st.stage > NEED[a]) { st.msg = 'done'; return update(); }
       st.act = a; st.t = 0; last = performance.now();
       timer = setInterval(() => {

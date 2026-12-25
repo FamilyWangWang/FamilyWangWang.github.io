@@ -47,9 +47,9 @@
               zh: '把立体折起来、灌满、切开——从正方体展开图到球。',
               en: 'Fold, fill and cut solids – from cube nets to the sphere.' },
       lessons: [
-        ['A01', 'Körper: Ecken, Kanten, Flächen', '立体：顶点、棱和面', 'Solids: vertices, edges, faces', { status: 'ready' }],
-        ['A02', 'Würfelnetze', '正方体的展开图', 'Nets of a cube', { status: 'ready' }],
-        ['A03', 'Quader: Volumen und Oberfläche', '长方体：体积和表面积', 'Cuboids: volume and surface area', { status: 'ready', pre: ['G-A02'] }],
+        ['A01', 'Körper: Ecken, Kanten, Flächen', '立体：顶点、棱和面', 'Solids: vertices, edges, faces', { status: 'ready', deep: true }],
+        ['A02', 'Würfelnetze', '正方体的展开图', 'Nets of a cube', { status: 'ready', deep: true }],
+        ['A03', 'Quader: Volumen und Oberfläche', '长方体：体积和表面积', 'Cuboids: volume and surface area', { status: 'ready', deep: true, pre: ['G-A02'] }],
         ['B01', 'Schrägbilder und Ansichten', '斜二测画法和三视图', 'Oblique drawings and views', { status: 'ready', deep: true, pre: ['G-A01'] }],
         ['B03', 'Symmetrieebenen von Körpern', '立体的对称面', 'Planes of symmetry of solids', { status: 'ready', deep: true, pre: ['G-A01'] }],
         ['B06', 'Drehsymmetrie von Körpern', '立体的旋转对称', 'Rotational symmetry of solids', { status: 'ready', deep: true, pre: ['G-B03'] }],
@@ -173,7 +173,7 @@
               zh: '掷骰子、摸球、计数——从第一次随机试验到正态分布。',
               en: 'Rolling, drawing, counting – from the first chance experiment to the normal distribution.' },
       lessons: [
-        ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies', { status: 'ready' }],
+        ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies', { status: 'ready', deep: true }],
         ['B07', 'Mittelwert und Median auf der Wippe', '跷跷板上的平均数和中位数', 'Mean and median on the seesaw', { status: 'ready', deep: true, pre: ['P-A01'] }],
         ['C06', 'Der Boxplot: Wurfweiten beim Sportfest', '箱线图：运动会上的投掷距离', 'The box plot: throws at sports day', { status: 'ready', deep: true, pre: ['P-B07'] }],
         ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { status: 'ready', deep: true, pre: ['P-A01'] }],

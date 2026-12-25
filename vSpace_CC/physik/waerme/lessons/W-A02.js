@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'calib', bath: 'tap', baths: ['ice', 'boil'], marked: false, records: [], locked: ['mode', 'bath', 'record'] },
       text: {
-        de: 'In einem Flüssigkeitsthermometer steckt eine rot gefärbte Flüssigkeit (Alkohol) in einem dünnen Glasröhrchen. Wird sie wärmer, dehnt sie sich aus und steigt im Röhrchen nach oben.\n\nDieses Thermometer hat noch **keine Skala**. Daneben steht ein Lineal, mit dem du die Länge der roten Säule in Millimetern ablesen kannst. Wir geben ihm eine Skala – wir **eichen** es.',
-        zh: '液体温度计里，一根细玻璃管中装着染成红色的液体（酒精）。液体变热时会膨胀，在管中升高。\n\n这支温度计还**没有刻度**。旁边有一把尺子，可以读出红色液柱的长度（毫米）。我们来给它标上刻度——这叫做**校准**（标定）。',
-        en: 'A liquid thermometer contains a red-coloured liquid (alcohol) in a thin glass tube. When it gets warmer it expands and rises in the tube.\n\nThis thermometer has **no scale** yet. Beside it stands a ruler on which you can read the length of the red column in millimetres. We are going to give it a scale – to **calibrate** it.'
+        de: 'In einem Flüssigkeitsthermometer steckt eine rot gefärbte Flüssigkeit in einem dünnen Glasröhrchen. (Hier ist es eine, die erst weit über 100 °C siedet.) Wird sie wärmer, dehnt sie sich aus und steigt im Röhrchen nach oben.\n\nDieses Thermometer hat noch **keine Skala**. Daneben steht ein Lineal, mit dem du die Länge der roten Säule in Millimetern ablesen kannst. Wir geben ihm eine Skala – wir **eichen** es.',
+        zh: '液体温度计里，一根细玻璃管中装着染成红色的液体（这里用的液体要远高于 100 °C 才会沸腾）。液体变热时会膨胀，在管中升高。\n\n这支温度计还**没有刻度**。旁边有一把尺子，可以读出红色液柱的长度（毫米）。我们来给它标上刻度——这叫做**校准**（标定）。',
+        en: 'A liquid thermometer contains a red-coloured liquid in a thin glass tube. (Here it is one that boils only far above 100 °C.) When it gets warmer it expands and rises in the tube.\n\nThis thermometer has **no scale** yet. Beside it stands a ruler on which you can read the length of the red column in millimetres. We are going to give it a scale – to **calibrate** it.'
       }
     },
     {

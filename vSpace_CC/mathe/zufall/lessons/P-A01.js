@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => s.total >= 60,
       done: {
-        de: 'Die Zahl über einer Säule sagt, wie oft diese Augenzahl kam: Das ist ihre [[abs_haeufigkeit]]. Sie ist fast nie genau 10 – mal mehr, mal weniger. (Genau 10 Sechsen bei 60 Würfen gibt es nur in etwa jedem siebten Versuch.)',
-        zh: '柱子上方的数表示这个点数出现了几次：这就是它的[[abs_haeufigkeit]]。它几乎从来不是正好 10——有时多一点，有时少一点。（掷 60 次正好得到 10 个 6，大约每七轮才有一次。）',
-        en: 'The number above a bar says how often that number came up: that is its [[abs_haeufigkeit]]. It is hardly ever exactly 10 – sometimes more, sometimes less. (Exactly 10 sixes in 60 throws only happens in about one run in seven.)'
+        de: 'Die Zahl über einer Säule sagt, wie oft diese Augenzahl kam: Das ist ihre [[abs_haeufigkeit]]. Sie ist meistens nicht genau 10 – mal mehr, mal weniger. (Genau 10 Sechsen bei 60 Würfen gibt es nur in etwa jedem siebten Versuch.)',
+        zh: '柱子上方的数表示这个点数出现了几次：这就是它的[[abs_haeufigkeit]]。它通常不是正好 10——有时多一点，有时少一点。（掷 60 次正好得到 10 个 6，大约每七轮才有一次。）',
+        en: 'The number above a bar says how often that number came up: that is its [[abs_haeufigkeit]]. It is usually not exactly 10 – sometimes more, sometimes less. (Exactly 10 sixes in 60 throws only happens in about one run in seven.)'
       }
     },
     {

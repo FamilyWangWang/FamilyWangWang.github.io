@@ -65,7 +65,7 @@
       }
     }
     const taken = new Map(), dup = [];
-    face.forEach((f, i) => { if (taken.has(f)) dup.push(i); else taken.set(f, i); });
+    face.forEach((f, i) => { if (taken.has(f)) { if (!dup.includes(taken.get(f))) dup.push(taken.get(f)); dup.push(i); } else taken.set(f, i); });
     const opposite = {};
     face.forEach((f, i) => { const j = face.findIndex(g => g === (f ^ 1)); if (j >= 0) opposite[i] = j; });
     return { face, parent, dir, valid: taken.size === 6, dup, missing: 6 - taken.size, opposite };
