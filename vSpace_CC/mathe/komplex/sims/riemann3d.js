@@ -180,7 +180,7 @@ function makeFlat(init) {
       s.el('circle', { cx, cy: Y(1), r: 2.5, style: 'fill:#222' }); s.txt(cx + 5, Y(1) - 3, 'N', 9, 'start', 'var(--text)', 700);
       if (st.hide) return;
       const ray = (r, col) => { const q = r * r, sx = 2 * r / (q + 1), sz = (q - 1) / (q + 1), ex = Math.max(-3.2, Math.min(3.2, r)); line(cx, Y(1), X(ex), Y(r === ex ? 0 : 1 - ex / r), `stroke:${col};stroke-width:1`); s.el('circle', { cx: X(sx), cy: Y(sz), r: 3.2, style: `fill:${col}` }); if (Math.abs(r) <= 3.2) s.el('circle', { cx: X(r), cy, r: 3, style: `fill:none;stroke:${col};stroke-width:1.5` }); };
-      if (st.shape === 'pt') { const r = Math.hypot(st.a, st.b); ray(r, '#c0392b'); if (st.inv && r) ray(1 / r, '#e08a1e'); }
+      if (st.shape === 'pt') { const r = Math.hypot(st.a, st.b); ray(r, '#c0392b'); if (st.inv && r && !st.b) ray(1 / r, '#e08a1e'); /* for non-real z the point 1/z is not in this plane */ }
       else if (st.shape === 'circ') { ray(st.rho, '#c0392b'); ray(-st.rho, '#c0392b'); if (st.inv) { ray(1 / st.rho, '#e08a1e'); ray(-1 / st.rho, '#e08a1e'); } }
       else { ray(st.a, '#c0392b'); }
     } else if (M === 'fun') {

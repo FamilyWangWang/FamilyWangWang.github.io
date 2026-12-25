@@ -114,7 +114,7 @@ function makeFlat(init) {
       const z = [st.a, st.b]; see(`z:${st.a}:${st.b}`);
       ro = T(STR.roZ).replace('{z}', fmtC(st.a, st.b)).replace('{abs}', N(cabs(z), Number.isInteger(cabs(z)) ? 0 : 2)).replace('{arg}', cabs(z) ? fmtDeg(deg(z)) : '–');
       if (st.sum) { see(`zw:${st.a}:${st.b}:${st.c}:${st.d}`); ro += T(STR.roSum).replace('{w}', fmtC(st.c, st.d)).replace('{s}', fmtC(st.a + st.c, st.b + st.d)); }
-      if (st.conj) { see(`cj:${st.a}:${st.b}`); ro += T(STR.roCj).replace('{cj}', fmtC(st.a, -st.b)).replace('{zz}', fmtC(st.a * st.a + st.b * st.b, 0)); }
+      if (st.conj) { see(`cj:${st.a}:${st.b}`); ro += T(STR.roCj).replace('{cj}', fmtC(st.a, -st.b)).replace('{zz}', N(st.a * st.a + st.b * st.b, Number.isInteger(st.a * st.a + st.b * st.b) ? 0 : 2)); }
     } else if (M === 'mult') {
       const w = [st.r * Math.cos(st.phi * Math.PI / 180), st.r * Math.sin(st.phi * Math.PI / 180)];
       if (!st.pow) { const z = [st.a, st.b], p = cmul(z, w); see(`m:${st.a}:${st.b}:${st.r}:${st.phi}`);
@@ -166,11 +166,11 @@ function makeFlat(init) {
           s.el('circle', { cx: X(1), cy: Y(0), r: 3, style: 'fill:#222' }); s.txt(X(1) + 4, Y(0) + 10, '1', 8, 'start', '#222', 700); }
       }
     } else if (M === 'euler') {
-      s.txt(170, 14, T(STR.tE), 9, 'middle', 'var(--muted)', 600); const X = t => 30 + t / (4 * Math.PI) * 300, Y = v => 100 - v * 60;
+      const noSin = st.hide && st.proj; s.txt(170, 14, noSin ? 'cos t' : T(STR.tE), 9, 'middle', 'var(--muted)', 600); const X = t => 30 + t / (4 * Math.PI) * 300, Y = v => 100 - v * 60;
       line(30, 100, 334, 100, 'stroke:var(--muted)'); line(30, 35, 30, 165, 'stroke:var(--muted)');
       [1, 2, 3, 4].forEach(k => { line(X(k * Math.PI), 97, X(k * Math.PI), 103, 'stroke:var(--muted)'); s.txt(X(k * Math.PI), 114, (k === 1 ? '' : k) + 'π', 8, 'middle', 'var(--muted)', 500); });
       s.txt(26, Y(1) + 3, '1', 8, 'end', 'var(--muted)', 500); s.txt(26, Y(-1) + 3, '−1', 8, 'end', 'var(--muted)', 500); s.txt(334, 94, 't', 9, 'end', 'var(--muted)', 600);
-      ['cos', 'sin'].forEach((f, i) => { let d = ''; for (let j = 0; j <= 120; j++) { const t = j / 120 * 4 * Math.PI; d += (j ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(Math[f](t)).toFixed(1); } s.el('path', { d, style: `fill:none;stroke:${i ? RED : BLUE};stroke-width:1.6` }); });
+      (noSin ? ['cos'] : ['cos', 'sin']).forEach((f, i) => { let d = ''; for (let j = 0; j <= 120; j++) { const t = j / 120 * 4 * Math.PI; d += (j ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(Math[f](t)).toFixed(1); } s.el('path', { d, style: `fill:none;stroke:${i ? RED : BLUE};stroke-width:1.6` }); });
       const t = st.k * Math.PI / 12; line(X(t), 35, X(t), 165, 'stroke:#222;stroke-dasharray:3 3');
       if (!st.hide) { s.el('circle', { cx: X(t), cy: Y(Math.cos(t)), r: 3.5, style: `fill:${BLUE}` }); s.el('circle', { cx: X(t), cy: Y(Math.sin(t)), r: 3.5, style: `fill:${RED}` }); }
     } else {
@@ -277,10 +277,10 @@ function createView(container, flat) {
       dispose(eDyn); const t = st.k * Math.PI / 12, p = EP(t), ax = V3(EX(t), EY, 0);
       eDyn.add(arrow(ax, p, 0x7b4fb3, 0.007), ball(p, 0x7b4fb3, 0.02));
       const ring = new THREE.Mesh(new THREE.TorusGeometry(ER, 0.002, 6, 72), new THREE.MeshBasicMaterial({ color: 0x7b4fb3, transparent: true, opacity: 0.5 })); ring.rotation.y = Math.PI / 2; ring.position.copy(ax); eDyn.add(ring);
-      [cosL, sinL, fAx, wAx, eFloor, eWall].forEach(o => { o.visible = st.proj; });
-      if (st.proj) { const pf = V3(EX(t), EF, ER * Math.cos(t)), pw = V3(EX(t), EY + ER * Math.sin(t), EW); eDyn.add(ball(pf, 0x2f6fae, 0.014), ball(pw, 0xc44832, 0.014));
+      [cosL, sinL, fAx, wAx, eFloor, eWall].forEach(o => { o.visible = st.proj; }); if (st.hide) sinL.visible = false;
+      if (st.proj) { const pf = V3(EX(t), EF, ER * Math.cos(t)), pw = V3(EX(t), EY + ER * Math.sin(t), EW); eDyn.add(ball(pf, 0x2f6fae, 0.014)); if (!st.hide) eDyn.add(ball(pw, 0xc44832, 0.014));
         const dl = (a, b, c) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineDashedMaterial({ color: c, dashSize: 0.02, gapSize: 0.015 })); l.computeLineDistances(); eDyn.add(l); };
-        dl(p, pf, 0x2f6fae); dl(p, pw, 0xc44832); }
+        dl(p, pf, 0x2f6fae); if (!st.hide) dl(p, pw, 0xc44832); }
     } else {
       if (st.poly !== poly0) { poly0 = st.poly; buildLand(st.poly); }
       const h = lH(st.poly, st.x, st.y), px = st.x * LS, pz = -st.y * LS; probe.position.set(px, h + 0.012, pz);
