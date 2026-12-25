@@ -98,9 +98,9 @@ Lab.lesson({
       },
       goal: s => s.seen.some(x => /^e:rot:.*:1$/.test(x)),
       done: {
-        de: 'Die Drehachse bleibt fest: A · (0 | 0 | c) = (0 | 0 | c), λ = 1. Jeder andere Vektor wird aus seiner Geraden herausgedreht. Bei einer Drehung im Raum ist die Eigenrichtung genau die **Drehachse**.',
-        zh: '旋转轴保持不动：A · (0 | 0 | c) = (0 | 0 | c)，λ = 1。其他所有向量都会被转离原来的直线。对于空间中的旋转，特征方向正是**旋转轴**。',
-        en: 'The axis of rotation stays fixed: A · (0 | 0 | c) = (0 | 0 | c), λ = 1. Every other vector is turned off its line. For a rotation in space, the eigendirection is exactly the **axis of rotation**.'
+        de: 'Die Drehachse bleibt fest: A · (0 | 0 | c) = (0 | 0 | c), λ = 1. Jeder andere Vektor wird aus seiner Geraden herausgedreht. Bei einer Drehung im Raum um einen Winkel zwischen 0° und 180° ist die einzige Eigenrichtung die **Drehachse**.',
+        zh: '旋转轴保持不动：A · (0 | 0 | c) = (0 | 0 | c)，λ = 1。其他所有向量都会被转离原来的直线。空间中旋转角在 0° 与 180° 之间时，唯一的特征方向就是**旋转轴**。',
+        en: 'The axis of rotation stays fixed: A · (0 | 0 | c) = (0 | 0 | c), λ = 1. Every other vector is turned off its line. For a rotation in space by an angle between 0° and 180°, the only eigendirection is the **axis of rotation**.'
       }
     },
     {

@@ -146,7 +146,7 @@ Lab.lesson({
           q: { de: 'Was ergibt (1 | 2 | 3) × (2 | 4 | 6)?', zh: '(1 | 2 | 3) × (2 | 4 | 6) 等于什么？', en: 'What is (1 | 2 | 3) × (2 | 4 | 6)?' },
           options: [{ de: 'Den Nullvektor, weil die Vektoren parallel sind', zh: '零向量，因为两个向量平行', en: 'The zero vector, because the vectors are parallel' }, { de: '(2 | 8 | 18)', zh: '(2 | 8 | 18)', en: '(2 | 8 | 18)' }, { de: '28', zh: '28', en: '28' }],
           answer: 0,
-          explain: { de: '(2 | 4 | 6) = 2 · (1 | 2 | 3). Parallele Vektoren spannen kein Parallelogramm auf, die Fläche ist 0. Rechnung: (12 − 12 | 6 − 6 | 4 − 4) = (0 | 0 | 0).', zh: '(2 | 4 | 6) = 2 × (1 | 2 | 3)。平行的向量张不成平行四边形，面积为 0。计算：(12 − 12 | 6 − 6 | 4 − 4) = (0 | 0 | 0)。', en: '(2 | 4 | 6) = 2 · (1 | 2 | 3). Parallel vectors span no parallelogram, the area is 0. Calculation: (12 − 12 | 6 − 6 | 4 − 4) = (0 | 0 | 0).' }
+          explain: { de: '(2 | 4 | 6) = 2 · (1 | 2 | 3). Parallele Vektoren spannen kein Parallelogramm auf, die Fläche ist 0. Rechnung: (12 − 12 | 6 − 6 | 4 − 4) = (0 | 0 | 0).', zh: '(2 | 4 | 6) = 2 · (1 | 2 | 3)。平行的向量张不成平行四边形，面积为 0。计算：(12 − 12 | 6 − 6 | 4 − 4) = (0 | 0 | 0)。', en: '(2 | 4 | 6) = 2 · (1 | 2 | 3). Parallel vectors span no parallelogram, the area is 0. Calculation: (12 − 12 | 6 − 6 | 4 − 4) = (0 | 0 | 0).' }
         },
         {
           q: { de: 'Ein Spat wird von (1 | 0 | 0), (0 | 1 | 0) und (2 | 3 | 5) aufgespannt. Wie groß ist sein Volumen?', zh: '一个平行六面体由 (1 | 0 | 0)、(0 | 1 | 0) 和 (2 | 3 | 5) 张成。它的体积是多少？', en: 'A parallelepiped is spanned by (1 | 0 | 0), (0 | 1 | 0) and (2 | 3 | 5). What is its volume?' },

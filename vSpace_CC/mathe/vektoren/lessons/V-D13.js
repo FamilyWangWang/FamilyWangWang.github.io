@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.filter(x => x.startsWith('L:A:')).length >= 3,
       done: {
-        de: 'E3 verschiebt sich parallel, und der Schnittpunkt wandert mit. Es bleibt aber immer **genau ein** Schnittpunkt, denn die drei Normalenvektoren (1 | 1 | 1), (1 | −1 | 2) und (2 | 1 | −1) zeigen in drei wirklich verschiedene Richtungen.',
-        zh: 'E3 平行移动，交点也随之移动。但始终**恰好有一个**交点，因为三个法向量 (1 | 1 | 1)、(1 | −1 | 2) 和 (2 | 1 | −1) 指向三个真正不同的方向。',
-        en: 'E3 shifts parallel to itself and the intersection point moves along. But there is always **exactly one** intersection point, because the three normal vectors (1 | 1 | 1), (1 | −1 | 2) and (2 | 1 | −1) point in three truly different directions.'
+        de: 'E3 verschiebt sich parallel, und der Schnittpunkt wandert mit. Es bleibt aber immer **genau ein** Schnittpunkt, denn die drei Normalenvektoren (1 | 1 | 1), (1 | −1 | 2) und (2 | 1 | −1) liegen nicht in einer gemeinsamen Ebene.',
+        zh: 'E3 平行移动，交点也随之移动。但始终**恰好有一个**交点，因为三个法向量 (1 | 1 | 1)、(1 | −1 | 2) 和 (2 | 1 | −1) 不在同一个平面内。',
+        en: 'E3 shifts parallel to itself and the intersection point moves along. But there is always **exactly one** intersection point, because the three normal vectors (1 | 1 | 1), (1 | −1 | 2) and (2 | 1 | −1) do not lie in one common plane.'
       }
     },
     {

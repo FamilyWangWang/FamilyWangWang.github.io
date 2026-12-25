@@ -80,7 +80,7 @@ function makeFlat(init) {
   function build(stage, controls) {
     info = el('div', { class: 'coords-info space-info' }); stage.append(info);
     ctl.sys = Controls.segmented({ label: () => T(STR.sys), value: st.sys, options: ['A', 'B', 'C'].map(s => ({ value: s, label: () => eqText(E3L[s], 0).replace(/ = 0$/, ' = d') })), onChange: guard('sys', v => { st.sys = v; }) });
-    ctl.d = Controls.slider({ label: () => T(STR.d), min: -6, max: 10, step: 1, value: st.d, format: v => fmt(v), onChange: guard('d', v => { st.d = Math.round(v); }) });
+    ctl.d = Controls.slider({ label: () => T(STR.d), min: -6, max: 8, step: 1, value: st.d, format: v => fmt(v), onChange: guard('d', v => { st.d = Math.round(v); }) });
     ctl.step = Controls.stepper({ label: () => T(STR.step), min: 0, max: 4, value: st.step, onChange: guard('step', v => { st.step = v; }) });
     ctl.pre = Controls.segmented({ label: () => T(STR.pre), value: st.pre, options: Object.keys(PRE).map(p => ({ value: p, label: () => T(STR[p]) })), onChange: guard('pre', v => { st.pre = v; }) });
     ctl.k = Controls.slider({ label: () => T(STR.k), min: -1, max: 2, step: 0.5, value: st.k, format: v => fmt(v), onChange: guard('k', v => { st.k = Math.round(v * 2) / 2; }) });

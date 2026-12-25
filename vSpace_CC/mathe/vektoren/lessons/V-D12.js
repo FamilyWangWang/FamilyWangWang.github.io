@@ -9,7 +9,7 @@ Lab.lesson({
       sim: { mode: 'central', L: [0, 0, 4], fig: 'mast', Z: null, locked: ['L', 'fig'] },
       text: {
         de: 'Die Sonne ist so weit weg, dass ihre Strahlen parallel sind (Parallelprojektion). Eine Lampe dagegen ist ein Punkt L in der Nähe: Alle Strahlen gehen **von L aus**. Das ist eine [[zentralprojektion]].\n\nDer Strahl von L durch einen Punkt P trifft den Boden (x₃ = 0) im Schattenpunkt\n\n<span class="formula">P\' = L + t · (P − L)   mit   t = l₃ / (l₃ − p₃)</span>\n\n(aus der Bedingung: x₃-Koordinate = 0). Beispiel: L(0 | 0 | 4), Mastspitze T(1 | 1 | 2): t = 4 / 2 = 2, T\' = (0 | 0 | 4) + 2 · (1 | 1 | −2) = (2 | 2 | 0).',
-        zh: '太阳离我们很远，它的光线是平行的（平行投影）。而一盏灯是附近的一个点 L：所有光线都**从 L 出发**。这就是[[zentralprojektion]]。\n\n从 L 经过点 P 的光线与地面（x₃ = 0）相交于影子点\n\n<span class="formula">P\' = L + t · (P − L)，其中 t = l₃ / (l₃ − p₃)</span>\n\n（由 x₃ 坐标 = 0 这个条件得出）。例子：L(0 | 0 | 4)，旗杆顶端 T(1 | 1 | 2)：t = 4 / 2 = 2，T\' = (0 | 0 | 4) + 2 × (1 | 1 | −2) = (2 | 2 | 0)。',
+        zh: '太阳离我们很远，它的光线是平行的（平行投影）。而一盏灯是附近的一个点 L：所有光线都**从 L 出发**。这就是[[zentralprojektion]]。\n\n从 L 经过点 P 的光线与地面（x₃ = 0）相交于影子点\n\n<span class="formula">P\' = L + t · (P − L)，其中 t = l₃ / (l₃ − p₃)</span>\n\n（由 x₃ 坐标 = 0 这个条件得出）。例子：L(0 | 0 | 4)，旗杆顶端 T(1 | 1 | 2)：t = 4 / 2 = 2，T\' = (0 | 0 | 4) + 2 · (1 | 1 | −2) = (2 | 2 | 0)。',
         en: 'The sun is so far away that its rays are parallel (parallel projection). A lamp, by contrast, is a nearby point L: all rays go **out from L**. This is a [[zentralprojektion]].\n\nThe ray from L through a point P hits the ground (x₃ = 0) at the shadow point\n\n<span class="formula">P\' = L + t · (P − L)   with   t = l₃ / (l₃ − p₃)</span>\n\n(from the condition x₃-coordinate = 0). Example: L(0 | 0 | 4), pole tip T(1 | 1 | 2): t = 4 / 2 = 2, T\' = (0 | 0 | 4) + 2 · (1 | 1 | −2) = (2 | 2 | 0).'
       }
     },
@@ -83,9 +83,9 @@ Lab.lesson({
       },
       goal: s => s.seen.some(x => x.startsWith('L:masts:')),
       done: {
-        de: 'T₁\'(2 | −2 | 0) und T₂\'(2 | 2 | 0): Die Schatten liegen auf Strahlen, die vom Fußpunkt der Lampe (0 | 0 | 0) ausgehen. Bei Sonnenlicht wären sie parallel. Daran erkennt man auf Fotos, ob Schatten von einer Lampe oder von der Sonne stammen.',
-        zh: 'T₁\'(2 | −2 | 0) 和 T₂\'(2 | 2 | 0)：影子落在从灯的垂足 (0 | 0 | 0) 发出的射线上。如果是阳光，它们会互相平行。在照片上可以据此判断影子是灯光还是阳光造成的。',
-        en: 'T₁\'(2 | −2 | 0) and T₂\'(2 | 2 | 0): the shadows lie on rays starting at the point below the lamp (0 | 0 | 0). In sunlight they would be parallel. On photos this shows whether shadows come from a lamp or from the sun.'
+        de: 'T₁\'(2 | −2 | 0) und T₂\'(2 | 2 | 0): Die Schatten liegen auf Strahlen, die vom Fußpunkt der Lampe (0 | 0 | 0) ausgehen. Bei Sonnenlicht wären sie auf dem Boden parallel. Von oben gesehen erkennt man daran, ob Schatten von einer Lampe oder von der Sonne stammen.',
+        zh: 'T₁\'(2 | −2 | 0) 和 T₂\'(2 | 2 | 0)：影子落在从灯的垂足 (0 | 0 | 0) 发出的射线上。如果是阳光，它们在地面上会互相平行。从正上方看，可以据此判断影子是灯光还是阳光造成的。',
+        en: 'T₁\'(2 | −2 | 0) and T₂\'(2 | 2 | 0): the shadows lie on rays starting at the point below the lamp (0 | 0 | 0). In sunlight they would be parallel on the ground. Seen from above, this shows whether shadows come from a lamp or from the sun.'
       }
     },
     {
@@ -134,7 +134,7 @@ Lab.lesson({
           q: { de: 'L(0 | 0 | 5), P(2 | 1 | 3). Wo liegt der Schattenpunkt P\' auf dem Boden?', zh: 'L(0 | 0 | 5)，P(2 | 1 | 3)。影子点 P\' 在地面上的什么位置？', en: 'L(0 | 0 | 5), P(2 | 1 | 3). Where is the shadow point P\' on the ground?' },
           options: [{ de: '(5 | 2,5 | 0)', zh: '(5 | 2.5 | 0)', en: '(5 | 2.5 | 0)' }, { de: '(2 | 1 | 0)', zh: '(2 | 1 | 0)', en: '(2 | 1 | 0)' }, { de: '(4 | 2 | 0)', zh: '(4 | 2 | 0)', en: '(4 | 2 | 0)' }],
           answer: 0,
-          explain: { de: 't = 5 / (5 − 3) = 2,5; P\' = (0 | 0 | 5) + 2,5 · (2 | 1 | −2) = (5 | 2,5 | 0).', zh: 't = 5 / (5 − 3) = 2.5；P\' = (0 | 0 | 5) + 2.5 × (2 | 1 | −2) = (5 | 2.5 | 0)。', en: 't = 5 / (5 − 3) = 2.5; P\' = (0 | 0 | 5) + 2.5 · (2 | 1 | −2) = (5 | 2.5 | 0).' }
+          explain: { de: 't = 5 / (5 − 3) = 2,5; P\' = (0 | 0 | 5) + 2,5 · (2 | 1 | −2) = (5 | 2,5 | 0).', zh: 't = 5 / (5 − 3) = 2.5；P\' = (0 | 0 | 5) + 2.5 · (2 | 1 | −2) = (5 | 2.5 | 0)。', en: 't = 5 / (5 − 3) = 2.5; P\' = (0 | 0 | 5) + 2.5 · (2 | 1 | −2) = (5 | 2.5 | 0).' }
         },
         {
           q: { de: 'Was ist der wesentliche Unterschied zwischen Zentral- und Parallelprojektion?', zh: '中心投影和平行投影的本质区别是什么？', en: 'What is the essential difference between central and parallel projection?' },

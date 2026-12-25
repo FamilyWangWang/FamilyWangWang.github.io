@@ -130,7 +130,7 @@ function makeFlat(init) {
       ro = H ? '' : r.A < 1e-9 ? T(STR.par) : T(STR.area).replace('{A}', fmt(r.A) + (Number.isInteger(Math.round(r.A * 100) / 100) ? '' : ` = √${fmt(r.A * r.A)}`));
       if (st.spat && !H) ro += ' · ' + (r.V < 1e-9 && r.A > 1e-9 ? T(STR.flat) : T(STR.vol).replace('{V}', fmt(r.V)));
     } else if (M0 === 'mirror') {
-      info.append(line(st.mt === 'point' ? 'Z(1 | 1 | 1)' : st.mt === 'line' ? 'g: x₃-Achse' : 'E: x₁ + 2x₂ + 2x₃ = 6,   n⃗ = (1 | 2 | 2)'));
+      info.append(line(st.mt === 'point' ? 'Z(1 | 1 | 1)' : st.mt === 'line' ? `g: ${T(L3('x₃-Achse', 'x₃ 轴', 'x₃-axis'))}` : 'E: x₁ + 2x₂ + 2x₃ = 6,   n⃗ = (1 | 2 | 2)'));
       info.append(line(`P${vf(st.P)}`, 'coords-p'));
       if (!H) {
         if (st.mt === 'point') info.append(line(`p⃗' = 2 · z⃗ − p⃗`));
@@ -232,7 +232,7 @@ function createView(container, flat) {
     } else if (st.mode === 'mirror') {
       dyn.add(ball(st.P, 0xc44832)); dyn.add(lab('P', st.P, '#c44832'));
       if (st.mt === 'point') { dyn.add(ball(Z0, 0x24302c, 0.03)); dyn.add(lab('Z', Z0, '#24302c', V3(-0.08, 0.08, 0.05))); }
-      if (st.mt === 'line') dyn.add(rod(W(0, 0, -1.3), W(0, 0, 4.8), 0x8a5bb8, 0.014));
+      if (st.mt === 'line') dyn.add(rod(W(0, 0, -3.2), W(0, 0, 4.8), 0x8a5bb8, 0.014));
       if (!H) {
         dyn.add(ball(r.img, 0x2c63b8)); dyn.add(lab('P\'', r.img, '#2c63b8'));
         if (!r.fix) dyn.add(dashed(st.P, r.img, 0x555555));

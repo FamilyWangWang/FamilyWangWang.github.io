@@ -107,9 +107,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'gauss', step: 3, locked: ['step'] },
       text: {
-        de: 'In der Stufenform erkennt man auch die anderen Fälle:\n\n• Entsteht eine Zeile **0 = 0**, ist eine Gleichung überflüssig: unendlich viele Lösungen (die Ebenen haben eine Gerade gemeinsam).\n• Entsteht ein Widerspruch wie **0 = 3**, gibt es keine Lösung (parallele Ebenen oder Prisma).\n\nComputer lösen Systeme mit Tausenden von Unbekannten im Kern genau so.',
-        zh: '从阶梯形中也能看出其他情况：\n\n• 如果出现一行 **0 = 0**，说明有一个方程是多余的：有无穷多个解（平面有一条公共直线）。\n• 如果出现像 **0 = 3** 这样的矛盾，就没有解（平行平面或棱柱）。\n\n计算机求解含成千上万个未知数的方程组，核心方法也正是这样。',
-        en: 'The echelon form also reveals the other cases:\n\n• If a row **0 = 0** appears, one equation is redundant: infinitely many solutions (the planes share a line).\n• If a contradiction like **0 = 3** appears, there is no solution (parallel planes or prism).\n\nComputers solve systems with thousands of unknowns in essentially the same way.'
+        de: 'In der Stufenform erkennt man auch die anderen Fälle:\n\n• Entsteht eine Zeile **0 = 0**, ist eine Gleichung überflüssig. Gibt es keinen Widerspruch in einer anderen Zeile, so hat das System unendlich viele Lösungen (die Ebenen haben eine Gerade gemeinsam oder sind alle gleich).\n• Entsteht ein Widerspruch wie **0 = 3**, gibt es keine Lösung (parallele Ebenen oder Prisma).\n\nComputer lösen Systeme mit Tausenden von Unbekannten im Kern genau so.',
+        zh: '从阶梯形中也能看出其他情况：\n\n• 如果出现一行 **0 = 0**，说明有一个方程是多余的。只要其他行没有矛盾，方程组就有无穷多个解（平面有一条公共直线，或者全都重合）。\n• 如果出现像 **0 = 3** 这样的矛盾，就没有解（平行平面或棱柱）。\n\n计算机求解含成千上万个未知数的方程组，核心方法也正是这样。',
+        en: 'The echelon form also reveals the other cases:\n\n• If a row **0 = 0** appears, one equation is redundant. If no other row is a contradiction, the system has infinitely many solutions (the planes share a line or are all the same).\n• If a contradiction like **0 = 3** appears, there is no solution (parallel planes or prism).\n\nComputers solve systems with thousands of unknowns in essentially the same way.'
       }
     },
     {
