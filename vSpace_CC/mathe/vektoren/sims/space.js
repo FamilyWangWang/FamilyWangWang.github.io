@@ -139,7 +139,7 @@
         ro = r.onB ? T(STR.atB) : st.C ? T(r.onC ? STR.onC : STR.notC) : '';
       } else if (m === 'plane') {
         info.append(line(`E: x⃗ = ${vf(st.a)} + s · ${vf(st.u)} + t · ${vf(st.v)}`, 'space-eq'), line(`X = ${vf(r.X)}`, 'coords-p'));
-        if (st.B) info.append(line(`P${vf(st.B)}`, 'coords-q'));
+        if (st.B) info.append(line(`${st.Bn || 'P'}${vf(st.B)}`, 'coords-q'));
         ro = st.B && eq(r.X, st.B) ? '✓' : '';
       } else if (m === 'dot') {
         info.append(line(`a⃗ = ${vf(st.a)}`, 'space-eq'), line(`b⃗ = ${vf(st.b)}`, 'coords-q'),
@@ -163,6 +163,7 @@
       apply(cfg) {
         if (cfg.reset) st.seen = [];
         ['mode', 'a', 'u', 'v', 'b', 'B', 'C', 'h', 'hs'].forEach(k => { if (k in cfg) st[k] = Array.isArray(cfg[k]) ? cfg[k].slice() : cfg[k]; });
+        if ('B' in cfg) st.Bn = cfg.Bn || 'P';
         ['t', 's', 'trace', 'dist'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
         st.locked = cfg.locked ? cfg.locked.slice() : [];
         update();

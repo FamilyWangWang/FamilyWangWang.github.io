@@ -109,9 +109,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Sonnenstrahlen sind parallel: ein Richtungsvektor s⃗ für alle.</li><li>Schatten von P auf dem Boden: P′ = P + t · s⃗ mit t = −p₃ / s₃.</li><li>Je flacher die Strahlen (|s₃| klein), desto länger die Schatten.</li><li>Der Schatten einer Figur entsteht aus den Schatten ihrer Ecken – das ist eine Parallelprojektion.</li></ul>',
-        zh: '**小结**\n\n<ul><li>太阳光线是平行的：所有光线共用一个方向向量 s⃗。</li><li>点 P 在地面上的影子：P′ = P + t · s⃗，其中 t = −p₃ / s₃。</li><li>光线越平（|s₃| 越小），影子越长。</li><li>物体的影子由它各个顶点的影子得到——这就是平行投影。</li></ul>',
-        en: '**Summary**\n\n<ul><li>Sun rays are parallel: one direction vector s⃗ for all.</li><li>Shadow of P on the ground: P′ = P + t · s⃗ with t = −p₃ / s₃.</li><li>The flatter the rays (|s₃| small), the longer the shadows.</li><li>The shadow of a figure is made from the shadows of its corners – a parallel projection.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Sonnenstrahlen sind parallel: ein Richtungsvektor s⃗ für alle.</li><li>Schatten von P auf dem Boden: P′ = P + t · s⃗ mit t = −p₃ / s₃.</li><li>Bei gleichem s₁ und s₂ gilt: Je kleiner |s₃|, desto flacher die Strahlen und desto länger die Schatten.</li><li>Der Schatten einer Figur entsteht aus den Schatten ihrer Ecken – das ist eine Parallelprojektion.</li></ul>',
+        zh: '**小结**\n\n<ul><li>太阳光线是平行的：所有光线共用一个方向向量 s⃗。</li><li>点 P 在地面上的影子：P′ = P + t · s⃗，其中 t = −p₃ / s₃。</li><li>s₁、s₂ 不变时：|s₃| 越小，光线越平，影子越长。</li><li>物体的影子由它各个顶点的影子得到——这就是平行投影。</li></ul>',
+        en: '**Summary**\n\n<ul><li>Sun rays are parallel: one direction vector s⃗ for all.</li><li>Shadow of P on the ground: P′ = P + t · s⃗ with t = −p₃ / s₃.</li><li>With s₁ and s₂ unchanged: the smaller |s₃|, the flatter the rays and the longer the shadows.</li><li>The shadow of a figure is made from the shadows of its corners – a parallel projection.</li></ul>'
       }
     }
   ]

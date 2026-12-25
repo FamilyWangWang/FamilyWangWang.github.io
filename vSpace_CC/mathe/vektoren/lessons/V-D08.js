@@ -17,15 +17,15 @@ Lab.lesson({
       type: 'task',
       sim: { locked: [] },
       text: {
-        de: 'Probiere alle Abbildungen aus: Streckung, Drehung, Scherung, Spiegelung und Projektion. Bewege jeweils auch den Regler und sieh dir an, wie sich die Matrix ändert.',
-        zh: '把所有变换都试一试：伸缩、旋转、错切、镜像和投影。每次也拖动一下滑块，看看矩阵怎样变化。',
-        en: 'Try all the maps: stretch, rotation, shear, reflection and projection. Also move the slider each time and watch how the matrix changes.'
+        de: 'Probiere alle Abbildungen aus: Streckung, Drehung, Scherung, Spiegelung und Projektion. Bewege auch den Regler, wo es einen gibt, und sieh dir an, wie sich die Matrix ändert.',
+        zh: '把所有变换都试一试：伸缩、旋转、错切、镜像和投影。有滑块时也拖动一下，看看矩阵怎样变化。',
+        en: 'Try all the maps: stretch, rotation, shear, reflection and projection. Also move the slider where there is one and watch how the matrix changes.'
       },
       goal: s => ['stretch', 'rot', 'shear', 'mirror', 'proj'].every(p => s.seen.includes('p:' + p)),
       done: {
-        de: 'Fünf verschiedene Wirkungen – und alle durch neun Zahlen beschrieben. Gemeinsam ist ihnen: Geraden bleiben Geraden, parallele Kanten bleiben parallel, und der Ursprung bleibt liegen. Solche Abbildungen heißen **linear**.',
-        zh: '五种不同的效果——全都用九个数来描述。它们的共同点是：直线仍是直线，平行的棱仍然平行，原点保持不动。这样的映射叫作**线性映射**。',
-        en: 'Five different effects – all described by nine numbers. What they have in common: lines stay lines, parallel edges stay parallel, and the origin stays put. Such maps are called **linear**.'
+        de: 'Fünf verschiedene Wirkungen – und alle durch neun Zahlen beschrieben. Gemeinsam ist ihnen: Geraden bleiben Geraden, parallele Kanten bleiben parallel, und der Ursprung bleibt liegen. (Nur die Projektion kann Kanten sogar zu Punkten zusammendrücken.) Solche Abbildungen heißen **linear**.',
+        zh: '五种不同的效果——全都用九个数来描述。它们的共同点是：直线仍是直线，平行的棱仍然平行，原点保持不动。（只有投影还可能把棱压成点。）这样的映射叫作**线性映射**。',
+        en: 'Five different effects – all described by nine numbers. What they have in common: lines stay lines, parallel edges stay parallel, and the origin stays put. (Only the projection can even squash edges to points.) Such maps are called **linear**.'
       }
     },
     {

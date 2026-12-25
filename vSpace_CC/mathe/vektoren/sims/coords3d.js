@@ -133,7 +133,7 @@ function createView(container, flat) {
   function syncVec(st) {
     vecG.clear();
     if (st.mode !== 'vec') return;
-    if (st.target) vecG.add(figure(st.target, 0x2c63b8, 0.6, null));
+    if (st.target) vecG.add(figure(st.target, 0x2c63b8, 0.6, st.target.length === 1 && !st.res.onTarget ? ['B'] : null));
     vecG.add(figure(st.shape, 0xc44832, 1, st.names, false));
     const img = st.res.image;
     if (st.v.some(x => x)) {

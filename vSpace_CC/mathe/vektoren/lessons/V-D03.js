@@ -45,7 +45,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { B: [4, 0, 0], locked: ['trace'] },
+      sim: { B: [4, 0, 0], Bn: 'Q', locked: ['trace'] },
       text: {
         de: 'Prüfe es: Bringe X auf Q(4 | 0 | 0).',
         zh: '检验一下：把 X 移到 Q(4 | 0 | 0)。',

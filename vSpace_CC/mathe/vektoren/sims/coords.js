@@ -29,6 +29,7 @@
     len: { de: 'Länge |v⃗| = √({a}² + {b}² + {c}²) ≈ {d}', zh: '长度 |v⃗| = √({a}² + {b}² + {c}²) ≈ {d}', en: 'Length |v⃗| = √({a}² + {b}² + {c}²) ≈ {d}' }
   };
   const fmt = v => (v < 0 ? '−' + -v : String(v));
+  const fsq = v => (v < 0 ? '(' + fmt(v) + ')' : fmt(v)); // base of a square
 
   window.Sims = window.Sims || {};
   window.Sims.coords = function (init) {
@@ -78,7 +79,7 @@
       st.shape.forEach((q, i) => list.append(el('div', { text: `${st.names[i]}( ${q.map(fmt).join(' | ')} ) → ${st.imgNames ? st.imgNames[i] : st.names[i] + '′'}( ${st.res.image[i].map(fmt).join(' | ')} )` })));
       info.append(list);
       const v = st.v;
-      readout.innerHTML = I18N.vec(st.res.onTarget ? T(STR.onTarget) : T(STR.len).replace('{a}', fmt(v[0])).replace('{b}', fmt(v[1])).replace('{c}', fmt(v[2])).replace('{d}', N_(Math.hypot(...v))));
+      readout.innerHTML = I18N.vec(st.res.onTarget ? T(STR.onTarget) : T(STR.len).replace('{a}', fsq(v[0])).replace('{b}', fsq(v[1])).replace('{c}', fsq(v[2])).replace('{d}', N_(Math.hypot(...v))));
       readout.style.display = '';
       if (api) api.changed();
     }
@@ -93,7 +94,7 @@
       if (st.q) info.append(el('div', { class: 'coords-q', text: st.res.onQ ? `Q( ${st.q.map(fmt).join(' | ')} )` : T(STR.qHidden) }));
       info.append(el('p', { class: 'sim-hint', text: st.res.where }));
       const s = p[0] ** 2 + p[1] ** 2 + p[2] ** 2;
-      readout.textContent = st.res.onQ ? T(STR.onQ) : st.dist ? T(STR.dist).replace('{a}', fmt(p[0])).replace('{b}', fmt(p[1])).replace('{c}', fmt(p[2])).replace('{s}', s).replace('{d}', N_(st.res.d)) : '';
+      readout.textContent = st.res.onQ ? T(STR.onQ) : st.dist ? T(STR.dist).replace('{a}', fsq(p[0])).replace('{b}', fsq(p[1])).replace('{c}', fsq(p[2])).replace('{s}', s).replace('{d}', N_(st.res.d)) : '';
       readout.style.display = readout.textContent ? '' : 'none';
       if (api) api.changed();
     }

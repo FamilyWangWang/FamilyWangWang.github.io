@@ -75,7 +75,7 @@ function createView(container, flat) {
         [0, 1, 2].forEach(i => { if (Math.abs(r.n[i]) > 1e-9) { const p = [0, 0, 0]; p[i] = d / r.n[i]; pts.push(p); ball(p, VIOLET, 0.04); label(p, ['S₁', 'S₂', 'S₃'][i], VIOLET, -0.14); } });
         if (pts.length === 3) for (let k = 0; k < 3; k++) dyn.add(rod(W(...pts[k]), W(...pts[(k + 1) % 3]), VIOLET, 0.008));
       }
-      if (st.B) { ball(st.B, BLUE, 0.05); label(st.B, 'P', BLUE, -0.12); }
+      if (st.B) { ball(st.B, BLUE, 0.05); label(st.B, st.Bn || 'P', BLUE, -0.12); }
       ball(r.X, RED); label(r.X, 'X', RED);
     } else if (st.mode === 'dot') {
       const O = [0, 0, 0];

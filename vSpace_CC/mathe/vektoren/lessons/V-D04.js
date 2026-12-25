@@ -39,7 +39,7 @@ Lab.lesson({
       options: [
         { de: 'φ ist kleiner als 90°.', zh: 'φ 小于 90°。', en: 'φ is less than 90°.' },
         { de: 'φ ist genau 90°.', zh: 'φ 正好是 90°。', en: 'φ is exactly 90°.' },
-        { de: 'φ ist größer als 90° (stumpf).', zh: 'φ 大于 90°（钝角）。', en: 'φ is greater than 90° (obtuse).' }
+        { de: 'φ ist größer als 90°.', zh: 'φ 大于 90°。', en: 'φ is greater than 90°.' }
       ],
       answer: 2
     },
@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.res.p < 0,
       done: {
-        de: 'Für Winkel über 90° ist cos φ negativ, also auch a⃗ · b⃗. Das Vorzeichen des Skalarprodukts verrät sofort: positiv → spitzer Winkel, 0 → rechter Winkel, negativ → stumpfer Winkel.',
-        zh: '角度大于 90° 时 cos φ 为负，所以 a⃗ · b⃗ 也为负。数量积的符号马上告诉你：正 → 锐角，0 → 直角，负 → 钝角。',
-        en: 'For angles above 90°, cos φ is negative, and so is a⃗ · b⃗. The sign of the dot product tells you at once: positive → acute angle, 0 → right angle, negative → obtuse angle.'
+        de: 'Für Winkel über 90° ist cos φ negativ, also auch a⃗ · b⃗. Das Vorzeichen des Skalarprodukts verrät sofort: positiv → φ < 90°, 0 → φ = 90°, negativ → φ > 90°.',
+        zh: '角度大于 90° 时 cos φ 为负，所以 a⃗ · b⃗ 也为负。数量积的符号马上告诉你：正 → φ < 90°，0 → φ = 90°，负 → φ > 90°。',
+        en: 'For angles above 90°, cos φ is negative, and so is a⃗ · b⃗. The sign of the dot product tells you at once: positive → φ < 90°, 0 → φ = 90°, negative → φ > 90°.'
       }
     },
     {
@@ -94,9 +94,9 @@ Lab.lesson({
       type: 'explain',
       sim: { b: [1, 0, -1], locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>[[skalarprodukt]]: a⃗ · b⃗ = a₁b₁ + a₂b₂ + a₃b₃ = |a⃗| · |b⃗| · cos φ.</li><li>Winkel: cos φ = a⃗ · b⃗ / (|a⃗| · |b⃗|).</li><li>a⃗ · b⃗ = 0 ⇔ [[orthogonal]] (für a⃗, b⃗ ≠ 0⃗); positiv → spitz, negativ → stumpf.</li><li>Ein [[normalenvektor]] einer Ebene ist orthogonal zu beiden Richtungsvektoren; seine Koordinaten stehen in der Koordinatenform.</li></ul>',
-        zh: '**小结**\n\n<ul><li>[[skalarprodukt]]：a⃗ · b⃗ = a₁b₁ + a₂b₂ + a₃b₃ = |a⃗| · |b⃗| · cos φ。</li><li>夹角：cos φ = a⃗ · b⃗ / (|a⃗| · |b⃗|)。</li><li>a⃗ · b⃗ = 0 ⇔ [[orthogonal]]（a⃗、b⃗ ≠ 0⃗）；正 → 锐角，负 → 钝角。</li><li>平面的[[normalenvektor]]与两个方向向量都垂直；它的坐标就是坐标方程中的系数。</li></ul>',
-        en: '**Summary**\n\n<ul><li>[[skalarprodukt]]: a⃗ · b⃗ = a₁b₁ + a₂b₂ + a₃b₃ = |a⃗| · |b⃗| · cos φ.</li><li>Angle: cos φ = a⃗ · b⃗ / (|a⃗| · |b⃗|).</li><li>a⃗ · b⃗ = 0 ⇔ [[orthogonal]] (for a⃗, b⃗ ≠ 0⃗); positive → acute, negative → obtuse.</li><li>A [[normalenvektor]] of a plane is orthogonal to both direction vectors; its coordinates appear in the coordinate form.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>[[skalarprodukt]]: a⃗ · b⃗ = a₁b₁ + a₂b₂ + a₃b₃ = |a⃗| · |b⃗| · cos φ.</li><li>Winkel: cos φ = a⃗ · b⃗ / (|a⃗| · |b⃗|).</li><li>a⃗ · b⃗ = 0 ⇔ [[orthogonal]] (für a⃗, b⃗ ≠ 0⃗); positiv → φ < 90°, negativ → φ > 90°.</li><li>Ein [[normalenvektor]] einer Ebene ist orthogonal zu beiden Richtungsvektoren; seine Koordinaten stehen in der Koordinatenform.</li></ul>',
+        zh: '**小结**\n\n<ul><li>[[skalarprodukt]]：a⃗ · b⃗ = a₁b₁ + a₂b₂ + a₃b₃ = |a⃗| · |b⃗| · cos φ。</li><li>夹角：cos φ = a⃗ · b⃗ / (|a⃗| · |b⃗|)。</li><li>a⃗ · b⃗ = 0 ⇔ [[orthogonal]]（a⃗、b⃗ ≠ 0⃗）；正 → φ < 90°，负 → φ > 90°。</li><li>平面的[[normalenvektor]]与两个方向向量都垂直；它的坐标就是坐标方程中的系数。</li></ul>',
+        en: '**Summary**\n\n<ul><li>[[skalarprodukt]]: a⃗ · b⃗ = a₁b₁ + a₂b₂ + a₃b₃ = |a⃗| · |b⃗| · cos φ.</li><li>Angle: cos φ = a⃗ · b⃗ / (|a⃗| · |b⃗|).</li><li>a⃗ · b⃗ = 0 ⇔ [[orthogonal]] (for a⃗, b⃗ ≠ 0⃗); positive → φ < 90°, negative → φ > 90°.</li><li>A [[normalenvektor]] of a plane is orthogonal to both direction vectors; its coordinates appear in the coordinate form.</li></ul>'
       }
     }
   ]
