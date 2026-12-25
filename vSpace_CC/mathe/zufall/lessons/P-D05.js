@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.tests[0.5] >= 300,
       done: {
-        de: 'Etwa **4 bis 5 %** der Tests verwerfen H₀, obwohl die Münze fair ist. Das ist der **Fehler 1. Art**: H₀ wird verworfen, obwohl H₀ stimmt. Seine Wahrscheinlichkeit heißt **Signifikanzniveau α**; hier ist α = P(K ≥ 59 | p = ½) ≈ 4,4 %.',
-        zh: '大约 **4% 到 5%** 的检验拒绝了 H₀，尽管硬币是公平的。这就是**第一类错误**：H₀ 正确，却被拒绝。它的概率叫作**显著性水平 α**；这里 α = P(K ≥ 59 | p = ½) ≈ 4.4%。',
-        en: 'About **4 to 5 %** of the tests reject H₀ although the coin is fair. This is the **type I error**: H₀ is rejected although H₀ is true. Its probability is called the **significance level α**; here α = P(K ≥ 59 | p = ½) ≈ 4.4 %.'
+        de: 'Auf lange Sicht verwerfen etwa **4 bis 5 %** der Tests H₀, obwohl die Münze fair ist; bei 300 Tests schwankt der Anteil noch. Das ist der **Fehler 1. Art**: H₀ wird verworfen, obwohl H₀ stimmt. Seine Wahrscheinlichkeit heißt **Signifikanzniveau α**; hier ist α = P(K ≥ 59 | p = ½) ≈ 4,4 %.',
+        zh: '长期来看，大约 **4% 到 5%** 的检验会拒绝 H₀，尽管硬币是公平的；只做 300 次检验时，这个比例还会波动。这就是**第一类错误**：H₀ 正确，却被拒绝。它的概率叫作**显著性水平 α**；这里 α = P(K ≥ 59 | p = ½) ≈ 4.4%。',
+        en: 'In the long run about **4 to 5 %** of the tests reject H₀ although the coin is fair; with 300 tests the share still fluctuates. This is the **type I error**: H₀ is rejected although H₀ is true. Its probability is called the **significance level α**; here α = P(K ≥ 59 | p = ½) ≈ 4.4 %.'
       }
     },
     {
@@ -98,9 +98,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('view:0.5:55') && s.seen.includes('view:0.6:55'),
       done: {
-        de: 'Mit k = 55 entdeckt der Test die gezinkte Münze öfter (β sinkt auf etwa 13 %) – aber er beschuldigt jetzt auch die faire Münze viel öfter (α steigt auf etwa 18 %). Verschiebt man k, wird der eine Fehler kleiner und der andere größer. Beide zugleich verkleinern kann man nur mit **mehr Würfen** pro Test.',
-        zh: 'k = 55 时，检验更常识破做过手脚的硬币（β 降到约 13%）——但它也更常冤枉公平的硬币（α 升到约 18%）。移动 k，一种错误变小，另一种就变大。想同时减小两种错误，只能在每次检验中**多抛几次**。',
-        en: 'With k = 55 the test detects the loaded coin more often (β falls to about 13 %) – but it now also accuses the fair coin much more often (α rises to about 18 %). Moving k makes one error smaller and the other larger. Both can only be reduced together with **more tosses** per test.'
+        de: 'Mit k = 55 entdeckt der Test die gezinkte Münze öfter (β sinkt auf etwa 13 %) – aber er beschuldigt jetzt auch die faire Münze viel öfter (α steigt auf etwa 18 %). Verschiebt man k, wird der eine Fehler kleiner und der andere größer. Beide zugleich verkleinern kann man nur mit **mehr Würfen** pro Test – und einem dazu passend neu gewählten k.',
+        zh: 'k = 55 时，检验更常识破做过手脚的硬币（β 降到约 13%）——但它也更常冤枉公平的硬币（α 升到约 18%）。移动 k，一种错误变小，另一种就变大。想同时减小两种错误，只能在每次检验中**多抛几次**，并相应地重新选定 k。',
+        en: 'With k = 55 the test detects the loaded coin more often (β falls to about 13 %) – but it now also accuses the fair coin much more often (α rises to about 18 %). Moving k makes one error smaller and the other larger. Both can only be reduced together with **more tosses** per test – and a k chosen anew to match.'
       }
     },
     {
@@ -120,7 +120,7 @@ Lab.lesson({
         },
         {
           q: { de: 'Wie kann man den Fehler 1. Art und den Fehler 2. Art gleichzeitig kleiner machen?', zh: '怎样才能同时减小第一类错误和第二类错误？', en: 'How can the type I and type II errors be made smaller at the same time?' },
-          options: [{ de: 'den kritischen Wert k erhöhen', zh: '提高临界值 k', en: 'raise the critical value k' }, { de: 'den kritischen Wert k senken', zh: '降低临界值 k', en: 'lower the critical value k' }, { de: 'pro Test öfter werfen', zh: '每次检验多抛几次', en: 'toss more often per test' }],
+          options: [{ de: 'den kritischen Wert k erhöhen', zh: '提高临界值 k', en: 'raise the critical value k' }, { de: 'den kritischen Wert k senken', zh: '降低临界值 k', en: 'lower the critical value k' }, { de: 'pro Test öfter werfen und k passend neu wählen', zh: '每次检验多抛几次，并相应重新选 k', en: 'toss more often per test' }],
           answer: 2,
           explain: { de: 'Ein größeres k macht α kleiner und β größer, ein kleineres k umgekehrt. Nur mehr Würfe trennen die Verteilungen für p = 0,5 und p = 0,6 besser.', zh: 'k 增大，α 变小而 β 变大；k 减小则相反。只有多抛几次，p = 0.5 和 p = 0.6 的分布才会分得更开。', en: 'A larger k makes α smaller and β larger, a smaller k the other way round. Only more tosses separate the distributions for p = 0.5 and p = 0.6 better.' }
         }

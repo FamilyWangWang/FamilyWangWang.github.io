@@ -24,9 +24,9 @@ Lab.lesson({
       },
       goal: s => s.n === 20 && s.balls >= 3000,
       done: {
-        de: 'Eine symmetrische Glocke mit dem Gipfel in Fach 10. Die äußersten Fächer bleiben fast leer: Eine Kugel müsste 20-mal hintereinander zur selben Seite springen – die Wahrscheinlichkeit dafür ist (½)²⁰, weniger als 1 zu einer Million.',
-        zh: '一个对称的钟形，顶峰在第 10 格。最外面的格子几乎是空的：球得连续 20 次弹向同一边——概率是 (½)²⁰，不到百万分之一。',
-        en: 'A symmetric bell with its peak in bin 10. The outermost bins stay almost empty: a ball would have to bounce to the same side 20 times in a row – the probability of that is (½)²⁰, less than one in a million.'
+        de: 'Eine symmetrische Glocke mit dem Gipfel in Fach 10. Die äußersten Fächer bleiben fast leer: Für das Fach ganz rechts müsste eine Kugel 20-mal hintereinander nach rechts springen – die Wahrscheinlichkeit dafür ist (½)²⁰, weniger als 1 zu einer Million. Ganz links ist es genauso.',
+        zh: '一个对称的钟形，顶峰在第 10 格。最外面的格子几乎是空的：要落进最右边的格子，球得连续 20 次弹向右边——概率是 (½)²⁰，不到百万分之一。最左边也一样。',
+        en: 'A symmetric bell with its peak in bin 10. The outermost bins stay almost empty: for the bin on the far right a ball would have to bounce to the right 20 times in a row – the probability of that is (½)²⁰, less than one in a million. The same holds on the far left.'
       }
     },
     {

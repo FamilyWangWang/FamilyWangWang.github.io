@@ -188,16 +188,16 @@
         ['C07', 'Das Geburtstagsproblem', '生日问题', 'The birthday problem', { status: 'ready', deep: true, pre: ['P-C01'] }],
         ['C02', 'Vierfeldertafel und bedingte Wahrscheinlichkeit', '四格表与条件概率', 'Two-way tables and conditional probability', { status: 'ready', deep: true, pre: ['P-C01'] }],
         ['C03', 'Das Ziegenproblem', '三门问题', 'The Monty Hall problem', { status: 'ready', deep: true, pre: ['P-C02'] }],
-        ['C04', 'Buffons Nadel: π durch Zufall', '蒲丰投针：用随机求 π', "Buffon's needle: π by chance", { status: 'ready', pre: ['P-B02'] }],
-        ['D01', 'Das Galtonbrett: Binomialverteilung', '高尔顿板：二项分布', 'The Galton board: binomial distribution', { status: 'ready', pre: ['P-B04'] }],
-        ['D02', 'Erwartungswert und Streuung', '期望与离散程度', 'Expected value and spread', { status: 'ready', pre: ['P-D01'] }],
-        ['D03', 'Die Normalverteilung', '正态分布', 'The normal distribution', { status: 'ready', pre: ['P-D02'] }],
-        ['D04', 'Die Irrfahrt', '随机游走', 'The random walk', { status: 'ready', pre: ['P-D01'] }],
-        ['D05', 'Der Hypothesentest', '假设检验', 'The hypothesis test', { status: 'ready', pre: ['P-D01'] }],
-        ['D06', 'Zwei Merkmale: Korrelation', '两个特征：相关', 'Two variables: correlation', { status: 'ready', pre: ['P-D03'] }],
-        ['D07', 'Monte-Carlo: Volumen durch Zufall', '蒙特卡罗：用随机求体积', 'Monte Carlo: volume by chance', { status: 'ready', pre: ['P-C04'] }],
-        ['D08', 'Irrfahrt im Raum: Findet sie heim?', '空间中的随机游走：能回家吗？', 'Random walk in space: does it find home?', { status: 'ready', pre: ['P-D04'] }],
-        ['D09', 'Markow-Ketten: das Wetter von morgen', '马尔可夫链：明天的天气', 'Markov chains: tomorrow\'s weather', { status: 'ready', pre: ['P-B04'] }]
+        ['C04', 'Buffons Nadel: π durch Zufall', '蒲丰投针：用随机求 π', "Buffon's needle: π by chance", { status: 'ready', deep: true, pre: ['P-B02'] }],
+        ['D01', 'Das Galtonbrett: Binomialverteilung', '高尔顿板：二项分布', 'The Galton board: binomial distribution', { status: 'ready', deep: true, pre: ['P-B04'] }],
+        ['D02', 'Erwartungswert und Streuung', '期望与离散程度', 'Expected value and spread', { status: 'ready', deep: true, pre: ['P-D01'] }],
+        ['D03', 'Die Normalverteilung', '正态分布', 'The normal distribution', { status: 'ready', deep: true, pre: ['P-D02'] }],
+        ['D04', 'Die Irrfahrt', '随机游走', 'The random walk', { status: 'ready', deep: true, pre: ['P-D01'] }],
+        ['D05', 'Der Hypothesentest', '假设检验', 'The hypothesis test', { status: 'ready', deep: true, pre: ['P-D01'] }],
+        ['D06', 'Zwei Merkmale: Korrelation', '两个特征：相关', 'Two variables: correlation', { status: 'ready', deep: true, pre: ['P-D03'] }],
+        ['D07', 'Monte-Carlo: Volumen durch Zufall', '蒙特卡罗：用随机求体积', 'Monte Carlo: volume by chance', { status: 'ready', deep: true, pre: ['P-C04'] }],
+        ['D08', 'Irrfahrt im Raum: Findet sie heim?', '空间中的随机游走：能回家吗？', 'Random walk in space: does it find home?', { status: 'ready', deep: true, pre: ['P-D04'] }],
+        ['D09', 'Markow-Ketten: das Wetter von morgen', '马尔可夫链：明天的天气', 'Markov chains: tomorrow\'s weather', { status: 'ready', deep: true, pre: ['P-B04'] }]
       ]
     },
     {

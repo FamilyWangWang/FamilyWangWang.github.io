@@ -24,11 +24,11 @@ const STR = {
   nI: L3('Anzahl der Schritte', '步数', 'Number of steps'),
   start: L3('Wetter am Starttag', '起始日的天气', 'Weather on the first day'), startO: { S: L3('Sonne', '晴', 'sun'), W: L3('Wolken', '多云', 'clouds'), R: L3('Regen', '雨', 'rain') },
   n: L3('Anzahl der Tage danach', '之后的天数', 'Number of days later'),
-  roN: L3('ρ = {rho} · Stichprobe aus 400 Punkten: r = {r} · Ausgleichsgerade y = {rho} · x', 'ρ = {rho} · 400 个点的样本：r = {r} · 回归直线 y = {rho} · x', 'ρ = {rho} · sample of 400 points: r = {r} · regression line y = {rho} · x'),
+  roN: L3('ρ = {rho} · Stichprobe aus 400 Punkten: r = {r} · Ausgleichsgerade des Modells: y = {rho} · x', 'ρ = {rho} · 400 个点的样本：r = {r} · 模型的回归直线：y = {rho} · x', 'ρ = {rho} · sample of 400 points: r = {r} · regression line of the model: y = {rho} · x'),
   roM: L3('{n} Punkte, davon {i} im Körper · Schätzung 8 · {i} / {n} = {e} · exakt {x} · Abweichung {f}', '{n} 个点，其中 {i} 个在立体内 · 估计值 8 · {i} / {n} = {e} · 精确值 {x} · 偏差 {f}', '{n} points, {i} of them inside the solid · estimate 8 · {i} / {n} = {e} · exact {x} · deviation {f}'),
   roP: L3('{dim}: Wahrscheinlichkeit, nach höchstens {n} Schritten zum Start zurückgekehrt zu sein: {p} % · Grenzwert für n → ∞: {g} %', '{dim}：在最多 {n} 步内回到起点的概率：{p} % · n → ∞ 时的极限：{g} %', '{dim}: probability of having returned to the start within at most {n} steps: {p} % · limit as n → ∞: {g} %'),
   roK: L3('Start: {s} · nach {n} Tagen: Sonne {a} % · Wolken {b} % · Regen {c} %', '起始：{s} · {n} 天后：晴 {a} % · 多云 {b} % · 雨 {c} %', 'Start: {s} · after {n} days: sun {a} % · clouds {b} % · rain {c} %'),
-  tN: L3('Punktwolke und Ausgleichsgerade', '散点图与回归直线', 'Scatter plot and regression line'), tM: L3('Schätzung je nach Anzahl der Punkte', '估计值随点数的变化', 'Estimate by number of points'),
+  tN: L3('Punktwolke und Ausgleichsgerade des Modells', '散点图与模型的回归直线', 'Scatter plot and regression line of the model'), tM: L3('Schätzung je nach Anzahl der Punkte', '估计值随点数的变化', 'Estimate by number of points'),
   tP: L3('Rückkehrwahrscheinlichkeit je nach Schrittzahl', '回到起点的概率随步数的变化', 'Return probability by number of steps'), tK: L3('Wetterwahrscheinlichkeiten Tag für Tag', '逐日的天气概率', 'Weather probabilities day by day'),
   exact: L3('exakt', '精确值', 'exact'), day: L3('Tag', '天', 'day'), steps: L3('Schritte', '步数', 'steps'), start0: L3('Start', '起点', 'start'),
   hint: L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'), schem: L3('Diagramm', '图表', 'Diagram')

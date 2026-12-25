@@ -98,9 +98,9 @@ Lab.lesson({
       },
       goal: s => s.p === 0.7 && s.balls >= 2000,
       done: {
-        de: 'Der Berg rutscht nach rechts und wird schief; am häufigsten ist jetzt Fach 4. Im Mittel springt die Kugel n · p = 6 · 0,7 = 4,2-mal nach rechts – das ist der [[erwartungswert]]. Allgemein:\n\n<span class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</span>',
-        zh: '小山向右移，而且变歪了；现在最常见的是第 4 格。平均来说，球向右弹 n · p = 6 × 0.7 = 4.2 次——这就是[[erwartungswert]]。一般地：\n\n<span class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</span>',
-        en: 'The hill slides to the right and becomes lopsided; bin 4 is now the most frequent. On average the ball bounces right n · p = 6 · 0.7 = 4.2 times – that is the [[erwartungswert]]. In general:\n\n<span class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</span>'
+        de: 'Der Berg rutscht nach rechts und wird schief; am wahrscheinlichsten ist jetzt Fach 4. Im Mittel springt die Kugel n · p = 6 · 0,7 = 4,2-mal nach rechts – das ist der [[erwartungswert]]. Allgemein:\n\n<span class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</span>',
+        zh: '小山向右移，而且变歪了；现在最可能的是第 4 格。平均来说，球向右弹 n · p = 6 × 0.7 = 4.2 次——这就是[[erwartungswert]]。一般地：\n\n<span class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</span>',
+        en: 'The hill slides to the right and becomes lopsided; bin 4 is now the most probable. On average the ball bounces right n · p = 6 · 0.7 = 4.2 times – that is the [[erwartungswert]]. In general:\n\n<span class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</span>'
       }
     },
     {

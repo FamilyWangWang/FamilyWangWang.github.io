@@ -54,7 +54,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { wheel: 'gameB', wheels: ['gameA', 'gameB'], locked: [] },
+      sim: { wheel: 'gameB', wheels: ['gameA', 'gameB'], theory: false, locked: ['theory'] },
       text: {
         de: 'Spiel B zahlt mit Wahrscheinlichkeit ½ genau 0,50 € und mit ½ genau 1 €. Spiele auch hier mindestens **1000-mal**.',
         zh: '游戏 B 以 ½ 的概率给 0.50 €，以 ½ 的概率给 1 €。这个也至少玩 **1000 次**。',
@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: LOCK_ALL },
+      sim: { theory: false, locked: LOCK_ALL },
       text: {
         de: 'Bei welchem Spiel streuen die Auszahlungen stärker um den Erwartungswert 0,75 €?',
         zh: '哪个游戏的奖金围绕期望 0.75 € 的离散程度更大？',
