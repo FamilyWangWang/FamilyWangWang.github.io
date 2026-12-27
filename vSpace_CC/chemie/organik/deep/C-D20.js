@@ -183,7 +183,7 @@ Butadiene (k = 2): λ ≈ **323 nm** instead of 217 nm. β-carotene (k = 11): λ
 
 **Bleichen:** Viele Bleichmittel greifen Doppelbindungen an und unterbrechen so das konjugierte System. Der Farbstoff wird farblos.
 
-Im nächsten Thema, **Polymerisation: der Mechanismus**, siehst du, wie Doppelbindungen aufklappen und lange Ketten bilden.`,
+Im nächsten Thema, **Azofarbstoffe: Farbe nach Plan**, baust du selbst Farbstoffe und stellst ihre Farbe mit passenden Gruppen ein.`,
     zh: `**食物：** 胡萝卜的橙色来自 β-胡萝卜素，番茄的红色来自番茄红素，它同样有很长的共轭链。
 
 **衣物：** 牛仔裤的蓝色来自靛蓝。它的共轭体系吸收黄橙色的光。
@@ -194,7 +194,7 @@ Im nächsten Thema, **Polymerisation: der Mechanismus**, siehst du, wie Doppelbi
 
 **漂白：** 许多漂白剂进攻双键，从而打断共轭体系。染料就变成无色了。
 
-在下一个主题**聚合反应的机理**里，你会看到双键怎样打开、连成长链。`,
+在下一个主题**偶氮染料：按计划设计颜色**里，你要自己制造染料，并用合适的基团调节颜色。`,
     en: `**Food:** the orange of carrots comes from β-carotene, the red of tomatoes from lycopene, which also has long conjugated chains.
 
 **Clothing:** the blue of jeans comes from indigo. Its conjugated system absorbs yellow-orange light.
@@ -205,7 +205,7 @@ Im nächsten Thema, **Polymerisation: der Mechanismus**, siehst du, wie Doppelbi
 
 **Bleaching:** many bleaches attack double bonds and so interrupt the conjugated system. The dye becomes colourless.
 
-In the next topic, **Polymerisation: the mechanism**, you see how double bonds open up and form long chains.`
+In the next topic, **Azo dyes: colour by design**, you build dyes yourself and set their colour with suitable groups.`
   },
   quiz: [
     {

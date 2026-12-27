@@ -152,21 +152,27 @@ U_Z = 1.42 V − (−0.71 V) = 2.13 V.`
 
 **Bleiakku:** Seine Zellspannung von rund 2 V liegt über 1,23 V. Er zersetzt sein Wasser trotzdem nur wenig, weil die Gase an seinen Elektroden große Überspannungen haben.
 
-**Grüner Wasserstoff:** Bei der Wasserelektrolyse will man die Überspannung möglichst klein halten. Deshalb wird an besseren [[katalysator|Katalysatoren]] geforscht.`,
+**Grüner Wasserstoff:** Bei der Wasserelektrolyse will man die Überspannung möglichst klein halten. Deshalb wird an besseren [[katalysator|Katalysatoren]] geforscht.
+
+**Wie geht es weiter?** In der nächsten Lektion „Redoxtitration mit Permanganat“ zählst du Elektronen mit der Bürette.`,
     zh: `**炼锌：**世界上大部分锌是通过电解酸性硫酸锌溶液得到的。那里的阴极是铝板。铝板很快就覆上一层锌，之后再把锌剥下来。溶液必须非常纯净，因为某些金属哪怕只有痕量，也会降低超电势，于是生成氢气。
 
 **氯碱电解：**从食盐水中得到氯气、氢气和氢氧化钠溶液。今天大多使用有涂层的钛阳极。
 
 **铅酸蓄电池：**单格电压约 2 V，高于 1.23 V。它的水却分解得很少，因为气体在它的电极上有很大的超电势。
 
-**绿氢：**电解水时希望超电势尽量小。因此人们在研究更好的[[katalysator]]。`,
+**绿氢：**电解水时希望超电势尽量小。因此人们在研究更好的[[katalysator]]。
+
+**接下来：** 下一课“高锰酸钾氧化还原滴定”中，你要用滴定管来数电子。`,
     en: `**Zinc production:** Most of the world's zinc is made by electrolysis of acidic zinc sulfate solution. The cathodes there are aluminium sheets. They are soon covered with zinc, which is later stripped off. The solution must be very pure, because traces of some metals lower the overpotential, and then hydrogen forms.
 
 **Chlor-alkali electrolysis:** Chlorine, hydrogen and sodium hydroxide solution are obtained from salt solution. Today mostly coated titanium anodes are used.
 
 **Lead-acid battery:** Its cell voltage of about 2 V is above 1.23 V. Yet it decomposes only little of its water, because the gases have large overpotentials on its electrodes.
 
-**Green hydrogen:** In water electrolysis one wants to keep the overpotential as small as possible. That is why better [[katalysator|catalysts]] are being researched.`
+**Green hydrogen:** In water electrolysis one wants to keep the overpotential as small as possible. That is why better [[katalysator|catalysts]] are being researched.
+
+**What next?** In the next lesson, “Redox titration with permanganate”, you count electrons with a burette.`
   },
   quiz: [
     {

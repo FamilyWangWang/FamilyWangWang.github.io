@@ -127,13 +127,13 @@ c(R•) = √(r_St / (2 · k_t)) = 0.0000001 mol/L. So v_w = 200 · 5 · 0.00000
   life: {
     de: `Plexiglas entsteht durch radikalische Polymerisation von Methacrylsäuremethylester. Zahnfüllungen aus Komposit härten unter blauem Licht: Das Licht erzeugt Radikale, und flüssige Methacrylate vernetzen in Sekunden. Sekundenkleber polymerisiert dagegen **anionisch**: Schon Spuren von Feuchtigkeit starten die Ketten.
 
-In der nächsten Lektion, „IR-Spektroskopie“, lernst du, wie man Bindungen an ihren Schwingungen erkennt. So lässt sich etwa beim Aushärten von Methacrylaten verfolgen, wie die C=C-Bindungen verschwinden.`,
+In der nächsten Lektion, „Polykondensation: Nylon und Polyester“, wachsen Ketten auf eine ganz andere Art: Jeder Baustein kann mit jedem reagieren, und Wasser wird frei.`,
     zh: `有机玻璃由甲基丙烯酸甲酯经自由基聚合制得。牙科复合树脂填充物在蓝光下固化：光产生自由基，液态的甲基丙烯酸酯几秒内就交联。瞬干胶则是**阴离子**聚合：微量水分就能引发链。
 
-下一课“红外光谱”中，你将学会根据振动识别化学键。例如可以用它跟踪甲基丙烯酸酯固化时 C=C 键怎样消失。`,
+下一课“缩聚反应：尼龙与聚酯”中，链以完全不同的方式增长：任何两个单元都能反应，并放出水。`,
     en: `Plexiglas is made by radical polymerisation of methyl methacrylate. Composite tooth fillings harden under blue light: the light creates radicals, and liquid methacrylates cross-link within seconds. Superglue, by contrast, polymerises **anionically**: even traces of moisture start the chains.
 
-In the next lesson, "IR spectroscopy", you will learn how to recognise bonds by their vibrations. This makes it possible, for example, to watch the C=C bonds disappear while methacrylates cure.`
+In the next lesson, "Polycondensation: nylon and polyester", chains grow in a quite different way: any building block can react with any other, and water is released.`
   },
   quiz: [
     {

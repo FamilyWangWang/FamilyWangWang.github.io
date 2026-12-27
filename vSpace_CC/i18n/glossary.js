@@ -1085,5 +1085,14 @@ window.GLOSSARY = {
   mittelwert:      { de: 'Mittelwert',            zh: '平均值',       en: 'mean' },
   impfkristall:    { de: 'Impfkristall',          zh: '晶种',         en: 'seed crystal' },
   rost:            { de: 'Rost',                  zh: '铁锈',         en: 'rust' },
-  fettexplosion:   { de: 'Fettexplosion',         zh: '油火爆燃',     en: 'fat explosion' }
+  fettexplosion:   { de: 'Fettexplosion',         zh: '油火爆燃',     en: 'fat explosion' },
+  redoxtitration:  { de: 'Redoxtitration',        zh: '氧化还原滴定', en: 'redox titration' },
+  permanganat:     { de: 'Permanganat',           zh: '高锰酸根',     en: 'permanganate' },
+  polykondensation:{ de: 'Polykondensation',      zh: '缩聚反应',     en: 'polycondensation' },
+  polyamid:        { de: 'Polyamid',              zh: '聚酰胺',       en: 'polyamide' },
+  polyester:       { de: 'Polyester',             zh: '聚酯',         en: 'polyester' },
+  nanoteilchen:    { de: 'Nanoteilchen',          zh: '纳米粒子',     en: 'nanoparticle' },
+  azofarbstoff:    { de: 'Azofarbstoff',          zh: '偶氮染料',     en: 'azo dye' },
+  diazotierung:    { de: 'Diazotierung',          zh: '重氮化反应',   en: 'diazotisation' },
+  milchsaeure:     { de: 'Milchsäure',            zh: '乳酸',         en: 'lactic acid' }
 };

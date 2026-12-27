@@ -30,6 +30,7 @@
         ['C06', 'Bronze: eine Legierung an ihrer Dichte erkennen', '青铜：用密度识别合金', 'Bronze: identifying an alloy by its density', { status: 'ready', deep: true, pre: ['T-B01'] }],
         ['C07', 'CO₂ im Klassenzimmer: Wann muss gelüftet werden?', '教室里的 CO₂：什么时候该通风？', 'CO₂ in the classroom: when should the room be aired?', { status: 'ready', deep: true, pre: ['T-B03'] }],
         ['C08', 'Calcium im Mineralwasser: das Etikett lesen', '矿泉水中的钙：读懂标签', 'Calcium in mineral water: reading the label', { status: 'ready', deep: true, pre: ['T-B01'] }],
+        ['C09', 'Nano: kleine Teilchen, riesige Oberfläche', '纳米：微小的粒子，巨大的表面', 'Nano: small particles, huge surface', { status: 'ready', deep: true, pre: ['R-C02'] }],
         ['C01', 'Chromatographie', '色谱法', 'Chromatography', { status: 'ready', deep: true, pre: ['T-A02'] }],
         ['C02', 'Flammenfärbung und Linienspektren', '焰色反应与线状光谱', 'Flame tests and line spectra', { status: 'ready', deep: true, pre: ['B-B01'] }],
         ['C03', 'Photometrie: das Lambert-Beer-Gesetz', '分光光度法：朗伯–比尔定律', 'Photometry: the Beer–Lambert law', { status: 'ready', deep: true, pre: ['R-C01'] }],
@@ -151,6 +152,8 @@
         ['C04', 'Oxidation der Alkohole', '醇的氧化', 'Oxidation of alcohols', { status: 'ready', deep: true, pre: ['C-C03'] }],
         ['C05', 'Ester', '酯', 'Esters', { status: 'ready', deep: true, pre: ['C-C04', 'R-D01'] }],
         ['C06', 'Carbonsäuren', '羧酸', 'Carboxylic acids', { status: 'ready', deep: true, pre: ['C-C04'] }],
+        ['C09', 'Drei Kunststoffproben: Welche ist welche?', '三种塑料样品：哪个是哪个？', 'Three plastic samples: which is which?', { status: 'ready', deep: true, pre: ['C-C02'] }],
+        ['C10', 'Kompostierbare Kunststoffe: Hält das Etikett, was es verspricht?', '可堆肥塑料：标签说得对吗？', 'Compostable plastics: does the label keep its promise?', { status: 'ready', deep: true, pre: ['C-C09'] }],
         ['D01', 'Chiralität: Moleküle und ihr Spiegelbild', '手性：分子和它的镜像', 'Chirality: molecules and their mirror images', { status: 'ready', deep: true, pre: ['C-C03', 'B-C03'] }],
         ['D02', 'Benzol und die Aromaten', '苯与芳香族化合物', 'Benzene and aromatic compounds', { status: 'ready', deep: true, pre: ['C-C02'] }],
         ['D03', 'Kunststoffe: vom Monomer zum Polymer', '塑料：从单体到聚合物', 'Plastics: from monomer to polymer', { status: 'ready', deep: true, pre: ['C-C02'] }],
@@ -171,7 +174,9 @@
         ['D18', 'Nukleophile Addition an die Carbonylgruppe', '羰基的亲核加成', 'Nucleophilic addition to the carbonyl group', { status: 'ready', deep: true, pre: ['C-C04', 'C-D09'] }],
         ['D19', 'Isomerie im Überblick', '同分异构现象概览', 'Isomerism: an overview', { status: 'ready', deep: true, pre: ['C-C02', 'C-D01'] }],
         ['D20', 'Konjugierte Doppelbindungen und Farbe', '共轭双键与颜色', 'Conjugated double bonds and colour', { status: 'ready', deep: true, pre: ['C-D02', 'B-D03'] }],
+        ['D29', 'Azofarbstoffe: Farbe nach Plan', '偶氮染料：按计划设计颜色', 'Azo dyes: colour by design', { status: 'ready', deep: true, pre: ['C-D20', 'C-D11'] }],
         ['D21', 'Polymerisation: der Mechanismus', '聚合反应的机理', 'Polymerisation: the mechanism', { status: 'ready', deep: true, pre: ['C-D03', 'C-D08'] }],
+        ['D28', 'Polykondensation: Nylon und Polyester', '缩聚反应：尼龙与聚酯', 'Polycondensation: nylon and polyester', { status: 'ready', deep: true, pre: ['C-D03', 'C-C05'] }],
         ['D22', 'IR-Spektroskopie', '红外光谱', 'IR spectroscopy', { status: 'ready', deep: true, pre: ['C-C06', 'B-C04'] }],
         ['D23', '¹H-NMR-Spektroskopie', '核磁共振氢谱', '¹H NMR spectroscopy', { status: 'ready', deep: true, pre: ['C-D22'] }],
         ['D24', 'Cyclohexan: Sessel- und Wannenform', '环己烷：椅式与船式', 'Cyclohexane: chair and boat', { status: 'ready', deep: true, pre: ['C-C01'] }],
@@ -214,6 +219,7 @@
       lessons: [
         ['C05', 'Reduktion: vom Erz zum Metall', '还原：从矿石到金属', 'Reduction: from ore to metal', { status: 'ready', deep: true, pre: ['R-B04'] }],
         ['C01', 'Redoxreaktionen: Elektronen wandern', '氧化还原反应：电子的转移', 'Redox reactions: electrons on the move', { status: 'ready', deep: true, pre: ['B-C01'] }],
+        ['C09', 'Oxidationszahlen', '氧化数', 'Oxidation numbers', { status: 'ready', deep: true, pre: ['Z-C01', 'B-C04'] }],
         ['C08', 'Die Zitronenbatterie: Strom aus Obst und zwei Metallen', '柠檬电池：用水果和两种金属发电', 'The lemon battery: electricity from fruit and two metals', { status: 'ready', deep: true, pre: ['Z-C01'] }],
         ['C02', 'Die Redoxreihe der Metalle', '金属的氧化还原顺序', 'The redox series of metals', { status: 'ready', deep: true, pre: ['Z-C01'] }],
         ['C03', 'Die galvanische Zelle: das Daniell-Element', '原电池：丹尼尔电池', 'The galvanic cell: the Daniell cell', { status: 'ready', deep: true, pre: ['Z-C02'] }],
@@ -229,7 +235,8 @@
         ['D07', 'Der Bleiakku', '铅酸蓄电池', 'The lead–acid battery', { status: 'ready', deep: true, pre: ['Z-D03'] }],
         ['D08', 'Die Chlor-Alkali-Elektrolyse', '氯碱电解', 'Chlor-alkali electrolysis', { status: 'ready', deep: true, pre: ['Z-C04'] }],
         ['D09', 'Aluminium aus der Schmelze', '从熔体中制铝', 'Aluminium from the melt', { status: 'ready', deep: true, pre: ['Z-C04', 'Z-D06'] }],
-        ['D10', 'Überspannung: Zink statt Wasserstoff', '超电势：析出锌而不是氢气', 'Overpotential: zinc instead of hydrogen', { status: 'ready', deep: true, pre: ['Z-D08'] }]
+        ['D10', 'Überspannung: Zink statt Wasserstoff', '超电势：析出锌而不是氢气', 'Overpotential: zinc instead of hydrogen', { status: 'ready', deep: true, pre: ['Z-D08'] }],
+        ['D11', 'Redoxtitration mit Permanganat', '高锰酸钾氧化还原滴定', 'Redox titration with permanganate', { status: 'ready', deep: true, pre: ['Z-C09', 'H-C02'] }]
       ]
     }
   ]

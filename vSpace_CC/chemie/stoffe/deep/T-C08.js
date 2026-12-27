@@ -145,21 +145,21 @@ In the "Diagram" view there is one bar for each brand. All three refer to the sa
 
 **Kalk im Wasserkocher:** Auch Leitungswasser enthält gelöste Calcium-Ionen. Sind viele Calcium- und Magnesium-Ionen gelöst, nennt man das Wasser hart. Beim Erhitzen kann aus Calcium- und Hydrogencarbonat-Ionen fester Kalk (Calciumcarbonat) entstehen. Essig oder Zitronensäure lösen ihn wieder auf.
 
-**Wie geht es weiter?** Hier stand auf dem Etikett, was gelöst ist. Wie man ein Gemisch gelöster Stoffe selbst auftrennt, zeigt das nächste Experiment: „Chromatographie“.`,
+**Wie geht es weiter?** Hier stand auf dem Etikett, was gelöst ist. Im nächsten Experiment, „Nano: kleine Teilchen, riesige Oberfläche“, geht es um feste Teilchen, die fast so klein sind wie gelöste.`,
     zh: `**读标签：** 除了钙，上面常常还写着镁、钠、硫酸根、氯离子和碳酸氢根，单位都是 mg/L。用 m = β · V，你可以把每个数值换算到自己的一杯水上。
 
 **其他来源：** 一升牛奶大约含钙 1200 mg，明显多于实验里的三款水。
 
 **水壶里的水垢：** 自来水里也有溶解的钙离子。溶解的钙、镁离子很多时，这种水叫作硬水。加热时，钙离子和碳酸氢根离子能生成固体水垢（碳酸钙）。醋或柠檬酸可以把它重新溶掉。
 
-**接下来：** 这里是标签告诉我们水里溶了什么。怎样亲手把溶解物质的混合物分开，下一个实验会讲：“色谱法”。`,
+**接下来：** 这里是标签告诉我们水里溶了什么。下一个实验“纳米：微小的粒子，巨大的表面”要讲的，是几乎和溶解的粒子一样小的固体粒子。`,
     en: `**Reading the label:** besides calcium it often lists magnesium, sodium, sulphate, chloride and hydrogen carbonate, each in mg/L. With m = β · V you can convert each of these values to your own glass.
 
 **Other sources:** a litre of milk contains about 1200 mg of calcium. That is clearly more than any of the three brands in the lab.
 
 **Limescale in the kettle:** tap water also contains dissolved calcium ions. If many calcium and magnesium ions are dissolved, the water is called hard. When it is heated, calcium and hydrogen carbonate ions can form solid limescale (calcium carbonate). Vinegar or citric acid dissolve it again.
 
-**What next?** Here the label told you what is dissolved. How to separate a mixture of dissolved substances yourself is shown in the next experiment: "Chromatography".`
+**What next?** Here the label told you what is dissolved. The next experiment, "Nano: small particles, huge surface", is about solid particles that are almost as small as dissolved ones.`
   },
   quiz: [
     {

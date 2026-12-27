@@ -140,21 +140,21 @@ c(H₃O⁺) ≈ 1 % of 0.1 mol/L = **0.001 mol/L**. That corresponds to a pH of 
 
 **Zitrone:** Auch die Citronensäure ist eine Carbonsäure – sie trägt sogar drei Carboxylgruppen.
 
-Im nächsten Thema, **Chiralität: Moleküle und ihr Spiegelbild**, erfährst du, warum es von manchen Molekülen zwei Formen gibt, die sich wie linke und rechte Hand verhalten.`,
+Im nächsten Thema, **Drei Kunststoffproben: Welche ist welche?**, untersuchst du Stoffe aus riesigen Molekülketten und bestimmst sie durch Ziehen und Erhitzen.`,
     zh: `**厨房：** 食醋约含 5% 的乙酸。腌酸黄瓜时，酸能抑制许多本会让蔬菜变质的细菌。醋还能溶解水垢，同时冒出二氧化碳气泡。
 
 **自然界：** 红褐林蚁等蚂蚁喷射甲酸（蚁酸）来自卫。丁酸则因腐臭黄油和汗味般的气味而暴露自己。
 
 **柠檬：** 柠檬酸也是羧酸——它甚至带有三个羧基。
 
-下一个主题**手性：分子和它的镜像**会告诉你，为什么有些分子有两种形式，彼此的关系就像左手和右手。`,
+下一个主题**三种塑料样品：哪个是哪个？**里，你要研究由巨大分子链组成的物质，通过拉伸和加热来辨认它们。`,
     en: `**Kitchen:** table vinegar contains about 5 % acetic acid. In pickled gherkins the acid holds back many bacteria that would otherwise spoil the vegetables. Vinegar also dissolves limescale, and carbon dioxide fizzes off.
 
 **Nature:** ants such as the red wood ant squirt methanoic acid (formic acid) to defend themselves. Butanoic acid gives itself away by its smell of rancid butter and sweat.
 
 **Lemon:** citric acid is a carboxylic acid too – it even carries three carboxyl groups.
 
-In the next topic, **Chirality: molecules and their mirror images**, you find out why some molecules come in two forms that relate like a left and a right hand.`
+In the next topic, **Three plastic samples: which is which?**, you examine substances made of giant molecular chains and identify them by pulling and heating.`
   },
   quiz: [
     {

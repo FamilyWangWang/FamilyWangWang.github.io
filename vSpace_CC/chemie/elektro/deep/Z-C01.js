@@ -168,17 +168,23 @@ Iron in copper sulfate solution: it is 2 electrons on both sides, so a = b = 1.`
 
 **Schienen schweißen:** Beim Thermitschweißen reduziert Aluminium Eisenoxid zu flüssigem Eisen. Die Reaktion wird dabei so heiß, dass das Eisen die Schienenenden verbindet.
 
-**Batterien:** In jeder Batterie läuft eine Redoxreaktion ab. In der nächsten Lektion „Die Zitronenbatterie: Strom aus Obst und zwei Metallen“ sind Abgabe und Aufnahme an zwei verschiedenen Metallen getrennt, und die Elektronen fließen durch einen Draht.`,
+**Batterien:** In jeder Batterie läuft eine Redoxreaktion ab. Dort sind Abgabe und Aufnahme räumlich getrennt, und die Elektronen fließen durch einen Draht.
+
+**Wie geht es weiter?** In der nächsten Lektion „Oxidationszahlen“ lernst du, Redoxreaktionen auch bei Molekülen zu erkennen, in denen Elektronen nur geteilt werden.`,
     zh: `**生锈：** 铁在潮湿的空气中生锈时，铁失去电子，氧气得到电子。这是一个氧化还原反应。
 
 **焊接铁轨：** 铝热焊中，铝把氧化铁还原成液态铁。反应温度非常高，生成的铁水把两段铁轨连接起来。
 
-**电池：** 每一节电池里都在进行氧化还原反应。下一课“柠檬电池：用水果和两种金属发电”中，失电子和得电子分别在两种不同的金属上进行，电子要经过导线流过去。`,
+**电池：** 每一节电池里都在进行氧化还原反应。那里失电子和得电子在不同的地方进行，电子要经过导线流过去。
+
+**接下来：** 下一课“氧化数”中，你会学到怎样在只是共用电子的分子中识别氧化还原反应。`,
     en: `**Rusting:** when iron rusts in damp air, it gives up electrons and oxygen takes them up. That is a redox reaction.
 
 **Welding rails:** in thermite welding, aluminium reduces iron oxide to liquid iron. The reaction gets so hot that the iron joins the ends of the rails.
 
-**Batteries:** a redox reaction runs in every battery. In the next lesson, “The lemon battery: electricity from fruit and two metals”, giving up and taking up happen at two different metals, and the electrons flow through a wire.`
+**Batteries:** a redox reaction runs in every battery. There, giving up and taking up happen in different places, and the electrons flow through a wire.
+
+**What next?** In the next lesson, “Oxidation numbers”, you learn to recognise redox reactions even in molecules in which electrons are only shared.`
   },
   quiz: [
     {
