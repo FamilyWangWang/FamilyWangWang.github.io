@@ -2,9 +2,9 @@
 Lab.deep({
   id: 'M-D14',
   lead: {
-    de: 'Rollt eine Kugel kräftefrei über eine Drehscheibe, so läuft sie von außen gesehen geradeaus. Wer auf der Scheibe mitfährt, sieht dagegen eine gekrümmte Bahn und erklärt sie mit der [[corioliskraft]]: Ihre Beschleunigung ist **a = 2·v·ω**, quer zur Bewegung. Sie ist eine [[traegheitskraft]] – es gibt sie nur im mitdrehenden Bezugssystem.',
-    zh: '一个不受力的小球滚过转盘时，从外面看是沿直线运动的。随转盘一起转动的人却看到弯曲的轨迹，并用[[corioliskraft]]来解释：它产生的加速度为 **a = 2·v·ω**，垂直于运动方向。它是一种[[traegheitskraft]]——只存在于随转盘转动的参考系中。',
-    en: 'If a ball rolls across a turntable without any force acting on it, it moves in a straight line as seen from outside. Someone riding on the disc sees a curved path instead and explains it by the [[corioliskraft]]: its acceleration is **a = 2·v·ω**, across the motion. It is an [[traegheitskraft]] – it exists only in the co-rotating frame of reference.'
+    de: 'Rollt eine Kugel kräftefrei über eine Drehscheibe, so läuft sie von außen gesehen geradeaus. Wer auf der Scheibe mitfährt, sieht dagegen eine gekrümmte Bahn und erklärt sie mit der [[corioliskraft]]: Ihre Beschleunigung ist **a = 2·v·ω** (v relativ zur Scheibe), quer zur Bewegung. Abseits der Mitte kommt die Zentrifugalkraft nach außen dazu. Sie ist eine [[traegheitskraft]] – es gibt sie nur im mitdrehenden Bezugssystem.',
+    zh: '一个不受力的小球滚过转盘时，从外面看是沿直线运动的。随转盘一起转动的人却看到弯曲的轨迹，并用[[corioliskraft]]来解释：它产生的加速度为 **a = 2·v·ω**（v 是相对于转盘的速度），垂直于运动方向。离开中心后，还有向外的离心力。它是一种[[traegheitskraft]]——只存在于随转盘转动的参考系中。',
+    en: 'If a ball rolls across a turntable without any force acting on it, it moves in a straight line as seen from outside. Someone riding on the disc sees a curved path instead and explains it by the [[corioliskraft]]: its acceleration is **a = 2·v·ω** (v relative to the disc), across the motion. Away from the centre the centrifugal force acts outwards as well. It is an [[traegheitskraft]] – it exists only in the co-rotating frame of reference.'
   },
   seen: {
     de: `Am Anfang drehte sich die Scheibe mit dem Radius R = 1 m und ω = 0,5/s gegen den Uhrzeigersinn. Aus der Mitte rollte die Kugel mit v = 1 m/s reibungsfrei auf die grüne Fahne am Rand zu. Für die Strecke braucht sie t = R / v = 1 s. In dieser Zeit dreht sich die Scheibe um den Winkel ω·t = 0,5 (im Bogenmaß), das sind etwa 29°. Die Fahne ist also ein Stück weitergewandert – die Kugel kommt neben ihr an, auf dem Rand rund 0,5 m von der Fahne entfernt.

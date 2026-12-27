@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => [10, 15, 20].every(d => s.seen.includes('t:' + d)),
       done: {
-        de: 'd = 5 / 10 / 15 / 20 cm → t = 2,63 / 3,70 / 5,01 / 6,39 s. Dieselbe Masse dreht sich umso schwerer an, je **weiter außen** sie sitzt. Die Drehträgheit heißt [[traegheitsmoment]] I. Für eine kleine Masse M im Abstand d ist I = M · d². Hier: I = I₀ + 2 · M · d² (I₀ für Stab und Achse).',
-        zh: 'd = 5 / 10 / 15 / 20 cm → t = 2.63 / 3.70 / 5.01 / 6.39 s。同样的质量，离转轴**越远**，就越难被带动转起来。这种转动惯性叫做[[traegheitsmoment]] I。对于距转轴 d 的一个小质量 M，I = M · d²。这里：I = I₀ + 2 · M · d²（I₀ 是杆和轴的转动惯量）。',
-        en: 'd = 5 / 10 / 15 / 20 cm → t = 2.63 / 3.70 / 5.01 / 6.39 s. The same mass is the harder to set turning the **farther out** it sits. This rotational inertia is called the [[traegheitsmoment]] I. For a small mass M at the distance d, I = M · d². Here: I = I₀ + 2 · M · d² (I₀ for rod and axle).'
+        de: 'd = 5 / 10 / 15 / 20 cm → t = 2,63 / 3,70 / 5,00 / 6,39 s. Dieselbe Masse dreht sich umso schwerer an, je **weiter außen** sie sitzt. Die Drehträgheit heißt [[traegheitsmoment]] I. Für eine kleine Masse M im Abstand d ist I = M · d². Hier: I = I₀ + 2 · M · d² (I₀ für Stab und Achse).',
+        zh: 'd = 5 / 10 / 15 / 20 cm → t = 2.63 / 3.70 / 5.00 / 6.39 s。同样的质量，离转轴**越远**，就越难被带动转起来。这种转动惯性叫做[[traegheitsmoment]] I。对于距转轴 d 的一个小质量 M，I = M · d²。这里：I = I₀ + 2 · M · d²（I₀ 是杆和轴的转动惯量）。',
+        en: 'd = 5 / 10 / 15 / 20 cm → t = 2.63 / 3.70 / 5.00 / 6.39 s. The same mass is the harder to set turning the **farther out** it sits. This rotational inertia is called the [[traegheitsmoment]] I. For a small mass M at the distance d, I = M · d². Here: I = I₀ + 2 · M · d² (I₀ for rod and axle).'
       }
     },
     {

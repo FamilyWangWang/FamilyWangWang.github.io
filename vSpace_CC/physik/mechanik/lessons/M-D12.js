@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mode: 'venturi', v1: 1, ratio: 0.5, hide: true, locked: ['v1', 'ratio'] },
+      sim: { mode: 'venturi', v1: 1, ratio: 0.5, hide: 'tempo', locked: ['v1', 'ratio'] },
       text: {
         de: 'Jetzt hat das Rohr in der Mitte eine Engstelle mit halb so großem Querschnitt (A₂ = A₁/2). Vor der Engstelle fließt das Wasser mit 1 m/s. Wasser lässt sich praktisch nicht zusammendrücken. Wie schnell fließt es in der Engstelle?',
         zh: '现在管子中间有一段细管，截面积只有一半（A₂ = A₁/2）。细管前水流速度为 1 m/s。水几乎不可压缩。细管中水流多快？',

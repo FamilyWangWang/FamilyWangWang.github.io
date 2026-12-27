@@ -263,7 +263,7 @@
         ['C04', 'Ultraschall', '超声波', 'Ultrasound', { status: 'ready', pre: ['S-B01'], deep: true }],
         ['C05', 'Das Xylophon: kürzere Stäbe, höhere Töne', '木琴：音条越短，音越高', 'The xylophone: shorter bars, higher notes', { status: 'ready', pre: ['S-B01'], deep: true }],
         ['C06', 'Die Gitarrensaite: Bünde, Oktave und Quinte', '吉他弦：品、八度与五度', 'The guitar string: frets, octave and fifth', { status: 'ready', pre: ['S-B01'], deep: true }],
-        ['C07', 'Der Resonanzkasten: lauter, aber kürzer', '共鸣箱：更响，但更短', 'The resonance box: louder, but shorter', { status: 'ready', pre: ['S-C01'], deep: true }],
+        ['C07', 'Der Resonanzkasten: lauter – und was noch?', '共鸣箱：更响——还有呢？', 'The resonance box: louder – and what else?', { status: 'ready', pre: ['S-C01'], deep: true }],
         ['D01', 'Harmonische Schwingungen', '简谐振动', 'Harmonic oscillations', { status: 'ready', deep: true, pre: ['S-C02'] }],
         ['D02', 'Mechanische Wellen', '机械波', 'Mechanical waves', { status: 'ready', deep: true, pre: ['S-D01'] }],
         ['D03', 'Überlagerung und stehende Wellen', '波的叠加与驻波', 'Superposition and standing waves', { status: 'ready', deep: true, pre: ['S-D02'] }],

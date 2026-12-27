@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mol: 'kekule', hide: true, locked: ['mol', 'test'] },
+      sim: { mol: 'kekule', hide: true, hideE: true, locked: ['mol', 'test'] },
       text: {
         de: 'Eine C=C-Doppelbindung ist 134 pm lang, eine C–C-Einfachbindung 154 pm. Mit Röntgenstrahlen hat man die Bindungen im Benzol gemessen. Was kam heraus?',
         zh: 'C=C 双键长 134 pm，C–C 单键长 154 pm。人们用 X 射线测量了苯中的键长。结果如何？',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { mol: 'kekule', hide: false, locked: ['test'] },
+      sim: { mol: 'kekule', hide: false, hideE: true, locked: ['test'] },
       text: {
         de: 'Vergleiche die Kekulé-Formel mit dem gemessenen Benzol. Achte auf den Ring und auf die blauen π-Elektronen.',
         zh: '把凯库勒式和实测的苯比较一下。注意环的形状和蓝色的 π 电子。',
@@ -45,7 +45,7 @@ Lab.lesson({
     },
     {
       type: 'explain',
-      sim: { mol: 'benzol', hide: false, locked: ['mol', 'test'] },
+      sim: { mol: 'benzol', hide: false, hideE: true, locked: ['mol', 'test'] },
       text: {
         de: 'Jedes C-Atom im Ring hat ein p-Orbital, das senkrecht zur Ringebene steht. Diese sechs p-Orbitale überlappen nicht paarweise, sondern **rundherum**. Die sechs π-Elektronen gehören deshalb dem ganzen Ring: Sie sind [[delokalisiert]] und bilden je einen Elektronenring über und unter dem Molekül.\n\nMan zeichnet Benzol deshalb oft als Sechseck mit einem Kreis darin. Die beiden Kekulé-Formeln (Doppelbindungen „links herum“ oder „rechts herum“) sind nur Grenzformeln; die Wirklichkeit liegt dazwischen. Das nennt man [[mesomerie]].',
         zh: '环中每个 C 原子都有一个垂直于环平面的 p 轨道。这六个 p 轨道不是两两重叠，而是**首尾相接地连成一圈**重叠。因此六个 π 电子属于整个环：它们是[[delokalisiert|离域]]的，在分子的上方和下方各形成一个电子环。\n\n因此苯常画成内含一个圆圈的六边形。两个凯库勒式（双键位置不同）只是极限式；真实情况介于两者之间。这称为[[mesomerie]]。',
@@ -54,7 +54,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mol: 'benzol', hide: false, tested: false, locked: ['mol', 'test'] },
+      sim: { mol: 'benzol', hide: false, hideE: true, tested: false, locked: ['mol', 'test'] },
       text: {
         de: 'Alkene entfärben braunes Bromwasser sofort, weil Brom an die Doppelbindung addiert wird. Was passiert, wenn man Benzol mit Bromwasser schüttelt?',
         zh: '烯烃能使棕色的溴水立即褪色，因为溴与双键发生了加成。把苯和溴水一起振荡，会怎样？',
@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { mol: 'hexen', hide: false, tested: false, reset: true, locked: [] },
+      sim: { mol: 'hexen', hide: false, hideE: true, tested: false, reset: true, locked: [] },
       text: {
         de: 'Prüfe nach: Gib Bromwasser zu Cyclohexen und zu Benzol.',
         zh: '验证一下：分别向环己烯和苯中加入溴水。',
@@ -84,7 +84,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mol: 'kekule', hide: true, locked: ['mol', 'test'] },
+      sim: { mol: 'kekule', hide: true, hideE: true, locked: ['mol', 'test'] },
       text: {
         de: 'Wie stabil ist der Ring? Lagert man H₂ an Cyclohexen an (Hydrierung), werden 120 kJ/mol frei. Für drei Doppelbindungen nach Kekulé erwartet man also 360 kJ/mol. Wie viel wird bei der Hydrierung von Benzol zu Cyclohexan tatsächlich frei?',
         zh: '这个环有多稳定？环己烯与 H₂ 加成（氢化）时放出 120 kJ/mol 的能量。按凯库勒式有三个双键，所以预期放出 360 kJ/mol。苯氢化成环己烷时实际放出多少能量？',

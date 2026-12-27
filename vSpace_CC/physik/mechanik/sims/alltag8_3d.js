@@ -80,14 +80,14 @@ function makeFlat(init) {
       if (st.hide) { tx(X(st.d), 80, '?', 16, 'middle', 'var(--text)', 700); return; }
       curve(funkMin, 50, 400, X, Y, '#2f6fae'); s.el('circle', { cx: X(st.d), cy: Y(funkMin(st.d)), r: 3.5, style: 'fill:#d0632c' });
     } else if (Mo === 'laden') {
-      const X = z => 40 + (z - 20) / 80 * 270, Y = h => 145 - Math.min(h, 12) / 12 * 115;
-      axes([20, 40, 60, 80, 100].map(z => [N(z, 0) + ' %', X(z)]), [0, 4, 8, 12].map(h => [N(h, 0), Y(h)]), '', 'h');
+      const X = z => 40 + (z - 20) / 80 * 270, top = st.lader === 'steckdose' ? 22 : 12, Y = h => 145 - Math.min(h, top) / top * 115;
+      axes([20, 40, 60, 80, 100].map(z => [N(z, 0) + ' %', X(z)]), (top > 12 ? [0, 5, 10, 15, 20] : [0, 4, 8, 12]).map(h => [N(h, 0), Y(h)]), '', 'h');
       if (st.hide) { tx(X(st.z), 80, '?', 16, 'middle', 'var(--text)', 700); return; }
       Object.keys(PW).forEach(l => { let d = ''; for (let z = 20; z <= 100; z += 1) d += (z > 20 ? 'L' : 'M') + X(z) + ',' + Y(ladeH(l, z)); s.el('path', { d, style: `fill:none;stroke:${{ steckdose: '#d0632c', wallbox: '#2f6fae', schnell: '#2a9d5a' }[l]};stroke-width:${l === st.lader ? 2 : 1};opacity:${l === st.lader ? 1 : 0.35}` }); });
       s.el('circle', { cx: X(st.z), cy: Y(ladeH(st.lader, st.z)), r: 3.5, style: 'fill:var(--text)' });
     } else if (Mo === 'stab') {
-      const X = v => 40 + (v - 3) / 7 * 270, Y = h => 145 - Math.min(h, 14) / 14 * 115;
-      axes([3, 5, 7, 9].map(v => [N(v, 0), X(v)]), [0, 5, 10].map(h => [N(h, 0), Y(h)]), 'm/s', 'm');
+      const X = v => 40 + (v - 3) / 7 * 270, top = st.ort === 'mond' ? 35 : 14, Y = h => 145 - Math.min(h, top) / top * 115;
+      axes([3, 5, 7, 9].map(v => [N(v, 0), X(v)]), (top > 14 ? [0, 10, 20, 30] : [0, 5, 10]).map(h => [N(h, 0), Y(h)]), 'm/s', 'm');
       line(40, Y(5), 310, Y(5), 'stroke:#2a9d5a;stroke-dasharray:3 2'); tx(306, Y(5) - 3, '5 m', 7, 'end', '#2a9d5a', 600);
       if (st.hide) { tx(X(st.v), 80, '?', 16, 'middle', 'var(--text)', 700); return; }
       curve(v => stabH(st.ort, v), 3, 10, X, Y, '#2f6fae'); s.el('circle', { cx: X(st.v), cy: Y(stabH(st.ort, st.v)), r: 3.5, style: 'fill:#d0632c' });

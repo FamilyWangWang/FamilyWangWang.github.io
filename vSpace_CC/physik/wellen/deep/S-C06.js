@@ -138,21 +138,21 @@ For the fifth (165 Hz): L = 110 Hz · 65 cm / 165 Hz = **43.3 cm**. That is two 
 
 **Klavier und Harfe:** Die tiefen Saiten sind lang und dick, die hohen kurz und dünn. Bei der Harfe sieht man das schön an der Form.
 
-Eine Saite allein klingt aber recht leise. Wie ein Instrument den Ton laut macht, zeigt die nächste Lektion „Der Resonanzkasten: lauter, aber kürzer“.`,
+Eine Saite allein klingt aber recht leise. Wie ein Instrument den Ton laut macht, zeigt die nächste Lektion „Der Resonanzkasten: lauter – und was noch?“.`,
     zh: `**吉他和贝斯：** 品是指板上的金属条。第 12 品在弦的中点，比空弦高八度。第 7 品是空弦上方的五度（十二平均律中几乎纯，见上文）。
 
 **小提琴和大提琴：** 它们没有品。演奏者靠按弦的位置找到每个音高——位置的间隔跟实验室里的曲线遵循同样的规律。
 
 **钢琴和竖琴：** 低音弦又长又粗，高音弦又短又细。竖琴的形状把这一点表现得很清楚。
 
-不过，一根弦单独发出的声音很轻。乐器怎样把声音放大，下一课“共鸣箱：更响，但更短”会讲到。`,
+不过，一根弦单独发出的声音很轻。乐器怎样把声音放大，下一课“共鸣箱：更响——还有呢？”会讲到。`,
     en: `**Guitar and bass:** the frets are metal bars in the fingerboard. The 12th fret sits in the middle of the string and gives the octave above the open string. At the 7th fret you get the fifth above the open string (almost pure in equal temperament, see above).
 
 **Violin and cello:** they have no frets. The player finds every pitch by where the string is pressed – the spacing follows the same curve as in the lab.
 
 **Piano and harp:** the low strings are long and thick, the high ones short and thin. On a harp the shape shows this nicely.
 
-A string on its own sounds fairly quiet, though. How an instrument makes the sound loud is shown by the next lesson, "The resonance box: louder, but shorter".`
+A string on its own sounds fairly quiet, though. How an instrument makes the sound loud is shown by the next lesson, "The resonance box: louder – and what else?".`
   },
   quiz: [
     {

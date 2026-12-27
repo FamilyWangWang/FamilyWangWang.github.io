@@ -205,10 +205,10 @@
           const pts = recs.filter(x => x.level === lv), c = COLORS[lv - 1];
           const v = pts.reduce((a, p) => a + p.s * p.t, 0) / pts.reduce((a, p) => a + p.t * p.t, 0);
           const tEnd = Math.min(5, 100 / v);
-          S('line', { x1: g.X(0), y1: g.Y(0), x2: g.X(tEnd), y2: g.Y(v * tEnd), stroke: c, 'stroke-width': 2, opacity: 0.5 }, svg);
+          if (recs.length > 1) S('line', { x1: g.X(0), y1: g.Y(0), x2: g.X(tEnd), y2: g.Y(v * tEnd), stroke: c, 'stroke-width': 2, opacity: 0.5 }, svg);
           pts.forEach(p => S('circle', { cx: g.X(p.t), cy: g.Y(p.s), r: 5, fill: c }, svg));
           const tl = tEnd * 0.82;
-          txt(g.X(tl) - 10, g.Y(v * tl) - 6, T(STR.lvl).replace('{n}', lv), { 'text-anchor': 'end', fill: c });
+          if (recs.length > 1) txt(g.X(tl) - 10, g.Y(v * tl) - 6, T(STR.lvl).replace('{n}', lv), { 'text-anchor': 'end', fill: c });
         });
         if (run.trace.length > 1) S('polyline', { points: run.trace.filter(p => p[1] <= 100 && p[0] <= 5).map(p => `${g.X(p[0])},${g.Y(p[1])}`).join(' '), fill: 'none', stroke: '#c0392b', 'stroke-width': 2 }, svg);
       } else if (st.mode === 'pull') {
@@ -222,7 +222,7 @@
           const pts = recs.filter(x => x.load === ld);
           // model line a = F / m through the origin; a in cm/s² = 100 · F[N] / m[kg]
           const slope = 100 / (m / 1000), fEnd = Math.min(0.4, 200 / slope);
-          S('line', { x1: ga.X(0), y1: ga.Y(0), x2: ga.X(fEnd), y2: ga.Y(slope * fEnd), stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
+          if (recs.length > 1) S('line', { x1: ga.X(0), y1: ga.Y(0), x2: ga.X(fEnd), y2: ga.Y(slope * fEnd), stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
           txt(ga.X(0) + 8, ga.Y(200) + 20 + [0, 250, 500].indexOf(ld) * 24, `m = ${m} g`, { 'text-anchor': 'start', fill: c });   // legend
           pts.forEach(p => {
             S('circle', { cx: gs.X(p.t), cy: gs.Y(p.s), r: 5, fill: c }, svg);
@@ -241,9 +241,9 @@
           const a = G * hh / 100;
           // curves of the model through the measured points (s = ½ a t², v = a t)
           const pl = []; for (let t = 0; t <= 5; t += 0.05) { const s = 0.5 * a * t * t; if (s > 100) break; pl.push(`${gs.X(t)},${gs.Y(s)}`); }
-          S('polyline', { points: pl.join(' '), fill: 'none', stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
+          if (recs.length > 1) S('polyline', { points: pl.join(' '), fill: 'none', stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
           const tv = Math.min(5, 100 / a);
-          S('line', { x1: gv.X(0), y1: gv.Y(0), x2: gv.X(tv), y2: gv.Y(a * tv), stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
+          if (recs.length > 1) S('line', { x1: gv.X(0), y1: gv.Y(0), x2: gv.X(tv), y2: gv.Y(a * tv), stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
           pts.forEach(p => {
             S('circle', { cx: gs.X(p.t), cy: gs.Y(p.s), r: 5, fill: c }, svg);
             S('circle', { cx: gv.X(p.t + p.dt / 2), cy: gv.Y(B / p.dt), r: 5, fill: c }, svg);   // mean speed over the flag = speed at the middle of Δt

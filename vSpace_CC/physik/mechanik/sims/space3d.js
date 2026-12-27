@@ -182,7 +182,7 @@ function makeFlat(init) {
       const a = hohA(st.tgt), rt = PL[st.tgt].r, vals = [[STR.bE, VE, '#2f6fae'], [STR.bS, visViva(1, a), '#c0392b'], [STR.bA, visViva(rt, a), '#c0392b'], [STR.bT, VE / Math.sqrt(rt), '#b5651d']];
       const Y = v => 150 - v * 3.3; line(40, 150, 320, 150, 'stroke:var(--muted)');
       [0, 10, 20, 30, 40].forEach(v => { s.txt(35, Y(v) + 3, String(v), 8, 'end', 'var(--muted)', 500); line(40, Y(v), 320, Y(v), 'stroke:var(--muted);stroke-opacity:0.25'); });
-      vals.forEach(([lab, v, col], i) => { const x = 60 + i * 66; s.el('rect', { x, y: Y(v), width: 40, height: 150 - Y(v), style: `fill:${col};opacity:0.85` }); s.txt(x + 20, 162, T(lab), 8.5, 'middle', 'var(--text)', 600); if (!st.hide) s.txt(x + 20, Y(v) - 3, N(v, 1), 8.5, 'middle', 'var(--text)', 700); });
+      vals.forEach(([lab, v, col], i) => { const x = 60 + i * 66; if (!st.hide || i === 0 || i === 3) s.el('rect', { x, y: Y(v), width: 40, height: 150 - Y(v), style: `fill:${col};opacity:0.85` }); s.txt(x + 20, 162, T(lab), 8.5, 'middle', 'var(--text)', 600); if (!st.hide) s.txt(x + 20, Y(v) - 3, N(v, 1), 8.5, 'middle', 'var(--text)', 700); });
     } else if (M === 'swing') {
       s.txt(170, 13, T(STR.tSw), 9.5, 'middle', 'var(--muted)', 600);
       const K = 4.2, ox = 60, oy = 120, sw = swing(st.side, st.rp);

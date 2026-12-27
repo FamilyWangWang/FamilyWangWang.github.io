@@ -92,7 +92,7 @@ function makeFlat(init) {
       s.el('rect', { x: 60, y: 145, width: 120, height: 12, style: 'fill:#4aa3d8' });
       line(120, 145, 120, Y(st.h), 'stroke:var(--muted);stroke-width:8'); line(120, 145, 120, Y(st.h), 'stroke:#f4f4f4;stroke-width:5');
       if (!st.hide) line(120, 145, 120, Y(Math.min(st.h, hMax(st.dp))), 'stroke:#4aa3d8;stroke-width:5');
-      line(110, Y(10.33), 140, Y(10.33), 'stroke:#d0632c;stroke-dasharray:3 2'); tx(144, Y(10.33) + 3, N(10.33, 2) + ' m', 7, 'start', '#d0632c', 600);
+      if (!st.hide) { line(110, Y(10.33), 140, Y(10.33), 'stroke:#d0632c;stroke-dasharray:3 2'); tx(144, Y(10.33) + 3, N(10.33, 2) + ' m', 7, 'start', '#d0632c', 600); }
       [0, 2, 4, 6, 8, 10, 12].forEach(z => tx(36, Y(z) + 3, N(z, 0) + ' m', 7, 'end'));
       tx(250, 80, st.hide ? '?' : N(Math.min(st.h, hMax(st.dp)), 2) + ' m', st.hide ? 16 : 10, 'middle', 'var(--text)', 700);
     }
@@ -132,7 +132,7 @@ function createView(container, flat) {
       add(new THREE.BoxGeometry(0.3, 0.01, 0.1), mat(0x6a9a4a), 0, 0.005, 0);
       add(new THREE.BoxGeometry(0.3, 0.004, 0.1), new THREE.MeshBasicMaterial({ color: 0x8ab8e0, transparent: true, opacity: 0.1 + st.a / 100 * 0.5, depthWrite: false }), 0, 0.1, 0);
       rod(V3(-0.1, 0.16, 0), V3(-0.06, 0.01, 0), 0.002, mat(0xf0c030, { emissive: 0xf0c030, emissiveIntensity: 0.5 }));
-      rod(V3(0.04, 0.01, 0), V3(0.06, 0.1, 0), 0.002, mat(0xd04040)); if (st.a < 100) rod(V3(0.06, 0.1, 0), V3(0.08, 0.16, 0), 0.002 * (1 - st.a / 100) + 0.0005, mat(0xd04040));
+      rod(V3(0.04, 0.01, 0), V3(0.06, 0.1, 0), 0.002, mat(0xd04040)); rod(V3(0.06, 0.1, 0), V3(0.08, 0.16, 0), 0.002, mat(0xd04040));
       if (st.a > 0) rod(V3(0.06, 0.1, 0), V3(0.1, 0.01, 0), 0.0015 * st.a / 100 + 0.0005, mat(0xd04040));
       label(0, V3(-0.1, 0.17, 0), T(STR.sonne)); label(1, V3(0.09, 0.17, 0), T(STR.waerm)); label(2, V3(-0.12, 0.1, 0), N(st.a, 0) + ' %');
       if (!st.hide) label(3, V3(0, 0.03, 0.05), N(tC(st.a), 1) + ' °C');
@@ -158,8 +158,8 @@ function createView(container, flat) {
       add(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 32), mat(0x4aa3d8, { transparent: true, opacity: 0.7 }), 0, 0.01, 0);
       add(new THREE.CylinderGeometry(0.004, 0.004, st.h * sc, 12, 1, true), mat(0xe8eef2, { transparent: true, opacity: 0.35, side: THREE.DoubleSide }), 0, 0.02 + st.h * sc / 2, 0);
       if (!st.hide) { const hw = Math.min(st.h, hMax(st.dp)) * sc; if (hw > 0) add(new THREE.CylinderGeometry(0.0035, 0.0035, hw, 12), mat(0x4aa3d8), 0, 0.02 + hw / 2, 0); }
-      add(new THREE.PlaneGeometry(0.06, 0.0015), new THREE.MeshBasicMaterial({ color: 0xd0632c }), 0.03, 0.02 + 10.33 * sc, 0);
-      label(0, V3(0, 0.02 + st.h * sc + 0.01, 0), N(st.h, 1) + ' m'); label(1, V3(0.06, 0.02 + 10.33 * sc, 0), N(10.33, 2) + ' m'); label(2, V3(-0.06, 0.04, 0), N(st.dp, 0) + ' hPa');
+      if (!st.hide) add(new THREE.PlaneGeometry(0.06, 0.0015), new THREE.MeshBasicMaterial({ color: 0xd0632c }), 0.03, 0.02 + 10.33 * sc, 0);
+      label(0, V3(0, 0.02 + st.h * sc + 0.01, 0), N(st.h, 1) + ' m'); if (!st.hide) label(1, V3(0.06, 0.02 + 10.33 * sc, 0), N(10.33, 2) + ' m'); label(2, V3(-0.06, 0.04, 0), N(st.dp, 0) + ' hPa');
     }
   }
   return { sync, bench };

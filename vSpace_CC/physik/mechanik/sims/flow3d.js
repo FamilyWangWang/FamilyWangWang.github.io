@@ -6,7 +6,7 @@
        circulation Γ = 4π V a sin(α + β); lift coefficient c_A = 2Γ/(V c); lift per m² of wing ½ρ_air v² c_A, ρ_air = 1.2 kg/m³.
        Streamlines by RK4 in the circle plane; surface coloured by the pressure coefficient c_p = 1 − (u/V)².
        Ideal flow: no stall (real wings stall at about 15°).
-   apply(cfg) keys: mode, v1, ratio, alpha, speed, camber, hide, reset, locked (any control key)
+   apply(cfg) keys: mode, v1, ratio, alpha, speed, camber, hide (true, or 'tempo' = also stop the water particles), reset, locked (any control key)
    seen: 'v:<v1>:<ratio>' · 'w:<alpha>:<speed>:<0|1>'. Registers window.Sims.flow3d(init). */
 import { THREE, createBench } from '../../../shared/bench3d.js';
 import { wrap3d, svgKit } from '../../../mathe/idee/sims/wrap3d.js';
@@ -105,7 +105,7 @@ function makeFlat(init) {
       const vals = [[RHO * G * H1, 0.5 * RHO * st.v1 ** 2], [RHO * G * r.h2, 0.5 * RHO * r.v2 ** 2], [RHO * G * H1, 0.5 * RHO * st.v1 ** 2]];
       s.txt(170, 13, T(STR.bern), 9, 'middle', 'var(--muted)', 600);
       vals.forEach(([ps, pd], i) => { const x = 60 + i * 90, y0 = 136;
-        s.el('rect', { x, y: y0 - ps * sc, width: 40, height: ps * sc, style: 'fill:#2f6fae' });
+        if (!(st.hide && i === 1)) s.el('rect', { x, y: y0 - ps * sc, width: 40, height: ps * sc, style: 'fill:#2f6fae' });
         if (!st.hide) { s.el('rect', { x, y: y0 - (ps + pd) * sc, width: 40, height: pd * sc, style: 'fill:#e08a2c' }); s.txt(x + 20, y0 - (ps + pd) * sc - 4, N(Math.round((ps + pd) / 10) * 10, 0), 8.5, 'middle', 'var(--text)', 600); }
         s.txt(x + 20, y0 + 11, T(STR.pos)[i], 9, 'middle', 'var(--muted)', 600); });
       s.el('rect', { x: 205, y: 156, width: 8, height: 8, style: 'fill:#2f6fae' }); s.txt(216, 163, T(STR.pS), 8, 'start', 'var(--muted)', 500);
@@ -128,7 +128,7 @@ function makeFlat(init) {
     apply(cfg) {
       if (cfg.reset) st.seen = [];
       ['mode', 'v1', 'ratio', 'alpha', 'speed', 'camber'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
-      st.hide = !!cfg.hide; st.locked = cfg.locked ? cfg.locked.slice() : [];
+      st.hide = !!cfg.hide; st.still = cfg.hide === 'tempo'; st.locked = cfg.locked ? cfg.locked.slice() : [];
       update();
     },
     relabel() { update(); }
@@ -199,8 +199,8 @@ function createView(container, flat) {
   }
   bench.onFrame(() => {
     const st = flat.state, t = performance.now() / 1000;
-    if (vg.visible) parts.forEach(p => { const r = rOf(p.x), v = st.v1 * (R1 / r) ** 2; p.x += v * 0.004; if (p.x > L) p.x -= 2 * L; const rr = p.rr * rOf(p.x) * 0.85; p.d.position.set(p.x, PY + rr * Math.cos(p.th), rr * Math.sin(p.th)); });
-    if (wg.visible) wdots.forEach(o => { const i = Math.floor(((t * 0.12 + o.ph) % 1) * (o.pts.length - 1)); o.d.position.copy(o.pts[i]); });
+    if (vg.visible) parts.forEach(p => { const r = rOf(p.x), v = st.still ? 0 : st.v1 * (R1 / r) ** 2; p.x += v * 0.004; if (p.x > L) p.x -= 2 * L; const rr = p.rr * rOf(p.x) * 0.85; p.d.position.set(p.x, PY + rr * Math.cos(p.th), rr * Math.sin(p.th)); });
+    if (wg.visible) wdots.forEach(o => { const i = Math.floor((t * 54 + o.ph * (o.pts.length - 1)) % (o.pts.length - 1)); o.d.position.copy(o.pts[i]); });
   });
   return { sync, bench };
 }

@@ -75,7 +75,7 @@ function makeFlat(init) {
     const q = () => tx(170, 85, '?', 16, 'middle', 'var(--text)', 700);
     if (Mo === 'motor') {
       axes(); const X = w => x0 + w / 720 * W, Y = v => y0 - v / 600 * H;
-      [0, 180, 360, 540, 720].forEach(w => tx(X(w), y0 + 11, N(w, 0) + '°', 7)); [0, 200, 400, 600].forEach(v => tx(x0 - 4, Y(v) + 3, N(v, 0), 7, 'end')); tx(x0 - 4, y0 - H - 4, 'cm³', 7, 'end');
+      if (!st.hide) [0, 180, 360, 540, 720].forEach(w => tx(X(w), y0 + 11, N(w, 0) + '°', 7)); [0, 200, 400, 600].forEach(v => tx(x0 - 4, Y(v) + 3, N(v, 0), 7, 'end')); tx(x0 - 4, y0 - H - 4, 'cm³', 7, 'end');
       const cols = ['#2f6fae', '#8a8f96', '#d0632c', '#6b6b6b'];
       for (let k = 0; k < 4; k++) { s.el('rect', { x: X(k * 180), y: y0 - H, width: W / 4, height: H, style: `fill:${cols[k]};opacity:0.08` }); if (!st.hide) tx(X(k * 180 + 90), y0 - H + 10, N(k + 1, 0) + '.', 8, 'middle', cols[k], 700); }
       if (st.hide) { q(); return; }
@@ -164,7 +164,7 @@ function createView(container, flat) {
       const mass = (y) => { add(new THREE.CylinderGeometry(0.018, 0.018, 0.012 + st.F * 0.006, 20), mat(0x7a7f86, { metalness: 0.6 }), 0, y - (0.012 + st.F * 0.006) / 2, 0); };
       if (st.art === 'einzeln') { const len = L0 + s * sc; spring(V3(0, topY, 0), len, 0.008, 0xb0b4ba); mass(topY - len); label(0, V3(0.04, topY - len, 0), st.hide ? '' : f1(s * 100) + ' cm'); }
       else if (st.art === 'reihe') { const len = L0 + s / 2 * sc; spring(V3(0, topY, 0), len, 0.008, 0xd0632c); add(new THREE.SphereGeometry(0.004, 10, 8), mat(0x333333), 0, topY - len, 0); spring(V3(0, topY - len, 0), len, 0.008, 0xd0632c); mass(topY - 2 * len); label(0, V3(0.04, topY - 2 * len, 0), st.hide ? '' : f1(s * 100) + ' cm'); }
-      else { const len = L0 * 2 + s * sc; spring(V3(-0.015, topY, 0), len, 0.007, 0x2f6fae); spring(V3(0.015, topY, 0), len, 0.007, 0x2f6fae); rod(V3(-0.02, topY - len, 0), V3(0.02, topY - len, 0), 0.002, 0x333333); mass(topY - len); label(0, V3(0.045, topY - len, 0), st.hide ? '' : f1(s * 100) + ' cm'); }
+      else { const len = L0 + s * sc; spring(V3(-0.015, topY, 0), len, 0.007, 0x2f6fae); spring(V3(0.015, topY, 0), len, 0.007, 0x2f6fae); rod(V3(-0.02, topY - len, 0), V3(0.02, topY - len, 0), 0.002, 0x333333); mass(topY - len); label(0, V3(0.045, topY - len, 0), st.hide ? '' : f1(s * 100) + ' cm'); }
       label(1, V3(-0.07, topY + 0.02, 0), 'F = ' + f1(st.F) + ' N');
     } else {
       const H = 0.3, steps = 20, frac = st.h / 1000, hs = H / steps, ds = 0.012, k = Math.round(frac * steps);

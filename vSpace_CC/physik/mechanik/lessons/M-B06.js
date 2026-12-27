@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { setup: 'fixed', n: 2, s: 0, records: [], locked: ['setup', 'n', 's', 'record'] },
+      sim: { setup: 'fixed', n: 2, s: 0, hide: true, records: [], locked: ['setup', 'n', 's', 'record'] },
       text: {
         de: 'Mit Rollen und Seilen hebt man auf Baustellen, an Segelbooten und am Fahnenmast schwere Lasten. Rollen sind – wie Hebel – [[kraftwandler]]: Sie ändern die Richtung oder den Betrag einer Kraft.\n\nAm Stativ hängt eine [[feste_rolle]] (rot): Ihre Achse ist an der Stange befestigt. Über sie läuft ein Seil. An einem Ende hängen 2 Massestücke (G = 0,98 N), am anderen Ende zieht ein Kraftmesser nach unten.\n\nIn diesem Versuch denken wir uns Seil und Rollen **ohne Gewicht und ohne Reibung**.',
         zh: '在工地、帆船和旗杆上，人们用滑轮和绳子来提起重物。滑轮和杠杆一样，都是[[kraftwandler]]：它们能改变力的方向或大小。\n\n支架上挂着一个[[feste_rolle]]（红色）：它的轴固定在横杆上，一根绳子绕过它。绳子一端挂着 2 个钩码（G = 0.98 N），另一端用弹簧测力计向下拉。\n\n在这个实验里，我们假设绳子和滑轮**没有重量，也没有摩擦**。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['setup', 'n', 's', 'record'] },
+      sim: { hide: true, locked: ['setup', 'n', 's', 'record'] },
       text: {
         de: 'Welche Kraft zeigt der Kraftmesser, wenn er die 2 Massestücke (0,98 N) über die feste Rolle hält?',
         zh: '弹簧测力计通过定滑轮拉住这 2 个钩码（0.98 N）时，读数是多少？',
@@ -45,7 +45,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { setup: 'loose', s: 0, locked: ['setup', 'n', 's', 'record'] },
+      sim: { setup: 'loose', s: 0, hide: true, locked: ['setup', 'n', 's', 'record'] },
       text: {
         de: 'Jetzt hängt die Last an einer [[lose_rolle]] (blau). Das Seil ist oben an der Stange festgeknotet, läuft unter der Rolle durch, und du ziehst das andere Ende nach **oben**. Die Last hängt also an **zwei** Seilstücken. Welche Kraft brauchst du?',
         zh: '现在物体挂在一个[[lose_rolle]]（蓝色）上。绳子一端系在横杆上，从滑轮下面绕过，你把另一端向**上**拉。所以物体由**两段**绳子吊着。需要多大的拉力？',
@@ -84,7 +84,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { setup: 'block4', n: 4, s: 0, locked: ['setup', 'n', 's', 'record'] },
+      sim: { setup: 'block4', n: 4, s: 0, hide: true, locked: ['setup', 'n', 's', 'record'] },
       text: {
         de: 'Dieser Flaschenzug hat 2 feste und 2 lose Rollen, die Last hat **4 tragende Seilstücke**. Es hängen 4 Massestücke daran (G = 1,96 N). Welche Zugkraft erwartest du?',
         zh: '这个滑轮组有 2 个定滑轮和 2 个动滑轮，物体由 **4 段绳子**吊着。上面挂着 4 个钩码（G = 1.96 N）。你预计拉力是多少？',

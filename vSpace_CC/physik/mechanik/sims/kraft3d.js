@@ -98,7 +98,7 @@ function makeFlat(init) {
     if (M === 'luft') {
       title('tM'); const Fmax = pullForce(0, st.d), X = p => 300 - p * 2.5, Y = F => 150 - F / Fmax * 110;
       line(50, 150, 300, 150, 'stroke:var(--muted);stroke-width:0.6'); line(50, 150, 50, 35, 'stroke:var(--muted);stroke-width:0.6');
-      [0, 50, 100].forEach(p => tx(X(p), 160, N(p, 0) + ' kPa', 7)); tx(46, Y(Fmax) + 3, fmtN(Fmax), 7, 'end'); tx(46, 153, '0', 7, 'end');
+      [0, 50, 100].forEach(p => tx(X(p), 160, N(p, 0) + ' kPa', 7)); if (!st.hide) tx(46, Y(Fmax) + 3, fmtN(Fmax), 7, 'end'); tx(46, 153, '0', 7, 'end');
       if (!st.hide) { line(X(100), Y(0), X(0), Y(Fmax), 'stroke:#2f6fae;stroke-width:2'); s.el('circle', { cx: X(st.p), cy: Y(pullForce(st.p, st.d)), r: 3.5, style: 'fill:#c0392b' }); }
     } else if (M === 'kipp') {
       title('tK'); const f = FORMS[st.form], sc = 250, px = 190, py = 150, a = st.a * Math.PI / 180, hs = cogH(st.form, st.ballast);

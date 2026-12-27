@@ -30,11 +30,11 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { d: 10, locked: ['body', 'liq', 'd', 'record'] },
+      sim: { d: 8, locked: ['body', 'liq', 'd', 'record'] },
       text: {
-        de: 'Jetzt wird der Zylinder noch tiefer getaucht (d = 10 cm): Er ist ganz unter Wasser, seine Oberseite 2 cm unter der Oberfläche. Was passiert mit dem Auftrieb?',
-        zh: '现在把圆柱浸得更深（d = 10 cm）：它完全在水下，顶面在水面以下 2 cm。浮力会怎样？',
-        en: 'Now the cylinder goes even deeper (d = 10 cm): it is completely under water, its top 2 cm below the surface. What happens to the buoyancy?'
+        de: 'Gleich wird der Zylinder noch tiefer getaucht (d = 10 cm): Er ist dann ganz unter Wasser, seine Oberseite 2 cm unter der Oberfläche. Was passiert mit dem Auftrieb?',
+        zh: '接下来要把圆柱浸得更深（d = 10 cm）：那时它完全在水下，顶面在水面以下 2 cm。浮力会怎样？',
+        en: 'Next the cylinder will go even deeper (d = 10 cm): it will be completely under water, its top 2 cm below the surface. What happens to the buoyancy?'
       },
       options: [
         { de: 'Er bleibt gleich.', zh: '不变。', en: 'It stays the same.' },
@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { body: 'iron', d: 10, locked: ['body', 'liq', 'd', 'record'] },
+      sim: { body: 'iron', d: 0, locked: ['body', 'liq', 'd', 'record'] },
       text: {
         de: 'Jetzt hängt ein Eisenzylinder mit dem **gleichen Volumen** (100 cm³) am Kraftmesser. Er ist fast dreimal so schwer wie der aus Aluminium. Wie groß ist sein Auftrieb im Wasser?',
         zh: '现在测力计下挂的是一个**体积相同**（100 cm³）的铁圆柱，它几乎是铝圆柱的三倍重。它在水中受到的浮力有多大？',
@@ -99,11 +99,11 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { body: 'alu', liq: 'salt', d: 10, locked: ['body', 'liq', 'd', 'record'] },
+      sim: { body: 'alu', liq: 'salt', d: 0, locked: ['body', 'liq', 'd', 'record'] },
       text: {
-        de: 'Der Aluminiumzylinder taucht jetzt in **Salzwasser** (ρ = 1,2 g/cm³). Wie ändert sich der Auftrieb gegenüber Wasser?',
-        zh: '现在把铝圆柱浸入**盐水**中（ρ = 1.2 g/cm³）。和在水中相比，浮力怎样变化？',
-        en: 'The aluminium cylinder now dips into **salt water** (ρ = 1.2 g/cm³). How does the buoyancy change compared with water?'
+        de: 'Der Aluminiumzylinder wird gleich in **Salzwasser** (ρ = 1,2 g/cm³) getaucht. Wie ändert sich der Auftrieb gegenüber Wasser?',
+        zh: '接下来要把铝圆柱浸入**盐水**中（ρ = 1.2 g/cm³）。和在水中相比，浮力怎样变化？',
+        en: 'The aluminium cylinder is about to be dipped into **salt water** (ρ = 1.2 g/cm³). How does the buoyancy change compared with water?'
       },
       options: [
         { de: 'Er wird größer.', zh: '变大。', en: 'It gets larger.' },

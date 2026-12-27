@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { mode: 'spin', dS: 0.8, spin: false, locked: ['dS', 'push'] },
+      sim: { mode: 'spin', dS: 0.8, spin: false, hideE: true, locked: ['dS', 'push'] },
       text: {
         de: 'Eine Person sitzt auf einem Drehstuhl und hält in jeder Hand eine Hantel von **3 kg**. Die Reibung im Lager wird vernachlässigt. Das Trägheitsmoment von Person und Stuhl ohne Hanteln setzen wir zu 1,5 kg·m² an, also:\n\n<span class="formula">I = 1,5 kg·m² + 2 · 3 kg · d²</span>\n\nd ist der Abstand der Hanteln von der Drehachse. Mit ausgestreckten Armen ist d = 0,8 m und I = 5,34 kg·m².',
         zh: '一个人坐在转椅上，两只手各拿一个 **3 kg** 的哑铃。忽略轴承中的摩擦。设人和椅子（不含哑铃）的转动惯量为 1.5 kg·m²，于是：\n\n<span class="formula">I = 1.5 kg·m² + 2 · 3 kg · d²</span>\n\nd 是哑铃到转轴的距离。手臂伸直时 d = 0.8 m，I = 5.34 kg·m²。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { dS: 0.8, locked: ['dS'] },
+      sim: { dS: 0.8, hideE: true, locked: ['dS'] },
       text: {
         de: 'Stoße den Stuhl mit ausgestreckten Armen (d = 0,8 m) an.',
         zh: '在手臂伸直（d = 0.8 m）时推动转椅。',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { dS: 0.8, spin: true, locked: ['dS', 'push'] },
+      sim: { dS: 0.8, spin: true, hideE: true, locked: ['dS', 'push'] },
       text: {
         de: 'Während sich der Stuhl dreht, zieht die Person die Hanteln an die Brust (d = 0,2 m). Niemand stößt den Stuhl an oder bremst ihn. Was passiert mit der Drehung?',
         zh: '转椅转动时，人把哑铃收到胸前（d = 0.2 m）。没有人推动或制动转椅。转动会怎样变化？',
@@ -45,7 +45,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { dS: 0.8, spin: true, locked: ['push'] },
+      sim: { dS: 0.8, spin: true, hideE: true, locked: ['push'] },
       text: {
         de: 'Ziehe die Hanteln während der Drehung langsam bis auf **d = 0,2 m** heran. Beobachte ω und L in den Säulen.',
         zh: '在转动过程中，把哑铃慢慢收到 **d = 0.2 m**。观察柱状图中的 ω 和 L。',
@@ -60,7 +60,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { dS: 0.8, spin: true, locked: ['dS', 'push'] },
+      sim: { dS: 0.8, spin: true, hideE: true, locked: ['dS', 'push'] },
       text: {
         de: 'Mit ausgestreckten Armen war die Drehenergie E = ½ · I · ω² = 6,0 J. Was gilt für die Drehenergie, nachdem die Hanteln auf d = 0,2 m herangezogen wurden?',
         zh: '手臂伸直时，转动动能 E = ½ · I · ω² = 6.0 J。哑铃收到 d = 0.2 m 之后，转动动能怎样？',
@@ -92,9 +92,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: 'Der [[drehimpuls]] ist das Gegenstück zum Impuls p = m · v:\n\n<span class="formula">L = I · ω</span>\n\nEinheit: 1 kg·m²/s. Wirkt kein äußeres Drehmoment, bleibt er erhalten ([[drehimpulserhaltung]]), auch wenn sich der Körper verformt:\n\n<span class="formula">I₁ · ω₁ = I₂ · ω₂</span>\n\nBeispiele:\n<ul><li>Eiskunstläufer beginnen eine Pirouette mit ausgestreckten Armen und ziehen sie dann an – sie drehen sich viel schneller.</li><li>Turmspringer machen sich in der Hocke klein, um Salti zu drehen, und strecken sich vor dem Eintauchen, um die Drehung zu bremsen.</li><li>Ein Stern, der zu einem Neutronenstern zusammenstürzt, schrumpft von Hunderttausenden Kilometern auf etwa 20 km Durchmesser und dreht sich danach bis zu hunderte Male pro Sekunde.</li></ul>',
-        zh: '[[drehimpuls]]对应于动量 p = m · v：\n\n<span class="formula">L = I · ω</span>\n\n单位：1 kg·m²/s。没有外力矩作用时，即使物体改变形状，角动量也保持不变（[[drehimpulserhaltung]]）：\n\n<span class="formula">I₁ · ω₁ = I₂ · ω₂</span>\n\n例子：\n<ul><li>花样滑冰运动员伸开手臂开始旋转，然后收拢手臂——转得快得多。</li><li>跳水运动员抱膝团身来做空翻，入水前伸展身体来减慢转动。</li><li>恒星坍缩成中子星时，直径从几十万千米缩小到约 20 km，之后每秒可转动多达几百圈。</li></ul>',
-        en: 'The [[drehimpuls]] is the counterpart of momentum p = m · v:\n\n<span class="formula">L = I · ω</span>\n\nUnit: 1 kg·m²/s. If no external torque acts, it is conserved ([[drehimpulserhaltung]]), even if the body changes shape:\n\n<span class="formula">I₁ · ω₁ = I₂ · ω₂</span>\n\nExamples:\n<ul><li>Figure skaters start a pirouette with arms stretched out and then pull them in – they spin much faster.</li><li>Divers tuck up small to turn somersaults and stretch out before entering the water to slow the rotation.</li><li>A star collapsing into a neutron star shrinks from hundreds of thousands of kilometres to about 20 km in diameter and then spins up to hundreds of times per second.</li></ul>'
+        de: 'Der [[drehimpuls]] ist das Gegenstück zum Impuls p = m · v:\n\n<span class="formula">L = I · ω</span>\n\nEinheit: 1 kg·m²/s. Wirkt kein äußeres Drehmoment, bleibt er erhalten ([[drehimpulserhaltung]]), auch wenn sich der Körper verformt:\n\n<span class="formula">I₁ · ω₁ = I₂ · ω₂</span>\n\nBeispiele:\n<ul><li>Eiskunstläufer beginnen eine Pirouette mit ausgestreckten Armen und ziehen sie dann an – sie drehen sich viel schneller.</li><li>Turmspringer machen sich in der Hocke klein, um Salti zu drehen, und strecken sich vor dem Eintauchen, um die Drehung zu bremsen.</li><li>Stürzt der Kern eines massereichen Sterns zu einem Neutronenstern zusammen, schrumpft er von einigen tausend Kilometern auf etwa 20 km Durchmesser und kann sich danach dutzende Male pro Sekunde drehen.</li></ul>',
+        zh: '[[drehimpuls]]对应于动量 p = m · v：\n\n<span class="formula">L = I · ω</span>\n\n单位：1 kg·m²/s。没有外力矩作用时，即使物体改变形状，角动量也保持不变（[[drehimpulserhaltung]]）：\n\n<span class="formula">I₁ · ω₁ = I₂ · ω₂</span>\n\n例子：\n<ul><li>花样滑冰运动员伸开手臂开始旋转，然后收拢手臂——转得快得多。</li><li>跳水运动员抱膝团身来做空翻，入水前伸展身体来减慢转动。</li><li>大质量恒星的核心坍缩成中子星时，直径从几千千米缩小到约 20 km，之后每秒可转动几十圈。</li></ul>',
+        en: 'The [[drehimpuls]] is the counterpart of momentum p = m · v:\n\n<span class="formula">L = I · ω</span>\n\nUnit: 1 kg·m²/s. If no external torque acts, it is conserved ([[drehimpulserhaltung]]), even if the body changes shape:\n\n<span class="formula">I₁ · ω₁ = I₂ · ω₂</span>\n\nExamples:\n<ul><li>Figure skaters start a pirouette with arms stretched out and then pull them in – they spin much faster.</li><li>Divers tuck up small to turn somersaults and stretch out before entering the water to slow the rotation.</li><li>When the core of a massive star collapses into a neutron star, it shrinks from a few thousand kilometres to about 20 km in diameter and can then spin dozens of times per second.</li></ul>'
       }
     },
     {
@@ -119,7 +119,7 @@ Lab.lesson({
           q: { de: 'Ein Rad hat I = 0,5 kg·m² und dreht sich mit ω = 4 1/s. Wie groß ist sein Drehimpuls?', zh: '一个轮子 I = 0.5 kg·m²，以 ω = 4 1/s 转动。它的角动量有多大？', en: 'A wheel has I = 0.5 kg·m² and turns with ω = 4 1/s. How large is its angular momentum?' },
           options: [{ de: '2 kg·m²/s', zh: '2 kg·m²/s', en: '2 kg·m²/s' }, { de: '4 kg·m²/s', zh: '4 kg·m²/s', en: '4 kg·m²/s' }, { de: '8 kg·m²/s', zh: '8 kg·m²/s', en: '8 kg·m²/s' }],
           answer: 0,
-          explain: { de: 'L = I · ω = 0,5 kg·m² · 4 1/s = 2 kg·m²/s. 4 kg·m²/s wäre die Drehenergie in J: E = ½ · 0,5 · 4² = 4 J.', zh: 'L = I · ω = 0.5 kg·m² × 4 1/s = 2 kg·m²/s。4 是以焦耳为单位的转动动能：E = ½ × 0.5 × 4² = 4 J。', en: 'L = I · ω = 0.5 kg·m² × 4 1/s = 2 kg·m²/s. 4 would be the rotational energy in J: E = ½ × 0.5 × 4² = 4 J.' }
+          explain: { de: 'L = I · ω = 0,5 kg·m² · 4 1/s = 2 kg·m²/s. Die Zahl 4 wäre die Drehenergie in J: E = ½ · 0,5 · 4² = 4 J.', zh: 'L = I · ω = 0.5 kg·m² × 4 1/s = 2 kg·m²/s。4 是以焦耳为单位的转动动能：E = ½ × 0.5 × 4² = 4 J。', en: 'L = I · ω = 0.5 kg·m² × 4 1/s = 2 kg·m²/s. 4 would be the rotational energy in J: E = ½ × 0.5 × 4² = 4 J.' }
         },
         {
           q: { de: 'Warum zieht sich ein Turmspringer für einen Salto in die Hocke?', zh: '跳水运动员做空翻时为什么要抱膝团身？', en: 'Why does a diver tuck up for a somersault?' },

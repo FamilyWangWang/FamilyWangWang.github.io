@@ -78,7 +78,7 @@ function makeFlat(init) {
       line(20, 160, 320, 160, 'stroke:var(--muted)'); line(300, Y(st.u), 300, Y(st.u + st.l), 'stroke:#2f6fae;stroke-width:4');
       line(px, 160, px, Y(v.H), 'stroke:var(--text);stroke-width:5;stroke-linecap:round'); s.el('circle', { cx: px, cy: Y(v.e), r: 2.5, style: 'fill:#d0632c' });
       if (st.hide) return;
-      [st.u, st.u + st.l].forEach((m, i) => { const tgt = i ? v.hi : v.lo; line(px, Y(v.e), 300, Y(m), 'stroke:#d0632c'); line(300, Y(m), px, Y(Math.max(0, Math.min(v.H, tgt))), 'stroke:#d0632c;stroke-dasharray:3 2'); });
+      [st.u, st.u + st.l].forEach((m, i) => { const tgt = i ? v.hi : v.lo; line(px, Y(v.e), 300, Y(m), 'stroke:#d0632c'); line(300, Y(m), 300 + (px - 300) * (tgt < 0 ? m / (m - tgt) : 1), Y(Math.max(0, tgt)), 'stroke:#d0632c;stroke-dasharray:3 2'); });
       if (v.b > v.a) line(px - 6, Y(v.a), px - 6, Y(v.b), 'stroke:#2a9d5a;stroke-width:3');
     } else if (Mo === 'ueber') {
       const X = vL => 40 + (vL - 30) / 50 * 270, Y = sv => 145 - sv / 700 * 115;
@@ -141,7 +141,7 @@ function createView(container, flat) {
       add(new THREE.BoxGeometry(0.003, st.l * c, 0.05), mat(0xbfd8ee, { metalness: 0.8, roughness: 0.05 }), mx, (st.u + st.l / 2) * c, 0);
       add(new THREE.CylinderGeometry(0.012, 0.01, (v.H - 25) * c, 14), mat(0xd0632c), px, (v.H - 25) * c / 2, 0); add(new THREE.SphereGeometry(0.011, 14, 10), mat(0xe8b89a), px, (v.H - 11) * c, 0);
       const eye = V3(px - 0.009, v.e * c, 0);
-      if (!st.hide) { [st.u, st.u + st.l].forEach((m, i) => { const hit = V3(mx + 0.002, m * c, 0), tgt = i ? v.hi : v.lo; lineP([eye, hit], 0xd0632c); lineP([hit, V3(px - 0.01, Math.max(0, Math.min(v.H, tgt)) * c, 0)], 0xd0632c, true); });
+      if (!st.hide) { [st.u, st.u + st.l].forEach((m, i) => { const hit = V3(mx + 0.002, m * c, 0), tgt = i ? v.hi : v.lo; lineP([eye, hit], 0xd0632c); lineP([hit, V3(mx + 0.002 + (px - 0.012 - mx) * (tgt < 0 ? m / (m - tgt) : 1), Math.max(0, tgt) * c, 0)], 0xd0632c, true); });
         if (v.b > v.a) add(new THREE.BoxGeometry(0.004, (v.b - v.a) * c, 0.004), mat(0x2a9d5a), px - 0.02, (v.a + v.b) / 2 * c, 0.02);
         label(0, V3(mx, (st.u + st.l) * c + 0.005, 0), N(st.l, 0) + ' cm'); label(1, V3(px - 0.02, v.b * c + 0.01, 0.02), T(v.full ? STR.ganz : STR.teil)); }
     } else if (Mo === 'ueber') {
@@ -151,8 +151,8 @@ function createView(container, flat) {
       const lorry = (x, ghost) => add(new THREE.BoxGeometry(18 * k, 0.012, 0.02), mat(0xd09a2c, ghost ? { transparent: true, opacity: 0.3 } : {}), x + 9 * k, 0.007, 0.015);
       const car = (x, ghost) => add(new THREE.BoxGeometry(Math.max(4.5 * k, 0.008), 0.008, 0.016), mat(0x2f6fae, ghost ? { transparent: true, opacity: 0.35 } : {}), x, 0.005, ghost ? 0.015 : 0.015);
       lorry(x0 + 24.5 * k, false); car(x0, false);
-      const lEnd = x0 + 24.5 * k + st.vL / 3.6 * u.t * k; lorry(lEnd, true); car(x0 + u.s * k, true);
-      add(new THREE.BoxGeometry(0.008, 0.008, 0.016), mat(0x9a3a3a), Math.min(0.24, x0 + u.w * k), 0.005, -0.015);
+      const lEnd = x0 + 24.5 * k + st.vL / 3.6 * u.t * k; if (!st.hide) { lorry(lEnd, true); car(x0 + u.s * k, true); }
+      if (!st.hide) add(new THREE.BoxGeometry(0.008, 0.008, 0.016), mat(0x9a3a3a), Math.min(0.24, x0 + u.w * k), 0.005, -0.015);
       if (!st.hide) { lineP([V3(x0, 0.025, 0.015), V3(x0 + u.s * k, 0.025, 0.015)], 0x2f6fae); label(0, V3(x0 + u.s * k / 2, 0.03, 0.015), 's = ' + N(Math.round(u.s), 0) + ' m'); label(1, V3(Math.min(0.24, x0 + u.w * k), 0.015, -0.015), T(L3('Gegenverkehr', '对向来车', 'oncoming car'))); }
     } else if (Mo === 'led') {
       const i = ledI(st.ub, st.r), ok = st.r > 0 && i <= 20.0001;

@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { f: 0, hold: true, locked: ['f', 'dir'] },
+      sim: { f: 0, hold: true, hideP: false, locked: ['f', 'dir'] },
       text: {
         de: 'Lass das nicht drehende Rad los.',
         zh: '松开不转动的轮子。',
@@ -60,7 +60,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { f: 4, dir: 1, hold: true, locked: ['f', 'dir'] },
+      sim: { f: 4, dir: 1, hold: true, hideP: false, locked: ['f', 'dir'] },
       text: {
         de: 'Lass das drehende Rad (f = 4 Hz) los und beobachte es von oben. Achte in der Skizze auf die Pfeile L (Drehimpuls) und M (Drehmoment).',
         zh: '松开转动的轮子（f = 4 Hz），从上方观察。注意示意图中的箭头 L（角动量）和 M（力矩）。',
@@ -90,7 +90,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { f: 4, dir: 1, hold: true, locked: ['dir'] },
+      sim: { f: 4, dir: 1, hold: true, hideP: false, locked: ['dir'] },
       text: {
         de: 'Lass das Rad einmal mit **f = 8 Hz** und einmal mit **f = 2 Hz** los (vorher jeweils „Rad festhalten“ und neue Frequenz wählen). Vergleiche die Umlaufzeiten.',
         zh: '分别在 **f = 8 Hz** 和 **f = 2 Hz** 时松开轮子（每次先点“扶住轮子”，再选新的转速）。比较进动一圈的时间。',
@@ -105,7 +105,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { f: 4, dir: 1, hold: true, hideP: true, locked: ['f', 'dir', 'go'] },
+      sim: { f: 4, dir: -1, hold: true, hideP: true, locked: ['f', 'dir', 'go'] },
       text: {
         de: 'Mit f = 4 Hz und L nach außen (von der Stütze weg) präzediert das Rad – von oben gesehen – gegen den Uhrzeigersinn. Jetzt dreht das Rad mit 4 Hz **andersherum**, L zeigt also zur Stütze. In welche Richtung präzediert es jetzt?',
         zh: 'f = 4 Hz、L 指向外侧（背离支架）时，从上方看轮子逆时针进动。现在轮子以 4 Hz **反向**转动，即 L 指向支架。它现在朝哪个方向进动？',
@@ -120,7 +120,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { f: 4, dir: -1, hold: true, locked: ['f', 'dir'] },
+      sim: { f: 4, dir: -1, hold: true, hideP: false, locked: ['f', 'dir'] },
       text: {
         de: 'Das Rad dreht jetzt mit 4 Hz andersherum. Lass es los und beobachte die Richtung der Präzession von oben.',
         zh: '轮子现在以 4 Hz 反向转动。松手，从上方观察进动的方向。',

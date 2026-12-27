@@ -79,7 +79,7 @@ function makeFlat(init) {
       const X = m => 40 + m / 10 * 270, Y = F => 145 - F / 1000 * 115;
       axes([0, 2, 4, 6, 8, 10].map(m => [N(m, 0), X(m)]), [0, 250, 500, 750, 1000].map(F => [N(F, 0), Y(F)]), 'kg', 'N');
       if (st.hide) { tx(X(st.m), 80, '?', 16, 'middle', 'var(--text)', 700); return; }
-      line(X(0), Y(0), X(10), Y(Math.min(1000, fMuskel(10, st.d))), 'stroke:#d0632c;stroke-width:1.8');
+      line(X(0), Y(0), X(Math.min(10, 1000 / fMuskel(1, st.d))), Y(Math.min(1000, fMuskel(10, st.d))), 'stroke:#d0632c;stroke-width:1.8');
       line(X(0), Y(0), X(10), Y(98.1), 'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2');
       mark(X(st.m), Y(Math.min(1000, fMuskel(st.m, st.d))));
     } else if (Mo === 'turm') {

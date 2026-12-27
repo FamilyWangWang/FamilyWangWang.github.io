@@ -129,9 +129,9 @@
       keys.forEach((k, i) => {
         const c = COLORS[i % COLORS.length];
         const [body, liq] = k.split('|');
-        // model curve for this body and liquid
-        const pts = [];
-        for (let d = 0; d <= dMax + 1e-9; d += 0.25) pts.push(`${X(d)},${Y(compute({ body, liq, d }).FA)}`);
+        // model curve for this body and liquid, only up to the largest recorded depth (does not give away what comes next)
+        const pts = [], dEnd = Math.max(...st.records.filter(p => p.body === body && p.liq === liq).map(p => p.d));
+        for (let d = 0; d <= dEnd + 1e-9; d += 0.25) pts.push(`${X(d)},${Y(compute({ body, liq, d }).FA)}`);
         S('polyline', { points: pts.join(' '), fill: 'none', stroke: c, 'stroke-width': 2, opacity: 0.45 }, svg);
         st.records.filter(p => p.body === body && p.liq === liq).forEach(p => S('circle', { cx: X(p.d), cy: Y(p.G - p.F), r: 5, fill: c }, svg));
         txt(x0 + 8, y0 + 28 + i * 26, `${T(BODIES[body].name)} · ${T(LIQS[liq].name)}`, { 'text-anchor': 'start', fill: c });

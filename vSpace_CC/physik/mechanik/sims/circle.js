@@ -167,7 +167,7 @@
         Object.assign(st, cfg);
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
-        if (run.phase === 'cut' && ('m' in cfg || 'r' in cfg || 'records' in cfg)) run.phase = 'stop';
+        if ('r' in cfg || (run.phase === 'cut' && ('m' in cfg || 'records' in cfg))) run.phase = 'stop';
         update(true);
       },
       toggle() {

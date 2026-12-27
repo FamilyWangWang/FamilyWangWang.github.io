@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { surf: 'wood', face: 'large', nW: 0, roll: false, hand: 0, records: [], locked: ['surf', 'face', 'nW', 'roll', 'hand', 'record'] },
       text: {
-        de: 'Ein Schrank lässt sich schwer verschieben, auf Glatteis rutscht man aus, und ohne Bremsen hält kein Fahrrad an. Überall spielt die [[reibung]] eine Rolle: Berühren sich zwei Körper, hakt die eine Oberfläche in der anderen ein. Die [[reibungskraft]] wirkt der Bewegung immer **entgegen**.\n\nIm Versuch liegt ein Holzklotz (200 g, G = 1,96 N) auf einem Holzbrett. Du ziehst ihn mit einem Kraftmesser waagerecht und **langsam** nach rechts. Unten siehst du, was der Kraftmesser dabei anzeigt.',
-        zh: '柜子很难推动，在冰面上容易滑倒，没有刹车的自行车停不下来。到处都有[[reibung]]：两个物体相互接触时，一个表面会和另一个表面“咬”在一起。[[reibungskraft]]总是**阻碍**物体的运动。\n\n实验中，一个木块（200 g，G = 1.96 N）放在木板上。你用测力计水平地、**慢慢地**向右拉它。下面的图像显示测力计在这个过程中的读数。',
-        en: 'A cupboard is hard to push, you slip on black ice, and no bicycle stops without brakes. [[reibung]] is everywhere: when two bodies touch, one surface catches in the other. The [[reibungskraft]] always acts **against** the motion.\n\nIn the experiment a wooden block (200 g, G = 1.96 N) lies on a wooden board. You pull it horizontally and **slowly** to the right with a spring balance. The graph below shows what the spring balance reads.'
+        de: 'Ein Schrank lässt sich schwer verschieben, auf Glatteis rutscht man aus, und ohne Bremsen hält kein Fahrrad an. Überall spielt die [[reibung]] eine Rolle: Berühren sich zwei Körper, hakt die eine Oberfläche in der anderen ein. Die [[reibungskraft]] wirkt immer **gegen das Rutschen** der beiden Flächen aneinander.\n\nIm Versuch liegt ein Holzklotz (200 g, G = 1,96 N) auf einem Holzbrett. Du ziehst ihn mit einem Kraftmesser waagerecht und **langsam** nach rechts. Unten siehst du, was der Kraftmesser dabei anzeigt.',
+        zh: '柜子很难推动，在冰面上容易滑倒，没有刹车的自行车停不下来。到处都有[[reibung]]：两个物体相互接触时，一个表面会和另一个表面“咬”在一起。[[reibungskraft]]总是**阻碍**两个接触面之间的相对滑动（或相对滑动的趋势）。\n\n实验中，一个木块（200 g，G = 1.96 N）放在木板上。你用测力计水平地、**慢慢地**向右拉它。下面的图像显示测力计在这个过程中的读数。',
+        en: 'A cupboard is hard to push, you slip on black ice, and no bicycle stops without brakes. [[reibung]] is everywhere: when two bodies touch, one surface catches in the other. The [[reibungskraft]] always acts **against the sliding** of the two surfaces on each other.\n\nIn the experiment a wooden block (200 g, G = 1.96 N) lies on a wooden board. You pull it horizontally and **slowly** to the right with a spring balance. The graph below shows what the spring balance reads.'
       }
     },
     {
@@ -161,9 +161,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Die [[reibungskraft]] wirkt der Bewegung entgegen.</li><li>[[haftreibung]] > [[gleitreibung]] > [[rollreibung]].</li><li>Die Reibung ist proportional zur [[normalkraft]]: **F<sub>R</sub> = μ · F<sub>N</sub>**.</li><li>Sie hängt von den Oberflächen ab, aber (fast) nicht von der Größe der Auflagefläche.</li></ul>',
-        zh: '**小结**\n\n<ul><li>[[reibungskraft]]阻碍物体的运动。</li><li>[[haftreibung]] > [[gleitreibung]] > [[rollreibung]]。</li><li>摩擦力与[[normalkraft]]成正比：**F<sub>R</sub> = μ · F<sub>N</sub>**。</li><li>摩擦力与接触面的材料和粗糙程度有关，但（几乎）与接触面积的大小无关。</li></ul>',
-        en: '**Summary**\n\n<ul><li>The [[reibungskraft]] acts against the motion.</li><li>[[haftreibung]] > [[gleitreibung]] > [[rollreibung]].</li><li>Friction is proportional to the [[normalkraft]]: **F<sub>R</sub> = μ · F<sub>N</sub>**.</li><li>It depends on the surfaces, but (hardly) on the size of the contact area.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Die [[reibungskraft]] wirkt dem Rutschen der Flächen aneinander entgegen.</li><li>[[haftreibung]] > [[gleitreibung]] > [[rollreibung]].</li><li>Die Reibung ist proportional zur [[normalkraft]]: **F<sub>R</sub> = μ · F<sub>N</sub>**.</li><li>Sie hängt von den Oberflächen ab, aber (fast) nicht von der Größe der Auflagefläche.</li></ul>',
+        zh: '**小结**\n\n<ul><li>[[reibungskraft]]阻碍接触面之间的相对滑动。</li><li>[[haftreibung]] > [[gleitreibung]] > [[rollreibung]]。</li><li>摩擦力与[[normalkraft]]成正比：**F<sub>R</sub> = μ · F<sub>N</sub>**。</li><li>摩擦力与接触面的材料和粗糙程度有关，但（几乎）与接触面积的大小无关。</li></ul>',
+        en: '**Summary**\n\n<ul><li>The [[reibungskraft]] acts against the sliding of the surfaces on each other.</li><li>[[haftreibung]] > [[gleitreibung]] > [[rollreibung]].</li><li>Friction is proportional to the [[normalkraft]]: **F<sub>R</sub> = μ · F<sub>N</sub>**.</li><li>It depends on the surfaces, but (hardly) on the size of the contact area.</li></ul>'
       }
     },
     {

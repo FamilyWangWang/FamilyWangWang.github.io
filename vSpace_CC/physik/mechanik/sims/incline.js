@@ -4,7 +4,7 @@
    This file holds the physics, the controls and the 2D view; sims/incline3d.js renders the same state in 3D.
 
    apply(cfg) keys: m (g, 100…500, cart + slotted weights), h (cm, 5…30), s (cm pulled from A, 0…50),
-                    parts (bool, show the force components), records, locked (any of 'm','h','s','parts','record')
+                    parts (bool, show the force components), hide (bool: F shown as ?), records, locked (any of 'm','h','s','parts','record')
    state.res = { G, FH, FN, F, sin, cos, alpha (deg), range, lift (height gained at s) } */
 (function () {
   'use strict';
@@ -46,7 +46,7 @@
 
   window.Sims = window.Sims || {};
   window.Sims.incline = function (init) {
-    const st = Object.assign({ m: 200, h: 25, s: 0, parts: false, records: [], locked: [] }, init);
+    const st = Object.assign({ m: 200, h: 25, s: 0, parts: false, hide: false, records: [], locked: [] }, init);
     let api, svg, ctl = {}, readout, tableBox, recBtn, clrBtn, hint;
     const locked = k => st.locked.includes(k);
     const fmtN = F => `${N(F, 2)} N`;
@@ -144,10 +144,11 @@
       arrow(cc.x, cc.y, cc.x, cc.y + r.G * k, '#c0392b');
       const gLab = txt(cc.x - 8, cc.y + r.G * k + 2, 'G', { 'text-anchor': 'end', fill: '#c0392b', class: 'ray-medium' });
       const hook = P(dc + 5, 15);
-      arrow(hook.x, hook.y, hook.x + ux * r.F * k, hook.y + uy * r.F * k, '#1a9a4a');
-      const fLab = txt(hook.x + ux * r.F * k + 6, Math.max(24, hook.y + uy * r.F * k - 8), 'F', { 'text-anchor': 'start', fill: '#1a9a4a', class: 'ray-medium' });
+      const Fk = st.hide ? 30 : r.F * k;      // hidden: arrow of fixed length, only the direction
+      arrow(hook.x, hook.y, hook.x + ux * Fk, hook.y + uy * Fk, '#1a9a4a');
+      const fLab = txt(hook.x + ux * Fk + 6, Math.max(24, hook.y + uy * Fk - 8), st.hide ? 'F = ?' : 'F', { 'text-anchor': 'start', fill: '#1a9a4a', class: 'ray-medium' });
       const sketchLabs = [];
-      if (st.parts) {
+      if (st.parts && !st.hide) {
         // force components in a separate sketch on the right (G drawn 88 px long), below the summary lines
         const O = { x: 552, y: 190 }, kk = 88 / r.G;
         S('line', { x1: O.x - ux * 44, y1: O.y - uy * 44, x2: O.x + ux * 44, y2: O.y + uy * 44, stroke: '#c9a878', 'stroke-width': 4 }, svg);
@@ -169,8 +170,8 @@
       txt(rx, 30, `G = ${fmtN(r.G)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#c0392b' });
       txt(rx, 56, `h / l = ${N(st.h, 0)} / 50 = ${N(r.sin, 2)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum' });
       txt(rx, 82, `α = ${N(r.alpha, 0)}°`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum' });
-      txt(rx, 108, `F = G · h / l = ${fmtN(r.F)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#1a9a4a' });
-      if (st.parts) {
+      txt(rx, 108, st.hide ? 'F = ?' : `F = G · h / l = ${fmtN(r.F)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#1a9a4a' });
+      if (st.parts && !st.hide) {
         txt(rx, 134, `F_H = ${fmtN(r.FH)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#e07a10' });
         txt(rx, 160, `F_N = ${fmtN(r.FN)}`, { 'text-anchor': 'end', class: 'ray-medium ray-small incl-sum', fill: '#1f5fd6' });
       }
@@ -180,8 +181,8 @@
       CC.declutter([fLab], 1, 3, fixed);
       CC.declutter([hLab], 1, 3, [...fixed, fLab, gLab]);
 
-      readout.textContent = `${T(STR.weight)} G = ${fmtN(r.G)}  ·  ${T(STR.pull)} F = ${fmtN(r.F)}  ·  h = ${cm(st.h)}, l = 50 cm, α = ${N(r.alpha, 0)}°  ·  s = ${cm(st.s)}`
-        + (st.parts ? `  ·  ${T(STR.fh)} ${fmtN(r.FH)}, ${T(STR.fn)} ${fmtN(r.FN)}` : '');
+      readout.textContent = `${T(STR.weight)} G = ${fmtN(r.G)}  ·  ${T(STR.pull)} F = ${st.hide ? '?' : fmtN(r.F)}  ·  h = ${cm(st.h)}, l = 50 cm, α = ${N(r.alpha, 0)}°  ·  s = ${cm(st.s)}`
+        + (st.parts && !st.hide ? `  ·  ${T(STR.fh)} ${fmtN(r.FH)}, ${T(STR.fn)} ${fmtN(r.FN)}` : '');
       recBtn.textContent = '＋ ' + T(STR.record);
       clrBtn.textContent = T(STR.clear);
       clrBtn.hidden = !st.records.length;
@@ -202,7 +203,7 @@
       get state() { return st; },
       L,
       mount(stage, controls, a) { api = a; build(stage, controls); update(true); },
-      apply(cfg) { Object.assign(st, cfg); if (cfg.records) st.records = cfg.records.slice(); if (!cfg.locked) st.locked = []; update(true); },
+      apply(cfg) { Object.assign(st, cfg); if (cfg.records) st.records = cfg.records.slice(); if (!cfg.locked) st.locked = []; st.hide = !!cfg.hide; update(true); },
       /** 3D: pull the cart to s (cm from A). */
       pullTo(s) { if (locked('s')) return; const v = Math.max(0, Math.min(L, Math.round(s))); if (v !== st.s) { st.s = v; update(); } },
       record() {

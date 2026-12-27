@@ -2,9 +2,9 @@
 Lab.deep({
   id: 'U-C05',
   lead: {
-    de: 'Sterne sind nicht alle gleich groß: Ein Weißer Zwerg ist kaum größer als die Erde, ein Überriese wie Beteigeuze rund 760-mal so groß wie die Sonne (ein Schätzwert). Um solche Größen zu begreifen, verkleinern wir alles im selben [[massstab]]. Und weil das [[volumen]] mit der **dritten Potenz** des Durchmessers wächst, wirken die Unterschiede im Rauminhalt gewaltig.',
-    zh: '恒星并不是一样大：白矮星几乎不比地球大，像参宿四这样的超巨星直径约为太阳的 760 倍（估计值）。要理解这样的大小，我们把一切按同一[[massstab]]缩小。又因为[[volumen]]随直径的**三次方**增长，体积上的差别大得惊人。',
-    en: 'Stars are not all the same size: a white dwarf is hardly larger than the Earth, a supergiant such as Betelgeuse about 760 times as large as the Sun (an estimate). To grasp such sizes we shrink everything by the same [[massstab|scale]]. And because the [[volumen|volume]] grows with the **third power** of the diameter, the differences in volume are enormous.'
+    de: 'Sterne sind nicht alle gleich groß: Ein Weißer Zwerg ist etwa so groß wie die Erde, ein Überriese wie Beteigeuze rund 760-mal so groß wie die Sonne (ein Schätzwert). Um solche Größen zu begreifen, verkleinern wir alles im selben [[massstab]]. Und weil das [[volumen]] mit der **dritten Potenz** des Durchmessers wächst, wirken die Unterschiede im Rauminhalt gewaltig.',
+    zh: '恒星并不是一样大：白矮星大约和地球一样大，像参宿四这样的超巨星直径约为太阳的 760 倍（估计值）。要理解这样的大小，我们把一切按同一[[massstab]]缩小。又因为[[volumen]]随直径的**三次方**增长，体积上的差别大得惊人。',
+    en: 'Stars are not all the same size: a white dwarf is about as large as the Earth, a supergiant such as Betelgeuse about 760 times as large as the Sun (an estimate). To grasp such sizes we shrink everything by the same [[massstab|scale]]. And because the [[volumen|volume]] grows with the **third power** of the diameter, the differences in volume are enormous.'
   },
   seen: {
     de: `Im Labor stand zuerst die Sonne neben einem zweiten Stern. Die Sonne ist unser Maßstab: Ihr Durchmesser beträgt rund 1 390 000 km (das Labor sagt gerundet 1,4 Millionen km). Die Erde hat 12 742 km, also passt der Erddurchmesser etwa 109-mal in den Sonnendurchmesser. Jeder andere Stern wird als Vielfaches des Sonnendurchmessers angegeben. Die Werte sind gerundet, und bei Beteigeuze ist der Wert besonders unsicher, weil dieser Stern seine Größe verändert:

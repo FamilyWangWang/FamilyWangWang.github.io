@@ -7,7 +7,7 @@ Lab.deep({
     en: 'The diver floats as long as the water it displaces weighs more than the diver itself. When you squeeze the bottle, the **air bubble** in the diver gets smaller, it displaces less water – and it sinks. The water itself can hardly be compressed, the air easily.'
   },
   seen: {
-    de: `In der Simulation schwimmt in einer verschlossenen Flasche ein kleiner Glastaucher. Er wiegt **5,0 g**. Das Glas verdrängt 1,5 cm³ Wasser, die Luftblase darin zunächst 4,0 cm³. Weil 1 cm³ Wasser 1 g wiegt, verdrängt der Taucher zusammen 1,5 g + 4,0 g = **5,5 g** Wasser. Das ist mehr als sein eigenes Gewicht von 5,0 g, also schwimmt er.
+    de: `In der Simulation schwimmt in einer verschlossenen Flasche ein kleiner Glastaucher. Er wiegt **5,0 g**. Das Glas verdrängt 1,5 cm³ Wasser, die Luftblase darin zunächst 4,0 cm³. Weil 1 cm³ Wasser 1 g wiegt, verdrängt der Taucher ganz untergetaucht 1,5 g + 4,0 g = **5,5 g** Wasser. Das ist mehr als sein eigenes Gewicht von 5,0 g, also steigt er nach oben und schwimmt.
 
 Beim „Drücken“ hast du den Überdruck Δp in Schritten von 0,05 bar erhöht. Die Simulation rechnet die Blase dabei so aus: V = V₀ / (1 + Δp). Du hast zuerst die Blase von 4,0 cm³ untersucht:
 
@@ -16,7 +16,7 @@ Beim „Drücken“ hast du den Überdruck Δp in Schritten von 0,05 bar erhöht
 Bei 0,10 bar ist die Blase schon kleiner, der Taucher aber immer noch oben. Erst bei 0,15 bar sind es 4,98 g – weniger als 5,0 g. Dann hast du eine größere Blase von 4,5 cm³ eingestellt. Bei 0,25 bar schwimmt der Taucher noch (5,1 g), erst bei 0,30 bar sinkt er (4,96 g). Mit mehr Luft muss man also stärker drücken.
 
 Vorhersage und Beobachtung passen zusammen: Wer die Flasche stark drückt, sieht den Taucher sinken. Lässt man los, geht der Überdruck zurück und die Blase hat wieder ihre 4,0 cm³.`,
-    zh: `模拟里，一个密封的瓶子中浮着一个小玻璃浮沉子。它重 **5.0 g**。玻璃排开 1.5 cm³ 的水，里面的气泡起初排开 4.0 cm³。因为 1 cm³ 水重 1 g，浮沉子合计排开 1.5 g + 4.0 g = **5.5 g** 水。这比它自己的 5.0 g 重，所以它浮着。
+    zh: `模拟里，一个密封的瓶子中浮着一个小玻璃浮沉子。它重 **5.0 g**。玻璃排开 1.5 cm³ 的水，里面的气泡起初排开 4.0 cm³。因为 1 cm³ 水重 1 g，浮沉子完全浸没时排开 1.5 g + 4.0 g = **5.5 g** 水。这比它自己的 5.0 g 重，所以它会上升并浮着。
 
 “捏瓶子”时，你以 0.05 bar 为一档增大附加压强 Δp。模拟这样计算气泡：V = V₀ / (1 + Δp)。你先研究了 4.0 cm³ 的气泡：
 
@@ -25,7 +25,7 @@ Vorhersage und Beobachtung passen zusammen: Wer die Flasche stark drückt, sieht
 0.10 bar 时气泡已经变小，浮沉子却仍在上面。直到 0.15 bar，排开的水才是 4.98 g——小于 5.0 g。然后你把气泡改成更大的 4.5 cm³。0.25 bar 时浮沉子还浮着（5.1 g），要到 0.30 bar 才下沉（4.96 g）。气泡越大，就要捏得越用力。
 
 预测和观察一致：用力捏瓶子，就会看到浮沉子下沉。松手后附加压强消失，气泡又回到 4.0 cm³。`,
-    en: `In the simulation a small glass diver floats in a closed bottle. It weighs **5.0 g**. The glass displaces 1.5 cm³ of water, the air bubble inside it at first 4.0 cm³. Because 1 cm³ of water weighs 1 g, the diver displaces 1.5 g + 4.0 g = **5.5 g** of water altogether. That is more than its own weight of 5.0 g, so it floats.
+    en: `In the simulation a small glass diver floats in a closed bottle. It weighs **5.0 g**. The glass displaces 1.5 cm³ of water, the air bubble inside it at first 4.0 cm³. Because 1 cm³ of water weighs 1 g, the diver displaces 1.5 g + 4.0 g = **5.5 g** of water when fully submerged. That is more than its own weight of 5.0 g, so it rises and floats.
 
 When "squeezing", you raised the extra pressure Δp in steps of 0.05 bar. The simulation works out the bubble like this: V = V₀ / (1 + Δp). You first examined the 4.0 cm³ bubble:
 

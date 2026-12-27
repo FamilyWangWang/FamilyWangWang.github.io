@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { al: 90, locked: ['al'] },
+      sim: { al: 90, hideF: false, locked: ['al'] },
       text: {
         de: 'Hänge den Kraftmesser nacheinander bei **r₂ = 5, 10, 15 und 20 cm** ein (immer senkrecht zum Radius). Vergleiche jeweils das Produkt F · r₂.',
         zh: '依次把测力计挂在 **r₂ = 5、10、15、20 cm** 处（始终垂直于半径拉）。比较每次的乘积 F · r₂。',
@@ -60,7 +60,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { r2: 20, locked: ['r2'] },
+      sim: { r2: 20, hideF: false, locked: ['r2'] },
       text: {
         de: 'Lass r₂ = 20 cm und stelle nacheinander **α = 60°, 45° und 30°** ein. Achte in der Skizze auf die grüne Strecke: den Abstand der Achse von der Wirkungslinie der Kraft (gestrichelt).',
         zh: '保持 r₂ = 20 cm，依次设置 **α = 60°、45° 和 30°**。注意示意图中的绿色线段：转轴到力的作用线（虚线）的距离。',

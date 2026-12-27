@@ -32,7 +32,7 @@ const STR = {
   a: L3('Beschleunigung des Fahrstuhls (aufwärts +)', '电梯的加速度（向上为 +）', 'Acceleration of the lift (upwards +)'),
   roE: L3('Mischtemperatur {T} °C', '混合温度 {T} °C', 'Mixing temperature {T} °C'), roEi: L3(' · {m} g Eis schwimmen noch', ' · 还有 {m} g 冰未化', ' · {m} g of ice still floating'),
   roH: L3('p ≈ {p} hPa · Luft in der Tüte: {v} L', 'p ≈ {p} hPa · 袋中空气：{v} L', 'p ≈ {p} hPa · air in the packet: {v} L'), praell: L3(' · Die Tüte ist prall gespannt.', ' · 袋子鼓得紧绷绷的。', ' · The packet is puffed up tight.'), knautsch: L3(' · Die Tüte ist zusammengedrückt.', ' · 袋子被压瘪了。', ' · The packet is squashed.'),
-  roT: L3('Luftblase {v} cm³ · Auftrieb wie {b} g Wasser, Taucher 5,0 g · {s}', '气泡 {v} cm³ · 浮力相当于 {b} g 水，浮沉子 5.0 g · {s}', 'Air bubble {v} cm³ · buoyancy like {b} g of water, diver 5.0 g · {s}'),
+  roT: L3('Luftblase {v} cm³ · ganz untergetaucht: Auftrieb wie {b} g Wasser, Taucher 5,0 g · {s}', '气泡 {v} cm³ · 完全浸没时浮力相当于 {b} g 水，浮沉子 5.0 g · {s}', 'Air bubble {v} cm³ · fully submerged: buoyancy like {b} g of water, diver 5.0 g · {s}'),
   steigt: L3('Er schwimmt oben.', '它浮在上面。', 'It floats at the top.'), sinkt: L3('Er sinkt.', '它下沉。', 'It sinks.'),
   roL: L3('a = {a} m/s² · Die Waage zeigt {k} kg.', 'a = {a} m/s² · 秤的读数为 {k} kg。', 'a = {a} m/s² · the scales show {k} kg.'),
   tE: L3('Endtemperatur des Getränks', '饮料的最终温度', 'Final temperature of the drink'), tH: L3('Luftdruck und Höhe', '气压与高度', 'Air pressure and height'), tT: L3('Gewicht und Auftrieb des Tauchers', '浮沉子的重量与浮力', 'Weight and buoyancy of the diver'), tL: L3('Anzeige der Waage', '秤的读数', 'Reading of the scales'),

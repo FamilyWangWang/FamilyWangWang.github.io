@@ -84,9 +84,9 @@ Lab.lesson({
       goal: s => new Set(s.records.filter(r => r.mode === 'pull' && r.load === 250).map(r => r.n)).size >= 2 &&
         s.records.some(r => r.mode === 'pull' && r.load === 500),
       done: {
-        de: 'Mit 500 g und 2 Stücken ist a ≈ 39,3 cm/s² – halb so groß wie mit 250 g. Bei größerer Masse ist die Gerade flacher: Doppelte Masse – halbe Beschleunigung, dreifache Masse – ein Drittel.\n\n<span class="formula">a ~ 1 / m    (bei gleicher Kraft)</span>\n\nSieh dir die letzte Zeile der Tabelle an: **m · a** ist jedes Mal genau so groß wie die Zugkraft F.',
-        zh: '500 g、2 个钩码时 a ≈ 39.3 cm/s²——是 250 g 时的一半。质量越大，直线越平缓：质量加倍，加速度减半；质量变成三倍，加速度变成三分之一。\n\n<span class="formula">a ∝ 1 / m    （力不变时）</span>\n\n看看表格的最后一行：**m · a** 每次都正好等于拉力 F。',
-        en: 'With 500 g and 2 pieces a ≈ 39.3 cm/s² – half as large as with 250 g. With a larger mass the line is flatter: twice the mass – half the acceleration, three times the mass – a third.\n\n<span class="formula">a ∝ 1 / m    (for the same force)</span>\n\nLook at the last row of the table: **m · a** is each time exactly as large as the pulling force F.'
+        de: 'Mit 500 g und 2 Stücken ist a ≈ 39,3 cm/s² – halb so groß wie mit 250 g. Bei größerer Masse ist die Gerade flacher: Doppelte Masse – halbe Beschleunigung, dreifache Masse – ein Drittel.\n\n<span class="formula">a ~ 1 / m    (bei gleicher Kraft)</span>\n\nSieh dir die letzte Zeile der Tabelle an: **m · a** ist jedes Mal (bis auf Rundung) so groß wie die Zugkraft F.',
+        zh: '500 g、2 个钩码时 a ≈ 39.3 cm/s²——是 250 g 时的一半。质量越大，直线越平缓：质量加倍，加速度减半；质量变成三倍，加速度变成三分之一。\n\n<span class="formula">a ∝ 1 / m    （力不变时）</span>\n\n看看表格的最后一行：**m · a** 每次都等于拉力 F（舍入误差除外）。',
+        en: 'With 500 g and 2 pieces a ≈ 39.3 cm/s² – half as large as with 250 g. With a larger mass the line is flatter: twice the mass – half the acceleration, three times the mass – a third.\n\n<span class="formula">a ∝ 1 / m    (for the same force)</span>\n\nLook at the last row of the table: **m · a** is each time (apart from rounding) as large as the pulling force F.'
       }
     },
     {
@@ -117,9 +117,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode'] },
       text: {
-        de: 'Ohne Kraft fährt der Wagen gleichförmig weiter (hier mit etwa 79 cm/s), bis er auf den Puffer trifft. Das ist das **erste newtonsche Gesetz**, das [[traegheitsgesetz]]:\n\n*Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig geradeaus, solange keine Kraft auf ihn wirkt.*\n\nDiese Eigenschaft heißt [[traegheit]]. Dass ein Fahrrad ohne Treten langsamer wird, liegt an der Reibung und am Luftwiderstand – das sind Kräfte. Wenn ein Auto plötzlich bremst, bewegt sich dein Körper weiter nach vorn. Darum gibt es Sicherheitsgurte.',
-        zh: '没有力的作用，小车会匀速地继续运动（这里约 79 cm/s），直到撞上缓冲块。这就是**牛顿第一定律**，即[[traegheitsgesetz]]：\n\n*物体在不受力时，总保持静止状态或匀速直线运动状态。*\n\n物体的这种性质叫做[[traegheit]]。自行车不蹬就会变慢，是因为有摩擦和空气阻力——它们都是力。汽车急刹车时，你的身体会继续向前冲，所以要系安全带。',
-        en: 'Without a force the cart carries on uniformly (here at about 79 cm/s) until it hits the bumper. That is **Newton\'s first law**, the [[traegheitsgesetz]]:\n\n*A body stays at rest or moves uniformly in a straight line as long as no force acts on it.*\n\nThis property is called [[traegheit]]. A bicycle slows down without pedalling because of friction and air resistance – those are forces. When a car brakes suddenly, your body keeps moving forwards. That is why there are seat belts.'
+        de: 'Ohne Kraft fährt der Wagen gleichförmig weiter (hier mit etwa 79 cm/s), bis er auf den Puffer trifft. Das ist das **erste newtonsche Gesetz**, das [[traegheitsgesetz]]:\n\n*Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig geradeaus, solange keine Kraft auf ihn wirkt oder sich die Kräfte auf ihn aufheben.*\n\nDiese Eigenschaft heißt [[traegheit]]. Dass ein Fahrrad ohne Treten langsamer wird, liegt an der Reibung und am Luftwiderstand – das sind Kräfte. Wenn ein Auto plötzlich bremst, bewegt sich dein Körper weiter nach vorn. Darum gibt es Sicherheitsgurte.',
+        zh: '没有力的作用，小车会匀速地继续运动（这里约 79 cm/s），直到撞上缓冲块。这就是**牛顿第一定律**，即[[traegheitsgesetz]]：\n\n*物体在不受力或所受的力相互平衡时，总保持静止状态或匀速直线运动状态。*\n\n物体的这种性质叫做[[traegheit]]。自行车不蹬就会变慢，是因为有摩擦和空气阻力——它们都是力。汽车急刹车时，你的身体会继续向前冲，所以要系安全带。',
+        en: 'Without a force the cart carries on uniformly (here at about 79 cm/s) until it hits the bumper. That is **Newton\'s first law**, the [[traegheitsgesetz]]:\n\n*A body stays at rest or moves uniformly in a straight line as long as no force acts on it or the forces on it cancel.*\n\nThis property is called [[traegheit]]. A bicycle slows down without pedalling because of friction and air resistance – those are forces. When a car brakes suddenly, your body keeps moving forwards. That is why there are seat belts.'
       }
     },
     {

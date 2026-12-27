@@ -53,7 +53,7 @@
     } else {
       r.a2 = Math.abs(st.mp);
       const need = r.M1 / r.a2;
-      r.over = need > 10.4;
+      r.over = need > 10.0001;
       r.range = need <= 1 ? 1 : need <= 5 ? 5 : 10;
       r.F2 = Math.min(need, 10.4);
       r.M2 = r.F2 * r.a2;

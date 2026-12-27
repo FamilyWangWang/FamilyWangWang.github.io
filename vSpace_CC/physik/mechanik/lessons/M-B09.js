@@ -45,11 +45,11 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { face: 'large', n: 2, locked: ['face', 'n', 'record'] },
+      sim: { face: 'large', n: 1, locked: ['face', 'n', 'record'] },
       text: {
-        de: 'Jetzt stehen **zwei** Quader übereinander auf der großen Fläche. Wie tief wird der Schaumstoff eingedrückt? (Ein Quader: 2,0 mm)',
-        zh: '现在**两个**铁块叠在一起，用大面着地。海绵会被压下去多深？（一个铁块时是 2.0 mm）',
-        en: 'Now **two** blocks stand on top of each other on the large face. How deep is the foam pressed in? (One block: 2.0 mm)'
+        de: 'Gleich stehen **zwei** Quader übereinander auf der großen Fläche. Wie tief wird der Schaumstoff eingedrückt? (Ein Quader: 2,0 mm)',
+        zh: '接下来把**两个**铁块叠在一起，用大面着地。海绵会被压下去多深？（一个铁块时是 2.0 mm）',
+        en: 'Next, **two** blocks will stand on top of each other on the large face. How deep is the foam pressed in? (One block: 2.0 mm)'
       },
       options: [
         { de: 'etwa 3,9 mm – doppelt so tief', zh: '约 3.9 mm——深一倍', en: 'about 3.9 mm – twice as deep' },

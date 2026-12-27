@@ -6,7 +6,7 @@
    mode 'inertia': rotor with two masses M = 200 g at the distance d (5/10/15/20 cm) from a vertical axle; I = I₀ + 2·M·d²,
                    I₀ = 0,002 kg·m² (rod and axle). A thread on the drum (r = 3 cm) runs over a pulley to a falling weight
                    m = 50 g; fall height h = 50 cm, no friction. a = m·g / (m + I/r²), t = √(2h/a).
-                   d = 5/10/15/20 cm → t = 2,63 / 3,70 / 5,01 / 6,39 s.
+                   d = 5/10/15/20 cm → t = 2,63 / 3,70 / 5,00 / 6,39 s.
    mode 'spin'   : swivel chair (friction neglected), person with two dumbbells of 3 kg at the distance d (0,2…0,8 m) from the axis;
                    model I = 1,5 kg·m² + 2·3 kg·d². "Push" sets ω = 1,5 1/s at the current d; then L = I·ω stays constant:
                    from d = 0,8 m (I = 5,34, L = 8,01) to d = 0,2 m (I = 1,74) → ω = 4,60 1/s. E = ½·I·ω².
@@ -14,7 +14,7 @@
                    centre of the wheel d = 0,2 m from the pivot. Spin f = 0/2/4/8 Hz, direction dir = ±1 (+1: L points
                    outwards along the axle, away from the pivot). M = m·g·d = 3,92 N·m, L = I·2π·f, Ω = M/L (seen from above:
                    dir +1 → anticlockwise, dir −1 → clockwise). f = 0: the wheel tips down.
-   apply(cfg) keys: mode, r2, al, hideF, hideP (gyro: hide L/M/Ω arrows in the sketch and the precession in the readout), d, recs (array of {d,t}), dS, spin (bool), f, dir, hold (gyro: back to the start),
+   apply(cfg) keys: mode, r2, al, hideF, hideE (spin: energy shown as ?), hideP (gyro: hide L/M/Ω arrows in the sketch and the precession in the readout), d, recs (array of {d,t}), dS, spin (bool), f, dir, hold (gyro: back to the start),
      reset, locked (any of 'r2', 'al', 'd', 'run', 'dS', 'push', 'f', 'dir', 'go')
    seen: 'F:<r2>:<al>' · 't:<d>' (fall finished) · 'w:<dS×10>' (spinning at that distance) · 'g:<f>:<dir>' (released, 1 s later),
      'fall' (f = 0 released). Registers window.Sims.rot3d(init). */
@@ -59,7 +59,7 @@ const IW = 0.18, MG = 2 * G * 0.2;
 export const precW = f => MG / (IW * 2 * Math.PI * f);
 
 function makeFlat(init) {
-  const st = Object.assign({ mode: 'torque', r2: 20, al: 90, hideF: false, d: 10, phase: 'ready', tRun: 0, recs: [],
+  const st = Object.assign({ mode: 'torque', r2: 20, al: 90, hideF: false, hideE: false, d: 10, phase: 'ready', tRun: 0, recs: [],
     dS: 0.8, spin: false, L: 0, phi: 0, f: 4, dir: 1, hideP: false, gphase: 'hold', tFree: 0, prec: 0, tilt: 0, psi: 0, seen: [], locked: [] }, init);
   let api = null, svg, readout, ctl = {}, bRun, bAgain, bPush, bGo, bHold, rowI, rowS, rowG, timer = null;
   const locked = k => st.locked.includes(k);
@@ -156,10 +156,10 @@ function makeFlat(init) {
       const w = omega(), I = spinI(st.dS), L = st.spin ? st.L : 0, E = 0.5 * I * w * w;
       const bars = [['I', I, 6, 'kg·m²', '#2f6fae'], ['ω', w, 5, '1/s', '#d0632c'], ['L = I·ω', L, 10, 'kg·m²/s', '#1a9a4a'], ['E', E, 20, 'J', '#7a3fb0']];
       bars.forEach(([n, v, mx, u, c], i) => {
-        const x = 30 + i * 68, h = 120 * Math.min(1, v / mx);
+        const hid = st.hideE && n === 'E', x = 30 + i * 68, h = hid ? 0 : 120 * Math.min(1, v / mx);
         s.el('rect', { x, y: 150 - 120, width: 40, height: 120, style: 'fill:none;stroke:var(--muted);stroke-dasharray:2 3' });
         s.el('rect', { x, y: 150 - h, width: 40, height: h, style: `fill:${c};opacity:0.85` });
-        s.txt(x + 20, 166, n, 10, 'middle', c, 700); s.txt(x + 20, 180, N(v, 2) + ' ' + u, 8.5, 'middle', 'var(--muted)', 600);
+        s.txt(x + 20, 166, n, 10, 'middle', c, 700); s.txt(x + 20, 180, hid ? '?' : N(v, 2) + ' ' + u, 8.5, 'middle', 'var(--muted)', 600);
       });
     } else {
       const cx = 150, cy = 98, Rr = 62;
@@ -201,12 +201,12 @@ function makeFlat(init) {
     let ro = '';
     if (m === 'torque') {
       see(`F:${st.r2}:${st.al}`);
-      ro = T(STR.roT).replace('{r}', st.r2).replace('{a}', st.al).replace('{h}', N(st.r2 * Math.sin(st.al * Math.PI / 180), 1)).replace('{F}', st.hideF ? '?' : N(forceF(st.r2, st.al), 2) + ' N');
+      ro = T(STR.roT).replace('{r}', st.r2).replace('{a}', st.al).replace('{h}', st.hideF ? '?' : N(st.r2 * Math.sin(st.al * Math.PI / 180), 1)).replace('{F}', st.hideF ? '?' : N(forceF(st.r2, st.al), 2) + ' N');
     } else if (m === 'inertia') ro = roInertia();
     else if (m === 'spin') {
       const w = omega(), I = spinI(st.dS);
       if (st.spin) see('w:' + Math.round(st.dS * 10));
-      ro = T(STR.roS).replace('{d}', N(st.dS, 1)).replace('{I}', N(I, 2)).replace('{w}', N(w, 2)).replace('{L}', N(st.spin ? st.L : 0, 2)).replace('{E}', N(0.5 * I * w * w, 1));
+      ro = T(STR.roS).replace('{d}', N(st.dS, 1)).replace('{I}', N(I, 2)).replace('{w}', N(w, 2)).replace('{L}', N(st.spin ? st.L : 0, 2)).replace('{E}', st.hideE ? '?' : N(0.5 * I * w * w, 1));
     } else {
       const L = IW * 2 * Math.PI * st.f;
       const p = st.hideP ? '…' : st.f > 0 ? T(STR.prec).replace('{W}', N(precW(st.f), 2)).replace('{T}', N(2 * Math.PI / precW(st.f), 1)).replace('{s}', T(st.dir > 0 ? STR.ccw : STR.cw)) : T(STR.noL);
@@ -230,7 +230,7 @@ function makeFlat(init) {
       if ('d' in cfg || 'mode' in cfg) { st.phase = 'ready'; st.tRun = 0; }
       if ('spin' in cfg) { st.spin = !!cfg.spin; st.L = st.spin ? spinI(st.dS) * 1.5 : 0; }
       if (cfg.hold || 'f' in cfg || 'dir' in cfg) { st.gphase = 'hold'; st.tFree = 0; st.tilt = 0; st.prec = 0; }
-      st.hideF = !!cfg.hideF; st.hideP = !!cfg.hideP;
+      st.hideF = !!cfg.hideF; st.hideE = !!cfg.hideE; st.hideP = !!cfg.hideP;
       st.locked = cfg.locked ? cfg.locked.slice() : [];
       update(); loop();
     },
@@ -368,7 +368,7 @@ function createView(container, flat) {
       });
       labS.text = 'ω = ' + N(st.spin ? st.L / spinI(st.dS) : 0, 2) + ' 1/s';
     } else {
-      precG.rotation.y = st.prec; tiltG.rotation.z = st.tilt; wheel.rotation.x = -st.psi;
+      precG.rotation.y = st.prec; tiltG.rotation.z = st.tilt; wheel.rotation.x = st.psi;
       const on = st.f > 0;
       arrL.visible = arrM.visible = on;
       if (on) {

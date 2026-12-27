@@ -49,7 +49,7 @@ function makeFlat(init) {
     ctl.E = sl('E', 200, 1000, 100, v => N(v, 0) + ' W/m²'); ctl.w = sl('w', 0, 75, 15, v => N(v, 0) + '°'); ctl.A = sl('A', 1, 10, 1, v => N(v, 0) + ' m²');
     ctl.v = sl('v', 2, 14, 2, v => N(v, 0) + ' m/s'); ctl.d = sl('d', 20, 120, 20, v => N(v, 0) + ' m');
     ctl.U = sg('U', [3.7, 12, 36], o => N(o, o === 3.7 ? 1 : 0) + ' V'); ctl.Q = sl('Q', 1, 20, 1, v => N(v, 0) + ' Ah'); ctl.P = sg('P', [2, 10, 60, 250], o => T(STR.PO[o]));
-    ctl.h = sl('h', 100, 600, 50, v => N(v, 0) + ' m'); ctl.V = sl('V', 0.5, 5, 0.5, v => N(v, 1) + ' Mio. m³');
+    ctl.h = sl('h', 100, 600, 50, v => N(v, 0) + ' m'); ctl.V = sl('V', 0.5, 5, 0.5, v => N(v, 1) + T(L3(' Mio. m³', ' 百万 m³', ' million m³')));
     readout = el('p', { class: 'sim-readout ray-readout' });
     controls.append(...Object.keys(ctl).map(k => ctl[k].el), readout);
   }
@@ -79,13 +79,13 @@ function makeFlat(init) {
     if (Mo === 'solar') {
       const x0 = 50, y0 = 145, W = 260, H = 110; axes(x0, y0, W, H); [0, 30, 60, 90].forEach(a => tx(x0 + a / 90 * W, 156, N(a, 0) + '°', 7));
       tx(x0 - 4, y0 - H + 3, '100 %', 7, 'end');
-      curve(u => Math.cos(u * Math.PI / 2), x0, y0, W, H);
+      if (!st.hide) curve(u => Math.cos(u * Math.PI / 2), x0, y0, W, H);
       if (st.hide) { tx(x0 + st.w / 90 * W, y0 - 40, '?', 16, 'middle', 'var(--text)', 700); return; }
       const c = Math.cos(st.w * Math.PI / 180); s.el('circle', { cx: x0 + st.w / 90 * W, cy: y0 - c * H, r: 4, style: 'fill:#d0632c' }); tx(x0 + st.w / 90 * W + 6, y0 - c * H - 6, N(Math.round(c * 100), 0) + ' %', 8, 'start', 'var(--text)', 700);
     } else if (Mo === 'wind') {
       const x0 = 50, y0 = 145, W = 260, H = 110, Pm = windP(14, st.d); axes(x0, y0, W, H); [0, 4, 8, 12].forEach(v => tx(x0 + v / 14 * W, 156, N(v, 0) + ' m/s', 7));
       tx(x0 - 4, y0 - H + 3, fmtW(Pm), 7, 'end');
-      curve(u => u ** 3, x0, y0, W, H);
+      if (!st.hide) curve(u => u ** 3, x0, y0, W, H);
       if (st.hide) { tx(x0 + st.v / 14 * W, y0 - 50, '?', 16, 'middle', 'var(--text)', 700); return; }
       const f = (st.v / 14) ** 3; s.el('circle', { cx: x0 + st.v / 14 * W, cy: y0 - f * H, r: 4, style: 'fill:#d0632c' }); tx(x0 + st.v / 14 * W - 6, y0 - f * H - 6, fmtW(windP(st.v, st.d)), 8, 'end', 'var(--text)', 700);
     } else if (Mo === 'akku') {

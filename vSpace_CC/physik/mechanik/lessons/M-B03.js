@@ -104,7 +104,7 @@ Lab.lesson({
           explain: { de: 'Eine Balkenwaage vergleicht zwei Massen. Auf dem Mond werden Körper und Wägestücke gleichermaßen schwächer angezogen – das Gleichgewicht bleibt. Ein Federkraftmesser würde dagegen weniger anzeigen.', zh: '天平比较的是两个质量。在月球上，物体和砝码受到的引力同样地减小——平衡不变。而弹簧测力计的示数会变小。', en: 'A beam balance compares two masses. On the Moon the object and the weights are both attracted less strongly by the same factor – the balance stays. A spring balance, however, would show less.' }
         },
         {
-          q: { de: 'Ein Federkraftmesser zeigt auf einem fremden Planeten für 1 kg genau 3,7 N. Wo bist du?', zh: '在一颗陌生的行星上，1 kg 的物体在弹簧测力计上显示 3.7 N。你在哪里？', en: 'On an unknown planet a spring balance shows exactly 3.7 N for 1 kg. Where are you?' },
+          q: { de: 'Du weißt nicht, wo du bist. Ein Federkraftmesser zeigt für 1 kg etwa 3,7 N. Welcher Ort passt dazu?', zh: '你不知道自己在哪个天体上。1 kg 的物体在弹簧测力计上显示约 3.7 N。下面哪个地点符合？', en: 'You do not know where you are. A spring balance shows about 3.7 N for 1 kg. Which place fits?' },
           options: [{ de: 'Auf dem Mars', zh: '火星', en: 'On Mars' }, { de: 'Auf dem Jupiter', zh: '木星', en: 'On Jupiter' }, { de: 'Auf dem Mond', zh: '月球', en: 'On the Moon' }],
           answer: 0,
           explain: { de: 'F / m ist der Ortsfaktor g. 3,7 N/kg passt zum Mars (3,71 N/kg). Auf dem Mond wären es 1,6 N/kg, auf dem Jupiter etwa 24,8 N/kg.', zh: 'F / m 就是当地的 g 值。3.7 N/kg 与火星（3.71 N/kg）相符。月球上是 1.6 N/kg，木星上约为 24.8 N/kg。', en: 'F / m is the local value of g. 3.7 N/kg matches Mars (3.71 N/kg). On the Moon it would be 1.6 N/kg, on Jupiter about 24.8 N/kg.' }

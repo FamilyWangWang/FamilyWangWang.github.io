@@ -6,7 +6,7 @@
    Pulleys and rope are ideal (no mass, no friction). Pulling the rope end by s lifts the load by h = s / n.
    This file holds the physics, the geometry (shared with the 3D view), the controls and the 2D view.
 
-   apply(cfg) keys: setup, n (1…6 weights), s (cm pulled, 0…20), records, locked (any of 'setup','n','s','record')
+   apply(cfg) keys: setup, n (1…6 weights), s (cm pulled, 0…20), hide (bool: F shown as ?), records, locked (any of 'setup','n','s','record')
    state.res = { G, F, nS (supporting rope sections), h, range, dir ('up'|'down') } */
 (function () {
   'use strict';
@@ -117,7 +117,7 @@
 
   window.Sims = window.Sims || {};
   window.Sims.pulley = function (init) {
-    const st = Object.assign({ setup: 'fixed', n: 2, s: 0, records: [], locked: [] }, init);
+    const st = Object.assign({ setup: 'fixed', n: 2, s: 0, hide: false, records: [], locked: [] }, init);
     let api, svg, ctl = {}, readout, status, tableBox, recBtn, clrBtn, hint;
     const locked = k => st.locked.includes(k);
     const fmtN = F => `${N(F, 2)} N`;
@@ -218,16 +218,18 @@
       const a0 = ey + d * 6, a1 = ey + d * 46;
       S('line', { x1: ex + 18, y1: a0, x2: ex + 18, y2: a1 - d * 8, stroke: '#1a9a4a', 'stroke-width': 3 }, svg);
       S('path', { d: `M${ex + 12},${a1 - d * 10} L${ex + 24},${a1 - d * 10} L${ex + 18},${a1} Z`, fill: '#1a9a4a' }, svg);
-      const fT = txt(ex + 30, (a0 + a1) / 2, `F = ${fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
+      const fT = txt(ex + 30, (a0 + a1) / 2, `F = ${st.hide ? '?' : fmtN(r.F)}`, { 'text-anchor': 'start', fill: '#1a9a4a' });
       // next line one real line height lower (the font is larger on phones)
       if (st.s > 0) txt(ex + 30, (a0 + a1) / 2 + Math.max(20, fT.getBBox().height * 0.95), `s = ${cm(st.s)}`, { 'text-anchor': 'start' });
       // right-hand summary
       txt(630, 70, `n = ${r.nS}`, { 'text-anchor': 'end', fill: '#e07a10', class: 'ray-medium' });
-      txt(630, 94, `F = G / ${r.nS}`, { 'text-anchor': 'end' });
-      txt(630, 118, `h = s / ${r.nS}`, { 'text-anchor': 'end' });
+      if (!st.hide) {
+        txt(630, 94, `F = G / ${r.nS}`, { 'text-anchor': 'end' });
+        txt(630, 118, `h = s / ${r.nS}`, { 'text-anchor': 'end' });
+      }
 
       status.textContent = '';
-      readout.textContent = `${T(STR.load)} G = ${fmtN(r.G)}  ·  ${T(STR.force)} F = ${fmtN(r.F)} (${T(r.dir === 'up' ? STR.up : STR.down)})  ·  s = ${cm(st.s)}, h = ${cm1(r.h)}`;
+      readout.textContent = `${T(STR.load)} G = ${fmtN(r.G)}  ·  ${T(STR.force)} F = ${st.hide ? '?' : fmtN(r.F)} (${T(r.dir === 'up' ? STR.up : STR.down)})  ·  s = ${cm(st.s)}, h = ${cm1(r.h)}`;
       recBtn.textContent = '＋ ' + T(STR.record);
       clrBtn.textContent = T(STR.clear);
       clrBtn.hidden = !st.records.length;
@@ -248,7 +250,7 @@
       get state() { return st; },
       geom, R, BAR_Y, FY, SUPPORT, FP,
       mount(stage, controls, a) { api = a; build(stage, controls); update(true); },
-      apply(cfg) { Object.assign(st, cfg); if (cfg.records) st.records = cfg.records.slice(); if (!cfg.locked) st.locked = []; update(true); },
+      apply(cfg) { Object.assign(st, cfg); if (cfg.records) st.records = cfg.records.slice(); if (!cfg.locked) st.locked = []; st.hide = !!cfg.hide; update(true); },
       /** 3D: pull the rope end to s (cm). */
       pullTo(s) { if (locked('s')) return; const v = Math.max(0, Math.min(20, Math.round(s))); if (v !== st.s) { st.s = v; update(); } },
       record() {

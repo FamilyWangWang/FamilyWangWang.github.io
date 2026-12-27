@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { m: 200, h: 25, s: 0, parts: false, records: [], locked: ['m', 'h', 's', 'parts', 'record'] },
+      sim: { m: 200, h: 25, s: 0, parts: false, hide: true, records: [], locked: ['m', 'h', 's', 'parts', 'record'] },
       text: {
         de: 'Rampen für Rollstühle, Serpentinenstraßen im Gebirge, ein Brett zum Hochrollen einer Schubkarre: Das alles sind [[schiefe_ebene]]n. Wozu sind sie gut?\n\nIm Versuch steht ein Wagen mit leichtgängigen Rädern auf einem Brett. Zusammen mit einer Auflegemasse hat er m = 200 g, also die [[gewichtskraft]] **G = 1,96 N**. Hängst du ihn senkrecht an den Kraftmesser, zeigt dieser 1,96 N.\n\nDer Weg von der Marke A zur Marke B ist **l = 50 cm** lang. Das Stativ hebt B um **h = 25 cm** über A. Der Kraftmesser zieht den Wagen **parallel zum Brett**.',
         zh: '轮椅坡道、山区的盘山公路、把手推车推上去用的木板：这些都是[[schiefe_ebene]]。它们有什么用呢？\n\n实验中，一辆轮子很灵活的小车停在木板上。加上一个配重，它的质量是 m = 200 g，所以[[gewichtskraft]] **G = 1.96 N**。如果把它竖直挂在测力计上，读数就是 1.96 N。\n\n从标记 A 到标记 B 的路程是 **l = 50 cm**。支架把 B 抬到比 A 高 **h = 25 cm** 的地方。测力计**沿木板方向**拉小车。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['m', 'h', 's', 'parts', 'record'] },
+      sim: { hide: true, locked: ['m', 'h', 's', 'parts', 'record'] },
       text: {
         de: 'B liegt halb so hoch, wie der Weg l lang ist (h = 25 cm, l = 50 cm). Welche Kraft brauchst du, um den Wagen (G = 1,96 N) langsam hochzuziehen?',
         zh: 'B 的高度是路程 l 的一半（h = 25 cm，l = 50 cm）。要把小车（G = 1.96 N）慢慢拉上去，需要多大的力？',
@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { m: 400, h: 10, s: 0, locked: ['m', 'h', 's', 'parts', 'record'] },
+      sim: { m: 400, h: 10, s: 0, hide: true, locked: ['m', 'h', 's', 'parts', 'record'] },
       text: {
         de: 'Jetzt liegen mehr Massestücke auf dem Wagen: m = 400 g, G = 3,92 N. Die Höhe ist h = 10 cm. Welche Zugkraft erwartest du?',
         zh: '现在小车上加了更多配重：m = 400 g，G = 3.92 N。高度 h = 10 cm。你预计拉力是多少？',

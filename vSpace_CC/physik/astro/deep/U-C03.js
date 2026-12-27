@@ -46,7 +46,7 @@ Then came the Big Dipper. From the Earth it looks like a box with a handle. From
 
 Ein Vergleich: Auf einer langen, geraden Straße siehst du nachts zwei Laternen genau hintereinander. Sie scheinen dicht beisammen zu stehen, doch die eine ist vielleicht 50 m, die andere 500 m weit weg. Erst wenn du dich zur Seite bewegst, trennen sie sich. Genau das zeigt die Ansicht „von der Seite“: Du blickst aus einer anderen Richtung auf dieselben Sterne.
 
-Ein Sternbild ist also eine **Projektion** auf die Himmelskugel. Wer von einem anderen Stern aus in den Himmel schaut, sieht andere Nachbarn und damit ganz andere Muster. Dass wir im Orion einen Jäger sehen, liegt an unserem Blickpunkt und an der Fantasie der Menschen – nicht an einer Ordnung im Raum.
+Ein Sternbild ist also eine **Projektion** auf die Himmelskugel. Wer von einem weit entfernten Stern aus in den Himmel schaut, sieht andere Nachbarn und damit ganz andere Muster. Dass wir im Orion einen Jäger sehen, liegt an unserem Blickpunkt und an der Fantasie der Menschen – nicht an einer Ordnung im Raum.
 
 Die Entfernung misst man in Lichtjahren. Ein **Lichtjahr** ist keine Zeit, sondern eine Strecke: die, die das Licht in einem Jahr zurücklegt, etwa 9,46 Billionen km. Daraus folgt etwas Wichtiges: Das Licht von Rigel (860 Lj) war etwa 860 Jahre unterwegs. Wir sehen den Stern so, wie er vor etwa 860 Jahren war. Das Licht von Alnilam ist sogar etwa 2000 Jahre alt.
 
@@ -55,7 +55,7 @@ Und der Wagen? Fünf seiner Sterne sind etwa gleich weit weg **und** ziehen geme
 
 打个比方：夜里你在一条又长又直的马路上看到两盏路灯正好一前一后。它们看起来靠得很近，但一盏也许离你 50 m，另一盏离你 500 m。你向旁边走几步，它们才会分开。“从侧面”这个视角正是如此：你从另一个方向去看同样的星星。
 
-所以星座是投影在天球上的**投影图**。如果从另一颗恒星上望向天空，会看到另外的邻居，也就是完全不同的图案。我们在猎户座里看到一位猎人，是因为我们所处的观察点，也因为人的想象——并不是因为空间里真有这样的秩序。
+所以星座是投影在天球上的**投影图**。如果从一颗很远的恒星上望向天空，会看到另外的邻居，也就是完全不同的图案。我们在猎户座里看到一位猎人，是因为我们所处的观察点，也因为人的想象——并不是因为空间里真有这样的秩序。
 
 距离用光年来量。**光年**不是时间，而是长度：光一年走的距离，约 9.46 万亿 km。由此得出重要的一点：参宿七（860 光年）的光走了大约 860 年。我们看到的是它大约 860 年前的样子。参宿二的光甚至已经走了大约 2000 年。
 
@@ -64,7 +64,7 @@ Und der Wagen? Fünf seiner Sterne sind etwa gleich weit weg **und** ziehen geme
 
 A comparison: at night, on a long straight road, you see two street lamps exactly one behind the other. They seem to stand close together, but one may be 50 m away and the other 500 m. Only when you step sideways do they separate. This is just what the view "from the side" shows: you look at the same stars from another direction.
 
-A constellation is therefore a **projection** onto the celestial sphere. Someone who looks at the sky from another star sees other neighbours and so quite different patterns. That we see a hunter in Orion is due to our viewpoint and to people's imagination – not to an order in space.
+A constellation is therefore a **projection** onto the celestial sphere. Someone who looks at the sky from a far-away star sees other neighbours and so quite different patterns. That we see a hunter in Orion is due to our viewpoint and to people's imagination – not to an order in space.
 
 Distance is measured in light years. A **light year** is not a time but a distance: the one light travels in a year, about 9.46 trillion km. An important consequence: the light from Rigel (860 ly) was on its way for about 860 years. We see the star as it was about 860 years ago. The light from Alnilam is even about 2000 years old.
 
@@ -111,7 +111,7 @@ And the Dipper? Five of its stars are at about the same distance **and** move th
 
 **Blick in die Vergangenheit:** Wenn du Rigel ansiehst, siehst du Licht, das vor etwa 860 Jahren losgeschickt wurde. Je weiter ein Stern entfernt ist, desto älter ist sein Licht. Der Himmel ist also kein Standbild, sondern eine Mischung aus verschieden alten Bildern.
 
-**Im Raumschiff:** Fliegt man zu einem anderen Stern, verschieben sich die Sterne gegeneinander, und die Sternbilder lösen sich auf. Wie man solche Sternentfernungen überhaupt misst, ist ein eigenes Thema.
+**Im Raumschiff:** Fliegt man zu einem weit entfernten Stern, verschieben sich die Sterne gegeneinander, und die Sternbilder lösen sich auf. Wie man solche Sternentfernungen überhaupt misst, ist ein eigenes Thema.
 
 In der nächsten Lektion, „Wie groß sind Sterne? Zwerge und Riesen im Vergleich“, geht es um die Größe der Sterne selbst: Beteigeuze und Rigel in Orion gehören zu den Riesen.`,
     zh: `**辨别方向：** 几乎人人都认识北斗七星。把天璇到天枢的连线向天枢方向延长约五倍，就能找到北极星，也就找到了北方。这行得通，是因为图案在一个人的一生中几乎不变。
@@ -120,7 +120,7 @@ In der nächsten Lektion, „Wie groß sind Sterne? Zwerge und Riesen im Verglei
 
 **看向过去：** 你看参宿七时，看到的是大约 860 年前发出的光。星星越远，它的光就越“老”。所以夜空不是一幅静止的画，而是由新旧不同的画面拼成的。
 
-**在飞船上：** 如果飞向另一颗恒星，星星之间的相对位置会改变，星座就会散开。人们怎样量出这样的恒星距离，是另外一个话题。
+**在飞船上：** 如果飞向一颗很远的恒星，星星之间的相对位置会改变，星座就会散开。人们怎样量出这样的恒星距离，是另外一个话题。
 
 下一课“恒星有多大？矮星与巨星的比较”讲的是恒星本身的大小：猎户座里的参宿四和参宿七都属于巨星。`,
     en: `**Finding your way:** almost everyone knows the Big Dipper. If you extend the line from Merak through Dubhe about five times, you find the pole star, and so the direction north. This works because the patterns hardly change in a lifetime.
@@ -129,7 +129,7 @@ In der nächsten Lektion, „Wie groß sind Sterne? Zwerge und Riesen im Verglei
 
 **A look into the past:** when you look at Rigel you see light that was sent out about 860 years ago. The farther a star is, the older its light. So the sky is not a still picture but a mixture of pictures of different age.
 
-**On a spaceship:** if you fly to another star, the stars shift against each other and the constellations dissolve. How such star distances are measured at all is a topic of its own.
+**On a spaceship:** if you fly to a far-away star, the stars shift against each other and the constellations dissolve. How such star distances are measured at all is a topic of its own.
 
 The next lesson, "How big are stars? Dwarfs and giants compared", is about the size of the stars themselves: Betelgeuse and Rigel in Orion are among the giants.`
   },

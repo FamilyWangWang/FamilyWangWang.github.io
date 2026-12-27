@@ -106,7 +106,7 @@ function makeFlat(init) {
       const x0 = 50, y0 = 140, W = 270, H = 110, Pm = wheelP(400, 6) / 1000, X = q => x0 + q / 400 * W, Y = p => y0 - p / Pm * H;
       line(x0, y0, x0 + W, y0, 'stroke:var(--muted)'); line(x0, y0, x0, y0 - H, 'stroke:var(--muted)');
       [0, 100, 200, 300, 400].forEach(q => tx(X(q), y0 + 11, N(q, 0) + ' L/s', 7)); [0, 5, 10, 15].forEach(p => tx(x0 - 4, Y(p) + 3, N(p, 0) + ' kW', 7, 'end'));
-      s.el('polyline', { points: [0, 400].map(q => X(q) + ',' + Y(wheelP(q, st.H) / 1000)).join(' '), style: 'fill:none;stroke:#2f6fae;stroke-width:2' });
+      if (!st.hide) s.el('polyline', { points: [0, 400].map(q => X(q) + ',' + Y(wheelP(q, st.H) / 1000)).join(' '), style: 'fill:none;stroke:#2f6fae;stroke-width:2' });
       if (!st.hide) { const p = wheelP(st.Q, st.H) / 1000; s.el('circle', { cx: X(st.Q), cy: Y(p), r: 4, style: 'fill:#d0632c' }); tx(X(st.Q), Y(p) - 7, N(rd(p, 2), 2) + ' kW', 8, 'middle', 'var(--text)', 700); }
     }
   }

@@ -168,7 +168,7 @@ function createView(container, flat) {
 
   bench.onFrame(dt => {
     const st = flat.state, r = st.res;
-    const wantExt = r.F / r.range;
+    const wantExt = st.hide ? 0 : r.F / r.range;
     const before = shownS + ':' + ext.toFixed(4);
     shownS += (st.s - shownS) * Math.min(1, dt * 10);
     if (Math.abs(st.s - shownS) < 0.01) shownS = st.s;
@@ -182,7 +182,7 @@ function createView(container, flat) {
   function sync() {
     const st = flat.state, r = st.res;
     setMeterRange(meter, r.range);
-    fLab.text = `${I18N.num(r.F, 2)} N`;
+    fLab.text = st.hide ? 'F = ?' : `${I18N.num(r.F, 2)} N`;
     key = '';
   }
   return { sync, bench };

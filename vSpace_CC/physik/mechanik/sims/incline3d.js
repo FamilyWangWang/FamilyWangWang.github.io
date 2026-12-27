@@ -165,7 +165,7 @@ function createView(container, flat) {
     if (Math.abs(want - ang) < 1e-4) ang = want;
     shownS += (st.s - shownS) * Math.min(1, dt * 8);
     if (Math.abs(st.s - shownS) < 0.02) shownS = st.s;
-    const wantExt = r.F / r.range;
+    const wantExt = st.hide ? 0 : r.F / r.range;
     ext += (wantExt - ext) * Math.min(1, dt * 8);
     if (Math.abs(wantExt - ext) < 1e-4) ext = wantExt;
 
@@ -202,7 +202,7 @@ function createView(container, flat) {
     setMeterRange(meter, r.range);
     const nd = Math.round(st.m / 100) - 1;
     cart.userData.discs.forEach((d, i) => setOn(d, i < nd));
-    fLab.text = `${I18N.num(r.F, 2)} N`;
+    fLab.text = st.hide ? 'F = ?' : `${I18N.num(r.F, 2)} N`;
     hLab.text = `h = ${I18N.num(st.h, 0)} cm`;
   }
   return { sync, bench };

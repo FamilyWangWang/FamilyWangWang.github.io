@@ -174,7 +174,7 @@
         const rr = Math.hypot(st.x, st.y);
         if (Math.hypot(st.x - last[0], st.y - last[1]) > rr * 0.01) st.path.push([st.x, st.y]);
         if (st.mode === 'cannon') {
-          if (rr < 1) { const k = 1 / rr; st.x *= k; st.y *= k; st.path.push([st.x, st.y]); st.phase = 'done'; st.status = 'crash'; }
+          if (rr < 0.997) { const k = 0.997 / rr; st.x *= k; st.y *= k; st.path.push([st.x, st.y]); st.phase = 'done'; st.status = 'crash'; }
           else if (rr > Math.max(12, st.r0 * 3) && st.vx * st.x + st.vy * st.y > 0 && energy() >= 0) { st.phase = 'done'; st.status = 'escape'; }
           else if (st.revs >= 3) { st.phase = 'done'; st.status = 'orbit'; }
         } else if (st.revs >= 2 && st.planet !== 'halley') { st.phase = 'done'; }

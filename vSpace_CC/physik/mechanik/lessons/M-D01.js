@@ -62,9 +62,9 @@ Lab.lesson({
       },
       goal: s => [1.0, 1.5, 2.0].every(v => s.records.some(r => r.mode === 'horiz' && r.v0 === v)),
       done: {
-        de: 'Wurfweiten 40 cm, 61 cm und 81 cm, die Flugzeit ist jedes Mal 0,404 s. Doppelte Geschwindigkeit – doppelte Weite:\n\n<span class="formula">x<sub>W</sub> = v₀ · √(2H / g)</span>\n\nIn der Tabelle ist x<sub>W</sub> / v₀ jedes Mal etwa 0,40 s – das ist die Fallzeit.',
-        zh: '射程分别是 40 cm、61 cm 和 81 cm，飞行时间每次都是 0.404 s。速度加倍，射程也加倍：\n\n<span class="formula">x<sub>W</sub> = v₀ · √(2H / g)</span>\n\n表格中 x<sub>W</sub> / v₀ 每次都约为 0.40 s——这就是下落时间。',
-        en: 'Ranges 40 cm, 61 cm and 81 cm; the flight time is 0.404 s each time. Twice the speed – twice the range:\n\n<span class="formula">x<sub>W</sub> = v₀ · √(2H / g)</span>\n\nIn the table x<sub>W</sub> / v₀ is about 0.40 s each time – that is the fall time.'
+        de: 'Wurfweiten 40 cm, 61 cm und 81 cm, die Flugzeit ist jedes Mal 0,404 s. Doppelte Geschwindigkeit – doppelte Weite:\n\n<span class="formula">x<sub>W</sub> = v₀ · √(2H / g)</span>\n\nIn der Tabellenzeile R / v₀ (R = Wurfweite) steht jedes Mal etwa 0,4 s – das ist die Fallzeit (kleine Abweichungen kommen vom Runden auf ganze cm).',
+        zh: '射程分别是 40 cm、61 cm 和 81 cm，飞行时间每次都是 0.404 s。速度加倍，射程也加倍：\n\n<span class="formula">x<sub>W</sub> = v₀ · √(2H / g)</span>\n\n表格中 R / v₀ 一行（R 表示射程）每次都约为 0.4 s——这就是下落时间（微小差别来自射程取整到厘米）。',
+        en: 'Ranges 40 cm, 61 cm and 81 cm; the flight time is 0.404 s each time. Twice the speed – twice the range:\n\n<span class="formula">x<sub>W</sub> = v₀ · √(2H / g)</span>\n\nIn the table the row R / v₀ (R = range) is about 0.4 s each time – that is the fall time (the small differences come from rounding to whole cm).'
       }
     },
     {

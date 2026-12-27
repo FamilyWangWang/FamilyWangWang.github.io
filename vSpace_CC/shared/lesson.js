@@ -113,6 +113,8 @@
         }
         // 'hide' belongs to a single step (predict steps); never carry it over from earlier steps.
         merged.hide = (step.sim && step.sim.hide) || false; // true, or a list for sims that hide single values
+        // The same holds for 'hideF', 'hideE' …: only the step that sets such a key hides something.
+        for (const k in merged) if (/^hide./.test(k) && !(step.sim && k in step.sim)) merged[k] = false;
         this.sim.apply(merged);
       }
       // A task whose goal already holds on entry (e.g. "read the value") counts as done.

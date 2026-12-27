@@ -110,7 +110,7 @@ Lab.lesson({
       type: 'quiz',
       questions: [
         {
-          q: { de: 'Eine Feder wird mit 2 N um 4 cm gedehnt. Wie weit mit 5 N?', zh: '一根弹簧受 2 N 的力伸长 4 cm。受 5 N 的力伸长多少？', en: 'A spring stretches 4 cm with 2 N. How far with 5 N?' },
+          q: { de: 'Eine Feder wird mit 2 N um 4 cm gedehnt. Wie weit mit 5 N? (Es gilt das hookesche Gesetz.)', zh: '一根弹簧受 2 N 的力伸长 4 cm。受 5 N 的力伸长多少？（胡克定律成立。）', en: 'A spring stretches 4 cm with 2 N. How far with 5 N? (Hooke\'s law holds.)' },
           options: [{ de: '10 cm', zh: '10 cm', en: '10 cm' }, { de: '7 cm', zh: '7 cm', en: '7 cm' }, { de: '20 cm', zh: '20 cm', en: '20 cm' }],
           answer: 0,
           explain: { de: '2,5-fache Kraft → 2,5-fache Verlängerung: 2,5 · 4 cm = 10 cm.', zh: '力变为 2.5 倍，伸长量也变为 2.5 倍：2.5 × 4 cm = 10 cm。', en: '2.5 times the force → 2.5 times the extension: 2.5 · 4 cm = 10 cm.' }

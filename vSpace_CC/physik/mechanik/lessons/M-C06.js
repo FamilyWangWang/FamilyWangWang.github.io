@@ -77,9 +77,9 @@ Lab.lesson({
       },
       goal: s => [10, 40].every(h => s.records.some(r => r.ball === 'steel' && r.h === h && !r.fric)),
       done: {
-        de: 'Jedes Mal ist E<sub>kin</sub> unten so groß wie E<sub>pot</sub> oben. Aus ½ · m · v² = m · g · h folgt\n\n<span class="formula">v = √(2 · g · h)</span>\n\nViermal so hoch (40 cm statt 10 cm) ergibt doppelte Geschwindigkeit: 2,80 m/s statt 1,40 m/s.',
-        zh: '每次底端的 E<sub>kin</sub> 都等于顶端的 E<sub>pot</sub>。由 ½ · m · v² = m · g · h 可以得到\n\n<span class="formula">v = √(2 · g · h)</span>\n\n高度变成四倍（40 cm 而不是 10 cm），速度变成两倍：2.80 m/s 而不是 1.40 m/s。',
-        en: 'Each time E<sub>kin</sub> at the bottom is as large as E<sub>pot</sub> at the top. From ½ · m · v² = m · g · h it follows that\n\n<span class="formula">v = √(2 · g · h)</span>\n\nFour times as high (40 cm instead of 10 cm) gives twice the speed: 2.80 m/s instead of 1.40 m/s.'
+        de: 'Jedes Mal ist E<sub>kin</sub> unten so groß wie E<sub>pot</sub> oben (bis auf wenige mJ, weil Δt gerundet ist). Aus ½ · m · v² = m · g · h folgt\n\n<span class="formula">v = √(2 · g · h)</span>\n\nViermal so hoch (40 cm statt 10 cm) ergibt doppelte Geschwindigkeit: 2,80 m/s statt 1,40 m/s.',
+        zh: '每次底端的 E<sub>kin</sub> 都等于顶端的 E<sub>pot</sub>（由于 Δt 经过舍入，会相差几 mJ）。由 ½ · m · v² = m · g · h 可以得到\n\n<span class="formula">v = √(2 · g · h)</span>\n\n高度变成四倍（40 cm 而不是 10 cm），速度变成两倍：2.80 m/s 而不是 1.40 m/s。',
+        en: 'Each time E<sub>kin</sub> at the bottom is as large as E<sub>pot</sub> at the top (apart from a few mJ, because Δt is rounded). From ½ · m · v² = m · g · h it follows that\n\n<span class="formula">v = √(2 · g · h)</span>\n\nFour times as high (40 cm instead of 10 cm) gives twice the speed: 2.80 m/s instead of 1.40 m/s.'
       }
     },
     {

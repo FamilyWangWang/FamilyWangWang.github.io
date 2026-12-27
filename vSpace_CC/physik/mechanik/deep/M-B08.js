@@ -2,9 +2,9 @@
 Lab.deep({
   id: 'M-B08',
   lead: {
-    de: 'Reibung entsteht, wenn sich zwei Oberflächen berühren und aufeinander verschoben werden sollen. Die [[reibungskraft]] wirkt immer **gegen** die Bewegung. Auf waagerechter Unterlage gilt für die Gleitreibung trockener, fester Flächen: **F<sub>R</sub> = μ · F<sub>N</sub>** – sie hängt vom Andruck und von den Oberflächen ab, nicht von der Größe der Auflagefläche.',
-    zh: '两个相互接触的表面要相对滑动时，就会产生摩擦。[[reibungskraft]]总是**阻碍**运动。在水平面上，干燥、坚硬的表面之间的滑动摩擦力满足 **F<sub>R</sub> = μ · F<sub>N</sub>**——它取决于压力和接触面的材料，而与接触面积的大小无关。',
-    en: 'Friction arises when two surfaces touch and are supposed to slide over each other. The [[reibungskraft]] always acts **against** the motion. On a level surface the sliding friction between dry, solid surfaces obeys **F<sub>R</sub> = μ · F<sub>N</sub>** – it depends on the pressing force and on the surfaces, not on the size of the contact area.'
+    de: 'Reibung entsteht, wenn sich zwei Oberflächen berühren und aufeinander verschoben werden sollen. Die [[reibungskraft]] wirkt immer **gegen das Rutschen** der beiden Flächen aneinander. Auf waagerechter Unterlage gilt für die Gleitreibung trockener, fester Flächen: **F<sub>R</sub> = μ · F<sub>N</sub>** – sie hängt vom Andruck und von den Oberflächen ab, nicht von der Größe der Auflagefläche.',
+    zh: '两个相互接触的表面要相对滑动时，就会产生摩擦。[[reibungskraft]]总是**阻碍**两个表面之间的相对滑动。在水平面上，干燥、坚硬的表面之间的滑动摩擦力满足 **F<sub>R</sub> = μ · F<sub>N</sub>**——它取决于压力和接触面的材料，而与接触面积的大小无关。',
+    en: 'Friction arises when two surfaces touch and are supposed to slide over each other. The [[reibungskraft]] always acts **against the sliding** of the two surfaces over each other. On a level surface the sliding friction between dry, solid surfaces obeys **F<sub>R</sub> = μ · F<sub>N</sub>** – it depends on the pressing force and on the surfaces, not on the size of the contact area.'
   },
   seen: {
     de: `Ein Holzklotz (200 g) lag auf einem Holzbrett. Seine Gewichtskraft beträgt G = 1,96 N; sie drückt ihn auf das Brett, also ist F<sub>N</sub> = 1,96 N. Du hast ihn mit dem Kraftmesser langsam nach rechts gezogen. Die Anzeige stieg bis **0,98 N**, und der Klotz bewegte sich keinen Millimeter: Die [[haftreibung]] hielt gegen. Dann riss er los, und die Anzeige fiel auf **0,69 N**. Das ist die [[gleitreibung]].

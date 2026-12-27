@@ -91,8 +91,8 @@ function makeFlat(init) {
       const i = ratio(st.z1, st.z2); s.el('rect', { x: 50, y: 90, width: Math.min(i, 3.25) * 80, height: 22, style: 'fill:#2f6fae;opacity:0.85' }); tx(54 + Math.min(i, 3.25) * 80, 105, N(Math.round(i * 100) / 100, 2), 8, 'start', 'var(--text)', 700);
       line(X(1), 80, X(1), 120, 'stroke:var(--muted);stroke-dasharray:3 3');
     } else if (Mo === 'anhalt') {
-      const sc = 2.5, x0 = 20, y = 90; line(10, y + 16, 330, y + 16, 'stroke:var(--muted)');
-      [0, 20, 40, 60, 80, 100, 120].forEach(d => { line(x0 + d * sc, y + 14, x0 + d * sc, y + 18, 'stroke:var(--muted)'); tx(x0 + d * sc, y + 28, N(d, 0) + ' m', 6.5); });
+      const dMax = Math.max(120, Math.ceil((reactD(st.v, st.tr) + brakeD(st.v, st.strasse)) / 60) * 60), sc = 300 / dMax, x0 = 20, y = 90; line(10, y + 16, 330, y + 16, 'stroke:var(--muted)');
+      [0, 1, 2, 3, 4, 5, 6].map(i => i * dMax / 6).forEach(d => { line(x0 + d * sc, y + 14, x0 + d * sc, y + 18, 'stroke:var(--muted)'); tx(x0 + d * sc, y + 28, N(d, 0) + ' m', 6.5); });
       if (st.hide) { tx(170, 70, '?', 16, 'middle', 'var(--text)', 700); return; }
       const r = reactD(st.v, st.tr), b = brakeD(st.v, st.strasse), wR = Math.min(r * sc, 300), wB = Math.max(0, Math.min((r + b) * sc, 300) - wR);
       s.el('rect', { x: x0, y, width: wR, height: 12, style: 'fill:#e0b23a' }); s.el('rect', { x: x0 + wR, y, width: wB, height: 12, style: 'fill:#d0632c' });
@@ -101,7 +101,7 @@ function makeFlat(init) {
       const w = recoil(st.M, st.m), y = 95; line(20, y + 20, 320, y + 20, 'stroke:var(--muted)');
       s.el('rect', { x: 150, y: y - 30, width: 18, height: 46, style: 'fill:#2f6fae' }); s.el('circle', { cx: 200, cy: y - 10, r: 4 + st.m * 1.2, style: 'fill:#d0632c' });
       line(210, y - 10, 300, y - 10, 'stroke:#d0632c;stroke-width:2'); tx(300, y - 16, '10 m/s', 7.5, 'end', 'var(--text)', 600);
-      if (!st.hide) { const L = w * 120; line(150, y + 8, 150 - L, y + 8, 'stroke:#2f6fae;stroke-width:2'); tx(146 - L, y + 4, N(Math.round(w * 100) / 100, 2) + ' m/s', 7.5, 'end', 'var(--text)', 600); }
+      if (!st.hide) { const L = w * 70; line(150, y + 8, 150 - L, y + 8, 'stroke:#2f6fae;stroke-width:2'); tx(146 - L, y + 4, N(Math.round(w * 100) / 100, 2) + ' m/s', 7.5, 'end', 'var(--text)', 600); }
       else tx(110, y + 10, '?', 14, 'middle', 'var(--text)', 700);
     }
   }
@@ -190,7 +190,7 @@ function createView(container, flat) {
       label(2, V3(0, 0.05 + 0.3 * hs + 0.13, 0), N(st.M, 0) + ' kg'); label(3, V3(0.5, 0.05 + 0.24 * hs - 0.06, 0), N(st.m, 0) + ' kg');
     }
   }
-  bench.onFrame(dt => { if (g1) { const w = dt * 1.2; g1.rotation.z -= w; g2.rotation.z -= w * rat; wheel.rotation.z -= w * rat; } });
+  bench.onFrame(dt => { if (g1 && !flat.state.hide) { const w = dt * 1.2; g1.rotation.z -= w; g2.rotation.z -= w * rat; wheel.rotation.z -= w * rat; } });
   return { sync, bench };
 }
 

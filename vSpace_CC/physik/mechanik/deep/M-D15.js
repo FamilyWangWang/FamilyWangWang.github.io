@@ -2,9 +2,9 @@
 Lab.deep({
   id: 'M-D15',
   lead: {
-    de: 'Ein ideales, frei schwingendes Pendel behält seine Schwingungsebene im Raum bei – der Faden zieht nur längs, nie quer zur Ebene. Die Erde dreht sich aber unter dem Pendel weg. Für einen Beobachter am Boden dreht sich die Ebene deshalb mit der Rate **15,04°/h · sin φ**. So lässt sich die Erdrotation beweisen, ohne in den Himmel zu schauen.',
-    zh: '理想的、自由摆动的摆会在空间中保持它的摆动平面——摆线只沿线方向拉，从不垂直于该平面施力。可是地球在摆的下方转开了。因此对站在地面上的观察者来说，摆动平面以 **15.04°/小时 · sin φ** 的速率转动。这样就不用看天空，也能证明地球在自转。',
-    en: 'An ideal, freely swinging pendulum keeps its plane of swing in space – the wire pulls only along itself, never across the plane. But the Earth turns away beneath the pendulum. For an observer on the floor the plane therefore turns at the rate **15.04°/h · sin φ**. This proves the rotation of the Earth without looking at the sky.'
+    de: 'Am Pol behält ein ideales, frei schwingendes Pendel seine Schwingungsebene im Raum bei – der Faden zieht nur längs, nie quer zur Ebene. Die Erde dreht sich aber unter dem Pendel weg. Für einen Beobachter am Boden dreht sich die Ebene deshalb mit der Rate **15,04°/h · sin φ**. So lässt sich die Erdrotation beweisen, ohne in den Himmel zu schauen.',
+    zh: '在极点，理想的、自由摆动的摆会在空间中保持它的摆动平面——摆线只沿线方向拉，从不垂直于该平面施力。可是地球在摆的下方转开了。因此对站在地面上的观察者来说，摆动平面以 **15.04°/小时 · sin φ** 的速率转动。这样就不用看天空，也能证明地球在自转。',
+    en: 'At a pole, an ideal, freely swinging pendulum keeps its plane of swing in space – the wire pulls only along itself, never across the plane. But the Earth turns away beneath the pendulum. For an observer on the floor the plane therefore turns at the rate **15.04°/h · sin φ**. This proves the rotation of the Earth without looking at the sky.'
   },
   seen: {
     de: `Zuerst hast du das Pendel am Breitengrad φ = 49° beobachtet, ungefähr der Breite von Paris. Im Diagramm war die Schwingungsrichtung alle 2 Stunden eingezeichnet. Pro Stunde dreht sie sich um 15,04°/h · sin 49° ≈ 11,35°, in 2 Stunden also um etwa 22,7° – und zwar im Uhrzeigersinn, von oben gesehen. Nach 10 Stunden sind es rund 113,5°.
@@ -36,7 +36,7 @@ At the **equator** (φ = 0°) the plane stood still: sin 0° = 0. And for the la
 The farther from the pole, the slower the plane turns.`
   },
   why: {
-    de: `Beginne mit dem [[traegheitsgesetz]]: Ohne Kraft quer zur Bewegung ändert ein Körper seine Richtung nicht. Beim [[fadenpendel]] wirkt auf die Kugel nur die Gewichtskraft und die Zugkraft des Fadens. Beide liegen in der senkrechten Ebene, in der das Pendel schwingt. Quer zu dieser Ebene fehlt jede Kraft. Wenn das Pendel idealisiert reibungsfrei schwingt, behält es seine Ebene daher bei – bezogen auf die Sterne, also auf ein [[inertialsystem]].
+    de: `Beginne mit dem [[traegheitsgesetz]]: Ohne Kraft quer zur Bewegung ändert ein Körper seine Richtung nicht. Beim [[fadenpendel]] wirkt auf die Kugel nur die Gewichtskraft und die Zugkraft des Fadens. Beide liegen in der senkrechten Ebene, in der das Pendel schwingt. Quer zu dieser Ebene fehlt jede Kraft. Wenn das Pendel idealisiert reibungsfrei schwingt, wird seine Ebene daher nicht einfach mitgedreht. Am Pol bleibt sie sogar ganz fest – bezogen auf die Sterne, also auf ein [[inertialsystem]]. An anderen Orten kippt die Senkrechte mit der Erde mit, und die Ebene muss dieser Kippung folgen.
 
 Der Boden gehört nicht dazu. Er ist an die Erde gebunden und dreht sich in 23,93 h einmal um die Erdachse. Wer auf dem Boden steht, sieht darum die Ebene sich drehen, obwohl sich das Pendel nicht gedreht hat.
 
@@ -47,7 +47,7 @@ Am **Äquator** liegt die Erdachse waagerecht, parallel zum Boden. Der Boden kip
 Dazwischen zählt nur der Teil der Erddrehung, der um die Senkrechte des Ortes dreht. Er ist umso kleiner, je flacher der Boden zur Erdachse liegt, und das beschreibt der Faktor sin φ.
 
 Für die Beschreibung im mitdrehenden System der Erde braucht man eine Scheinkraft, die [[corioliskraft]]. Sie lenkt das Pendel auf der Nordhalbkugel nach rechts ab. Beides ist dieselbe Physik, nur aus zwei Blickwinkeln.`,
-    zh: `先看[[traegheitsgesetz]]：只要没有垂直于运动方向的力，物体就不会改变方向。[[fadenpendel]]的摆球只受重力和摆线的拉力。两者都在摆动所在的竖直平面内。垂直于这个平面的力完全没有。所以理想的、没有摩擦的摆会保持它的平面——相对于恒星，也就是相对于一个[[inertialsystem]]。
+    zh: `先看[[traegheitsgesetz]]：只要没有垂直于运动方向的力，物体就不会改变方向。[[fadenpendel]]的摆球只受重力和摆线的拉力。两者都在摆动所在的竖直平面内。垂直于这个平面的力完全没有。所以理想的、没有摩擦的摆，它的平面不会简单地跟着地球转。在极点，它甚至完全固定不动——相对于恒星，也就是相对于一个[[inertialsystem]]。在其他地方，竖直方向随地球一起倾转，平面必须跟着这种倾转。
 
 地面不属于惯性系。它固定在地球上，23.93 小时绕地轴转一圈。所以站在地面上的人看到平面在转，尽管摆本身并没有转。
 
@@ -58,7 +58,7 @@ Für die Beschreibung im mitdrehenden System der Erde braucht man eine Scheinkra
 在两者之间，只有绕当地竖直方向转动的那一部分地球自转起作用。地面相对于地轴越平，这一部分就越小，这就是因子 sin φ。
 
 在随地球转动的参考系里描述，需要一种惯性力，即[[corioliskraft]]。它在北半球把摆向右偏。这是同一种物理，只是从两个角度来看。`,
-    en: `Start with the [[traegheitsgesetz]]: without a force across its motion, a body does not change direction. On a [[fadenpendel]] the bob feels only its weight and the pull of the wire. Both lie in the vertical plane in which the pendulum swings. Across this plane there is no force at all. If the pendulum swings ideally without friction, it keeps its plane – relative to the stars, that is, to an [[inertialsystem]].
+    en: `Start with the [[traegheitsgesetz]]: without a force across its motion, a body does not change direction. On a [[fadenpendel]] the bob feels only its weight and the pull of the wire. Both lie in the vertical plane in which the pendulum swings. Across this plane there is no force at all. If the pendulum swings ideally without friction, its plane is therefore not simply turned along with the Earth. At a pole it even stays completely fixed – relative to the stars, that is, to an [[inertialsystem]]. Elsewhere the vertical tilts along with the Earth, and the plane has to follow this tilt.
 
 The floor does not belong to it. It is tied to the Earth and turns once about the Earth's axis in 23.93 h. Someone standing on the floor therefore sees the plane turn, although the pendulum itself has not turned.
 
@@ -115,9 +115,9 @@ To describe it in the co-rotating frame of the Earth you need an apparent force,
     {
       claim: { de: '„Die Erddrehung schiebt das Pendel zur Seite und dreht so seine Ebene.“', zh: '“地球自转把摆推向一边，从而转动了它的平面。”', en: '"The Earth\'s rotation pushes the pendulum sideways and turns its plane."' },
       fix: {
-        de: 'Es gibt keine Kraft, die das Pendel quer zu seiner Ebene schiebt. Die Ebene bleibt im Raum, relativ zu den Sternen, unverändert. Gedreht wird der Boden, nicht das Pendel.',
-        zh: '没有任何力把摆垂直于它的平面推开。摆动平面在空间中，也就是相对于恒星，保持不变。转动的是地面，而不是摆。',
-        en: 'No force pushes the pendulum across its plane. The plane stays unchanged in space, relative to the stars. It is the floor that turns, not the pendulum.'
+        de: 'Es gibt keine Kraft, die das Pendel quer zu seiner Ebene schiebt. Am Pol bleibt die Ebene im Raum, relativ zu den Sternen, unverändert. Gedreht wird der Boden, nicht das Pendel.',
+        zh: '没有任何力把摆垂直于它的平面推开。在极点，摆动平面在空间中，也就是相对于恒星，保持不变。转动的是地面，而不是摆。',
+        en: 'No force pushes the pendulum across its plane. At a pole the plane stays unchanged in space, relative to the stars. It is the floor that turns, not the pendulum.'
       }
     },
     {

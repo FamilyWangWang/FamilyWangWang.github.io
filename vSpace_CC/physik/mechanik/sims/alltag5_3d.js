@@ -74,10 +74,10 @@ function makeFlat(init) {
       line(40, Y(6), 310, Y(6), 'stroke:#2a9d5a;stroke-dasharray:3 2'); tx(306, Y(6) - 3, '6 m/s', 7, 'end', '#2a9d5a', 600);
       if (st.hide) { tx(X(st.A), 70, '?', 16, 'middle', 'var(--text)', 700); return; }
       let d = ''; for (let A = 0; A <= 60; A += 1) d += (A ? 'L' : 'M') + X(A) + ',' + Y(vEnd(st.m, A));
-      s.el('path', { d, style: 'fill:none;stroke:#2f6fae;stroke-width:1.8' }); s.el('circle', { cx: X(st.A), cy: Y(vEnd(st.m, st.A)), r: 4, style: 'fill:#d0632c' });
+      s.el('path', { d, style: 'fill:none;stroke:#2f6fae;stroke-width:1.8' }); s.el('circle', { cx: X(st.A), cy: Y(vEnd(st.m, st.A)), r: 4, style: 'fill:#d0632c' }); if (vEnd(st.m, st.A) > 30) tx(X(st.A) + 7, Y(30) + 3, '↑ ' + N(vEnd(st.m, st.A), 1) + ' m/s', 7, 'start', '#d0632c', 600);
     } else if (Mo === 'wechsel') {
       const on = st.s1 === st.s2, c = on ? '#d0632c' : 'var(--text)';
-      line(40, 60, 40, 120, 'stroke:var(--text)'); s.el('rect', { x: 32, y: 80, width: 16, height: 6, style: 'fill:var(--text)' }); s.el('rect', { x: 36, y: 90, width: 8, height: 6, style: 'fill:var(--text)' }); tx(28, 92, '230 V', 7, 'end');
+      line(40, 60, 40, 79, 'stroke:var(--text)'); line(40, 101, 40, 120, 'stroke:var(--text)'); s.el('circle', { cx: 40, cy: 90, r: 11, style: 'fill:none;stroke:var(--text)' }); tx(40, 94, '~', 12, 'middle', 'var(--text)', 700); tx(26, 92, '230 V', 7, 'end');
       line(40, 60, 100, 60, `stroke:${c}`); line(40, 120, 300, 120, `stroke:${c}`);
       const sw = (x, pos, name) => { s.el('circle', { cx: x, cy: 60, r: 2.5, style: 'fill:var(--text)' }); s.el('circle', { cx: x + 30, cy: 45, r: 2.5, style: 'fill:var(--text)' }); s.el('circle', { cx: x + 30, cy: 75, r: 2.5, style: 'fill:var(--text)' }); line(x, 60, x + 30, pos === 'l' ? 45 : 75, `stroke:${c};stroke-width:2`); tx(x + 15, 95, name, 7.5, 'middle', 'var(--text)', 600); };
       sw(100, st.s1, T(L3('unten', '楼下', 'downstairs'))); line(130, 45, 200, 45, 'stroke:var(--muted)'); line(130, 75, 200, 75, 'stroke:var(--muted)');

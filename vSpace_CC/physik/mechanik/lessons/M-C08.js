@@ -30,11 +30,11 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { h: 10, dir: 'side', locked: ['liq', 'h', 'dir', 'record'] },
+      sim: { h: 10, dir: 'down', locked: ['liq', 'h', 'dir', 'record'] },
       text: {
-        de: 'Die Sonde bleibt in 10 cm Tiefe, aber ihre Öffnung zeigt jetzt zur Seite (oder nach oben). Was zeigt das U-Rohr?',
-        zh: '探头仍在 10 cm 深处，但开口现在朝向侧面（或向上）。U 形管会显示什么？',
-        en: 'The probe stays at a depth of 10 cm, but its opening now faces sideways (or up). What does the U-tube show?'
+        de: 'Die Sonde bleibt in 10 cm Tiefe, aber ihre Öffnung wird gleich zur Seite (oder nach oben) gedreht. Was zeigt das U-Rohr dann?',
+        zh: '探头仍在 10 cm 深处，但接下来要把开口转向侧面（或向上）。那时 U 形管会显示什么？',
+        en: 'The probe stays at a depth of 10 cm, but its opening is about to be turned sideways (or up). What will the U-tube show?'
       },
       options: [
         { de: 'Denselben Wert wie nach unten', zh: '和开口向下时的值相同', en: 'The same value as facing down' },
@@ -69,11 +69,11 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { liq: 'salt', h: 10, dir: 'down', locked: ['liq', 'h', 'dir', 'record'] },
+      sim: { liq: 'water', h: 10, dir: 'down', locked: ['liq', 'h', 'dir', 'record'] },
       text: {
-        de: 'Die Wanne wird mit Salzwasser gefüllt (ρ = 1,2 g/cm³). Was zeigt das U-Rohr in 10 cm Tiefe?',
-        zh: '水槽里换成盐水（ρ = 1.2 g/cm³）。在 10 cm 深处，U 形管会显示什么？',
-        en: 'The tank is filled with salt water (ρ = 1.2 g/cm³). What does the U-tube show at a depth of 10 cm?'
+        de: 'Gleich wird die Wanne mit Salzwasser gefüllt (ρ = 1,2 g/cm³). Was zeigt das U-Rohr dann in 10 cm Tiefe?',
+        zh: '接下来水槽里要换成盐水（ρ = 1.2 g/cm³）。那时在 10 cm 深处，U 形管会显示什么？',
+        en: 'The tank is about to be filled with salt water (ρ = 1.2 g/cm³). What will the U-tube then show at a depth of 10 cm?'
       },
       options: [
         { de: 'Mehr als 10 cm', zh: '大于 10 cm', en: 'More than 10 cm' },

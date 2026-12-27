@@ -140,7 +140,7 @@ Lab.lesson({
           q: { de: 'Ein Myon fliegt mit 0,999 · c (γ ≈ 22,4). Wie dick ist die 10 km dicke Atmosphäre in seinem Ruhesystem?', zh: '一个 μ 子以 0.999 · c 飞行（γ ≈ 22.4）。在它的静止系中，10 km 厚的大气层有多厚？', en: 'A muon flies at 0.999 · c (γ ≈ 22.4). How thick is the 10 km atmosphere in its rest frame?' },
           options: [{ de: 'Etwa 450 m', zh: '约 450 m', en: 'About 450 m' }, { de: '10 km', zh: '10 km', en: '10 km' }, { de: 'Etwa 224 km', zh: '约 224 km', en: 'About 224 km' }],
           answer: 0,
-          explain: { de: 'L = 10 000 m / 22,4 ≈ 447 m. Für ein so schnelles Myon ist die Atmosphäre nur eine dünne Schicht.', zh: 'L = 10 000 m / 22.4 ≈ 447 m。对这么快的 μ 子来说，大气层只是薄薄的一层。', en: 'L = 10 000 m / 22.4 ≈ 447 m. For such a fast muon the atmosphere is only a thin layer.' }
+          explain: { de: 'L = 10 000 m / 22,37 ≈ 447 m. Für ein so schnelles Myon ist die Atmosphäre nur eine dünne Schicht.', zh: 'L = 10 000 m / 22.37 ≈ 447 m。对这么快的 μ 子来说，大气层只是薄薄的一层。', en: 'L = 10 000 m / 22.37 ≈ 447 m. For such a fast muon the atmosphere is only a thin layer.' }
         },
         {
           q: { de: 'Ein Astronaut misst während des Flugs (0,8 · c relativ zur Erde) die Länge seiner eigenen Rakete. Ihre Eigenlänge ist 100 m. Was misst er?', zh: '一名宇航员在飞行中（相对地球 0.8 · c）测量自己火箭的长度。火箭的固有长度为 100 m。他测得多少？', en: 'During the flight (0.8 · c relative to the Earth) an astronaut measures the length of his own rocket. Its proper length is 100 m. What does he measure?' },
