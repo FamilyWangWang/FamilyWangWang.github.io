@@ -44,7 +44,7 @@
     tomorrow1:{ de: 'Morgen wartet 1 Frage auf dich.', zh: '明天有 1 题等着你。', en: '1 question is waiting for you tomorrow.' }
   };
   /* Questions that cannot be answered without the lab in front of you. */
-  const SKIP = new Set(('E-B11.q1 R-B11.q0 R-B11.q1 E-C08.d0 E-C03.d0 E-C03.d1 W-A02.d0 S-D14.d1 Q-D04.d1 Q-D11.d0 U-D02.d1 I-C09.d1 G-B19.d1 V-D13.d0 V-D15.d1 '
+  const SKIP = new Set(('L-C01.d0 Y-B01.d0 E-B11.q1 R-B11.q0 R-B11.q1 E-C08.d0 E-C03.d0 E-C03.d1 W-A02.d0 S-D14.d1 Q-D04.d1 Q-D11.d0 U-D02.d1 I-C09.d1 G-B19.d1 V-D13.d0 V-D15.d1 '
     + 'T-B06.d1 T-B05.d2 T-D03.d1 T-D09.d0 R-D20.d0 R-D20.d2 C-C08.d1 H-D11.d1 '
     + 'A-D27.q2 A-D29.d2 A-D31.q2 F-D06.d1 F-D07.d2 P-C09.q1 P-C09.q2 P-C09.d1').split(' '));
   const SIZES = [5, 10, 20];

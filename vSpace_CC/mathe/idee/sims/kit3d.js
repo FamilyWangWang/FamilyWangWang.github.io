@@ -1,8 +1,10 @@
 /* Mathematik – small kit for sims with several modes (ES module).
    makeSim(modes, defaults) → init => sim object for the lesson player. A lesson uses exactly one mode (init.mode).
    A mode is { cam: [position, target], schem: {de,zh,en}, ctl: { key: spec }, flags?: ['hideX'], see(st) → ['…'],
-               ro(st) → string, draw(st, g), build(st, k), act?: { key(st, update) } }
-   ctl spec: { t: 'sl', min, max, step, fmt, label } · { t: 'seg', opts: [[value, {de,zh,en}], …], label } ·
+               ro(st) → string, draw(st, g), build(st, k) → refs?, act?: { key(st, update) },
+               frame?(st, dt, refs, svg) }   frame runs on every rendered frame and moves objects of the last build
+                                              (and elements of the 2D view); it must not change the state
+   ctl spec: { t: 'sl', min, max, step, fmt, label } · { t: 'seg', opts: [[value, {de,zh,en}], …], label, many? } ·
              { t: 'tog', label } · { t: 'btn', label }  (button: calls mode.act[key]); optional vis(st) → bool
    Every ctl key is a state key; apply(cfg) sets them, plus reset (clears seen), locked (hides controls), hide and the flags
    (these are off unless the step sets them). g = 2D helpers (axes, curves), k = 3D helpers (everything built is disposed
@@ -73,6 +75,7 @@ function makeFlat(mode, defaults, init) {
       else { const b = el('button', { type: 'button', class: 'btn', onclick: () => { if (!locked(k)) { mode.act[k](st, update); update(); } } }); ctl[k] = { el: b, set() {}, relabel() { b.textContent = label(); } }; }
     }
     readout = el('p', { class: 'sim-readout ray-readout' });
+    for (const k in ctl) if (mode.ctl[k].many) ctl[k].el.classList.add('is-many');
     controls.append(...Object.values(ctl).map(c => c.el), readout);
   }
   function update() {
@@ -85,6 +88,7 @@ function makeFlat(mode, defaults, init) {
   }
   return {
     get state() { return st; },
+    get svg() { return svg; },
     mount(stage, controls, a) { build(stage, controls); update(); api = a; },
     apply(cfg) {
       if (cfg.reset) { st.seen = []; if (mode.reset) mode.reset(st); }
@@ -131,11 +135,12 @@ export function makeSim(modes, defaults = {}) {
     const createView = (container, flat) => {
       const bench = createBench(container, { cameraPos: mode.cam[0], target: mode.cam[1], fov: 36, minDistance: 0.5, maxDistance: 7, maxPolar: 1.52, designAspect: 1.6 });
       const dyn = new THREE.Group(); bench.scene.add(dyn);
-      const k = kit3d(bench, dyn); let last = '';
+      const k = kit3d(bench, dyn); let last = '', refs = null;
+      if (mode.frame) bench.onFrame(dt => { if (refs) mode.frame(flat.state, dt, refs, flat.svg); });
       return { bench, sync() {
         const st = flat.state, now = JSON.stringify([Object.keys(st).filter(x => x !== 'seen' && x !== 'locked').map(x => st[x]), I18N.lang]);
         if (now === last) return; last = now;
-        k.begin(); mode.build(st, k); k.end();
+        k.begin(); refs = mode.build(st, k) || null; k.end();
       } };
     };
     return wrap3d(makeFlat(mode, defaults, init), createView, () => mode.schem, L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'));

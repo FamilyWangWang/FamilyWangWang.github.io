@@ -47,6 +47,9 @@ window.VSPACE_PATHS = {
     chemie: [
       ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02', 'T-B04 T-B09 T-B07 T-B05 T-B08'],
       ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13']
+    ],
+    biologie: [
+      ['Zellen', '细胞', 'Cells', 'L-B01']
     ]
   },
   8: {
@@ -68,6 +71,9 @@ window.VSPACE_PATHS = {
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
       ['Metalle, Oxide, Säuren', '金属、氧化物与酸', 'Metals, oxides, acids', 'R-B09 R-B11 R-B10'],
       ['Atombau und Periodensystem', '原子结构与元素周期表', 'Atoms and the periodic table', 'B-B01 B-B02', 'B-B03']
+    ],
+    biologie: [
+      ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02']
     ]
   },
   9: {
@@ -95,6 +101,10 @@ window.VSPACE_PATHS = {
       ['Stoffmenge und Mol', '物质的量与摩尔', 'Amount of substance and mole', 'R-C01 R-C04 R-C05', 'R-C06 R-C07 R-C12 R-C08 R-C09 R-C10 R-C11'],
       ['Redoxreaktionen', '氧化还原反应', 'Redox reactions', 'Z-C05 Z-C01 Z-C09 Z-C02', 'Z-C08 Z-C07'],
       ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03']
+    ],
+    biologie: [
+      ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
+      ['Blut', '血液', 'Blood', 'Y-C01']
     ]
   },
   10: {
@@ -118,6 +128,9 @@ window.VSPACE_PATHS = {
       ['Batterien und Elektrolyse', '电池与电解', 'Batteries and electrolysis', 'Z-C03 Z-C04', 'Z-C06'],
       ['Schnelle und langsame Reaktionen', '快反应与慢反应', 'Fast and slow reactions', 'R-C02 R-C03', 'T-C09'],
       ['Organische Chemie: der Einstieg', '有机化学入门', 'Organic chemistry: first steps', 'B-C05 C-C01 C-C02 C-C03 C-C04 C-C06 C-C09', 'C-C08 C-C07 C-C10']
+    ],
+    biologie: [
+      ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02']
     ]
   },
   11: {

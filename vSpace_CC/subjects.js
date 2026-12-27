@@ -76,6 +76,24 @@ window.VSPACE = {
       teaser: { de: 'Glasgeräte, Flammen und Indikatoren – mit Blick in die Teilchenwelt',
                 zh: '玻璃仪器、火焰和指示剂——再看看粒子世界',
                 en: 'Glassware, flames and indicators – with a look into the particle world' }
+    },
+    {
+      id: 'biologie', dir: 'biologie', status: 'ready',
+      name: { de: 'Biologie', zh: '生物', en: 'Biology' },
+      lab: { de: 'Biologie-Labor', zh: '生物实验室', en: 'Biology Lab' },
+      hero: {
+        eyebrow: { de: 'Biologie · Klasse 7–10 · Pilot', zh: '生物 · 7–10 年级 · 试点', en: 'Biology · Years 7–10 · Pilot' },
+        a: { de: 'Hineinschauen,', zh: '先看进去，', en: 'Look inside' },
+        b: { de: 'wo man sonst nicht hinkommt.', zh: '平时看不到的地方。', en: 'where you normally can’t.' },
+        lede: { de: 'Zellen aufschneiden, DNA nachbauen, ein schlagendes Herz anhalten – die ersten {n} Versuche in 3D.',
+                zh: '切开细胞、搭建 DNA、让跳动的心脏停在某一刻——最初的 {n} 个 3D 实验。',
+                en: 'Cut cells open, build DNA, freeze a beating heart – the first {n} experiments in 3D.' }
+      },
+      figure: { img: 'biologie/img/hero.jpg', lesson: 'Y-B02',
+                caption: { de: 'Abb. 1 — Das Herz im Schnitt', zh: '图 1 — 心脏剖面', en: 'Fig. 1 — The heart cut open' } },
+      teaser: { de: 'Zelle, DNA, Atmung, Herz und Blut an beweglichen Modellen – {n} Versuche zum Start',
+                zh: '用会动的模型认识细胞、DNA、呼吸、心脏和血液——先从 {n} 个实验开始',
+                en: 'Cells, DNA, breathing, heart and blood on moving models – {n} experiments to start with' }
     }
   ]
 };
