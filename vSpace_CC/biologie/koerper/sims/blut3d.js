@@ -62,7 +62,7 @@ function draw(s, g) {
 const liste = (a, w) => (a.length ? a.map(x => (w ? w + x : x)).join(T(L3(' und ', ' 和 ', ' and '))) : '');
 const opt = GR.map(x => [x, x]);
 const modell = {
-  cam: [V(0.0, 0.92, 1.65), V(0, 0.47, 0)], schem: L3('Ergebnisse', '结果', 'Results'),
+  cam: [V(0.0, 1.0, 2.0), V(0, 0.46, 0)], schem: L3('Ergebnisse', '结果', 'Results'),
   init: { teil: 'test', probe: 'A', sp: 'A', em: 'A' },
   ctl: {
     probe: { t: 'seg', label: L3('Blutprobe', '血液样品', 'Blood sample'), opts: [...opt, ['x', L3('unbekannt', '未知', 'unknown')]], vis: test },

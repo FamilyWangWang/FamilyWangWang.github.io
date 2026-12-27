@@ -56,7 +56,7 @@ function build(s, k) {
   };
   pose(s.lauf ? lauf * 100 : s.ph);
   {
-    (s.lauf ? [[V(-0.18, 0.72, Z), L3('rechter Vorhof', '右心房', 'right atrium')], [V(0.2, 0.72, Z), L3('linker Vorhof', '左心房', 'left atrium')], [V(-0.16, 0.32, Z), L3('rechte Kammer', '右心室', 'right ventricle')], [V(0.15, 0.27, Z), L3('linke Kammer', '左心室', 'left ventricle')], [V(0.33, 0.98, -0.04), L3('zur Lunge', '通往肺', 'to the lungs')], [V(-0.04, 1.14, -0.02), L3('Aorta: in den Körper', '主动脉：通往全身', 'aorta: to the body')]] : [[V(0.2, 0.72, Z), L3('Vorhof', '心房', 'atrium')], [V(0.16, 0.26, Z), L3('Kammer', '心室', 'ventricle')], [V(-0.21, 0.55, Z), L3('Segelklappe', '房室瓣', 'atrioventricular valve')], [V(0.0, 0.62, 0.18), L3('Taschenklappe', '半月瓣', 'semilunar valve')], [V(0.33, 0.98, -0.04), L3('zur Lunge', '通往肺', 'to the lungs')], [V(-0.04, 1.14, -0.02), L3('Aorta: in den Körper', '主动脉：通往全身', 'aorta: to the body')]]).forEach(([p, t]) => k.label(p, T(t)));
+    (s.lauf ? [[V(-0.18, 0.72, Z), L3('rechter Vorhof', '右心房', 'right atrium')], [V(0.2, 0.72, Z), L3('linker Vorhof', '左心房', 'left atrium')], [V(-0.16, 0.32, Z), L3('rechte Kammer', '右心室', 'right ventricle')], [V(0.15, 0.27, Z), L3('linke Kammer', '左心室', 'left ventricle')], [V(0.33, 0.98, -0.04), L3('zur Lunge', '通往肺', 'to the lungs')], [V(0.16, 1.1, -0.02), L3('zum Körper', '通往全身', 'to the body')]] : [[V(0.36, 0.7, Z), L3('Vorhof', '心房', 'atrium')], [V(0.16, 0.26, Z), L3('Kammer', '心室', 'ventricle')], [V(-0.4, 0.565, Z), L3('Segelklappe', '房室瓣', 'atrioventricular valve')], [V(0.02, 0.69, 0.18), L3('Taschenklappe', '半月瓣', 'semilunar valve')], [V(0.33, 0.98, -0.04), L3('zur Lunge', '通往肺', 'to the lungs')], [V(0.16, 1.1, -0.02), L3('zum Körper', '通往全身', 'to the body')]]).forEach(([p, t]) => k.label(p, T(t)));
   }
   return { pose };
 }
@@ -68,7 +68,7 @@ function draw(s, g) {
   if (s.pumpe) { z(84, T(L3('durch jeden Kreislauf', '每个循环', 'through each circuit')), 9, 'var(--muted)'); z(108, nz(s.f * s.sv / 1000, 1) + ' L', 20, 'var(--text)', 700); z(122, T(L3('pro Minute', '每分钟', 'per minute')), 9, 'var(--muted)'); }
 }
 const modell = {
-  cam: [V(0.12, 0.74, 1.75), V(0.04, 0.58, 0)], schem: L3('Der doppelte Blutkreislauf', '双循环', 'The double circulation'),
+  cam: [V(0.14, 0.8, 2.1), V(0.04, 0.62, 0)], schem: L3('Der doppelte Blutkreislauf', '双循环', 'The double circulation'),
   init: { ph: 60, lauf: false, f: 70, sv: 70, pumpe: false },
   ctl: {
     lauf: { t: 'tog', label: L3('Herz schlägt', '心脏跳动', 'Heart is beating') },

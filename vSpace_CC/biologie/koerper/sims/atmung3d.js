@@ -66,7 +66,7 @@ function draw(s, g) {
 }
 const zug = s => s.teil === 'zug';
 const modell = {
-  cam: [V(0.45, 1.0, 1.85), V(0, 0.66, 0)], schem: L3('Messung', '测量', 'Measurement'),
+  cam: [V(0.48, 1.04, 2.1), V(0, 0.64, 0)], schem: L3('Messung', '测量', 'Measurement'),
   init: { teil: 'glocke', z: 0, loch: false, bild: 'modell', v: 0.5, f: 12 },
   ctl: {
     bild: { t: 'seg', label: L3('Ansicht', '视图', 'View'), opts: [['modell', L3('Modell', '模型', 'model')], ['koerper', L3('Körper', '身体', 'body')]], vis: s => !zug(s) },
