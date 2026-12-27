@@ -151,7 +151,7 @@ window.VSPACE_PATHS = {
       ['Halbleiter', '半导体', 'Semiconductors', 'E-D08 E-D09']
     ],
     mathe: [
-      ['Integral', '积分', 'Integrals', 'A-D03 A-D04'],
+      ['Integral', '积分', 'Integrals', 'A-D03 A-D32 A-D33 A-D34 A-D04', 'A-D35'],
       ['Ebenen und Abstände', '平面与距离', 'Planes and distances', 'V-D03 V-D05 V-D09', 'V-D07 V-D10 V-D11'],
       ['Gleichungssysteme und Matrizen', '方程组与矩阵', 'Systems of equations and matrices', 'V-D13 V-D14 V-D06 V-D08', 'V-D12 V-D15 V-D16 V-D17 V-D18 V-D19'],
       ['Normalverteilung und Tests', '正态分布与检验', 'Normal distribution and tests', 'P-D03 P-D05', 'P-D06 P-D07 P-D08 P-D09']

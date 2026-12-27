@@ -135,13 +135,13 @@ For the paraboloid take f(x) = r · √(x/h): V = π · r²/h · ∫₀ʰ x dx =
   life: {
     de: `Auf der Drehbank und der Töpferscheibe entstehen Werkstücke, die (im Idealfall) rotationssymmetrisch sind: Achsen, Bolzen, Schalen, Vasen. Kennt man die Randkurve als Funktion, liefert dieselbe Formel das Volumen und damit zusammen mit der Dichte die Masse eines massiven Teils. CAD-Programme erzeugen solche Körper ebenfalls, indem sie eine Fläche um eine Achse drehen.
 
-In der nächsten Lektion „Flächen im Raum: z = f(x, y)“ geht es um Funktionen mit zwei Variablen: Aus Kurven werden Flächen über der Ebene.`,
+In der nächsten Lektion „Der Wassertank: Hauptsatz der Integralrechnung“ siehst du, warum man beim Integrieren keine Streifen mehr zu zählen braucht.`,
     zh: `车床和陶轮做出的工件（在理想情况下）是旋转对称的：轴、销钉、碗、花瓶。只要知道边界曲线的函数，同一个公式就能给出体积；对实心零件，再乘以密度就得到质量。CAD 软件也是让一个面绕轴旋转来生成这类立体。
 
-下一课《空间曲面：z = f(x, y)》讨论有两个变量的函数：曲线变成了平面上方的曲面。`,
+下一课《水箱：微积分基本定理》会让你看到，为什么积分时不必再去数长条。`,
     en: `A lathe and a potter's wheel make pieces that are (ideally) rotationally symmetric: shafts, pins, bowls, vases. If you know the edge curve as a function, the same formula gives the volume and, for a solid part, together with the density its mass. CAD programs also create such solids by turning an area around an axis.
 
-The next lesson, "Surfaces in space: z = f(x, y)", is about functions of two variables: curves turn into surfaces above the plane.`
+In the next lesson, "The water tank: the fundamental theorem of calculus", you see why you no longer need to count strips when you integrate.`
   },
   quiz: [
     {
