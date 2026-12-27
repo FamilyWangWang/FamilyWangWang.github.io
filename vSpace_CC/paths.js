@@ -49,7 +49,8 @@ window.VSPACE_PATHS = {
       ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13']
     ],
     biologie: [
-      ['Zellen', '细胞', 'Cells', 'L-B01']
+      ['Zellen', '细胞', 'Cells', 'L-B01'],
+      ['Knochen und Gelenke', '骨骼与关节', 'Bones and joints', 'Y-B03']
     ]
   },
   8: {
@@ -73,7 +74,8 @@ window.VSPACE_PATHS = {
       ['Atombau und Periodensystem', '原子结构与元素周期表', 'Atoms and the periodic table', 'B-B01 B-B02', 'B-B03']
     ],
     biologie: [
-      ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02']
+      ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02'],
+      ['Verdauung', '消化', 'Digestion', 'Y-B04']
     ]
   },
   9: {
@@ -104,7 +106,8 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
-      ['Blut', '血液', 'Blood', 'Y-C01']
+      ['Blut', '血液', 'Blood', 'Y-C01'],
+      ['Nerven', '神经', 'Nerves', 'Y-C02']
     ]
   },
   10: {
@@ -130,7 +133,8 @@ window.VSPACE_PATHS = {
       ['Organische Chemie: der Einstieg', '有机化学入门', 'Organic chemistry: first steps', 'B-C05 C-C01 C-C02 C-C03 C-C04 C-C06 C-C09', 'C-C08 C-C07 C-C10']
     ],
     biologie: [
-      ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02']
+      ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02 L-C05'],
+      ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04']
     ]
   },
   11: {
