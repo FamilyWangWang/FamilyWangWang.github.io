@@ -154,17 +154,17 @@ G_lower = 22 m − 1.5 · 9 m = **8.5 m**
 
 **Median beim Einkommen:** Einige sehr hohe Einkommen heben den Mittelwert stark an, den Median kaum. Darum wird in der Statistik oft das mittlere Einkommen als Median angegeben.
 
-Bisher hast du Daten beschrieben, die schon da sind. In der nächsten Lektion **Laplace-Wahrscheinlichkeit** fragst du, was bei einem Zufallsversuch zu erwarten ist, wenn alle Ergebnisse gleich wahrscheinlich sind.`,
+Der Boxplot zeigt fünf Kennwerte, aber nicht, ob die Daten einen oder zwei Gipfel haben. Dafür gibt es ein anderes Bild. Du lernst es in der nächsten Lektion **Das Histogramm: Schulwege in Klassen** kennen.`,
     zh: `**比较不同的组：**把两个班的箱线图上下画在同一条数轴上，马上就能看出哪个班的中位数更大、哪个班中间一半的数据更分散。测量数据或考试成绩也可以这样比较。
 
 **收入的中位数：**少数特别高的收入会明显抬高平均数，却几乎不影响中位数。所以统计中常用中位数来表示中等收入。
 
-到现在为止，你描述的是已经有的数据。在下一课**古典概型**中，你要问：当所有结果出现的可能性相同时，一个随机试验可以期望出现什么。`,
+箱线图显示五个特征值，却看不出数据有一个还是两个高峰。为此有另一种图，你将在下一课**直方图：上学路上的时间**中认识它。`,
     en: `**Comparing groups:** if you draw the box plots of two classes one above the other on the same axis, you see at once which class has the higher median and in which one the middle half spreads more. Series of measurements or test results can be compared the same way.
 
 **Median income:** a few very high incomes raise the mean a lot, but hardly the median. That is why statistics often give the middle income as the median.
 
-So far you have described data that already exist. In the next lesson, **Equally likely outcomes**, you ask what to expect in a random experiment when all outcomes are equally likely.`
+The box plot shows five key values, but not whether the data have one peak or two. There is another picture for that. You meet it in the next lesson, **The histogram: journeys to school**.`
   },
   quiz: [
     {

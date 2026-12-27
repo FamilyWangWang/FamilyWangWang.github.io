@@ -194,6 +194,7 @@
         ['A01', 'Zufallsexperimente und Häufigkeiten', '随机试验与频数', 'Chance experiments and frequencies', { status: 'ready', deep: true }],
         ['B07', 'Mittelwert und Median auf der Wippe', '跷跷板上的平均数和中位数', 'Mean and median on the seesaw', { status: 'ready', deep: true, pre: ['P-A01'] }],
         ['C06', 'Der Boxplot: Wurfweiten beim Sportfest', '箱线图：运动会上的投掷距离', 'The box plot: throws at sports day', { status: 'ready', deep: true, pre: ['P-B07'] }],
+        ['C08', 'Das Histogramm: Schulwege in Klassen', '直方图：上学路上的时间', 'The histogram: journeys to school', { status: 'ready', deep: true, pre: ['P-B07'] }],
         ['B01', 'Laplace-Wahrscheinlichkeit', '古典概型', 'Equally likely outcomes', { status: 'ready', deep: true, pre: ['P-A01'] }],
         ['B08', 'Das Glücksrad: Wahrscheinlichkeit als Winkel', '转盘：用角度表示概率', 'The spinner: probability as an angle', { status: 'ready', deep: true, pre: ['P-B01'] }],
         ['B02', 'Das Gesetz der großen Zahlen', '大数定律', 'The law of large numbers', { status: 'ready', deep: true, pre: ['P-B01'] }],
@@ -207,6 +208,7 @@
         ['C02', 'Vierfeldertafel und bedingte Wahrscheinlichkeit', '四格表与条件概率', 'Two-way tables and conditional probability', { status: 'ready', deep: true, pre: ['P-C01'] }],
         ['C03', 'Das Ziegenproblem', '三门问题', 'The Monty Hall problem', { status: 'ready', deep: true, pre: ['P-C02'] }],
         ['C04', 'Buffons Nadel: π durch Zufall', '蒲丰投针：用随机求 π', "Buffon's needle: π by chance", { status: 'ready', deep: true, pre: ['P-B02'] }],
+        ['C09', 'Wie viele Fische sind im Teich?', '池塘里有多少鱼？', 'How many fish are in the pond?', { status: 'ready', deep: true, pre: ['P-B02'] }],
         ['D01', 'Das Galtonbrett: Binomialverteilung', '高尔顿板：二项分布', 'The Galton board: binomial distribution', { status: 'ready', deep: true, pre: ['P-B04'] }],
         ['D02', 'Erwartungswert und Streuung', '期望与离散程度', 'Expected value and spread', { status: 'ready', deep: true, pre: ['P-D01'] }],
         ['D03', 'Die Normalverteilung', '正态分布', 'The normal distribution', { status: 'ready', deep: true, pre: ['P-D02'] }],
@@ -215,7 +217,9 @@
         ['D06', 'Zwei Merkmale: Korrelation', '两个特征：相关', 'Two variables: correlation', { status: 'ready', deep: true, pre: ['P-D03'] }],
         ['D07', 'Monte-Carlo: Volumen durch Zufall', '蒙特卡罗：用随机求体积', 'Monte Carlo: volume by chance', { status: 'ready', deep: true, pre: ['P-C04'] }],
         ['D08', 'Irrfahrt im Raum: Findet sie heim?', '空间中的随机游走：能回家吗？', 'Random walk in space: does it find home?', { status: 'ready', deep: true, pre: ['P-D04'] }],
-        ['D09', 'Markow-Ketten: das Wetter von morgen', '马尔可夫链：明天的天气', 'Markov chains: tomorrow\'s weather', { status: 'ready', deep: true, pre: ['P-B04'] }]
+        ['D09', 'Markow-Ketten: das Wetter von morgen', '马尔可夫链：明天的天气', 'Markov chains: tomorrow\'s weather', { status: 'ready', deep: true, pre: ['P-B04'] }],
+        ['D10', 'Umfrage und Konfidenzintervall', '民意调查与置信区间', 'Polls and confidence intervals', { status: 'ready', deep: true, pre: ['P-D03'] }],
+        ['D11', 'Warten auf den Bus: Wahrscheinlichkeit als Fläche', '等公交车：概率就是面积', 'Waiting for the bus: probability as area', { status: 'ready', deep: true, pre: ['A-D03', 'P-D02'] }]
       ]
     },
     {

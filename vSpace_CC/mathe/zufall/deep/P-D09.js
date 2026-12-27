@@ -152,21 +152,27 @@ Multiplied by 10: 4s = 3w + 2r and 6w = 3s + 4r. The first equation gives 2r = 4
 
 **Brettspiele:** Bei Spielen mit Würfeln und Sprungfeldern kann man die Position einer Figur als Markow-Kette beschreiben, wenn der nächste Zug nur vom jetzigen Feld und dem Wurf abhängt.
 
-**Texte:** Einfache Modelle für Wortvorschläge schätzen das nächste Wort nur aus dem letzten Wort. Auch das ist eine Markow-Kette; sie zeigt, wie viel Zusammenhang dabei verloren geht.`,
+**Texte:** Einfache Modelle für Wortvorschläge schätzen das nächste Wort nur aus dem letzten Wort. Auch das ist eine Markow-Kette; sie zeigt, wie viel Zusammenhang dabei verloren geht.
+
+In der nächsten Lektion **Umfrage und Konfidenzintervall** kennst du die Wahrscheinlichkeit nicht mehr, sondern schätzt sie aus einer Stichprobe.`,
     zh: `**模型与现实：**真实的天气并不只取决于今天，还与季节、气压以及许多因素有关。我们的表只是一个简化的例子，不是天气预报。
 
 **搜索引擎：**谷歌最初的 PageRank 方法描述一个随机点击链接、偶尔跳到任意网页的人。这条马尔可夫链的平稳分布表示每个网页的重要程度。
 
 **棋盘游戏：**在掷骰子、带跳跃格的游戏里，如果下一步只取决于当前的格子和掷出的点数，棋子的位置就可以用马尔可夫链描述。
 
-**文本：**简单的词语联想模型只根据上一个词估计下一个词。这也是一条马尔可夫链；从中可以看出这样会丢失多少上下文。`,
+**文本：**简单的词语联想模型只根据上一个词估计下一个词。这也是一条马尔可夫链；从中可以看出这样会丢失多少上下文。
+
+在下一课**民意调查与置信区间**中，概率不再是已知的，你要用样本来估计它。`,
     en: `**Model and reality:** real weather does not depend only on today but also on the season, air pressure and much more. Our table is a simplified example, not a weather forecast.
 
 **Search engines:** Google's original PageRank method describes someone who clicks links at random and sometimes jumps to any page. The stationary distribution of this Markov chain says how important each page is.
 
 **Board games:** in games with dice and jump squares, the position of a piece can be described as a Markov chain if the next move depends only on the current square and the throw.
 
-**Text:** simple word-suggestion models estimate the next word from the last word only. That is a Markov chain too, and it shows how much context gets lost.`
+**Text:** simple word-suggestion models estimate the next word from the last word only. That is a Markov chain too, and it shows how much context gets lost.
+
+In the next lesson, **Polls and confidence intervals**, you no longer know the probability but estimate it from a sample.`
   },
   quiz: [
     {

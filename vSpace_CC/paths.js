@@ -86,7 +86,8 @@ window.VSPACE_PATHS = {
       ['Ähnlichkeit', '相似', 'Similarity', 'G-C12 G-C06', 'G-C27'],
       ['Quadratische Funktionen', '二次函数', 'Quadratic functions', 'F-C02 F-C09 F-C05', 'F-C08 F-C06'],
       ['Kreis und Zylinder', '圆与圆柱', 'Circle and cylinder', 'I-C02 G-C01', 'G-C26 G-C19 G-C20 G-C18'],
-      ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C06 P-C03 P-C05 P-C07 P-C04']
+      ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C03 P-C05 P-C07 P-C04'],
+      ['Daten auswerten', '分析数据', 'Analysing data', 'P-C06 P-C08', 'P-C09']
     ],
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],
@@ -156,7 +157,7 @@ window.VSPACE_PATHS = {
       ['Integral', '积分', 'Integrals', 'A-D03 A-D32 A-D33 A-D34 A-D04', 'A-D35'],
       ['Ebenen und Abstände', '平面与距离', 'Planes and distances', 'V-D03 V-D05 V-D09', 'V-D07 V-D10 V-D11'],
       ['Gleichungssysteme und Matrizen', '方程组与矩阵', 'Systems of equations and matrices', 'V-D13 V-D14 V-D06 V-D08', 'V-D12 V-D15 V-D16 V-D17 V-D18 V-D19'],
-      ['Normalverteilung und Tests', '正态分布与检验', 'Normal distribution and tests', 'P-D03 P-D05', 'P-D06 P-D07 P-D08 P-D09']
+      ['Normalverteilung und Tests', '正态分布与检验', 'Normal distribution and tests', 'P-D03 P-D05 P-D10 P-D11', 'P-D06 P-D07 P-D08 P-D09']
     ],
     chemie: [
       ['Säure-Base-Gleichgewichte', '酸碱平衡', 'Acid–base equilibria', 'H-D04 H-D01 H-D02', 'H-D03 H-D09 H-D05 H-D06 H-D07 H-D08 H-D10 H-D11'],

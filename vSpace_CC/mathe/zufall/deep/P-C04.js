@@ -193,21 +193,21 @@ A real run seldom comes this close to π: the number of hits varies. Just 10 hit
 
 **Selbst probieren:** Mit Zahnstochern und Linien im Abstand einer Zahnstocherlänge kannst du den Versuch auf Papier nachmachen. Wirf sie so, dass du nicht zielst.
 
-In der nächsten Lektion **Das Galtonbrett: Binomialverteilung** lässt du Kugeln durch Stifte fallen und siehst, wie aus vielen Zufällen eine regelmäßige Form entsteht.`,
+In der nächsten Lektion **Wie viele Fische sind im Teich?** nutzt du den Zufall noch einmal zum Messen: Du schätzt eine Zahl von Tieren, die niemand zählen kann.`,
     zh: `**[[monte_carlo|蒙特卡罗方法]]：**有些难以直接计算的问题，科学和技术中是靠在计算机上做大量随机试验来解决的，就像你在这里估计 π 一样。例如制作电影画面的程序会追踪随机选取的光线路径。路径少时画面有噪点，路径多了画面就平稳。
 
 **民意调查：**随机抽人做调查，也是在估计一个比例。它的典型误差同样按 1/√n 缩小：要让误差减半，需要四倍的受访者。
 
 **自己动手：**用牙签，在纸上画间距等于牙签长度的平行线，就能重做这个实验。投的时候不要瞄准。
 
-在下一课**高尔顿板：二项分布**中，你将让小球穿过钉子落下，看看许多次随机怎样形成一个有规律的形状。`,
+在下一课**池塘里有多少鱼？**中，你会再次用随机来测量：估计谁也数不清的动物数量。`,
     en: `**[[monte_carlo|Monte Carlo method]]:** science and technology solve some problems that are hard to calculate with very many random trials on a computer, just as you estimated π here. Programs that make film pictures, for example, follow randomly chosen light paths. With few paths the picture is grainy, with more paths it gets calmer.
 
 **Opinion polls:** a poll of randomly chosen people also estimates a share. Its typical error shrinks like 1/√n too: to halve it you need four times as many people.
 
 **Try it yourself:** with toothpicks and lines one toothpick length apart you can repeat the experiment on paper. Throw them without aiming.
 
-In the next lesson, **The Galton board: binomial distribution**, you let balls fall through pins and see how many chance events build a regular shape.`
+In the next lesson, **How many fish are in the pond?**, you use chance for measuring once more: you estimate a number of animals that nobody can count.`
   },
   quiz: [
     {
