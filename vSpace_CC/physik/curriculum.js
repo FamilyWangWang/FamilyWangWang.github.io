@@ -55,6 +55,7 @@
         ['D01', 'Ladung und elektrisches Feld', '电荷与电场', 'Charge and electric field', { status: 'ready', deep: true }],
         ['D02', 'Der Kondensator', '电容器', 'The capacitor', { status: 'ready', pre: ['E-D01'], deep: true }],
         ['D03', 'Elektronen im elektrischen Feld', '电场中的电子', 'Electrons in an electric field', { status: 'ready', pre: ['E-D01'], deep: true }],
+        ['D24', 'Der Millikan-Versuch: Wie groß ist die kleinste Ladung?', '密立根实验：最小的电荷有多大？', 'The Millikan experiment: how big is the smallest charge?', { status: 'ready', pre: ['E-D03'], deep: true }],
         ['D04', 'Die Lorentzkraft', '洛伦兹力', 'The Lorentz force', { status: 'ready', pre: ['E-C03'], deep: true }],
         ['D05', 'Geladene Teilchen im Magnetfeld', '磁场中的带电粒子', 'Charged particles in a magnetic field', { status: 'ready', pre: ['E-D04'], deep: true }],
         ['D06', 'Induktionsgesetz und lenzsche Regel', '法拉第电磁感应定律与楞次定律', "Faraday's law and Lenz's rule", { status: 'ready', pre: ['E-C05'], deep: true }],
@@ -304,7 +305,9 @@
         ['D07', 'Der Rutherford-Versuch: Wie groß ist der Atomkern?', '卢瑟福实验：原子核有多大？', 'The Rutherford experiment: how big is the nucleus?', { status: 'ready', deep: true, pre: ['K-C01'] }],
         ['D08', 'PET: Bilder aus Antimaterie', 'PET：来自反物质的图像', 'PET: images from antimatter', { status: 'ready', deep: true, pre: ['K-C02', 'M-D03'] }],
         ['D09', 'Der Bragg-Peak: Protonen gegen Tumoren', '布拉格峰：用质子对付肿瘤', 'The Bragg peak: protons against tumours', { status: 'ready', deep: true, pre: ['K-C04'] }],
-        ['D10', 'Kernspin und MRT', '核自旋与磁共振成像', 'Nuclear spin and MRI', { status: 'ready', deep: true, pre: ['M-D09', 'S-D05'] }]
+        ['D10', 'Kernspin und MRT', '核自旋与磁共振成像', 'Nuclear spin and MRI', { status: 'ready', deep: true, pre: ['M-D09', 'S-D05'] }],
+        ['D11', 'Quarks: Woraus bestehen Proton und Neutron?', '夸克：质子和中子由什么组成？', 'Quarks: what are protons and neutrons made of?', { status: 'ready', deep: true, pre: ['K-C02'] }],
+        ['D12', 'Teilchen aufspüren: der Detektor', '寻找粒子的踪迹：探测器', 'Tracking particles: the detector', { status: 'ready', deep: true, pre: ['K-D11', 'E-D05'] }]
       ]
     },
     {
@@ -315,11 +318,13 @@
               en: 'Photons, matter waves and energy levels.' },
       lessons: [
         ['D01', 'Photonen', '光子', 'Photons', { status: 'ready', deep: true, pre: ['O-D06'] }],
+        ['D12', 'Der Compton-Effekt', '康普顿效应', 'The Compton effect', { status: 'ready', deep: true, pre: ['Q-D01', 'M-D03'] }],
         ['D02', 'Elektronenbeugung', '电子衍射', 'Electron diffraction', { status: 'ready', deep: true, pre: ['O-D03'] }],
         ['D03', 'Wellenfunktion und Wahrscheinlichkeit', '波函数与概率', 'Wave function and probability', { status: 'ready', deep: true, pre: ['Q-D02'] }],
         ['D04', 'Die Unschärferelation', '不确定性原理', 'The uncertainty principle', { status: 'ready', deep: true, pre: ['Q-D03'] }],
         ['D05', 'Atomspektren und Energieniveaus', '原子光谱与能级', 'Atomic spectra and energy levels', { status: 'ready', deep: true, pre: ['Q-D01'] }],
         ['D06', 'Der Franck-Hertz-Versuch', '弗兰克-赫兹实验', 'The Franck–Hertz experiment', { status: 'ready', deep: true, pre: ['Q-D05', 'E-D03'] }],
+        ['D13', 'Die Röntgenröhre: Bremsspektrum und Linien', 'X 射线管：轫致谱与特征谱线', 'The X-ray tube: continuous spectrum and lines', { status: 'ready', deep: true, pre: ['Q-D05', 'E-D03'] }],
         ['D07', 'Der Tunneleffekt', '隧穿效应', 'Quantum tunnelling', { status: 'ready', deep: true, pre: ['Q-D03'] }],
         ['D08', 'Das Elektron im Kasten', '势阱中的电子', 'The electron in a box', { status: 'ready', deep: true, pre: ['Q-D03'] }],
         ['D09', 'Der zweidimensionale Kasten', '二维势阱', 'The two-dimensional box', { status: 'ready', deep: true, pre: ['Q-D08'] }],

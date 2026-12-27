@@ -174,7 +174,7 @@ Double the voltage, double the deflection. Finally you doubled U_B to 4 kV and l
 
 **Die Einheit eV:** Teilchenphysiker geben Energien in Elektronenvolt an. Ein Elektron, das 1 V durchläuft, hat 1 eV.
 
-Wie sich geladene Teilchen im **Magnetfeld** verhalten, siehst du in der nächsten Lektion: Die Lorentzkraft.`,
+In der nächsten Lektion, **Der Millikan-Versuch**, misst du mit einem elektrischen Feld, wie groß die Ladung eines Elektrons ist.`,
     zh: `**示波器：** 经典示波管里，两对偏转板分别使电子束水平和竖直偏转。因为 Y 与 U_y 成正比，光点直接显示电压的大小。
 
 **以前的电视机和电脑显示器：** 显像管的原理相同——电子枪、电子束、荧光屏。不过那里的电子束多半是用磁场线圈而不是偏转板来偏转的。
@@ -183,7 +183,7 @@ Wie sich geladene Teilchen im **Magnetfeld** verhalten, siehst du in der nächst
 
 **单位 eV：** 粒子物理学家用电子伏特表示能量。一个电子经过 1 V 的电压，就获得 1 eV。
 
-带电粒子在**磁场**中如何运动，你会在下一节课看到：洛伦兹力。`,
+下一课**密立根实验**里，你会用电场测出一个电子的电荷有多大。`,
     en: `**Oscilloscope:** in the classic oscilloscope tube two pairs of plates deflect the beam horizontally and vertically. Because Y is proportional to U_y, the spot shows the voltage directly.
 
 **Old television sets and computer monitors:** the picture tube worked on the same principle – electron gun, beam, fluorescent screen. There the beam was usually deflected by magnetic coils, not by plates.
@@ -192,7 +192,7 @@ Wie sich geladene Teilchen im **Magnetfeld** verhalten, siehst du in der nächst
 
 **The unit eV:** particle physicists give energies in electron volts. An electron that passes through 1 V has 1 eV.
 
-How charged particles behave in a **magnetic field** you will see in the next lesson: The Lorentz force.`
+In the next lesson, **The Millikan experiment**, you use an electric field to measure how large the charge of an electron is.`
   },
   quiz: [
     {

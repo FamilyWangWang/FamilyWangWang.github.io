@@ -1071,5 +1071,15 @@ window.GLOSSARY = {
   reaktionsenthalpie: { de: 'Reaktionsenthalpie', zh: '反应焓',       en: 'enthalpy of reaction' },
   satz_von_hess:   { de: 'Satz von Hess',         zh: '盖斯定律',     en: 'Hess’s law' },
   entropie_chem:   { de: 'Entropie',              zh: '熵',           en: 'entropy' },
-  gibbs_energie:   { de: 'Gibbs-Energie',         zh: '吉布斯自由能', en: 'Gibbs energy' }
+  gibbs_energie:   { de: 'Gibbs-Energie',         zh: '吉布斯自由能', en: 'Gibbs energy' },
+  // --- Moderne Physik (2026-12) ---
+  compton_effekt:  { de: 'Compton-Effekt',        zh: '康普顿效应',   en: 'Compton effect' },
+  bremsstrahlung:  { de: 'Bremsstrahlung',        zh: '轫致辐射',     en: 'bremsstrahlung (braking radiation)' },
+  detektor:        { de: 'Detektor',              zh: '探测器',       en: 'detector' },
+  quark:           { de: 'Quark',                 zh: '夸克',         en: 'quark' },
+  antiquark:       { de: 'Antiquark',             zh: '反夸克',       en: 'antiquark' },
+  gluon:           { de: 'Gluon',                 zh: '胶子',         en: 'gluon' },
+  hadron:          { de: 'Hadron',                zh: '强子',         en: 'hadron' },
+  neutrino:        { de: 'Neutrino',              zh: '中微子',       en: 'neutrino' },
+  kalorimeter:     { de: 'Kalorimeter',           zh: '量能器',       en: 'calorimeter' }
 };

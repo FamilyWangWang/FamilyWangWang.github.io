@@ -156,21 +156,21 @@ The 40 photons detected per second together bring 40 · 3.6 · 10⁻¹⁹ J ≈ 
 
 **Medizin:** Bei der PET erzeugt Gammastrahlung in Kristallen schwache Lichtblitze. Empfindliche Lichtsensoren, etwa Photomultiplier, weisen sie nach.
 
-Nicht nur Licht hat zwei Gesichter: Als Nächstes folgt die Elektronenbeugung, bei der Elektronen Wellenverhalten zeigen.`,
+In der nächsten Lektion, **Der Compton-Effekt**, stoßen Photonen mit Elektronen zusammen wie Billardkugeln.`,
     zh: `**弱光下的照片：** 常常显得有颗粒感。原因之一是每个像素只接收到很少的光子，而且数目随机起伏。延长曝光时间能收集更多光子，画面就更平滑。
 
 **晒伤：** UV-B 的光子比可见光的光子能量大。它们能直接损伤皮肤细胞中的遗传物质，可见光不会以这种方式造成损伤。
 
 **医学：** 在 PET 检查中，γ 射线在晶体里产生微弱的闪光，再由灵敏的光传感器（例如光电倍增管）探测出来。
 
-不只是光有两副面孔：下一课是电子衍射，电子在那里表现出波动性。`,
+下一课**康普顿效应**中，光子会像台球一样与电子碰撞。`,
     en: `**Photos in dim light:** they often look grainy. One reason is that only few photons reach each pixel and their number fluctuates at random. A longer exposure collects more photons and smooths the picture.
 
 **Sunburn:** photons of UV-B light carry more energy than visible ones. They can damage the genetic material in skin cells directly; visible light does not do so in this way.
 
 **Medicine:** in PET, gamma radiation produces faint light flashes in crystals. Sensitive light sensors, such as photomultipliers, detect them.
 
-Light is not the only thing with two faces: next comes electron diffraction, where electrons show wave behaviour.`
+In the next lesson, **The Compton effect**, photons collide with electrons like billiard balls.`
   },
   quiz: [
     {

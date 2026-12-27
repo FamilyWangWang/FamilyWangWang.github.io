@@ -146,7 +146,7 @@ window.VSPACE_PATHS = {
   },
   12: {
     physik: [
-      ['Elektrisches Feld', '电场', 'Electric field', 'E-D01 E-D13 E-D02 E-D03', 'E-D20 E-D21 E-D22 E-D23'],
+      ['Elektrisches Feld', '电场', 'Electric field', 'E-D01 E-D13 E-D02 E-D03 E-D24', 'E-D20 E-D21 E-D22 E-D23'],
       ['Magnetfeld', '磁场', 'Magnetic field', 'E-D12 E-D04 E-D05', 'E-D16 E-D17 E-D18 E-D15'],
       ['Induktion und Schwingkreis', '电磁感应与振荡电路', 'Induction and resonant circuits', 'E-D06 E-D10 E-D07 E-D11', 'E-D19 E-D14'],
       ['Wellenoptik', '波动光学', 'Wave optics', 'O-D01 O-D02 O-D03 O-D04 O-D05', 'O-D07 O-D08 O-D09 O-D10 O-D13'],
@@ -168,9 +168,10 @@ window.VSPACE_PATHS = {
   },
   13: {
     physik: [
-      ['Photonen und Quanten', '光子与量子', 'Photons and quanta', 'O-D06 Q-D01 Q-D02 Q-D03 Q-D04', 'Q-D07'],
-      ['Atomhülle', '原子的电子层', 'The electron shell', 'Q-D05 Q-D06 Q-D08 Q-D10', 'Q-D09 Q-D11'],
+      ['Photonen und Quanten', '光子与量子', 'Photons and quanta', 'O-D06 Q-D01 Q-D12 Q-D02 Q-D03 Q-D04', 'Q-D07'],
+      ['Atomhülle', '原子的电子层', 'The electron shell', 'Q-D05 Q-D06 Q-D08 Q-D10', 'Q-D13 Q-D09 Q-D11'],
       ['Kernphysik', '原子核物理', 'Nuclear physics', 'K-D07 K-D03 K-D01 K-D02', 'K-D04 K-D05 K-D06 K-D08 K-D09 K-D10'],
+      ['Teilchenphysik', '粒子物理', 'Particle physics', 'K-D11 K-D12'],
       ['Relativitätstheorie', '相对论', 'Relativity', 'M-D10 M-D11'],
       ['Sterne und Weltall', '恒星与宇宙', 'Stars and the universe', 'U-D02 U-D04 U-D07', 'U-D03 U-D06 U-D08 U-D09']
     ],

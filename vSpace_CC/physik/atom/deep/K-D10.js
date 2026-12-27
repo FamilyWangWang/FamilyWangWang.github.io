@@ -151,21 +151,27 @@ Flip angle 45°: S = 100 % · sin 45° ≈ **71 %**.`
 
 **Lärm:** Das laute Klopfen entsteht, weil die Gradientenspulen rasch ein- und ausgeschaltet werden. Darum bekommt man einen Gehörschutz.
 
-**Chemie:** Dasselbe Prinzip heißt dort Kernresonanzspektroskopie (NMR). Damit untersucht man, wie Moleküle aufgebaut sind.`,
+**Chemie:** Dasselbe Prinzip heißt dort Kernresonanzspektroskopie (NMR). Damit untersucht man, wie Moleküle aufgebaut sind.
+
+In der nächsten Lektion, **Quarks**, schaust du in die Protonen und Neutronen selbst hinein.`,
     zh: `**在医院里：** MRT 得到的断层图像能很好地区分软组织，例如大脑、椎间盘或膝关节软骨。
 
 **安全：** 检查前要取下身上所有可以取下的金属物品。铁制的东西会被磁体以很大的力量吸过去。装有心脏起搏器或其他植入物的人必须事先说明，由专业人员判断能否检查以及在什么条件下检查。无线电波会使组织略微升温，所以其功率受到限制。
 
 **噪声：** 响亮的敲击声是因为梯度线圈在快速地接通和切断。所以检查时会发给护听用品。
 
-**化学：** 同一原理在那里叫做核磁共振波谱（NMR），用来研究分子的结构。`,
+**化学：** 同一原理在那里叫做核磁共振波谱（NMR），用来研究分子的结构。
+
+下一课**夸克**里，你会看到质子和中子的内部。`,
     en: `**In hospital:** MRI gives sectional images in which soft tissues can be told apart well, for example the brain, the discs of the spine or the cartilage in the knee.
 
 **Safety:** Before the scan you put aside all loose metal objects. The magnet can pull things made of iron in with great force. Anyone with a pacemaker or another implant has to say so beforehand. Specialist staff then check whether, and under what conditions, the scan may be done. The radio waves can warm tissue slightly, so their power is limited.
 
 **Noise:** The loud knocking arises because the gradient coils are switched on and off rapidly. That is why you are given hearing protection.
 
-**Chemistry:** There the same principle is called nuclear magnetic resonance (NMR) spectroscopy. It is used to find out how molecules are built.`
+**Chemistry:** There the same principle is called nuclear magnetic resonance (NMR) spectroscopy. It is used to find out how molecules are built.
+
+In the next lesson, **Quarks**, you look inside the protons and neutrons themselves.`
   },
   quiz: [
     {

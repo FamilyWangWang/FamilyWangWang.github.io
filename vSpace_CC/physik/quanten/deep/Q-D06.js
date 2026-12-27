@@ -158,21 +158,21 @@ This is in the ultraviolet. The mercury line is measured at 253.7 nm.`
 
 **Leuchtreklame mit Neon** und **Natriumdampflampen** funktionieren nach demselben Prinzip. Weil jede Atomsorte eigene Energieniveaus hat, leuchtet Neon rot-orange und Natrium gelb.
 
-Im nächsten Thema, **Der Tunneleffekt**, siehst du, dass Elektronen auch durch eine Barriere gelangen können, für die ihre Energie eigentlich nicht reicht.`,
+In der nächsten Lektion, **Die Röntgenröhre: Bremsspektrum und Linien**, haben die Elektronen tausendmal mehr Energie und schlagen sogar Elektronen aus den innersten Schalen.`,
     zh: `**荧光灯**里有少量汞蒸气。电子通过碰撞激发原子，原子主要发出约 254 nm 的紫外光。玻璃内壁上的荧光粉把它转化为可见光。
 
 **杀菌灯**直接利用这种紫外光：它没有荧光粉，玻璃能让 254 nm 的光透过。这种光不能照到眼睛或皮肤上。
 
 **霓虹灯**（氖）和**钠蒸气灯**的工作原理相同。由于每种原子都有自己的能级，氖发红橙色光，钠发黄光。
 
-在下一个主题**隧穿效应**里，你会看到电子即使能量本来不够，也能穿过势垒。`,
+下一课**X 射线管：轫致谱与特征谱线**里，电子的能量要大上千倍，甚至能把最内层的电子打出来。`,
     en: `**Fluorescent lamps** contain a little mercury vapour. Electrons excite the atoms by collisions, and these mainly emit UV light at about 254 nm. The phosphor coating on the glass turns it into visible light.
 
 **Germicidal lamps** use this UV light directly: they have no phosphor and a glass that lets the 254 nm through. It must not reach the eyes or the skin.
 
 **Neon signs** and **sodium-vapour lamps** work on the same principle. Because every kind of atom has its own energy levels, neon glows red-orange and sodium yellow.
 
-In the next topic, **Quantum tunnelling**, you will see that electrons can also get through a barrier for which their energy is actually not enough.`
+In the next lesson, **The X-ray tube: continuous spectrum and lines**, the electrons have a thousand times more energy and even knock electrons out of the innermost shells.`
   },
   quiz: [
     {
