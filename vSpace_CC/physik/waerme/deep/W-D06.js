@@ -2,7 +2,7 @@
 Lab.deep({
   id: 'W-D06',
   lead: {
-    de: 'Eine [[waermekraftmaschine]] nimmt heiß Wärme auf, verrichtet Arbeit und muss kalt Wärme wieder abgeben. Der Carnot-Prozess zeigt, wie viel davon **höchstens** als Arbeit herauskommen kann: Der [[carnot_wirkungsgrad]] hängt nur von den beiden Temperaturen ab.',
+    de: 'Eine [[waermekraftmaschine]] nimmt heiß Wärme auf, verrichtet Arbeit und muss kalt Wärme wieder abgeben. Der Carnot-Prozess zeigt, wie viel davon **höchstens** als Arbeit herauskommen kann: Der [[carnot_wirkungsgrad|carnotsche Wirkungsgrad]] hängt nur von den beiden Temperaturen ab.',
     zh: '[[waermekraftmaschine]]在高温处吸收热量、对外做功，还必须在低温处放出热量。卡诺循环告诉我们，吸收的热量**最多**有多少能变为功：[[carnot_wirkungsgrad]]只取决于两个温度。',
     en: 'A [[waermekraftmaschine]] takes in heat where it is hot, does work and must give off heat again where it is cold. The Carnot cycle shows how much can come out as work **at most**: the [[carnot_wirkungsgrad]] depends only on the two temperatures.'
   },

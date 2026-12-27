@@ -158,21 +158,21 @@ F = 6.674 × 10⁻¹¹ · 5.97 × 10²⁴ · 7.35 × 10²² / (3.84 × 10⁸)² 
     }
   ],
   life: {
-    de: `**Satelliten:** Wetter- und Navigationssatelliten, die ISS in 92 Minuten pro Umlauf, Fernsehsatelliten in 6,6 R Abstand: Alle folgen v = √(G · M / r). Ein [[geostationaer]]er Satellit braucht genau einen Tag pro Umlauf und steht daher über einem Punkt des Äquators.
+    de: `**Satelliten:** Wetter- und Navigationssatelliten, die ISS in 92 Minuten pro Umlauf, Fernsehsatelliten in 6,6 R Abstand: Alle folgen v = √(G · M / r). Ein [[geostationaer]] braucht genau einen Tag pro Umlauf und steht daher über einem Punkt des Äquators.
 
 **Raumfahrt:** Eine Rakete muss in den Orbit mindestens etwa 7,9 km/s erreichen – und der größte Teil ihres Treibstoffs geht dafür drauf, nicht für die Höhe. Wer die Erde ganz verlassen will, braucht 11,2 km/s.
 
 **Gezeiten und Wiegen der Erde:** Weil G bekannt ist (Cavendish, 1798), lässt sich die Masse der Erde und mit dem Mondumlauf auch die des Mondes berechnen. Die unterschiedlich starke Anziehung des Mondes auf die Meere verursacht Ebbe und Flut.
 
 **Wie geht es weiter?** Aus der Gravitation folgen auch die Bahnen der Planeten um die Sonne. Genau damit beschäftigt sich die nächste Lektion: „Planetenbahnen und keplersche Gesetze“.`,
-    zh: `**卫星：** 气象卫星和导航卫星、92 分钟绕一圈的国际空间站、6.6 R 处的电视卫星：它们都遵循 v = √(G · M / r)。[[geostationaer]]卫星正好一天绕一圈，因此停在赤道上某一点的上空。
+    zh: `**卫星：** 气象卫星和导航卫星、92 分钟绕一圈的国际空间站、6.6 R 处的电视卫星：它们都遵循 v = √(G · M / r)。[[geostationaer]]正好一天绕一圈，因此停在赤道上某一点的上空。
 
 **航天：** 火箭要进入轨道，至少要达到约 7.9 km/s——而且大部分燃料用在这上面，而不是用来增加高度。要完全离开地球，则需要 11.2 km/s。
 
 **潮汐与称量地球：** 因为 G 已知（卡文迪许，1798 年），可以算出地球的质量，再借助月球的公转算出月球的质量。月球对海洋各处的引力强弱不同，造成了涨潮和落潮。
 
 **接下来：** 行星绕太阳的轨道同样来自万有引力。下一课正是研究这个：“行星轨道与开普勒定律”。`,
-    en: `**Satellites:** weather and navigation satellites, the ISS with one orbit in 92 minutes, TV satellites at 6.6 R: all follow v = √(G · M / r). A [[geostationaer]] satellite needs exactly one day per orbit and therefore stays above one point on the equator.
+    en: `**Satellites:** weather and navigation satellites, the ISS with one orbit in 92 minutes, TV satellites at 6.6 R: all follow v = √(G · M / r). A [[geostationaer]] needs exactly one day per orbit and therefore stays above one point on the equator.
 
 **Spaceflight:** to reach orbit a rocket must get to at least about 7.9 km/s – and most of its fuel goes into that speed, not into height. To leave the Earth entirely you need 11.2 km/s.
 

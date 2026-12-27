@@ -4,7 +4,7 @@
    subject used, then the first ready one – so old links like index.html#optik keep working. */
 (function () {
   'use strict';
-  const { I18N, Progress, Curriculum, Store, el } = window.CC;
+  const { I18N, Progress, Curriculum, Store, Path, SRS, el } = window.CC;
   const T = I18N.t, U = I18N.ui;
 
   const GRADES = [6, 8, 10, 13];
@@ -59,6 +59,7 @@
       .forEach(([n, label]) => stats.append(el('div', { class: 'stat' }, el('b', { text: String(n) }), el('span', { text: label }))));
 
     renderResume(ready);
+    renderTools();
 
     // grade filter
     const filter = document.getElementById('grade-filter');
@@ -84,7 +85,7 @@
       others.append(el(isReady ? 'a' : 'div', { class: 'other' + (isReady ? ' is-ready' : ''), href: isReady ? Curriculum.homeUrl(x.id) : null },
         el('div', { class: 'eyebrow', text: U(isReady ? 'otherSubject' : 'inPrep') }),
         el('h3', { text: T(x.name) }),
-        el('p', { text: T(x.teaser) }),
+        el('p', { text: T(x.teaser).replace('{n}', x.fields.reduce((k, f) => k + f.lessons.filter(l => l.status === 'ready').length, 0)) }),
         isReady ? el('span', { class: 'other-go', text: U('openSubject') }) : null));
     });
   }
@@ -107,6 +108,34 @@
     box.append(el('a', { class: 'resume-link', href: Curriculum.lessonUrl(target.id) },
       el('span', { class: 'resume-label', text: label + ' →' }),
       el('span', { class: 'resume-sub', text: sub })));
+  }
+
+  const TOOLS = {
+    label:   { de: 'Werkzeuge', zh: '学习工具', en: 'Tools' },
+    search:  { de: 'Suchen', zh: '搜索', en: 'Search' },
+    searchP: { de: 'Thema, Begriff oder Alltagswort: alle {n} Lektionen auf einmal.', zh: '输入主题、概念或生活中的词，一次搜遍 {n} 节课。', en: 'Topic, term or everyday word: all {n} lessons at once.' },
+    path:    { de: 'Lernweg', zh: '学习路线', en: 'Learning path' },
+    pathP:   { de: 'Die wichtigsten Lektionen nach Klasse geordnet, in allen Fächern.', zh: '按年级排好的重点课程，包括所有学科。', en: 'The most important lessons sorted by school year, in all subjects.' },
+    pathN:   { de: 'Klasse {g} – als Nächstes: {t}', zh: '{g} 年级——下一课：{t}', en: 'Year {g} – up next: {t}' },
+    review:  { de: 'Gemischt wiederholen', zh: '混合复习', en: 'Mixed review' },
+    reviewP: { de: 'Kurze Fragerunden aus verschiedenen Lektionen. Was du verwechselst, kommt früher wieder.', zh: '从不同的课里抽题，做一小轮。答错的题会更早再出现。', en: 'Short rounds of questions from different lessons. What you get wrong comes back sooner.' },
+    due:     { de: 'Heute fällig: {n} Fragen', zh: '今天该复习：{n} 题', en: 'Due today: {n} questions' },
+    due1:    { de: 'Heute fällig: 1 Frage', zh: '今天该复习：1 题', en: 'Due today: 1 question' }
+  };
+  /** Search, learning path and review: the same three cards for every subject. */
+  function renderTools() {
+    const box = document.getElementById('tools');
+    box.innerHTML = '';
+    box.setAttribute('aria-label', T(TOOLS.label));
+    const total = Curriculum.subjects().reduce((n, s) => n + s.fields.reduce((k, f) => k + f.lessons.filter(l => l.status === 'ready').length, 0), 0);
+    const next = Path.chosen() && Path.next(Path.grade(), SUB.id), due = SRS.due().length;
+    const card = (tag, attrs, title, text, strong) => el(tag, Object.assign({ class: 'tool' }, attrs),
+      el('strong', { class: 'tool-title', text: T(title) + ' →' }), el('span', { class: 'tool-text' + (strong ? ' is-strong' : ''), text }));
+    box.append(
+      card('button', { type: 'button', onclick: () => CC.Search.open() }, TOOLS.search, T(TOOLS.searchP).replace('{n}', total)),
+      card('a', { href: 'path.html' }, TOOLS.path,
+        next ? T(TOOLS.pathN).replace('{g}', Path.grade()).replace('{t}', T(Curriculum.find(next).lesson.title)) : T(TOOLS.pathP), !!next),
+      card('a', { href: 'review.html' }, TOOLS.review, due ? T(due === 1 ? TOOLS.due1 : TOOLS.due).replace('{n}', due) : T(TOOLS.reviewP), !!due));
   }
 
   function renderField(f, i, levels, allLevels) {

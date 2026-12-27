@@ -17,9 +17,9 @@ const run10 = (l, ampDeg) => {
 Lab.deep({
   id: 'S-C02',
   lead: {
-    de: 'Beim [[fadenpendel]] hängt die [[periodendauer]] T nur von der Fadenlänge l und der [[fallbeschleunigung]] g ab: **T = 2π · √(l / g)**. Die Masse des Pendelkörpers spielt keine Rolle, und bei kleinen Auslenkwinkeln auch der Winkel kaum. Das gilt für ein ideales Pendel: Punktmasse an einem masselosen Faden, ohne Luftwiderstand.',
-    zh: '对于[[fadenpendel]]，[[periodendauer]] T 只取决于摆长 l 和[[fallbeschleunigung]] g：**T = 2π · √(l / g)**。摆球的质量没有影响，摆角较小时摆角也几乎没有影响。这适用于理想单摆：质点挂在无质量的线上，不计空气阻力。',
-    en: 'For a [[fadenpendel]] the [[periodendauer]] T depends only on the length l and the [[fallbeschleunigung]] g: **T = 2π · √(l / g)**. The mass of the bob does not matter, and for small release angles the angle hardly matters either. This holds for an ideal pendulum: a point mass on a massless thread, without air resistance.'
+    de: 'Beim [[fadenpendel]] hängt die [[periodendauer]] T nur von der Fadenlänge l und der [[fallbeschleunigung]] ab: **T = 2π · √(l / g)**. Die Masse des Pendelkörpers spielt keine Rolle, und bei kleinen Auslenkwinkeln auch der Winkel kaum. Das gilt für ein ideales Pendel: Punktmasse an einem masselosen Faden, ohne Luftwiderstand.',
+    zh: '对于[[fadenpendel]]，[[periodendauer]] T 只取决于摆长 l 和[[fallbeschleunigung]]：**T = 2π · √(l / g)**。摆球的质量没有影响，摆角较小时摆角也几乎没有影响。这适用于理想单摆：质点挂在无质量的线上，不计空气阻力。',
+    en: 'For a [[fadenpendel]] the [[periodendauer]] T depends only on the length l and the [[fallbeschleunigung]]: **T = 2π · √(l / g)**. The mass of the bob does not matter, and for small release angles the angle hardly matters either. This holds for an ideal pendulum: a point mass on a massless thread, without air resistance.'
   },
   seen: {
     de: `Gemessen hast du mit einer [[lichtschranke]] am tiefsten Punkt: Sie startet die Stoppuhr beim ersten Durchgang und stoppt sie nach 10 vollen Schwingungen. Die Stoppuhr zeigt also 10 T, und T ist dieser Wert geteilt durch 10. Die Fadenlänge l reicht vom Aufhängepunkt bis zur Mitte des Pendelkörpers.

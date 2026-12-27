@@ -2,7 +2,7 @@
 Lab.deep({
   id: 'M-C01',
   lead: {
-    de: 'Wie schnell etwas ist, sagt die [[geschwindigkeit]] v: der zurückgelegte Weg s geteilt durch die dafür gebrauchte Zeit t, also **v = s / t**. Bei einer [[gleichfoermige_bewegung]] ist dieser Quotient immer gleich – im Weg-Zeit-Diagramm ergibt das eine Gerade durch den Ursprung.',
+    de: 'Wie schnell etwas ist, sagt die [[geschwindigkeit]] v: der zurückgelegte Weg s geteilt durch die dafür gebrauchte Zeit t, also **v = s / t**. Bei einer [[gleichfoermige_bewegung|gleichförmigen Bewegung]] ist dieser Quotient immer gleich – im Weg-Zeit-Diagramm ergibt das eine Gerade durch den Ursprung.',
     zh: '一个物体有多快，由[[geschwindigkeit]] v 表示：通过的路程 s 除以所用的时间 t，即 **v = s / t**。做[[gleichfoermige_bewegung]]时，这个商始终不变——在路程–时间图像中就是一条过原点的直线。',
     en: 'How fast something is moving is given by its [[geschwindigkeit]] v: the distance s covered divided by the time t it took, so **v = s / t**. In a [[gleichfoermige_bewegung]] this quotient never changes – in the distance–time graph it is a straight line through the origin.'
   },

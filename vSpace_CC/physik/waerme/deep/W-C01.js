@@ -2,7 +2,7 @@
 Lab.deep({
   id: 'W-C01',
   lead: {
-    de: 'Wie viel [[waerme]] ein Körper aufnehmen muss, um wärmer zu werden, hängt von drei Dingen ab: von seiner Masse, von der gewünschten Temperaturerhöhung und vom Stoff. Der Stoff steckt in der [[waermekapazitaet]] c. Alles zusammen steht in **Q = c · m · ΔT**.',
+    de: 'Wie viel [[waerme]] ein Körper aufnehmen muss, um wärmer zu werden, hängt von drei Dingen ab: von seiner Masse, von der gewünschten Temperaturerhöhung und vom Stoff. Der Stoff steckt in der [[waermekapazitaet|spezifischen Wärmekapazität]] c. Alles zusammen steht in **Q = c · m · ΔT**.',
     zh: '一个物体要变热需要吸收多少[[waerme]]，取决于三件事：质量、想要升高的温度，以及物质的种类。物质的种类体现在[[waermekapazitaet]] c 中。三者合在一起就是 **Q = c · m · ΔT**。',
     en: 'How much [[waerme]] a body must take in to get warmer depends on three things: its mass, the temperature rise you want, and the substance. The substance is contained in the [[waermekapazitaet]] c. All together this is **Q = c · m · ΔT**.'
   },

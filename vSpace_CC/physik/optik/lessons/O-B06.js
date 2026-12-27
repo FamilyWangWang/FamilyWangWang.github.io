@@ -8,7 +8,7 @@ Lab.lesson({
       type: 'explain',
       sim: { f: 10, g: 30, s: 8, rays: false, hideImg: true, records: [], locked: ['g', 's', 'f', 'rays', 'record'] },
       text: {
-        de: 'Eine [[sammellinse]] ist in der Mitte dicker als am Rand. Auf der [[optische_bank]] stehen hintereinander: eine brennende **Kerze**, die **Linse** und ein weißer [[schirm]]. Der Raum ist abgedunkelt.\n\nIm Moment siehst du auf dem Schirm nur einen verschwommenen Lichtfleck. Das ändern wir gleich.',
+        de: 'Eine [[sammellinse]] ist in der Mitte dicker als am Rand. Auf der [[optische_bank|optischen Bank]] stehen hintereinander: eine brennende **Kerze**, die **Linse** und ein weißer [[schirm]]. Der Raum ist abgedunkelt.\n\nIm Moment siehst du auf dem Schirm nur einen verschwommenen Lichtfleck. Das ändern wir gleich.',
         zh: '[[sammellinse]]中间厚、边缘薄。在[[optische_bank]]上依次放着：一支点燃的**蜡烛**、**透镜**和一块白色的[[schirm]]。房间已经调暗。\n\n现在光屏上只有一块模糊的光斑。我们马上来改变它。',
         en: 'A [[sammellinse]] is thicker in the middle than at the edge. On the [[optische_bank]] there are, one behind the other: a burning **candle**, the **lens** and a white [[schirm]]. The room is darkened.\n\nRight now you only see a blurred patch of light on the screen. We are about to change that.'
       }

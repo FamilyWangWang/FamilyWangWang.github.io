@@ -2,12 +2,12 @@
 Lab.deep({
   id: 'E-D01',
   lead: {
-    de: 'Elektrische [[ladung]] ist die Ursache elektrischer Kräfte: Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Der Raum um eine Ladung, in dem solche Kräfte wirken, ist ein [[elektrisches_feld]]. Seine Stärke misst man mit der [[feldstaerke]] **E = F / q**; für eine Punktladung gilt **E = k · Q / r²**.',
-    zh: '电[[ladung]]是电力的来源：同种电荷相互排斥，异种电荷相互吸引。电荷周围存在这种力的空间就是[[elektrisches_feld]]。电场的强弱用[[feldstaerke]] **E = F / q** 来衡量；对点电荷有 **E = k · Q / r²**。',
-    en: 'Electric [[ladung]] is the source of electric forces: like charges repel, unlike charges attract. The space around a charge in which such forces act is an [[elektrisches_feld]]. Its strength is measured by the [[feldstaerke]] **E = F / q**; for a point charge **E = k · Q / r²**.'
+    de: '[[ladung|Elektrische Ladung]] ist die Ursache elektrischer Kräfte: Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Der Raum um eine Ladung, in dem solche Kräfte wirken, ist ein [[elektrisches_feld]]. Seine Stärke misst man mit der [[feldstaerke|elektrischen Feldstärke]] **E = F / q**; für eine Punktladung gilt **E = k · Q / r²**.',
+    zh: '[[ladung]]是电力的来源：同种电荷相互排斥，异种电荷相互吸引。电荷周围存在这种力的空间就是[[elektrisches_feld]]。电场的强弱用[[feldstaerke]] **E = F / q** 来衡量；对点电荷有 **E = k · Q / r²**。',
+    en: '[[ladung|Electric charge]] is the source of electric forces: like charges repel, unlike charges attract. The space around a charge in which such forces act is an [[elektrisches_feld]]. Its strength is measured by the [[feldstaerke]] **E = F / q**; for a point charge **E = k · Q / r²**.'
   },
   seen: {
-    de: `In der Schale saß in der Mitte eine Elektrode mit der Ladung +Q = +10 nC. Die Grießkörner im Rizinusöl haben sich zu Ketten ausgerichtet; diese Ketten zeigen die [[e_feldlinien]]: An jeder Stelle läuft die Kette in die Richtung, in die eine kleine positive Ladung dort gedrückt würde.
+    de: `In der Schale saß in der Mitte eine Elektrode mit der Ladung +Q = +10 nC. Die Grießkörner im Rizinusöl haben sich zu Ketten ausgerichtet; diese Ketten zeigen die [[e_feldlinien|elektrischen Feldlinien]]: An jeder Stelle läuft die Kette in die Richtung, in die eine kleine positive Ladung dort gedrückt würde.
 
 Dann hast du eine Probeladung q = +1 nC herumgezogen und gemessen. Das Programm zeigt F und daraus E = F / q. Du hast bei drei Abständen gemessen:
 

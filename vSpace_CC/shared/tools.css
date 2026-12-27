@@ -1,0 +1,111 @@
+/* vSpace – search dialog, learning path, mixed review and the three tool cards on the home page */
+
+/* ---------- search ---------- */
+.find-btn { display: inline-grid; place-items: center; padding: 0; }
+.find-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.find { width: min(720px, calc(100vw - 24px)); max-height: min(80vh, 760px); margin: 8vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg); color: var(--text); overflow: hidden; }
+.find[open] { display: flex; }
+.find::backdrop { background: rgba(10, 18, 15, .5); }
+.find-box { display: flex; flex-direction: column; min-height: 0; width: 100%; }
+.find-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.find-input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: 500 18px var(--font); padding: 6px 4px; outline: none; }
+.find-head:focus-within { box-shadow: inset 0 -2px 0 var(--accent); }
+.find-input::placeholder { color: var(--muted); }
+.find-close { border: 1px solid var(--line); border-radius: var(--radius-sm); background: transparent; color: var(--muted); font: 500 12px var(--mono); padding: 6px 10px; cursor: pointer; }
+.find-close:hover { color: var(--text); border-color: var(--ink); }
+.find-status { padding: 10px 18px 2px; font-size: 13.5px; color: var(--muted); }
+.find-status:empty { display: none; }
+.find-list { overflow-y: auto; padding: 6px 0 10px; overscroll-behavior: contain; }
+.find-hit { display: grid; gap: 2px; padding: 10px 18px; text-decoration: none; color: var(--text); }
+.find-hit:hover, .find-hit:focus-visible { background: color-mix(in srgb, var(--c) 9%, transparent); outline: none; box-shadow: inset 3px 0 0 var(--c); }
+.find-title { display: flex; align-items: baseline; gap: 10px; font-size: 16px; line-height: 1.35; }
+.find-title strong { font-weight: 600; }
+.find-code { flex: none; font: 500 12px var(--mono); color: var(--c); min-width: 3.6em; }
+.find-done { color: var(--ok); font-weight: 700; }
+.find-meta { font-size: 13px; color: var(--muted); padding-left: calc(43px + 10px); }
+.find-lead { font-size: 14px; line-height: 1.45; color: var(--muted); padding-left: calc(43px + 10px); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.find-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 18px; color: var(--muted); font-size: 14px; }
+.find-chip { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px; font: 500 14px var(--font); cursor: pointer; }
+.find-chip:hover { border-color: var(--ink); }
+
+/* ---------- home: tools ---------- */
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 28px 0 0; }
+.tool { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--text); text-decoration: none; font: inherit; cursor: pointer; transition: border-color .15s; }
+.tool:hover { border-color: var(--ink); }
+.tool-title { font: 700 19px/1.2 var(--display); }
+.tool-text { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.tool-text.is-strong { color: var(--text); }
+
+/* ---------- path and review pages ---------- */
+.tool-page { max-width: 860px; }
+.tool-head { padding: 44px 0 22px; }
+.tool-head h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.05; margin: 0 0 12px; }
+.tool-head .lede { max-width: 38em; font-size: 17px; }
+.pick-row { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 16px; }
+.pick-label { flex: 0 0 9.5em; font-size: 15px; font-weight: 600; }
+.pick-row .grades button { font: 500 14px var(--font); padding: 7px 13px; min-width: 40px; }
+.pick-row .grades button:disabled { opacity: .45; cursor: default; border-color: var(--line); color: var(--muted); }
+
+.path-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0 22px; border-bottom: 1px solid var(--line); }
+.path-tabs button { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 2px 10px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); padding: 10px 6px; cursor: pointer; font: 500 16px var(--font); }
+.path-tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+.path-tabs button:hover:not(:disabled) { color: var(--text); }
+.path-tabs button:disabled { opacity: .45; cursor: default; }
+.path-tabs small { font: 500 12px var(--mono); }
+.path-sum { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
+.path-bar { flex: 1; height: 4px; background: var(--line); }
+.path-bar i { display: block; height: 100%; background: var(--ok); transition: width .25s; }
+.path-next { margin: 18px 0 6px; }
+.path-next .resume-sub { font: 500 14px var(--font); white-space: normal; opacity: .9; }
+.path-done { font: 600 18px var(--display); color: var(--ok); margin: 18px 0 6px; }
+.path-unit { margin-top: 28px; }
+.path-unit h2 { display: flex; align-items: baseline; gap: 12px; font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
+.path-no { color: var(--muted); font: 500 15px var(--mono); min-width: 1.1em; }
+.path-list { list-style: none; margin: 0; padding: 0; }
+.path-list .entry { font-size: 16px; padding: 9px 4px; }
+.path-unit .path-list { padding-left: 27px; }
+.path-list .entry-code { min-width: 0; }
+.entry-mark { flex: none; width: 20px; height: 20px; align-self: center; border: 1.5px solid var(--muted); border-radius: 50%; display: grid; place-items: center; font-size: 12px; line-height: 1; }
+.entry-mark.is-done { border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.entry-mark.is-started { border-color: transparent; color: var(--accent); font-size: 19px; }
+.entry.is-next .entry-name { font-weight: 600; }
+.entry.is-next .entry-mark { border-color: var(--accent); }
+.path-extra { margin: 8px 0 0 27px; }
+.path-extra summary { cursor: pointer; font-size: 14px; color: var(--muted); padding: 6px 0; }
+.path-extra summary:hover { color: var(--text); }
+.path-extra .path-list { padding-left: 0; }
+.path-note { margin: 36px 0 8px; font-size: 14px; color: var(--muted); max-width: 44em; }
+
+.review-go { margin-top: 10px; font-size: 16px; padding: 12px 22px; }
+.review-load { padding: 60px 0; }
+.review-card { margin: 32px 0; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px; }
+.review-card h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0; }
+.review-card .path-bar { flex: none; }
+.review-field { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.review-field i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.review-q { font-size: 19px; line-height: 1.5; }
+.review-card .choice { font-size: 16.5px; }
+.review-foot { display: grid; gap: 10px; justify-items: start; }
+.review-foot .feedback { width: 100%; }
+.review-from { margin: 0; font-size: 15px; color: var(--muted); }
+.review-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); min-height: 58px; }
+
+/* ---------- after a finished lesson ---------- */
+.after-lesson { display: grid; gap: 8px; }
+.after-lesson a { display: grid; gap: 1px; padding: 11px 14px; border: 1px solid var(--line); text-decoration: none; color: var(--text); font-size: 15px; line-height: 1.35; }
+.after-lesson a:hover { border-color: var(--ink); }
+.after-lesson span { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 860px) { .tools { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+@media (max-width: 600px) {
+  .find { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .find-meta, .find-lead { padding-left: 0; }
+  .find-input { font-size: 17px; }
+  .pick-label { flex-basis: 100%; }
+  .path-tabs button { font-size: 15px; }
+  .path-unit .path-list, .path-extra { padding-left: 0; margin-left: 0; }
+  .review-card { margin: 16px 0; padding: 18px 16px; }
+  .review-q { font-size: 18px; }
+}

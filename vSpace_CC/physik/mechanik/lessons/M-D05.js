@@ -8,7 +8,7 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'kepler', planet: 'earth', planets: ['earth'], speed: 1, reset: true, records: [], cols: ['planet', 'a', 'Ty', 'ka'], locked: ['mode', 'planet', 'speed', 'fire', 'record'] },
       text: {
-        de: 'Um 1600 wertete Johannes Kepler die sehr genauen Beobachtungen von Tycho Brahe aus und fand drei Regeln für die Bahnen der Planeten – die [[keplergesetze]]. Erst Newton konnte sie mit der Gravitation erklären.\n\nDie Simulation rechnet mit Newtons Gravitationsgesetz. Abstände misst man hier in der [[astronomische_einheit]] (AU): 1 AU = 150 Millionen km, der mittlere Abstand Erde–Sonne.',
+        de: 'Um 1600 wertete Johannes Kepler die sehr genauen Beobachtungen von Tycho Brahe aus und fand drei Regeln für die Bahnen der Planeten – die [[keplergesetze|keplerschen Gesetze]]. Erst Newton konnte sie mit der Gravitation erklären.\n\nDie Simulation rechnet mit Newtons Gravitationsgesetz. Abstände misst man hier in der [[astronomische_einheit]] (AU): 1 AU = 150 Millionen km, der mittlere Abstand Erde–Sonne.',
         zh: '1600 年前后，开普勒分析了第谷·布拉赫极其精确的观测数据，找到了行星轨道的三条规律——[[keplergesetze]]。后来牛顿用万有引力解释了它们。\n\n这个模拟用牛顿的万有引力定律进行计算。距离用[[astronomische_einheit]]（AU）表示：1 AU = 1.5 亿 km，即地球到太阳的平均距离。',
         en: 'Around 1600 Johannes Kepler analysed Tycho Brahe\'s very precise observations and found three rules for the orbits of the planets – [[keplergesetze]]. Only Newton could explain them with gravitation.\n\nThe simulation calculates with Newton\'s law of gravitation. Distances are measured in the [[astronomische_einheit]] (AU): 1 AU = 150 million km, the mean Earth–Sun distance.'
       }

@@ -53,7 +53,7 @@ Das Entscheidende: Steuerkreis und Laststromkreis sind elektrisch **nicht verbun
 Ein Vergleich: Mit einem Fingerdruck auf den Knopf eines Aufzugs setzt du einen starken Motor in Gang. Deine Kraft ist klein, die geschaltete Leistung groß – die Energie kommt aus dem Stromnetz, nicht aus deinem Finger.`,
     zh: `电流通过线圈时，线圈内产生[[magnetfeld]]。每一匝都有贡献。线圈其他条件不变时，匝数加倍，磁场加倍；电流加倍，磁场同样加倍。所以起作用的是乘积 N · I：200 匝、0.3 A 与 600 匝、0.1 A 的效果一样强。匝数多，就可以弥补电流小。
 
-铁芯会大大增强磁场，因为铁是[[ferromagnetisch]]物质。同样的原因，衔铁必须用铁做：铜或塑料不会被磁铁明显吸引。
+铁芯会大大增强磁场，因为铁是[[ferromagnetisch]]。同样的原因，衔铁必须用铁做：铜或塑料不会被磁铁明显吸引。
 
 衔铁可以活动，没人拉它时，负载电路的开关保持断开。只有吸引力足够大，它才会翻转，把触点接通。实验把这简化成一个固定门槛：达到 60 A 就“通”，低于就“断”。这只是一个模型。真实的继电器，吸引力是连续增大的，衔铁是否翻转还与结构、铁芯和弹簧有关。但原理相同：磁力克服弹簧的力之后，继电器才动作。
 

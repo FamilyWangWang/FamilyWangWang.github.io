@@ -51,7 +51,7 @@ Der Sinn der Anlage liegt nicht darin, Energie zu gewinnen – sie verliert soga
 
 为什么需要这么多水？因为一吨水在 100 m 高处只储存约 0.27 kWh——差不多是一个 2000 W 的电热水壶八分多钟用的电。与电能相比，机械能“很稀薄”。要靠上百万吨水，这个小数字才变得可观。
 
-整体的能量账遵循[[energieerhaltung]]定律：能量不会丢失，但有一部分变成了无用的热。抽水和放水时，水泵、水轮机、发电机和输电线都会发热，水在管道里也有摩擦。实验里约 75 % 的投入能量能够回收，这就是整座电站的[[wirkungsgrad]]：0.75。
+整体的能量账遵循[[energieerhaltung]]：能量不会丢失，但有一部分变成了无用的热。抽水和放水时，水泵、水轮机、发电机和输电线都会发热，水在管道里也有摩擦。实验里约 75 % 的投入能量能够回收，这就是整座电站的[[wirkungsgrad]]：0.75。
 
 这种电站的意义不在于“生产”能量——它反而损失四分之一。意义在于**时间**：太阳能和风能在有光、有风时才出电，不一定在需要电的时候。水把能量从富余的时刻挪到短缺的时刻。`,
     en: `Lifting a heavy object takes work. That work has not vanished: it now sits in the object as potential energy. Let it fall and the energy is released again. Water is no different – except that pumps do the lifting.

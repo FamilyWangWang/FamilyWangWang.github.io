@@ -2,12 +2,12 @@
 Lab.deep({
   id: 'O-B02',
   lead: {
-    de: 'Trifft ein [[lichtstrahl]] auf einen glatten [[spiegel]], wird er zurückgeworfen – und zwar nach einer einfachen Regel: Der [[reflexionswinkel]] α\' ist genauso groß wie der [[einfallswinkel]] α. Beide misst man vom [[lot]] aus. Das ist das [[reflexionsgesetz]]: **α\' = α**.',
+    de: 'Trifft ein [[lichtstrahl]] auf einen glatten [[spiegel|ebenen Spiegel]], wird er zurückgeworfen – und zwar nach einer einfachen Regel: Der [[reflexionswinkel]] α\' ist genauso groß wie der [[einfallswinkel]] α. Beide misst man vom [[lot]] aus. Das ist das [[reflexionsgesetz]]: **α\' = α**.',
     zh: '[[lichtstrahl]]射到光滑的[[spiegel]]上会被反射回来，而且遵守一条简单的规则：[[reflexionswinkel]] α\' 和[[einfallswinkel]] α 一样大。两个角都从[[lot]]量起。这就是[[reflexionsgesetz]]：**α\' = α**。',
     en: 'When a [[lichtstrahl]] hits a smooth [[spiegel]], it is thrown back – and by a simple rule: the [[reflexionswinkel]] α\' is exactly as large as the [[einfallswinkel]] α. Both are measured from the [[lot]]. This is the [[reflexionsgesetz]]: **α\' = α**.'
   },
   seen: {
-    de: `Auf der [[optische_scheibe]] schickte die [[lichtquelle]] einen roten Strahl auf den Spiegel in der Mitte. Die gestrichelte Linie, das Lot, steht im Auftreffpunkt senkrecht auf dem Spiegel.
+    de: `Auf der [[optische_scheibe|optischen Scheibe]] schickte die [[lichtquelle]] einen roten Strahl auf den Spiegel in der Mitte. Die gestrichelte Linie, das Lot, steht im Auftreffpunkt senkrecht auf dem Spiegel.
 
 Zuerst solltest du schätzen, wie groß α\' bei α = 40° ist. Dann hast du „Winkel anzeigen“ eingeschaltet: Die Scheibe zeigte α\' = 40°. Wer 50° gewählt hat, hat vom Spiegel aus gemessen (90° − 40° = 50°). Wer 80° gewählt hat, hat den Winkel zwischen den beiden Strahlen genommen (40° + 40° = 80°).
 

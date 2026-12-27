@@ -7,7 +7,7 @@ Lab.deep({
     en: 'A [[sammellinse]] bends the light that leaves one point of an object so that it meets again in **one** point behind the lens. All these points together form a [[reelles_bild]] that you can catch on a screen. Size and position of the image depend on the object distance.'
   },
   seen: {
-    de: `Auf der [[optische_bank]] standen eine Kerze, die Linse mit der [[brennweite]] **f = 10 cm** und der [[schirm]]. Die Flamme ist 2,5 cm hoch. Bei einer Gegenstandsweite von **g = 30 cm** hast du den Schirm verschoben, bis das Bild scharf war: bei **b = 15 cm**. Das Bild stand auf dem Kopf, war seitenverkehrt und kleiner als die Flamme.
+    de: `Auf der [[optische_bank|optischen Bank]] standen eine Kerze, die Linse mit der [[brennweite]] **f = 10 cm** und der [[schirm]]. Die Flamme ist 2,5 cm hoch. Bei einer Gegenstandsweite von **g = 30 cm** hast du den Schirm verschoben, bis das Bild scharf war: bei **b = 15 cm**. Das Bild stand auf dem Kopf, war seitenverkehrt und kleiner als die Flamme.
 
 Danach hast du die Kerze näher an die Linse gestellt und jedes Mal den Schirm neu eingestellt:
 

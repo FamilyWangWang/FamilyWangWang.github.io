@@ -2,7 +2,7 @@
 Lab.deep({
   id: 'M-D05',
   lead: {
-    de: 'Planeten laufen auf [[ellipse]]n um die Sonne, und zwar so, dass drei Regeln gelten – die [[keplergesetze]]. Besonders wichtig ist die dritte: Das Verhältnis **T² / a³** ist für alle Körper, die dieselbe Sonne umkreisen, gleich. Newton zeigte, dass alle drei Regeln aus der Gravitation folgen.',
+    de: 'Planeten laufen auf [[ellipse]]n um die Sonne, und zwar so, dass drei Regeln gelten – die [[keplergesetze|keplerschen Gesetze]]. Besonders wichtig ist die dritte: Das Verhältnis **T² / a³** ist für alle Körper, die dieselbe Sonne umkreisen, gleich. Newton zeigte, dass alle drei Regeln aus der Gravitation folgen.',
     zh: '行星沿[[ellipse]]绕太阳运行，并且遵守三条规律——[[keplergesetze]]。其中最重要的是第三条：绕同一个太阳运动的所有天体，**T² / a³** 的比值都相同。牛顿证明了这三条规律都可以由万有引力推出。',
     en: 'Planets move on [[ellipse]]s around the Sun, and three rules hold – [[keplergesetze]]. The third is especially important: the ratio **T² / a³** is the same for all bodies that orbit the same sun. Newton showed that all three rules follow from gravitation.'
   },

@@ -34,7 +34,7 @@ So the alarm comes between 50 °C and 60 °C – in your steps of 10 °C at **60
 In the second task you saw: at 40 °C it is 5.7 kΩ, less than half of 12.2 kΩ. Only 20 K of warming was needed.`
   },
   why: {
-    de: `Im Halbleitermaterial des Heißleiters sind bei Kälte nur wenige Ladungsträger frei beweglich; die meisten sitzen fest an ihren Atomen. Wird es wärmer, bekommen mehr von ihnen genug Energie, sich zu lösen. Mehr bewegliche Ladungsträger bedeuten: Der Strom findet mehr „Fahrer“, der [[widerstand]] sinkt.
+    de: `Im Halbleitermaterial des Heißleiters sind bei Kälte nur wenige Ladungsträger frei beweglich; die meisten sitzen fest an ihren Atomen. Wird es wärmer, bekommen mehr von ihnen genug Energie, sich zu lösen. Mehr bewegliche Ladungsträger bedeuten: Der Strom findet mehr „Fahrer“, der [[widerstand|elektrische Widerstand]] sinkt.
 
 Bei einem Metall ist es umgekehrt: Dort sind die Elektronen immer frei, aber die Atome schwingen bei Wärme stärker und stoßen die Elektronen öfter an. Der Widerstand steigt. Metalle heißen deshalb Kaltleiter, der Heißleiter leitet **heiß** besser.
 

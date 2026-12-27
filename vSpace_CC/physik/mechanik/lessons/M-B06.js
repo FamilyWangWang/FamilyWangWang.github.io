@@ -47,7 +47,7 @@ Lab.lesson({
       type: 'predict',
       sim: { setup: 'loose', s: 0, hide: true, locked: ['setup', 'n', 's', 'record'] },
       text: {
-        de: 'Jetzt hängt die Last an einer [[lose_rolle]] (blau). Das Seil ist oben an der Stange festgeknotet, läuft unter der Rolle durch, und du ziehst das andere Ende nach **oben**. Die Last hängt also an **zwei** Seilstücken. Welche Kraft brauchst du?',
+        de: 'Jetzt hängt die Last an einer [[lose_rolle|losen Rolle]] (blau). Das Seil ist oben an der Stange festgeknotet, läuft unter der Rolle durch, und du ziehst das andere Ende nach **oben**. Die Last hängt also an **zwei** Seilstücken. Welche Kraft brauchst du?',
         zh: '现在物体挂在一个[[lose_rolle]]（蓝色）上。绳子一端系在横杆上，从滑轮下面绕过，你把另一端向**上**拉。所以物体由**两段**绳子吊着。需要多大的拉力？',
         en: 'Now the load hangs on a [[lose_rolle]] (blue). The rope is tied to the bar at the top, runs under the pulley, and you pull the other end **up**. So the load hangs on **two** rope sections. What force do you need?'
       },

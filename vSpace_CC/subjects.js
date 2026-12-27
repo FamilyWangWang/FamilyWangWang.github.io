@@ -37,9 +37,9 @@ window.VSPACE = {
       },
       figure: { img: 'physik/img/hero.jpg', lesson: 'O-D05',
                 caption: { de: 'Abb. 1 — Drei Polarisationsfilter', zh: '图 1 — 三片偏振片', en: 'Fig. 1 — Three polarising filters' } },
-      teaser: { de: 'Stromkreise, Licht, Kräfte, Wärme, Wellen, Atome und Quanten – 112 Versuche in 3D',
-                zh: '电路、光、力、热、波、原子和量子——112 个 3D 实验',
-                en: 'Circuits, light, forces, heat, waves, atoms and quanta – 112 experiments in 3D' }
+      teaser: { de: 'Stromkreise, Licht, Kräfte, Wärme, Wellen, Atome und Quanten – {n} Versuche in 3D',
+                zh: '电路、光、力、热、波、原子和量子——{n} 个 3D 实验',
+                en: 'Circuits, light, forces, heat, waves, atoms and quanta – {n} experiments in 3D' }
     },
     {
       id: 'mathe', dir: 'mathe', status: 'ready',

@@ -8,7 +8,7 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'gas', T: 300, V: 1, hold: 'T', holds: ['T'], records: [], cols: ['V', 'p', 'pV'], locked: ['mode', 'T', 'V', 'hold', 'record'] },
       text: {
-        de: 'Der Zustand einer Gasmenge wird durch drei Größen beschrieben: **Druck p, Volumen V und Temperatur T**. Bei Gasen rechnet man mit der [[absolute_temperatur]] in Kelvin: T = ϑ + 273 K (0 °C = 273 K).\n\nIm Zylinder sind 0,040 mol Stickstoff eingeschlossen. Ein Kolben verändert das Volumen (0,5 L bis 2 L), eine Heizplatte die Temperatur, ein Manometer zeigt den Druck.',
+        de: 'Der Zustand einer Gasmenge wird durch drei Größen beschrieben: **Druck p, Volumen V und Temperatur T**. Bei Gasen rechnet man mit der [[absolute_temperatur|absoluten Temperatur]] in Kelvin: T = ϑ + 273 K (0 °C = 273 K).\n\nIm Zylinder sind 0,040 mol Stickstoff eingeschlossen. Ein Kolben verändert das Volumen (0,5 L bis 2 L), eine Heizplatte die Temperatur, ein Manometer zeigt den Druck.',
         zh: '一定量气体的状态用三个物理量描述：**压强 p、体积 V 和温度 T**。对于气体，要用开尔文表示的[[absolute_temperatur]]：T = ϑ + 273 K（0 °C = 273 K）。\n\n气缸中封闭着 0.040 mol 氮气。活塞可以改变体积（0.5 L 到 2 L），加热板可以改变温度，压强计显示压强。',
         en: 'The state of an amount of gas is described by three quantities: **pressure p, volume V and temperature T**. For gases one uses the [[absolute_temperatur]] in kelvin: T = ϑ + 273 K (0 °C = 273 K).\n\nThe cylinder holds 0.040 mol of nitrogen. A piston changes the volume (0.5 L to 2 L), a hot plate the temperature, and a gauge shows the pressure.'
       }

@@ -13,6 +13,7 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
   if (s === 'light' || s === 'dark') { document.documentElement.dataset.skin = s; document.documentElement.dataset.theme = s; } } catch (e) {}</script>
 <link rel="stylesheet" href="shared/polish.css">
 <link rel="stylesheet" href="shared/home.css">
+<link rel="stylesheet" href="shared/tools.css">
 </head>
 <body class="page-home">
 <header class="topbar">
@@ -40,6 +41,8 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
     </figure>
   </section>
 
+  <nav id="tools" class="tools"></nav>
+
   <div class="index-head">
     <h2 data-ui="contents">Inhaltsverzeichnis</h2>
     <div id="grade-filter" class="grades"></div>
@@ -59,7 +62,10 @@ try { var s = JSON.parse(localStorage.getItem('cc.skin'));
 <script src="physik/curriculum.js"></script>
 <script src="mathe/curriculum.js"></script>
 <script src="chemie/curriculum.js"></script>
+<script src="paths.js"></script>
 <script src="shared/core.js"></script>
+<script src="shared/path.js"></script>
+<script src="shared/search.js"></script>
 <script src="shared/home.js"></script>
 </body>
 </html>

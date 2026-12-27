@@ -174,7 +174,7 @@ In der nächsten Lektion geht es um die **Resonanz**: Was passiert, wenn man ein
 
 **Traffic:** radar speed meters send radio waves at a car and find its speed from the frequency shift of the echo.
 
-**Medicine:** in Doppler ultrasound [[ultraschall]] is reflected by the blood cells; the frequency shift of the echo reveals how fast the blood is flowing.
+**Medicine:** in a Doppler scan [[ultraschall]] is reflected by the blood cells; the frequency shift of the echo reveals how fast the blood is flowing.
 
 **Stars:** light shows the effect too, although it needs no medium (a different formula applies). If a star approaches, its spectral lines shift to shorter wavelengths; if it moves away, to longer ones. If the shift swings back and forth regularly, a planet tugging on the star may be the cause.
 

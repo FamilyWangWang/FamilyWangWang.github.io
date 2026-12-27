@@ -50,7 +50,7 @@ Finally, in the series circuit on 12 V, bulb L₂ was unscrewed. Across the **ga
   why: {
     de: `Stell dir das Netzgerät als Pumpe vor, die ein „Gefälle“ aufrechterhält. Die Spannung sagt, wie groß dieses Gefälle zwischen zwei Punkten ist. Darum misst man sie **zwischen** zwei Punkten: Das Voltmeter wird parallel an beide Anschlüsse geklemmt.
 
-In der Reihenschaltung muss der Strom nacheinander durch beide Lampen. Das Gesamtgefälle wird auf die Bauteile verteilt. Welchen Anteil ein Bauteil bekommt, hängt von seinem [[widerstand]] ab: Durch beide fließt derselbe Strom, also braucht der größere Widerstand das größere „Gefälle“, um diesen Strom durchzulassen. Deshalb hatte die 12-V-Lampe mit 10,51 V den Löwenanteil.
+In der Reihenschaltung muss der Strom nacheinander durch beide Lampen. Das Gesamtgefälle wird auf die Bauteile verteilt. Welchen Anteil ein Bauteil bekommt, hängt von seinem [[widerstand|elektrischen Widerstand]] ab: Durch beide fließt derselbe Strom, also braucht der größere Widerstand das größere „Gefälle“, um diesen Strom durchzulassen. Deshalb hatte die 12-V-Lampe mit 10,51 V den Löwenanteil.
 
 Ein dickes Kabel hat fast keinen Widerstand. Für denselben Strom braucht es kaum Gefälle, darum zeigt das Voltmeter dort etwa 0 V.
 

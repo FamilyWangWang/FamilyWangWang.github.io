@@ -2,7 +2,7 @@
 Lab.deep({
   id: 'E-D06',
   lead: {
-    de: 'Eine Spannung wird induziert, wenn sich der [[magnetischer_fluss]] durch eine Spule **ändert** – und zwar umso größer, je schneller er sich ändert und je mehr Windungen die Spule hat: **U = −N · dΦ/dt**. Das Minuszeichen ist die [[lenzsche_regel]]: Der Induktionsstrom wirkt seiner Ursache, der Flussänderung, entgegen.',
+    de: 'Eine Spannung wird induziert, wenn sich der [[magnetischer_fluss|magnetische Fluss]] durch eine Spule **ändert** – und zwar umso größer, je schneller er sich ändert und je mehr Windungen die Spule hat: **U = −N · dΦ/dt**. Das Minuszeichen ist die [[lenzsche_regel]]: Der Induktionsstrom wirkt seiner Ursache, der Flussänderung, entgegen.',
     zh: '当穿过线圈的[[magnetischer_fluss]]**发生变化**时，线圈中就会感应出电压——磁通量变化得越快、线圈匝数越多，电压就越大：**U = −N · dΦ/dt**。负号就是[[lenzsche_regel]]：感应电流总是阻碍引起它的原因，即磁通量的变化。',
     en: 'A voltage is induced when the [[magnetischer_fluss]] through a coil **changes** – the larger, the faster it changes and the more turns the coil has: **U = −N · dΦ/dt**. The minus sign is the [[lenzsche_regel]]: the induced current opposes its cause, the change of flux.'
   },

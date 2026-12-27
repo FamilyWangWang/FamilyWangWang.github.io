@@ -71,7 +71,7 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Ein schwingungsfähiges System hat eine [[eigenfrequenz]] f₀.</li><li>Bei einer [[erzwungene_schwingung]] schwingt es mit der Erregerfrequenz f.</li><li>[[resonanz]]: Ist f ≈ f₀, wird die Amplitude sehr groß.</li><li>Starke [[daempfung]] macht den Resonanzgipfel niedriger und breiter.</li><li>Unterhalb von f₀ schwingen Erreger und Körper gleichphasig, bei f₀ um eine Viertelperiode versetzt, oberhalb gegenphasig.</li></ul>',
+        de: '**Zusammenfassung**\n\n<ul><li>Ein schwingungsfähiges System hat eine [[eigenfrequenz]] f₀.</li><li>Bei einer [[erzwungene_schwingung|erzwungenen Schwingung]] schwingt es mit der Erregerfrequenz f.</li><li>[[resonanz]]: Ist f ≈ f₀, wird die Amplitude sehr groß.</li><li>Starke [[daempfung]] macht den Resonanzgipfel niedriger und breiter.</li><li>Unterhalb von f₀ schwingen Erreger und Körper gleichphasig, bei f₀ um eine Viertelperiode versetzt, oberhalb gegenphasig.</li></ul>',
         zh: '**小结**\n\n<ul><li>能够振动的系统有一个[[eigenfrequenz]] f₀。</li><li>在[[erzwungene_schwingung]]中，系统以驱动频率 f 振动。</li><li>[[resonanz]]：当 f ≈ f₀ 时，振幅变得非常大。</li><li>强[[daempfung]]使共振峰变低、变宽。</li><li>低于 f₀ 时，驱动和物体同相；在 f₀ 时相差四分之一周期；高于 f₀ 时反相。</li></ul>',
         en: '**Summary**\n\n<ul><li>A system that can oscillate has a [[eigenfrequenz]] f₀.</li><li>In a [[erzwungene_schwingung]] it oscillates at the driving frequency f.</li><li>[[resonanz]]: when f ≈ f₀, the amplitude becomes very large.</li><li>Strong [[daempfung]] makes the resonance peak lower and wider.</li><li>Below f₀ driver and body move in phase, at f₀ a quarter period apart, above f₀ in opposite phase.</li></ul>'
       }

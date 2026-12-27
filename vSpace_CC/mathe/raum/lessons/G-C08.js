@@ -8,7 +8,7 @@ Lab.lesson({
       type: 'explain',
       sim: { p: 4, n: 3, fold: 1, reset: true, locked: ['p', 'n', 'fold'] },
       text: {
-        de: 'Ein Würfel ist besonders regelmäßig: Alle Flächen sind gleiche regelmäßige Vielecke (Quadrate), an jeder Ecke treffen gleich viele Flächen zusammen (3), und nichts ist nach innen eingedellt (er ist **konvex**). Einen solchen Körper nennt man einen [[platonisch]].\n\nWie viele solche Körper gibt es? Wir bauen sie Ecke für Ecke.',
+        de: 'Ein Würfel ist besonders regelmäßig: Alle Flächen sind gleiche regelmäßige Vielecke (Quadrate), an jeder Ecke treffen gleich viele Flächen zusammen (3), und nichts ist nach innen eingedellt (er ist **konvex**). Einen solchen Körper nennt man einen [[platonisch|platonischen Körper]].\n\nWie viele solche Körper gibt es? Wir bauen sie Ecke für Ecke.',
         zh: '正方体特别规整：所有的面都是相同的正多边形（正方形），每个顶点处汇聚的面数也相同（3 个），而且没有往里凹的地方（它是**凸**的）。这样的立体叫做[[platonisch]]。\n\n这样的立体一共有多少种？我们一个顶点一个顶点地来搭。',
         en: 'A cube is especially regular: all its faces are equal regular polygons (squares), the same number of faces meets at every corner (3), and nothing is dented inwards (it is **convex**). Such a solid is called a [[platonisch]].\n\nHow many such solids are there? We build them corner by corner.'
       }

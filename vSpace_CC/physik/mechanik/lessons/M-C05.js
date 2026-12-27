@@ -32,7 +32,7 @@ Lab.lesson({
       type: 'predict',
       sim: { way: 'loose', locked: ['m', 'way', 'h', 'level', 'start', 'record'] },
       text: {
-        de: 'Jetzt hängt die Last an einer [[lose_rolle]]. Die Kraft halbiert sich, dafür muss die Winde doppelt so viel Faden aufwickeln. Was gilt für das Produkt F · s?',
+        de: 'Jetzt hängt die Last an einer [[lose_rolle|losen Rolle]]. Die Kraft halbiert sich, dafür muss die Winde doppelt so viel Faden aufwickeln. Was gilt für das Produkt F · s?',
         zh: '现在重物挂在[[lose_rolle]]上。拉力减半，但绞车要收进两倍长的细线。乘积 F · s 会怎样？',
         en: 'Now the load hangs on a [[lose_rolle]]. The force is halved, but the winch has to wind in twice as much thread. What about the product F · s?'
       },

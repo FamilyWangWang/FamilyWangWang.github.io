@@ -77,7 +77,7 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode', 'air'] },
       text: {
-        de: 'Ein Körper, der nur unter dem Einfluss der Gewichtskraft fällt, führt einen [[freier_fall]] aus. Seine Beschleunigung ist die [[fallbeschleunigung]]:\n\n<span class="formula">g = 9,81 m/s²</span>\n\nDas ist dieselbe Zahl wie der [[ortsfaktor]] 9,81 N/kg – kein Zufall: 1 N/kg ist dasselbe wie 1 m/s².\n\nAus der Ruhe gilt:\n\n<span class="formula">h = ½ · g · t²    und    v = g · t</span>\n\nDie Zeile v = d / Δt bestätigt das: Nach 80 cm (t ≈ 0,40 s) ist die Kugel 4,0 m/s schnell, das sind 14 km/h.',
+        de: 'Ein Körper, der nur unter dem Einfluss der Gewichtskraft fällt, führt einen [[freier_fall|freien Fall]] aus. Seine Beschleunigung ist die [[fallbeschleunigung]]:\n\n<span class="formula">g = 9,81 m/s²</span>\n\nDas ist dieselbe Zahl wie der [[ortsfaktor]] 9,81 N/kg – kein Zufall: 1 N/kg ist dasselbe wie 1 m/s².\n\nAus der Ruhe gilt:\n\n<span class="formula">h = ½ · g · t²    und    v = g · t</span>\n\nDie Zeile v = d / Δt bestätigt das: Nach 80 cm (t ≈ 0,40 s) ist die Kugel 4,0 m/s schnell, das sind 14 km/h.',
         zh: '只在重力作用下下落的物体，做的是[[freier_fall]]。它的加速度就是[[fallbeschleunigung]]：\n\n<span class="formula">g = 9.81 m/s²</span>\n\n这和[[ortsfaktor]] 9.81 N/kg 是同一个数——这不是巧合：1 N/kg 和 1 m/s² 是一回事。\n\n从静止开始下落时：\n\n<span class="formula">h = ½ · g · t²    和    v = g · t</span>\n\n表格中 v = d / Δt 这一行也证实了这一点：下落 80 cm 后（t ≈ 0.40 s），小球的速度是 4.0 m/s，也就是 14 km/h。',
         en: 'A body that falls only under the influence of its weight is in [[freier_fall]]. Its acceleration is the [[fallbeschleunigung]]:\n\n<span class="formula">g = 9.81 m/s²</span>\n\nThis is the same number as the [[ortsfaktor]] 9.81 N/kg – no coincidence: 1 N/kg is the same as 1 m/s².\n\nFrom rest:\n\n<span class="formula">h = ½ · g · t²    and    v = g · t</span>\n\nThe row v = d / Δt confirms this: after 80 cm (t ≈ 0.40 s) the ball moves at 4.0 m/s, i.e. 14 km/h.'
       }
@@ -146,9 +146,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Im [[freier_fall]] (ohne Luftwiderstand) fallen alle Körper gleich schnell – unabhängig von ihrer Masse.</li><li>Der freie Fall ist gleichmäßig beschleunigt mit der [[fallbeschleunigung]] **g = 9,81 m/s²**.</li><li>**h = ½ · g · t²** und **v = g · t**.</li><li>Der [[luftwiderstand]] bremst vor allem leichte Körper mit großer Fläche (Feder, Papier, Fallschirm).</li></ul>',
-        zh: '**小结**\n\n<ul><li>做[[freier_fall]]时（没有空气阻力），所有物体下落得一样快——与质量无关。</li><li>自由落体是匀加速运动，加速度为[[fallbeschleunigung]] **g = 9.81 m/s²**。</li><li>**h = ½ · g · t²**，**v = g · t**。</li><li>[[luftwiderstand]]主要阻碍那些很轻而面积又大的物体（羽毛、纸、降落伞）。</li></ul>',
-        en: '**Summary**\n\n<ul><li>In [[freier_fall]] (without air resistance) all bodies fall equally fast – whatever their mass.</li><li>Free fall is uniformly accelerated with the [[fallbeschleunigung]] **g = 9.81 m/s²**.</li><li>**h = ½ · g · t²** and **v = g · t**.</li><li>[[luftwiderstand]] slows down mainly light bodies with a large area (feather, paper, parachute).</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Im [[freier_fall|freien Fall]] (ohne Luftwiderstand) fallen alle Körper gleich schnell – unabhängig von ihrer Masse.</li><li>Der freie Fall ist gleichmäßig beschleunigt mit der [[fallbeschleunigung|Fallbeschleunigung]] **g = 9,81 m/s²**.</li><li>**h = ½ · g · t²** und **v = g · t**.</li><li>Der [[luftwiderstand]] bremst vor allem leichte Körper mit großer Fläche (Feder, Papier, Fallschirm).</li></ul>',
+        zh: '**小结**\n\n<ul><li>做[[freier_fall]]时（没有空气阻力），所有物体下落得一样快——与质量无关。</li><li>自由落体是匀加速运动，加速度为[[fallbeschleunigung|重力加速度]] **g = 9.81 m/s²**。</li><li>**h = ½ · g · t²**，**v = g · t**。</li><li>[[luftwiderstand]]主要阻碍那些很轻而面积又大的物体（羽毛、纸、降落伞）。</li></ul>',
+        en: '**Summary**\n\n<ul><li>In [[freier_fall]] (without air resistance) all bodies fall equally fast – whatever their mass.</li><li>Free fall is uniformly accelerated with the [[fallbeschleunigung|acceleration due to gravity]] **g = 9.81 m/s²**.</li><li>**h = ½ · g · t²** and **v = g · t**.</li><li>[[luftwiderstand]] slows down mainly light bodies with a large area (feather, paper, parachute).</li></ul>'
       }
     },
     {

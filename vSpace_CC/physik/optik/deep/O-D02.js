@@ -36,7 +36,7 @@ Then you changed one allowed quantity at a time:
 The lab's table worked out the wavelength from every reading with λ = b · x / a.`
   },
   why: {
-    de: `Nach dem [[huygens_prinzip]] ist jeder Punkt im Spalt der Ausgangspunkt einer kreisförmigen Elementarwelle. Hinter dem Spalt überlagern sich alle diese Wellen. Was auf dem Schirm ankommt, hängt davon ab, wie sich die Wellen an einem Punkt addieren – also vom [[gangunterschied]] zwischen ihnen.
+    de: `Nach dem [[huygens_prinzip|huygensschen Prinzip]] ist jeder Punkt im Spalt der Ausgangspunkt einer kreisförmigen Elementarwelle. Hinter dem Spalt überlagern sich alle diese Wellen. Was auf dem Schirm ankommt, hängt davon ab, wie sich die Wellen an einem Punkt addieren – also vom [[gangunterschied]] zwischen ihnen.
 
 **Geradeaus (α = 0):** Alle Wege zur Schirmmitte sind gleich lang. Alle Elementarwellen kommen im Takt an und verstärken sich: das helle Hauptmaximum.
 

@@ -19,7 +19,7 @@
 */
 (function () {
   'use strict';
-  const { I18N, Progress, Curriculum, el, loadScript } = window.CC;
+  const { I18N, Progress, Curriculum, Path, el, loadScript } = window.CC;
   const T = I18N.t, R = I18N.rich, U = I18N.ui;
 
   const Player = {
@@ -277,11 +277,15 @@
       });
       if (Progress.isDone(this.def.id) && rt.answers.every(a => a.correct)) {
         body.append(el('div', { class: 'complete', text: '★ ' + U('lessonDone') }));
+        const nx = Path.after(this.def.id);
+        body.append(el('div', { class: 'after-lesson' },
+          nx ? el('a', { href: Curriculum.lessonUrl(nx.id) }, el('span', { text: U('pathNext').replace('{g}', nx.grade) }), el('strong', { text: T(Curriculum.find(nx.id).lesson.title) + ' →' })) : null,
+          el('a', { href: 'review.html' }, el('span', { text: U('reviewHint') }), el('strong', { text: U('review') + ' →' }))));
       }
     },
 
     checkQuizDone(step, rt) {
-      if (rt.answers.every(a => a.correct)) Progress.update(this.def.id, { done: true });
+      if (rt.answers.every(a => a.correct)) Progress.update(this.def.id, Progress.isDone(this.def.id) ? { done: true } : { done: true, doneAt: CC.today() });
     }
   };
 

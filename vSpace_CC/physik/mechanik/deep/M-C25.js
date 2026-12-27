@@ -2,8 +2,8 @@
 Lab.deep({
   id: 'M-C25',
   lead: {
-    de: 'Beim Stabhochsprung wird die [[bewegungsenergie]] des Anlaufs in [[lageenergie]] umgewandelt. Im Idealfall gilt für den Höhengewinn **Δh = v² : (2g)**: Er hängt nur vom Anlauftempo v und von der [[fallbeschleunigung]] g ab – nicht von der Masse.',
-    zh: '撑竿跳时，助跑的[[bewegungsenergie]]转化为[[lageenergie]]。理想情况下，高度增加为 **Δh = v² ÷ (2g)**：它只取决于助跑速度 v 和[[fallbeschleunigung]] g，与质量无关。',
+    de: 'Beim Stabhochsprung wird die [[bewegungsenergie]] des Anlaufs in [[lageenergie]] umgewandelt. Im Idealfall gilt für den Höhengewinn **Δh = v² : (2g)**: Er hängt nur vom Anlauftempo v und von der [[fallbeschleunigung]] ab – nicht von der Masse.',
+    zh: '撑竿跳时，助跑的[[bewegungsenergie]]转化为[[lageenergie]]。理想情况下，高度增加为 **Δh = v² ÷ (2g)**：它只取决于助跑速度 v 和[[fallbeschleunigung]]，与质量无关。',
     en: 'In the pole vault the [[bewegungsenergie|kinetic energy]] of the run-up is turned into [[lageenergie|gravitational potential energy]]. Ideally the height gain is **Δh = v² ÷ (2g)**: it depends only on the run-up speed v and on the [[fallbeschleunigung|acceleration due to gravity]] g – not on the mass.'
   },
   seen: {

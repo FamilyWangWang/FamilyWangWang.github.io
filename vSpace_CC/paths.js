@@ -1,0 +1,190 @@
+/* vSpace – Lernwege nach Klasse / 按年级的学习路线 / learning paths by school year.
+
+   window.VSPACE_PATHS[<grade>][<subject id>] = list of units, in teaching order:
+     [German title, Chinese title, English title, 'core lesson ids', 'extra lesson ids']
+   Core lessons are the recommended route, extra lessons go deeper. Every ready lesson appears exactly once in the
+   whole file, never in a year below its level (A 5–6, B 7–8, C 9–10, D 11–13), and after its prerequisites
+   (other subjects of the same year may run in parallel).  Check after every change:  node tools/check-paths.js
+   The order is a suggestion for a German Gymnasium; the real curricula differ between the Länder and schools. */
+window.VSPACE_PATHS = {
+  5: {
+    physik: [
+      ['Strom und Magnete', '电与磁铁', 'Electricity and magnets', 'E-A01 E-A02 E-A03 E-A04'],
+      ['Wiegen und messen', '称量与测量', 'Weighing and measuring', 'M-A02 M-A03']
+    ],
+    mathe: [
+      ['Körper und Quader', '立体与长方体', 'Solids and cuboids', 'G-A01 G-A02 G-A03']
+    ]
+  },
+  6: {
+    physik: [
+      ['Licht und Sehen', '光与视觉', 'Light and seeing', 'O-A01 O-A02 O-A03'],
+      ['Schall und Hören', '声音与听觉', 'Sound and hearing', 'S-A01 S-A02'],
+      ['Kräfte und Wärme', '力与冷热', 'Forces and warmth', 'M-A01 W-A01 W-A02']
+    ],
+    mathe: [
+      ['Zufall und Häufigkeit', '随机与频率', 'Chance and frequency', 'P-A01']
+    ],
+    chemie: [
+      ['Stoffe untersuchen und trennen', '研究和分离物质', 'Examining and separating substances', 'T-A01 T-A02']
+    ]
+  },
+  7: {
+    physik: [
+      ['Schatten, Spiegel, Brechung', '影子、镜子与折射', 'Shadows, mirrors, refraction', 'O-B01 O-B02 O-B03 O-B04 O-B05', 'O-B09 O-B13 O-B11 O-B12 O-B10'],
+      ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08'],
+      ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04'],
+      ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07', 'E-B11'],
+      ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03']
+    ],
+    mathe: [
+      ['Zahlen, Prozente, Terme', '数、百分数与代数式', 'Numbers, percentages, terms', 'I-B05 I-B06 I-B04 I-B02'],
+      ['Zuordnungen', '对应关系', 'Proportions', 'F-B02 F-B01'],
+      ['Winkel und Dreiecke', '角与三角形', 'Angles and triangles', 'G-B09 G-B12 G-B07 G-B11', 'G-B18'],
+      ['Besondere Linien und Thales', '特殊线与泰勒斯定理', 'Special lines and Thales', 'G-B10 G-B16 G-B08', 'G-B17 G-B15'],
+      ['Daten und Wahrscheinlichkeit', '数据与概率', 'Data and probability', 'P-B07 P-B01 P-B02', 'P-B08']
+    ],
+    chemie: [
+      ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02', 'T-B04 T-B07 T-B05 T-B08'],
+      ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B04']
+    ]
+  },
+  8: {
+    physik: [
+      ['Strom, Spannung, Widerstand', '电流、电压与电阻', 'Current, voltage, resistance', 'E-B04 E-B05 E-B06 E-B10', 'E-B14 E-B13 E-B15 E-B12 E-B09'],
+      ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B01 M-B02 M-B03 M-B04 M-B08'],
+      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07', 'M-B15 M-B13 M-B11 M-B12'],
+      ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
+      ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04', 'W-B05']
+    ],
+    mathe: [
+      ['Lineare Funktionen', '一次函数', 'Linear functions', 'F-B04 F-B03 F-B05'],
+      ['Binomische Formeln und Wurzeln', '乘法公式与根号', 'Binomial formulas and roots', 'I-B01 I-B03'],
+      ['Flächen und Kreis', '面积与圆', 'Areas and the circle', 'G-B13 G-B14 G-B05', 'G-B19'],
+      ['Prismen und Ansichten', '棱柱与视图', 'Prisms and views', 'G-B01 G-B02 G-B04', 'G-B03 G-B06'],
+      ['Mehrstufiger Zufall', '多步随机试验', 'Multi-stage chance', 'P-B03 P-B04', 'P-B05 P-B06']
+    ],
+    chemie: [
+      ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
+      ['Metalle, Oxide, Säuren', '金属、氧化物与酸', 'Metals, oxides, acids', 'R-B09 R-B10'],
+      ['Atombau und Periodensystem', '原子结构与元素周期表', 'Atoms and the periodic table', 'B-B01 B-B02', 'B-B03']
+    ]
+  },
+  9: {
+    physik: [
+      ['Leistung und Schaltungen', '电功率与电路', 'Power and circuits', 'E-C01 E-C02', 'E-C14 E-C15 E-C11 E-C12 E-C13 E-C09'],
+      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C24'],
+      ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C04', 'M-C19 M-C17 M-C12 M-C21 M-C14'],
+      ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C13 M-C15'],
+      ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27'],
+      ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05'],
+      ['Jahreszeiten und Sternhimmel', '四季与星空', 'Seasons and the night sky', 'U-C01 U-C02', 'U-C03 U-C05 U-C04']
+    ],
+    mathe: [
+      ['Potenzen und Wurzeln', '幂与根号', 'Powers and roots', 'I-C10 I-C01', 'I-C12 I-C11'],
+      ['Satz des Pythagoras', '勾股定理', 'Pythagoras’ theorem', 'G-C13 G-C04', 'G-C23 G-C24 G-C09'],
+      ['Ähnlichkeit', '相似', 'Similarity', 'G-C12 G-C06', 'G-C27'],
+      ['Quadratische Funktionen', '二次函数', 'Quadratic functions', 'F-C02 F-C05', 'F-C08 F-C06'],
+      ['Kreis und Zylinder', '圆与圆柱', 'Circle and cylinder', 'I-C02 G-C01', 'G-C26 G-C19 G-C20 G-C18'],
+      ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C06 P-C03 P-C05 P-C07 P-C04']
+    ],
+    chemie: [
+      ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],
+      ['Moleküle', '分子', 'Molecules', 'B-C02 B-C03 B-C04'],
+      ['Stoffmenge und Mol', '物质的量与摩尔', 'Amount of substance and mole', 'R-C01 R-C04 R-C05', 'R-C06 R-C07 R-C12 R-C08 R-C09 R-C10 R-C11'],
+      ['Redoxreaktionen', '氧化还原反应', 'Redox reactions', 'Z-C05 Z-C01 Z-C02', 'Z-C08 Z-C07'],
+      ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03']
+    ]
+  },
+  10: {
+    physik: [
+      ['Elektromagnetismus', '电磁学', 'Electromagnetism', 'E-C08 E-C03 E-C04 E-C05 E-C06 E-C07', 'E-C16 E-C17 E-C10'],
+      ['Wärme und Energie', '热与能量', 'Heat and energy', 'W-C01 W-C06 W-C05 W-C08', 'W-C12 W-C13 W-C14 W-C10 W-C07 W-C11'],
+      ['Wärmetransport', '热的传递', 'Heat transfer', 'W-C02 W-C03 W-C04', 'W-C15 W-C09'],
+      ['Schwingungen und Lärm', '振动与噪声', 'Oscillations and noise', 'S-C01 S-C02 S-C03', 'S-C04 S-C05 S-C06 S-C07'],
+      ['Atome und Radioaktivität', '原子与放射性', 'Atoms and radioactivity', 'K-C01 K-C02 K-C03 K-C04', 'K-C05']
+    ],
+    mathe: [
+      ['Trigonometrie', '三角学', 'Trigonometry', 'G-C14 G-C17 G-C25 G-C22 F-C01', 'F-C03'],
+      ['Exponentielles Wachstum', '指数增长', 'Exponential growth', 'F-C04 F-C07 I-C13', 'I-C14'],
+      ['Pyramide, Kegel, Kugel', '棱锥、圆锥与球', 'Pyramid, cone, sphere', 'G-C02 G-C21 G-C15 G-C03', 'G-C11 G-C16 G-C07 G-C10 G-C08 G-C05'],
+      ['Unendlich und vierdimensional', '无穷与四维', 'Infinite and four-dimensional', 'I-C03', 'I-C06 I-C08 I-C04 I-C05 I-C07 I-C09'],
+      ['Koordinaten im Raum', '空间坐标', 'Coordinates in space', 'V-C01']
+    ],
+    chemie: [
+      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03', 'H-C05 H-C04'],
+      ['Batterien und Elektrolyse', '电池与电解', 'Batteries and electrolysis', 'Z-C03 Z-C04', 'Z-C06'],
+      ['Schnelle und langsame Reaktionen', '快反应与慢反应', 'Fast and slow reactions', 'R-C02 R-C03'],
+      ['Organische Chemie: der Einstieg', '有机化学入门', 'Organic chemistry: first steps', 'B-C05 C-C01 C-C02 C-C03 C-C04 C-C06', 'C-C08 C-C07']
+    ]
+  },
+  11: {
+    physik: [
+      ['Würfe, Kreise, Stöße', '抛体、圆周运动与碰撞', 'Throws, circles, collisions', 'M-D01 M-D02 M-D03', 'M-D14 M-D15'],
+      ['Gravitation und Planeten', '引力与行星', 'Gravitation and planets', 'M-D04 M-D05', 'M-D16 M-D17 M-D18 M-D19 U-D01 U-D05 U-D12 U-D11'],
+      ['Drehbewegungen', '转动', 'Rotation', 'M-D06 M-D07 M-D08', 'M-D09 U-D10'],
+      ['Strömungen', '流体', 'Flow', 'M-D12', 'M-D13'],
+      ['Schwingungen und Wellen', '振动与波', 'Oscillations and waves', 'S-D01 S-D05 S-D02 S-D03 S-D04', 'S-D06 S-D07 S-D08 S-D10 S-D09 S-D14 S-D16 S-D17 S-D13 S-D15 S-D11 S-D12'],
+      ['Gase und Wärmekraftmaschinen', '气体与热机', 'Gases and heat engines', 'W-D01 W-D02 W-D03 W-D04', 'W-D05 W-D06 W-D07 W-D08 W-D14 W-D15'],
+      ['Wetter und Klima', '天气与气候', 'Weather and climate', 'W-D13 W-D16', 'W-D09 W-D10 W-D11 W-D12']
+    ],
+    mathe: [
+      ['Ableitung', '导数', 'Derivatives', 'A-D01 A-D02', 'F-D02 F-D01'],
+      ['Vektoren und Geraden', '向量与直线', 'Vectors and lines', 'V-D01 V-D02 V-D04'],
+      ['Binomialverteilung', '二项分布', 'Binomial distribution', 'P-D01 P-D02', 'P-D04']
+    ],
+    chemie: [
+      ['Chemisches Gleichgewicht', '化学平衡', 'Chemical equilibrium', 'R-D01 R-D02 R-D03 C-C05', 'R-D04 R-D15 R-D16'],
+      ['Energie und Entropie', '能量与熵', 'Energy and entropy', 'R-D05 R-D07 R-D08', 'R-D06'],
+      ['Kinetik', '反应动力学', 'Kinetics', 'R-D09 R-D11', 'R-D10 R-D17 R-D18 R-D19 R-D20 R-D13 R-D14'],
+      ['Trennen und Analysieren', '分离与分析', 'Separating and analysing', 'T-D01', 'T-D02 T-D03 T-D04 T-D05 T-D06 T-D07 T-D08 T-D09']
+    ]
+  },
+  12: {
+    physik: [
+      ['Elektrisches Feld', '电场', 'Electric field', 'E-D01 E-D13 E-D02 E-D03', 'E-D20 E-D21 E-D22 E-D23'],
+      ['Magnetfeld', '磁场', 'Magnetic field', 'E-D12 E-D04 E-D05', 'E-D16 E-D17 E-D18 E-D15'],
+      ['Induktion und Schwingkreis', '电磁感应与振荡电路', 'Induction and resonant circuits', 'E-D06 E-D10 E-D07 E-D11', 'E-D19 E-D14'],
+      ['Wellenoptik', '波动光学', 'Wave optics', 'O-D01 O-D02 O-D03 O-D04 O-D05', 'O-D07 O-D08 O-D09 O-D10 O-D13'],
+      ['Optik in Natur und Technik', '自然与技术中的光学', 'Optics in nature and technology', 'O-D11 O-D12', 'O-D14 O-D15 O-D16 O-D17 O-D18'],
+      ['Halbleiter', '半导体', 'Semiconductors', 'E-D08 E-D09']
+    ],
+    mathe: [
+      ['Integral', '积分', 'Integrals', 'A-D03 A-D04'],
+      ['Ebenen und Abstände', '平面与距离', 'Planes and distances', 'V-D03 V-D05 V-D09', 'V-D07 V-D10 V-D11'],
+      ['Gleichungssysteme und Matrizen', '方程组与矩阵', 'Systems of equations and matrices', 'V-D13 V-D14 V-D06 V-D08', 'V-D12 V-D15 V-D16 V-D17 V-D18 V-D19'],
+      ['Normalverteilung und Tests', '正态分布与检验', 'Normal distribution and tests', 'P-D03 P-D05', 'P-D06 P-D07 P-D08 P-D09']
+    ],
+    chemie: [
+      ['Säure-Base-Gleichgewichte', '酸碱平衡', 'Acid–base equilibria', 'H-D04 H-D01 H-D02', 'H-D03 H-D09 H-D05 H-D06 H-D07 H-D08 H-D10 H-D11'],
+      ['Elektrochemie', '电化学', 'Electrochemistry', 'Z-D03 Z-D04 Z-D06 Z-D01 Z-D02', 'Z-D05 Z-D07 Z-D08 Z-D09 Z-D10'],
+      ['Reaktionsmechanismen', '反应机理', 'Reaction mechanisms', 'C-D08 C-D09 C-D01 C-D10', 'C-D12 C-D13 C-D18 R-D12'],
+      ['Isomerie und Stereochemie', '同分异构与立体化学', 'Isomerism and stereochemistry', 'C-D19', 'C-D24 C-D25 C-D26 C-D27']
+    ]
+  },
+  13: {
+    physik: [
+      ['Photonen und Quanten', '光子与量子', 'Photons and quanta', 'O-D06 Q-D01 Q-D02 Q-D03 Q-D04', 'Q-D07'],
+      ['Atomhülle', '原子的电子层', 'The electron shell', 'Q-D05 Q-D06 Q-D08 Q-D10', 'Q-D09 Q-D11'],
+      ['Kernphysik', '原子核物理', 'Nuclear physics', 'K-D07 K-D03 K-D01 K-D02', 'K-D04 K-D05 K-D06 K-D08 K-D09 K-D10'],
+      ['Relativitätstheorie', '相对论', 'Relativity', 'M-D10 M-D11'],
+      ['Sterne und Weltall', '恒星与宇宙', 'Stars and the universe', 'U-D02 U-D04 U-D07', 'U-D03 U-D06 U-D08 U-D09']
+    ],
+    mathe: [
+      ['Differentialgleichungen', '微分方程', 'Differential equations', 'A-D13', 'A-D14 A-D15 A-D16'],
+      ['Funktionen von zwei Variablen', '二元函数', 'Functions of two variables', 'A-D05 A-D06', 'A-D07 A-D08 A-D10 A-D11'],
+      ['Kurven und Flächen im Raum', '空间中的曲线与曲面', 'Curves and surfaces in space', 'A-D09', 'A-D12 A-D17 A-D18 A-D19 A-D20 A-D21 A-D22 A-D23 A-D24 V-D20 F-D03 F-D04'],
+      ['Komplexe Zahlen', '复数', 'Complex numbers', 'N-D01 N-D02 N-D03', 'N-D04 N-D05 N-D06 N-D07 N-D08'],
+      ['Besondere Körper und Formen', '特殊立体与形状', 'Special solids and shapes', 'G-D01', 'G-D09 G-D02 G-D03 G-D04 G-D05 G-D08 G-D06 G-D07 I-D01 I-D02 I-D03 I-D04']
+    ],
+    chemie: [
+      ['Orbitale und Bindung', '轨道与化学键', 'Orbitals and bonding', 'B-D03 B-D08', 'B-D09 B-D14 B-D15'],
+      ['Aromaten und Farbstoffe', '芳香化合物与染料', 'Aromatics and dyes', 'C-D02 C-D11 C-D20', 'B-D16 B-D17'],
+      ['Naturstoffe', '天然物质', 'Natural compounds', 'C-D05 C-D06 C-D07 C-D04', 'C-D14 C-D15 C-D16 C-D17'],
+      ['Kunststoffe', '塑料', 'Plastics', 'C-D03', 'C-D21'],
+      ['Strukturaufklärung', '结构测定', 'Finding structures', 'C-D22 C-D23'],
+      ['Kristalle und Festkörper', '晶体与固体', 'Crystals and solids', 'B-D10', 'B-D01 B-D02 B-D13 B-D11 B-D12'],
+      ['Komplexverbindungen', '配位化合物', 'Coordination compounds', 'B-D04', 'B-D05 B-D07 B-D06']
+    ]
+  }
+};

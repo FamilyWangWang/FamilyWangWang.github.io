@@ -47,7 +47,7 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode', 'v0', 'alpha', 'drop', 'record'] },
       text: {
-        de: 'Der [[waagerechter_wurf]] setzt sich aus zwei Bewegungen zusammen, die sich nicht stören ([[superposition]]):\n\n<ul><li>**waagerecht:** gleichförmig mit v₀ – es gibt keine Kraft zur Seite (Trägheit): <span class="formula">x = v₀ · t</span></li><li>**senkrecht:** freier Fall, genau wie bei der grauen Kugel: <span class="formula">y = ½ · g · t²</span></li></ul>\n\nDie Fallzeit hängt deshalb nur von der Höhe ab: H = ½ · g · t² ergibt t = √(2H / g) = √(2 · 0,80 m / 9,81 m/s²) ≈ 0,404 s – egal wie schnell die Kugel waagerecht fliegt. Die Bahn ist eine **Parabel**.',
+        de: 'Der [[waagerechter_wurf|waagerechte Wurf]] setzt sich aus zwei Bewegungen zusammen, die sich nicht stören ([[superposition]]):\n\n<ul><li>**waagerecht:** gleichförmig mit v₀ – es gibt keine Kraft zur Seite (Trägheit): <span class="formula">x = v₀ · t</span></li><li>**senkrecht:** freier Fall, genau wie bei der grauen Kugel: <span class="formula">y = ½ · g · t²</span></li></ul>\n\nDie Fallzeit hängt deshalb nur von der Höhe ab: H = ½ · g · t² ergibt t = √(2H / g) = √(2 · 0,80 m / 9,81 m/s²) ≈ 0,404 s – egal wie schnell die Kugel waagerecht fliegt. Die Bahn ist eine **Parabel**.',
         zh: '[[waagerechter_wurf]]由两个互不影响的运动组成（[[superposition]]）：\n\n<ul><li>**水平方向：** 以 v₀ 做匀速运动——水平方向不受力（惯性）：<span class="formula">x = v₀ · t</span></li><li>**竖直方向：** 自由落体，和灰球完全一样：<span class="formula">y = ½ · g · t²</span></li></ul>\n\n所以下落时间只取决于高度：由 H = ½ · g · t² 得 t = √(2H / g) = √(2 × 0.80 m ÷ 9.81 m/s²) ≈ 0.404 s——与小球水平飞得多快无关。轨迹是一条**抛物线**。',
         en: 'The [[waagerechter_wurf]] is made up of two motions that do not disturb each other ([[superposition]]):\n\n<ul><li>**horizontal:** uniform at v₀ – there is no sideways force (inertia): <span class="formula">x = v₀ · t</span></li><li>**vertical:** free fall, exactly like the grey ball: <span class="formula">y = ½ · g · t²</span></li></ul>\n\nSo the fall time depends only on the height: H = ½ · g · t² gives t = √(2H / g) = √(2 · 0.80 m / 9.81 m/s²) ≈ 0.404 s – no matter how fast the ball flies sideways. The path is a **parabola**.'
       }
@@ -71,7 +71,7 @@ Lab.lesson({
       type: 'predict',
       sim: { mode: 'oblique', v0: 3.0, alpha: 45, locked: ['mode', 'v0', 'alpha', 'drop', 'start', 'record'] },
       text: {
-        de: 'Jetzt der [[schraeger_wurf]]: Das Wurfgerät steht auf Höhe des Sandes und schießt immer mit v₀ = 3,0 m/s, aber unter verschiedenen Winkeln α. Bei welchem Winkel fliegt die Kugel am weitesten?',
+        de: 'Jetzt der [[schraeger_wurf|schräge Wurf]]: Das Wurfgerät steht auf Höhe des Sandes und schießt immer mit v₀ = 3,0 m/s, aber unter verschiedenen Winkeln α. Bei welchem Winkel fliegt die Kugel am weitesten?',
         zh: '现在是[[schraeger_wurf]]：发射器与沙面等高，每次都以 v₀ = 3.0 m/s 发射，但抛射角 α 不同。哪个角度射得最远？',
         en: 'Now the [[schraeger_wurf]]: the launcher stands at the level of the sand and always fires at v₀ = 3.0 m/s, but at different angles α. At which angle does the ball fly farthest?'
       },

@@ -32,7 +32,7 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['comp', 'record'] },
       text: {
-        de: 'Der Quotient aus Spannung und Stromstärke heißt [[widerstand]]:\n\n<span class="formula">R = U / I</span>\n\nEinheit: **1 Ω = 1 V / 1 A** ([[ohm]]). Ein Widerstand von 100 Ω lässt bei 1 V einen Strom von 10 mA fließen.\n\nIst R bei allen Spannungen gleich, gilt das [[ohmsches_gesetz]]:\n\n<span class="formula">I ~ U    bzw.    U = R · I</span>\n\nDas gilt für Metalldrähte, solange sich ihre Temperatur nicht ändert.',
+        de: 'Der Quotient aus Spannung und Stromstärke heißt [[widerstand]]:\n\n<span class="formula">R = U / I</span>\n\nEinheit: **1 Ω = 1 V / 1 A** ([[ohm]]). Ein Widerstand von 100 Ω lässt bei 1 V einen Strom von 10 mA fließen.\n\nIst R bei allen Spannungen gleich, gilt das [[ohmsches_gesetz|ohmsche Gesetz]]:\n\n<span class="formula">I ~ U    bzw.    U = R · I</span>\n\nDas gilt für Metalldrähte, solange sich ihre Temperatur nicht ändert.',
         zh: '电压与电流之比叫做[[widerstand]]：\n\n<span class="formula">R = U / I</span>\n\n单位：**1 Ω = 1 V / 1 A**（[[ohm]]）。100 Ω 的电阻在 1 V 电压下通过 10 mA 的电流。\n\n如果在各种电压下 R 都相同，就满足[[ohmsches_gesetz]]：\n\n<span class="formula">I ∝ U    即    U = R · I</span>\n\n只要温度不变，金属导线就遵从这个规律。',
         en: 'The ratio of voltage to current is called the [[widerstand]]:\n\n<span class="formula">R = U / I</span>\n\nUnit: **1 Ω = 1 V / 1 A** ([[ohm]]). A 100 Ω resistor lets a current of 10 mA flow at 1 V.\n\nIf R is the same at all voltages, [[ohmsches_gesetz]] holds:\n\n<span class="formula">I ∝ U    or    U = R · I</span>\n\nThis is true for metal wires as long as their temperature does not change.'
       }

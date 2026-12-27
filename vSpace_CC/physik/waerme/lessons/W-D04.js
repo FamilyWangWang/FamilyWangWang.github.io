@@ -53,7 +53,7 @@ Lab.lesson({
       },
       goal: s => [[800, 300], [500, 300], [600, 400]].every(([h, c]) => s.records.some(r => r.Th === h && r.Tc === c && r.reg)),
       done: {
-        de: '62,5 %, 40 % und 33,3 %. Die letzte Tabellenzeile zeigt: Es gilt genau\n\n<span class="formula">η = 1 − T_k / T_h</span>\n\nDas ist der [[carnot_wirkungsgrad]]. **Keine** Wärmekraftmaschine zwischen diesen beiden Temperaturen kann mehr erreichen (zweiter Hauptsatz). Je heißer die heiße und je kälter die kalte Seite, desto besser. 100 % ginge nur mit T_k = 0 K.',
+        de: '62,5 %, 40 % und 33,3 %. Die letzte Tabellenzeile zeigt: Es gilt genau\n\n<span class="formula">η = 1 − T_k / T_h</span>\n\nDas ist der [[carnot_wirkungsgrad|carnotsche Wirkungsgrad]]. **Keine** Wärmekraftmaschine zwischen diesen beiden Temperaturen kann mehr erreichen (zweiter Hauptsatz). Je heißer die heiße und je kälter die kalte Seite, desto besser. 100 % ginge nur mit T_k = 0 K.',
         zh: '62.5 %、40 % 和 33.3 %。表格最后一行表明，正好有\n\n<span class="formula">η = 1 − T_c / T_h</span>\n\n这就是[[carnot_wirkungsgrad]]。在这两个温度之间工作的热机，**没有一个**能超过它（热力学第二定律）。热端越热、冷端越冷，效率越高。只有 T_c = 0 K 才能达到 100 %。',
         en: '62.5 %, 40 % and 33.3 %. The last row of the table shows that exactly\n\n<span class="formula">η = 1 − T_c / T_h</span>\n\nThis is the [[carnot_wirkungsgrad]]. **No** heat engine working between these two temperatures can do better (second law). The hotter the hot side and the colder the cold side, the better. 100 % would only be possible with T_c = 0 K.'
       }

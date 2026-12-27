@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { d: 50, w: 4, on: true, locked: ['d', 'w', 'on'] },
       text: {
-        de: 'Ohne Licht sehen wir nichts. Aber woher kommt das Licht?\n\nManche Dinge **leuchten selbst**: die Sonne, eine Lampe, eine Kerzenflamme, ein Handybildschirm. Sie heißen [[lichtquelle]].\n\nAndere Dinge leuchten nicht selbst – wir sehen sie nur, weil Licht auf sie fällt: ein Buch, ein Ball, dein Freund. Sie heißen [[beleuchtet]].',
+        de: 'Ohne Licht sehen wir nichts. Aber woher kommt das Licht?\n\nManche Dinge **leuchten selbst**: die Sonne, eine Lampe, eine Kerzenflamme, ein Handybildschirm. Sie heißen [[lichtquelle|Lichtquellen]].\n\nAndere Dinge leuchten nicht selbst – wir sehen sie nur, weil Licht auf sie fällt: ein Buch, ein Ball, dein Freund. Sie heißen [[beleuchtet|beleuchtete Körper]].',
         zh: '没有光，我们什么也看不见。可是光是从哪里来的呢？\n\n有些物体**自己会发光**：太阳、电灯、烛焰、手机屏幕。它们叫做[[lichtquelle]]。\n\n另一些物体自己不发光——我们能看见它们，只是因为有光照在它们上面：书、球、你的朋友。它们叫做[[beleuchtet]]。',
-        en: 'Without light we see nothing. But where does light come from?\n\nSome things **glow by themselves**: the Sun, a lamp, a candle flame, a phone screen. They are called a [[lichtquelle]].\n\nOther things do not glow – we only see them because light falls on them: a book, a ball, your friend. Each is an [[beleuchtet]].'
+        en: 'Without light we see nothing. But where does light come from?\n\nSome things **glow by themselves**: the Sun, a lamp, a candle flame, a phone screen. They are called [[lichtquelle|light sources]].\n\nOther things do not glow – we only see them because light falls on them: a book, a ball, your friend. Each is an [[beleuchtet]].'
       }
     },
     {
@@ -84,7 +84,7 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>[[lichtquelle]] leuchten selbst, beleuchtete Körper werfen nur Licht zurück.</li><li>Licht breitet sich **geradlinig** nach allen Seiten aus ([[geradlinig]]).</li><li>Wir zeichnen den Weg des Lichts als **Lichtstrahl**: eine gerade Linie mit Pfeil.</li><li>Licht ist unglaublich schnell: rund **300 000 km in jeder Sekunde**. Vom Mond zur Erde braucht es nur gut eine Sekunde, von der Sonne gut 8 Minuten.</li></ul>\n\nProbiere jetzt alles frei aus – auch die Lampe aus- und einschalten.',
+        de: '**Zusammenfassung**\n\n<ul><li>[[lichtquelle|Lichtquellen]] leuchten selbst, beleuchtete Körper werfen nur Licht zurück.</li><li>Licht breitet sich **geradlinig** nach allen Seiten aus ([[geradlinig]]).</li><li>Wir zeichnen den Weg des Lichts als **Lichtstrahl**: eine gerade Linie mit Pfeil.</li><li>Licht ist unglaublich schnell: rund **300 000 km in jeder Sekunde**. Vom Mond zur Erde braucht es nur gut eine Sekunde, von der Sonne gut 8 Minuten.</li></ul>\n\nProbiere jetzt alles frei aus – auch die Lampe aus- und einschalten.',
         zh: '**小结**\n\n<ul><li>[[lichtquelle]]自己发光，被照亮的物体只是把光反射回来。</li><li>光向四面八方**沿直线**传播（[[geradlinig]]）。</li><li>我们用**光线**来表示光的路径：一条带箭头的直线。</li><li>光快得难以想象：**每秒大约 30 万千米**。从月球到地球只要一秒多，从太阳到地球大约 8 分钟。</li></ul>\n\n现在可以自由尝试——也可以开关灯试试。',
         en: '**Summary**\n\n<ul><li>A [[lichtquelle]] glows by itself; illuminated objects only send light back.</li><li>Light spreads out in **straight lines** in all directions ([[geradlinig]]).</li><li>We draw the path of light as a **light ray**: a straight line with an arrow.</li><li>Light is incredibly fast: about **300,000 km every second**. From the Moon to the Earth it takes just over a second, from the Sun about 8 minutes.</li></ul>\n\nNow try everything freely – including switching the lamp off and on.'
       }

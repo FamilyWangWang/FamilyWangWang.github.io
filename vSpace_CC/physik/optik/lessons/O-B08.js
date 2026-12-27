@@ -86,9 +86,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'mix', r: true, g: false, b: false, stick: false, locked: ['r', 'g', 'b', 'stick'] },
       text: {
-        de: '**Farben mischen mit Licht**\n\nUmgekehrt kann man farbiges Licht auch **zusammenmischen**. Hier stehen drei Scheinwerfer: **rot, grün und blau**. Ihre Lichtflecke überlappen sich auf einem weißen Schirm.\n\nDort, wo sich zwei Lichtflecke überlagern, **addiert** sich das Licht. Das heißt [[additiv]] Farbmischung.',
+        de: '**Farben mischen mit Licht**\n\nUmgekehrt kann man farbiges Licht auch **zusammenmischen**. Hier stehen drei Scheinwerfer: **rot, grün und blau**. Ihre Lichtflecke überlappen sich auf einem weißen Schirm.\n\nDort, wo sich zwei Lichtflecke überlagern, **addiert** sich das Licht. Das heißt [[additiv]].',
         zh: '**用光来混合颜色**\n\n反过来，也可以把彩色的光**混合**在一起。这里有三盏聚光灯：**红、绿、蓝**。它们的光斑在白色光屏上互相重叠。\n\n两个光斑重叠的地方，光会**相加**。这叫做[[additiv]]。',
-        en: '**Mixing colours with light**\n\nConversely, coloured light can also be **mixed together**. Here are three spotlights: **red, green and blue**. Their light spots overlap on a white screen.\n\nWhere two light spots overlap, the light **adds up**. This is called [[additiv]] colour mixing.'
+        en: '**Mixing colours with light**\n\nConversely, coloured light can also be **mixed together**. Here are three spotlights: **red, green and blue**. Their light spots overlap on a white screen.\n\nWhere two light spots overlap, the light **adds up**. This is called [[additiv]].'
       }
     },
     {

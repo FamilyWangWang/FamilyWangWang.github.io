@@ -47,7 +47,7 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['spring', 'n', 'place', 'record'] },
       text: {
-        de: 'Das ist das [[hooke]] (nach Robert Hooke, 1678):\n\n<span class="formula">F = D · s</span>\n\n**D** heißt [[federkonstante]]. Sie sagt, wie „hart“ eine Feder ist. Schau in die Zeile **D = F / s** der Tabelle: Für diese Feder ist überall **D ≈ 10 N/m**. Das heißt: Für 1 cm Verlängerung braucht man 0,1 N.',
+        de: 'Das ist das [[hooke|hookesche Gesetz]] (nach Robert Hooke, 1678):\n\n<span class="formula">F = D · s</span>\n\n**D** heißt [[federkonstante]]. Sie sagt, wie „hart“ eine Feder ist. Schau in die Zeile **D = F / s** der Tabelle: Für diese Feder ist überall **D ≈ 10 N/m**. Das heißt: Für 1 cm Verlängerung braucht man 0,1 N.',
         zh: '这就是[[hooke]]（以罗伯特·胡克命名，1678 年）：\n\n<span class="formula">F = D · s</span>\n\n**D** 叫做[[federkonstante]]，它表示弹簧有多“硬”。看表格里 **D = F / s** 那一行：这根弹簧的 **D ≈ 10 N/m**。也就是说，要伸长 1 cm 需要 0.1 N 的力。',
         en: 'This is [[hooke]] (after Robert Hooke, 1678):\n\n<span class="formula">F = D · s</span>\n\n**D** is called the [[federkonstante]]. It says how "stiff" a spring is. Look at the row **D = F / s** in the table: for this spring **D ≈ 10 N/m** everywhere. That means: 1 cm of extension needs 0.1 N.'
       }

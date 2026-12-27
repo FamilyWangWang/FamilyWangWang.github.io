@@ -2,9 +2,9 @@
 Lab.deep({
   id: 'M-C03',
   lead: {
-    de: 'Ein Körper, auf den nur seine Gewichtskraft wirkt, führt einen [[freier_fall|freien Fall]] aus. Dabei fallen alle Körper gleich schnell – egal, wie schwer sie sind. Der Fall ist gleichmäßig beschleunigt mit der [[fallbeschleunigung]] **g = 9,81 m/s²**: Die Geschwindigkeit wächst mit **v = g · t**, der Fallweg mit **h = ½ · g · t²**.',
-    zh: '只受重力作用的物体做的是[[freier_fall|自由落体运动]]。这时所有物体下落得一样快，不管它们有多重。下落是匀加速运动，加速度为[[fallbeschleunigung]] **g = 9.81 m/s²**：速度按 **v = g · t** 增大，下落距离按 **h = ½ · g · t²** 增大。',
-    en: 'A body on which only its weight acts is in [[freier_fall|free fall]]. All bodies then fall equally fast, however heavy they are. The fall is uniformly accelerated with the [[fallbeschleunigung]] **g = 9.81 m/s²**: the speed grows as **v = g · t**, the distance fallen as **h = ½ · g · t²**.'
+    de: 'Ein Körper, auf den nur seine Gewichtskraft wirkt, führt einen [[freier_fall|freien Fall]] aus. Dabei fallen alle Körper gleich schnell – egal, wie schwer sie sind. Der Fall ist gleichmäßig beschleunigt mit der [[fallbeschleunigung|Fallbeschleunigung]] **g = 9,81 m/s²**: Die Geschwindigkeit wächst mit **v = g · t**, der Fallweg mit **h = ½ · g · t²**.',
+    zh: '只受重力作用的物体做的是[[freier_fall|自由落体运动]]。这时所有物体下落得一样快，不管它们有多重。下落是匀加速运动，加速度为[[fallbeschleunigung|重力加速度]] **g = 9.81 m/s²**：速度按 **v = g · t** 增大，下落距离按 **h = ½ · g · t²** 增大。',
+    en: 'A body on which only its weight acts is in [[freier_fall|free fall]]. All bodies then fall equally fast, however heavy they are. The fall is uniformly accelerated with the [[fallbeschleunigung|acceleration due to gravity]] **g = 9.81 m/s²**: the speed grows as **v = g · t**, the distance fallen as **h = ½ · g · t²**.'
   },
   seen: {
     de: `Im Fallgerät hielt ein Elektromagnet eine Kugel mit 4 cm Durchmesser. Beim Ausschalten fiel sie, der Zeitmesser startete, und eine Lichtschranke im Abstand h stoppte ihn.

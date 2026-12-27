@@ -2,7 +2,7 @@
 Lab.deep({
   id: 'M-B02',
   lead: {
-    de: 'Zieht man an einer Schraubenfeder, wird sie länger – und zwar um so viel mehr, je größer die Kraft ist: doppelte Kraft, doppelte [[verlaengerung]]. Das ist das [[hooke]] **F = D · s**. Wie „hart“ eine Feder ist, steckt in ihrer [[federkonstante]] D.',
+    de: 'Zieht man an einer Schraubenfeder, wird sie länger – und zwar um so viel mehr, je größer die Kraft ist: doppelte Kraft, doppelte [[verlaengerung]]. Das ist das [[hooke|hookesche Gesetz]] **F = D · s**. Wie „hart“ eine Feder ist, steckt in ihrer [[federkonstante]] D.',
     zh: '拉一根螺旋弹簧，它就会变长——力越大，伸长越多：力加倍，[[verlaengerung]]也加倍。这就是[[hooke]] **F = D · s**。弹簧有多“硬”，由它的[[federkonstante]] D 表示。',
     en: 'If you pull on a coil spring it gets longer – and the larger the force, the more: double the force, double the [[verlaengerung]]. This is [[hooke]] **F = D · s**. How "stiff" a spring is, is contained in its [[federkonstante]] D.'
   },

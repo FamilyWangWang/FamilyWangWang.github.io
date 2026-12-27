@@ -8,7 +8,7 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'defect', modes: ['defect'], nuc: 'He-4', nucs: ['He-4'], records: [], locked: ['nuc', 'record'] },
       text: {
-        de: 'Atomkerne bestehen aus Protonen und Neutronen – zusammen heißen sie Nukleonen ([[nukleon]]). Ihre Massen kann man mit Massenspektrometern sehr genau messen, in der [[atomare_masseneinheit]] u (ein Zwölftel der Masse eines C-12-Atoms, 1 u = 1,66 · 10⁻²⁷ kg).\n\nEin Wasserstoffatom (Proton + Elektron) hat 1,007825 u, ein Neutron 1,008665 u. Ein Heliumatom He-4 besteht aus 2 Protonen, 2 Neutronen und 2 Elektronen.',
+        de: 'Atomkerne bestehen aus Protonen und Neutronen – zusammen heißen sie Nukleonen ([[nukleon]]). Ihre Massen kann man mit Massenspektrometern sehr genau messen, in der [[atomare_masseneinheit|atomaren Masseneinheit]] u (ein Zwölftel der Masse eines C-12-Atoms, 1 u = 1,66 · 10⁻²⁷ kg).\n\nEin Wasserstoffatom (Proton + Elektron) hat 1,007825 u, ein Neutron 1,008665 u. Ein Heliumatom He-4 besteht aus 2 Protonen, 2 Neutronen und 2 Elektronen.',
         zh: '原子核由质子和中子组成——它们统称为[[nukleon]]。用质谱仪可以非常精确地测出它们的质量，单位是[[atomare_masseneinheit]] u（C-12 原子质量的十二分之一，1 u = 1.66 × 10⁻²⁷ kg）。\n\n一个氢原子（质子 + 电子）的质量是 1.007825 u，一个中子是 1.008665 u。一个氦原子 He-4 由 2 个质子、2 个中子和 2 个电子组成。',
         en: 'Atomic nuclei consist of protons and neutrons – together they are called nucleons ([[nukleon]]). Their masses can be measured very precisely with mass spectrometers, in the [[atomare_masseneinheit]] u (one twelfth of the mass of a C-12 atom, 1 u = 1.66 × 10⁻²⁷ kg).\n\nA hydrogen atom (proton + electron) has 1.007825 u, a neutron 1.008665 u. A helium atom He-4 consists of 2 protons, 2 neutrons and 2 electrons.'
       }

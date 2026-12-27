@@ -75,6 +75,9 @@
     inPrep:       { de: 'In Vorbereitung', zh: '筹备中', en: 'In preparation' },
     otherSubject: { de: 'Weiteres Fach', zh: '其它学科', en: 'Another subject' },
     openSubject:  { de: 'Öffnen →', zh: '进入 →', en: 'Open →' },
+    pathNext:     { de: 'Weiter im Lernweg (Klasse {g})', zh: '学习路线的下一课（{g} 年级）', en: 'Next on the learning path (year {g})' },
+    review:       { de: 'Gemischt wiederholen', zh: '混合复习', en: 'Mixed review' },
+    reviewHint:   { de: 'Damit es im Kopf bleibt', zh: '想记得更牢', en: 'To make it stick' },
     stepShort:    { de: 'Schritt {i}/{n}', zh: '第 {i}/{n} 步', en: 'Step {i}/{n}' }
   };
 
@@ -187,7 +190,8 @@
       Store.set('progress', p);
     },
     isDone(id) { return !!Progress.get(id).done; },
-    reset() { Store.set('progress', {}); }
+    /** Forget finished lessons and the state of the mixed review. */
+    reset() { Store.set('progress', {}); Store.set('review', {}); }
   };
 
   // ---------- curriculum (all subjects) ----------
@@ -281,6 +285,9 @@
     children.flat().forEach(c => { if (c != null) e.append(c.nodeType ? c : document.createTextNode(c)); });
     return e;
   }
+
+  /** Number of the local calendar day (for spaced repetition). */
+  function today() { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
 
   /** Load a classic script; resolves when it ran. */
   function loadScript(src, module) {
@@ -456,5 +463,5 @@
     }
   }
 
-  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, loadScript, mountSubjects, declutter, clearTitle, clearTitles, keepInside };
+  window.CC = { Store, I18N, Progress, Curriculum, Skin, el, esc, today, loadScript, mountSubjects, declutter, clearTitle, clearTitles, keepInside };
 })();
