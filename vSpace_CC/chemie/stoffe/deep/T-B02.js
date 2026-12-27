@@ -115,17 +115,17 @@ At some point the solution is [[gesaettigt]]. Particles still leave the crystal 
 
 **Stoffe reinigen:** In der Chemie löst man einen verschmutzten Stoff heiß auf und lässt die Lösung abkühlen. Dann filtriert man die Kristalle ab. Viele Verunreinigungen bleiben in der Lösung. Das heißt [[umkristallisieren]].
 
-**Wie geht es weiter?** Wie man Salz und Wasser wieder trennt, zeigt die nächste Lektion: „Meerwasser trennen: Trinkwasser und Salz“.`,
+**Wie geht es weiter?** Was geschieht, wenn eine heiße, volle Lösung abkühlt? In der nächsten Lektion, „Kristalle züchten“, lässt du daraus große Kristalle wachsen.`,
     zh: `**冰糖：** 把很多糖溶解在热水里。慢慢冷却时，就会长出大块的糖晶体。
 
 **提纯物质：** 化学上把不纯的物质加热溶解，再让溶液冷却，然后过滤出晶体。很多杂质留在溶液里。这叫做[[umkristallisieren]]。
 
-**接下来：** 怎样把盐和水重新分开？请看下一课：“分离海水：饮用水和盐”。`,
+**接下来：** 又热又饱和的溶液冷却时会发生什么？在下一课“培养晶体”中，你要让它长出大晶体。`,
     en: `**Rock sugar:** a lot of sugar is dissolved in hot water. As it cools slowly, large sugar crystals grow from it.
 
 **Purifying substances:** in chemistry an impure substance is dissolved hot and the solution is left to cool. Then the crystals are filtered off. Many impurities stay in the solution. This is called [[umkristallisieren]].
 
-**What next?** How to separate salt and water again is shown in the next lesson: "Separating seawater: drinking water and salt".`
+**What next?** What happens when a hot, full solution cools? In the next lesson, "Growing crystals", you let large crystals grow from it.`
   },
   quiz: [
     {

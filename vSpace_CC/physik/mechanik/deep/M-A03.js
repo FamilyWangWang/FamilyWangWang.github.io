@@ -131,21 +131,21 @@ Remember: 1 cm³ = 1 ml and 1000 cm³ = 1 l.`
 
 **Achtung:** Die Wassermethode klappt nicht bei allem. Zucker löst sich auf, ein Schwamm saugt Wasser auf.
 
-In der nächsten Lektion geht es um **Kraft und Federkraftmesser**.`,
+In der nächsten Lektion, **Wie genau ist meine Messung?**, findest du heraus, warum zwei Messungen fast nie genau gleich ausfallen.`,
     zh: `**在厨房里**，你用量杯量牛奶或水。瓶子上写着比如 0.5 l，也就是 500 ml。
 
 **药品：** 止咳糖浆按毫升来量，这样用量才准确。
 
 **注意：** 排水法并不是什么都能测。糖会溶解，海绵会吸水。
 
-下一课学习**力与弹簧测力计**。`,
+在下一课**我的测量有多准？**里，你会弄清为什么两次测量几乎从不完全相同。`,
     en: `**In the kitchen** you measure milk or water with a measuring jug. A bottle says, for example, 0.5 l, which is 500 ml.
 
 **Medicine:** cough syrup is measured in millilitres so that the amount is right.
 
 **Careful:** the water method does not work for everything. Sugar dissolves, a sponge soaks up water.
 
-The next lesson is about **Force and spring balance**.`
+In the next lesson, **How accurate is my measurement?**, you find out why two measurements are almost never exactly the same.`
   },
   quiz: [
     {

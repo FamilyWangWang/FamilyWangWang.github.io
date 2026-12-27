@@ -45,14 +45,14 @@ window.VSPACE_PATHS = {
       ['Daten und Wahrscheinlichkeit', '数据与概率', 'Data and probability', 'P-B07 P-B01 P-B02', 'P-B08']
     ],
     chemie: [
-      ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02', 'T-B04 T-B07 T-B05 T-B08'],
-      ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B04']
+      ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02', 'T-B04 T-B09 T-B07 T-B05 T-B08'],
+      ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13']
     ]
   },
   8: {
     physik: [
       ['Strom, Spannung, Widerstand', '电流、电压与电阻', 'Current, voltage, resistance', 'E-B04 E-B05 E-B06 E-B10', 'E-B14 E-B13 E-B15 E-B12 E-B09'],
-      ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B01 M-B02 M-B03 M-B04 M-B08'],
+      ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08'],
       ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07', 'M-B15 M-B13 M-B11 M-B12'],
       ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
       ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04', 'W-B05']
@@ -66,7 +66,7 @@ window.VSPACE_PATHS = {
     ],
     chemie: [
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
-      ['Metalle, Oxide, Säuren', '金属、氧化物与酸', 'Metals, oxides, acids', 'R-B09 R-B10'],
+      ['Metalle, Oxide, Säuren', '金属、氧化物与酸', 'Metals, oxides, acids', 'R-B09 R-B11 R-B10'],
       ['Atombau und Periodensystem', '原子结构与元素周期表', 'Atoms and the periodic table', 'B-B01 B-B02', 'B-B03']
     ]
   },
@@ -74,7 +74,7 @@ window.VSPACE_PATHS = {
     physik: [
       ['Leistung und Schaltungen', '电功率与电路', 'Power and circuits', 'E-C01 E-C02', 'E-C14 E-C15 E-C11 E-C12 E-C13 E-C09'],
       ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C24'],
-      ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C04', 'M-C19 M-C17 M-C12 M-C21 M-C14'],
+      ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C28 M-C04', 'M-C19 M-C17 M-C12 M-C21 M-C14'],
       ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C13 M-C15'],
       ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27'],
       ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05'],

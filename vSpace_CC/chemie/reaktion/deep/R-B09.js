@@ -127,21 +127,21 @@ The numbers in the lab apply when all of the metal reacts. In reality, only the 
 
 **Schmuck:** Gold bleibt auch nach vielen Jahren blank, deshalb ist es so beliebt.
 
-**Wie geht es weiter?** In der nächsten Lektion „Unedle Metalle in Säure: Wasserstoff entsteht“ erfährst du, wie sich Metalle in Säure verhalten.`,
+**Wie geht es weiter?** In der nächsten Lektion „Wann rostet Eisen?“ untersuchst du, wie Eisen ganz ohne Flamme mit Sauerstoff reagiert.`,
     zh: `**烟花：** 镁粉或铝粉常使烟花发出耀眼的白光。
 
 **打铁：** 烧红的铁在空气中会结一层深色的氧化铁硬皮，锤打时硬皮会崩落。
 
 **首饰：** 金过了很多年仍然光亮，所以很受欢迎。
 
-**接下来学什么？** 在下一课“活泼金属放入酸中：生成氢气”中，你会知道金属在酸里有什么表现。`,
+**接下来学什么？** 在下一课“铁什么时候生锈？”中，你要研究铁怎样在没有火焰的情况下与氧气反应。`,
     en: `**Fireworks:** Magnesium or aluminium powder often gives them a dazzling white light.
 
 **Forge:** Red-hot iron gets a dark crust of iron oxide in air. It flakes off when hammered.
 
 **Jewellery:** Gold stays shiny even after many years, which is why it is so popular.
 
-**What comes next?** In the next lesson, "Base metals in acid: hydrogen forms", you find out how metals behave in acid.`
+**What comes next?** In the next lesson, "When does iron rust?", you examine how iron reacts with oxygen without any flame.`
   },
   quiz: [
     {

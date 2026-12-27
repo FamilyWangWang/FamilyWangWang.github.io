@@ -111,21 +111,21 @@ Your lab journal:
 
 **Gasherd:** Erdgas verbrennt und liefert die Wärme zum Kochen.
 
-**Wie geht es weiter?** In der nächsten Lektion „Verbrennung und das Branddreieck“ erfährst du, was ein Feuer zum Brennen braucht.`,
+**Wie geht es weiter?** In der nächsten Lektion „Warm oder kalt? Exotherm und endotherm“ misst du, bei welchen Vorgängen Wärme frei wird und bei welchen sie aufgenommen wird.`,
     zh: `**在厨房里：** 煎蛋变成固体，冷却后也不会变回去。热使蛋白质发生了变化，这是化学反应。熔化的巧克力则在冷却后重新变硬，仍然是巧克力。
 
 **铁锈：** 铁在潮湿的空气中慢慢反应生成铁锈。缓慢的过程也可以是化学反应。
 
 **煤气灶：** 天然气燃烧，提供做饭所需的热量。
 
-**接下来学什么？** 在下一课“燃烧与燃烧三角形”中，你会知道火燃烧需要什么。`,
+**接下来学什么？** 在下一课“变热还是变冷？放热与吸热”中，你要测量哪些过程放出热量，哪些吸收热量。`,
     en: `**In the kitchen:** A fried egg sets and stays set when it cools. The heat has changed the protein, and that is a chemical reaction. Melting chocolate, in contrast, sets again on cooling and is still chocolate.
 
 **Rust:** In moist air iron slowly reacts to rust. Slow processes can be reactions too.
 
 **Gas cooker:** Natural gas burns and supplies the heat for cooking.
 
-**What comes next?** In the next lesson, "Combustion and the fire triangle", you find out what a fire needs in order to burn.`
+**What comes next?** In the next lesson, "Warm or cold? Exothermic and endothermic", you measure which processes release heat and which take it in.`
   },
   quiz: [
     {

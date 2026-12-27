@@ -158,21 +158,21 @@ A single spring would stretch by 3 N ÷ 20 N/m = 15 cm at 3 N. So in a row the p
 
 **Weiche Federn:** Aus demselben Draht gewickelt, ist eine lange Feder weicher als eine kurze. Sie wirkt wie viele kurze Stücke hintereinander und hat darum eine kleine Federkonstante.
 
-Federn zeigen dir die Kraft über die Verlängerung. In der nächsten Lektion, „Die newtonschen Gesetze“, geht es darum, was solche Kräfte mit der Bewegung eines Körpers machen.`,
+Federn zeigen dir die Kraft über die Verlängerung. In der nächsten Lektion, „Messpunkte und Ausgleichsgerade“, bestimmst du die Federkonstante aus vielen Messwerten, die nicht genau auf einer Linie liegen.`,
     zh: `**蹦床和床垫：** 蹦床的弹跳垫由四周许多弹簧悬挂着。它们是并联工作的，一起分担跳跃者的重量；如果有一根弹簧失效，其余的就要承受更多。床垫的弹簧芯里也有许多弹簧并排站立。
 
 **拉力器：** 带有几根拉簧的拉力器，多挂一根弹簧就会变硬——并联的弹簧相加它们的劲度系数。练起来就更吃力。
 
 **软的弹簧：** 用同样的钢丝绕制时，长弹簧比短弹簧更软。它相当于许多短的小段串联，所以劲度系数很小。
 
-弹簧让你通过伸长量看到力。下一课“牛顿运动定律”要研究的，是这样的力会如何改变物体的运动。`,
+弹簧让你通过伸长量看到力。下一课“测量点与拟合直线”里，你要用许多并不正好在一条直线上的测量值来确定劲度系数。`,
     en: `**Trampoline and mattress:** a trampoline hangs its jumping mat from many springs all around the edge. They work side by side and share the weight of the person jumping; if one spring fails, the others carry more. In the spring core of a mattress, too, many springs stand side by side.
 
 **Chest expander:** an expander with several extension springs gets stiffer when you hook in one more spring – extra springs side by side add their spring constants. The workout gets harder.
 
 **Soft springs:** wound from the same wire, a long spring is softer than a short one. It acts like many short pieces in a row and therefore has a small spring constant.
 
-Springs show you a force through the extension. The next lesson, "Newton's laws", is about what such forces do to the motion of a body.`
+Springs show you a force through the extension. In the next lesson, "Data points and the best-fit line", you find the spring constant from many measured values that do not lie exactly on a line.`
   },
   quiz: [
     {

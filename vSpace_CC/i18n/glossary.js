@@ -1081,5 +1081,9 @@ window.GLOSSARY = {
   gluon:           { de: 'Gluon',                 zh: '胶子',         en: 'gluon' },
   hadron:          { de: 'Hadron',                zh: '强子',         en: 'hadron' },
   neutrino:        { de: 'Neutrino',              zh: '中微子',       en: 'neutrino' },
-  kalorimeter:     { de: 'Kalorimeter',           zh: '量能器',       en: 'calorimeter' }
+  kalorimeter:     { de: 'Kalorimeter',           zh: '量能器',       en: 'calorimeter' },
+  mittelwert:      { de: 'Mittelwert',            zh: '平均值',       en: 'mean' },
+  impfkristall:    { de: 'Impfkristall',          zh: '晶种',         en: 'seed crystal' },
+  rost:            { de: 'Rost',                  zh: '铁锈',         en: 'rust' },
+  fettexplosion:   { de: 'Fettexplosion',         zh: '油火爆燃',     en: 'fat explosion' }
 };

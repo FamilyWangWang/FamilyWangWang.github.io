@@ -107,7 +107,7 @@ The lab shows these values for the 1 L glass:
 
 **Grill:** Wer mit einem Blasebalg Luft in die Glut pumpt, führt frischen Sauerstoff zu. Die Kohle glüht heller.
 
-**Wie geht es weiter?** In der nächsten Lektion „Metalle verbrennen: Oxide entstehen“ siehst du, dass auch Metalle mit Sauerstoff reagieren.`,
+**Wie geht es weiter?** In der nächsten Lektion „Feuer löschen: Was hilft wann?“ findest du heraus, warum man nicht jedes Feuer mit Wasser löschen darf.`,
     zh: `**厨房：** 关掉煤气灶，就拿走了火焰的可燃物。给着火的锅盖上锅盖，就隔绝了氧气。在锅完全冷却之前不要揭开，否则油可能重新燃烧。不要端着锅走动。
 
 **遇到真正的火情：** 小孩子不要独自灭火。立刻叫大人。如果火势变大，马上出去，关上门，拨打急救电话 112（欧洲通用）。
@@ -116,7 +116,7 @@ The lab shows these values for the 1 L glass:
 
 **烧烤：** 用风箱向炭火鼓风，就送进了新鲜的氧气，木炭烧得更亮。
 
-**接下来学什么？** 在下一课“金属燃烧：生成氧化物”中，你会看到金属也能与氧气反应。`,
+**接下来学什么？** 在下一课“灭火：什么时候用什么方法？”中，你会弄清为什么不是所有的火都能用水扑灭。`,
     en: `**Kitchen:** Turning off the gas cooker takes the fuel away from the flame. A lid on a burning pan takes away the oxygen. Leave it on until everything has cooled down, or the fat can catch fire again. Do not carry the pan around.
 
 **In a real fire:** children should not fight a fire alone. Call an adult at once. If the fire grows, get out, close the door and ring the emergency number 112.
@@ -125,7 +125,7 @@ The lab shows these values for the 1 L glass:
 
 **Barbecue:** Pumping air into the embers with bellows supplies fresh oxygen. The charcoal glows brighter.
 
-**What comes next?** In the next lesson, "Burning metals: oxides form", you will see that metals react with oxygen too.`
+**What comes next?** In the next lesson, "Putting out fires: what helps when?", you find out why you must not put out every fire with water.`
   },
   quiz: [
     {
