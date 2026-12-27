@@ -129,7 +129,8 @@ window.VSPACE_PATHS = {
       ['Wetter und Klima', '天气与气候', 'Weather and climate', 'W-D13 W-D16', 'W-D09 W-D10 W-D11 W-D12']
     ],
     mathe: [
-      ['Ableitung', '导数', 'Derivatives', 'A-D01 A-D02', 'F-D02 F-D01'],
+      ['Ableitung', '导数', 'Derivatives', 'A-D01 A-D26 A-D02 A-D25', 'A-D31 F-D02 F-D01'],
+      ['Ableitungsregeln', '求导法则', 'Rules of differentiation', 'A-D27 A-D28 A-D29 A-D30'],
       ['Vektoren und Geraden', '向量与直线', 'Vectors and lines', 'V-D01 V-D02 V-D04'],
       ['Binomialverteilung', '二项分布', 'Binomial distribution', 'P-D01 P-D02', 'P-D04']
     ],

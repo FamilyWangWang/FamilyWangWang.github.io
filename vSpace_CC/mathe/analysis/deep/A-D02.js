@@ -168,17 +168,17 @@ Result: x = **4 cm** and V(4) = 4 · 16² = **1024 cm³**.`
 
 Echte Verpackungen sehen oft anders aus als die Lösung, weil auch Stabilität, Stapeln oder Abfall zählen. Unser Modell fragt nur nach dem größten Volumen.
 
-In der nächsten Lektion, **Flächen aus Streifen: Ober- und Untersumme**, geht es um eine neue Frage: Wie groß ist die Fläche unter einer Kurve?`,
+In der nächsten Lektion, **Achterbahn: Steigung, Krümmung und Wendepunkt**, leitest du zweimal ab und erkennst, wohin sich ein Graph krümmt.`,
     zh: `当某样东西有限时，常常会遇到这类**最优化问题**：容积一定的罐头做成什么形状，用的铁皮最少？篱笆长度固定，怎样围出尽可能大的地块？步骤总是类似的：把要研究的量写成函数，确定允许的范围，求导，解 V′ = 0，再检验。
 
 真实的包装常常和这个解不一样，因为还要考虑结实、便于堆放和边角料。我们的模型只问体积怎样最大。
 
-下一课**用长条拼面积：上和与下和**要研究一个新问题：曲线下面的面积有多大？`,
+下一课**过山车：斜率、弯曲与拐点**中，你会求两次导，看出图像向哪边弯。`,
     en: `Such **optimisation problems** come up often when something is limited: what shape should a can with a given volume have so that it needs as little metal as possible? How do you enclose the largest possible area with a fixed length of fence? The path is always similar: write the quantity as a function, fix the allowed range, differentiate, solve V′ = 0 and check.
 
 Real packaging often looks different from the solution, because strength, stacking and waste matter too. Our model only asks for the largest volume.
 
-The next lesson, **Areas from strips: upper and lower sums**, turns to a new question: how large is the area under a curve?`
+In the next lesson, **Roller coaster: slope, curvature and inflection point**, you differentiate twice and see which way a graph bends.`
   },
   quiz: [
     {

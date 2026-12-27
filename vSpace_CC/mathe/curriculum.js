@@ -142,6 +142,13 @@
       lessons: [
         ['D01', 'Von der Sekante zur Tangente', '从割线到切线', 'From secant to tangent', { status: 'ready', deep: true, pre: ['F-B01'] }],
         ['D02', 'Die größte Schachtel', '容积最大的纸盒', 'The biggest box', { status: 'ready', deep: true, pre: ['A-D01'] }],
+        ['D25', 'Achterbahn: Steigung, Krümmung und Wendepunkt', '过山车：斜率、弯曲与拐点', 'Roller coaster: slope, curvature and inflection point', { status: 'ready', deep: true, pre: ['A-D02'] }],
+        ['D26', 'Die Potenzregel: der wachsende Würfel', '幂函数求导法则：长大的正方体', 'The power rule: the growing cube', { status: 'ready', deep: true, pre: ['A-D01'] }],
+        ['D27', 'Die Produktregel: das wachsende Rechteck', '乘积法则：长大的长方形', 'The product rule: the growing rectangle', { status: 'ready', deep: true, pre: ['A-D26'] }],
+        ['D28', 'Die Kettenregel: Zahnräder', '链式法则：齿轮', 'The chain rule: gears', { status: 'ready', deep: true, pre: ['A-D26'] }],
+        ['D29', 'Die Ableitung des Sinus am Rad', '轮子上的正弦导数', 'The derivative of the sine on a wheel', { status: 'ready', deep: true, pre: ['A-D02'] }],
+        ['D30', 'Die e-Funktion und ihre Rampe', 'e 指数函数和它的坡道', 'The exponential function and its ramp', { status: 'ready', deep: true, pre: ['A-D28', 'F-C04'] }],
+        ['D31', 'Newton-Verfahren: Nullstellen mit Tangenten', '牛顿法：用切线找零点', 'Newton’s method: zeros with tangents', { status: 'ready', deep: true, pre: ['A-D26'] }],
         ['D03', 'Flächen aus Streifen: Ober- und Untersumme', '用长条拼面积：上和与下和', 'Areas from strips: upper and lower sums', { status: 'ready', deep: true, pre: ['I-C01'] }],
         ['D04', 'Rotationskörper', '旋转体', 'Solids of revolution', { status: 'ready', deep: true, pre: ['A-D03'] }],
         ['D05', 'Flächen im Raum: z = f(x, y)', '空间曲面：z = f(x, y)', 'Surfaces in space: z = f(x, y)', { status: 'ready', deep: true, pre: ['V-D01'] }],
