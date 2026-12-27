@@ -176,21 +176,27 @@ Die Kardioide begegnet dir in der Tontechnik: Ein ideales **Nierenmikrofon** hat
 
 Die archimedische Spirale findest du näherungsweise bei einem aufgerollten Band: Jede Lage trägt ungefähr dieselbe Dicke zum Radius bei.
 
-Dieselbe Denkweise hilft überall, wo sich etwas um einen Mittelpunkt dreht.`,
+Dieselbe Denkweise hilft überall, wo sich etwas um einen Mittelpunkt dreht.
+
+In der nächsten Lektion **Nullstellen und Vielfachheit: Land und Wasser** kehrst du zu x und y zurück und liest am Funktionsterm ab, wo ein Graph die Achse trifft.`,
     zh: `“方向加距离”常常是最自然的描述方式。环视雷达测出一艘船在什么方向、有多远，并照此标在屏幕上。
 
 心形线出现在音响技术中：理想的**心形指向话筒**，灵敏度与 1 + cos θ 成正比。正前方（θ = 0°）最大，正后方（θ = 180°）为零。话筒的“心形指向”说的就是这条曲线。
 
 卷起来的带子近似是阿基米德螺线：每一层给半径增加大致相同的厚度。
 
-凡是有东西绕中心转动的地方，这种思路都很有用。`,
+凡是有东西绕中心转动的地方，这种思路都很有用。
+
+在下一课**零点与重数：陆地与海水**中，你会回到 x 和 y，从函数式读出图像在哪里碰到坐标轴。`,
     en: `"Direction and distance" is often the most natural description. An all-round radar measures in which direction and how far away a ship is, and plots it on the screen in this way.
 
 You meet the cardioid in sound engineering: an ideal **cardioid microphone** has a sensitivity proportional to 1 + cos θ. It is greatest from the front (θ = 0°) and zero from behind (θ = 180°). The microphone is named after this curve.
 
 You find the Archimedean spiral approximately in a rolled-up tape: each layer adds roughly the same thickness to the radius.
 
-The same way of thinking helps wherever something turns about a centre.`
+The same way of thinking helps wherever something turns about a centre.
+
+In the next lesson, **Zeros and multiplicity: land and water**, you return to x and y and read off from the term where a graph meets the axis.`
   },
   quiz: [
     {

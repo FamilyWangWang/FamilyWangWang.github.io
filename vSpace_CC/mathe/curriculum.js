@@ -127,10 +127,17 @@
         ['C03', 'Federschwingung als Funktion', '弹簧振动的函数', 'A spring oscillation as a function', { status: 'ready', deep: true, pre: ['F-C01'] }],
         ['C04', 'Würfelzerfall und Exponentialfunktion', '掷骰子“衰变”与指数函数', 'Dice decay and the exponential function', { status: 'ready', deep: true, pre: ['F-B01'] }],
         ['C07', 'Zinseszins: Wie das Geld von selbst wächst', '复利：钱如何自己增长', 'Compound interest: how money grows by itself', { status: 'ready', deep: true, pre: ['F-C04'] }],
+        ['C09', 'Parabeln verschieben und strecken: der Draht und die Ringe', '平移和伸缩抛物线：铁丝与圆环', 'Shifting and stretching parabolas: the wire and the rings', { status: 'ready', deep: true, pre: ['F-C02'] }],
+        ['C10', 'Potenzfunktionen: Symmetrie durch Drehen', '幂函数：旋转看对称', 'Power functions: symmetry by turning', { status: 'ready', deep: true, pre: ['F-C02'] }],
+        ['C11', 'Licht unter Wasser: der Logarithmus', '水下的光：对数', 'Light under water: the logarithm', { status: 'ready', deep: true, pre: ['F-C04'] }],
+        ['C12', 'Hyperbel und Asymptote: die Klassenfahrt', '双曲线与渐近线：班级旅行', 'Hyperbola and asymptote: the school trip', { status: 'ready', deep: true, pre: ['F-B02'] }],
         ['D01', 'Funktionenscharen als Fläche', '函数族构成的曲面', 'Families of functions as a surface', { status: 'ready', deep: true, pre: ['F-C02'] }],
         ['D02', 'Die Umkehrfunktion: Spiegeln an y = x', '反函数：关于 y = x 的反射', 'The inverse function: reflecting in y = x', { status: 'ready', deep: true, pre: ['F-C04'] }],
         ['D03', 'Die logarithmische Spirale', '对数螺线', 'The logarithmic spiral', { status: 'ready', deep: true, pre: ['F-C04'] }],
-        ['D04', 'Polarkurven: Herz, Spirale und Rosen', '极坐标曲线：心形线、螺线和玫瑰线', 'Polar curves: heart, spiral and roses', { status: 'ready', deep: true, pre: ['F-C01'] }]
+        ['D04', 'Polarkurven: Herz, Spirale und Rosen', '极坐标曲线：心形线、螺线和玫瑰线', 'Polar curves: heart, spiral and roses', { status: 'ready', deep: true, pre: ['F-C01'] }],
+        ['D05', 'Nullstellen und Vielfachheit: Land und Wasser', '零点与重数：陆地与海水', 'Zeros and multiplicity: land and water', { status: 'ready', deep: true, pre: ['F-C10', 'F-C05'] }],
+        ['D06', 'Steckbriefaufgabe: die Rutsche', '待定系数法：设计滑梯', 'Finding a function from its properties: the slide', { status: 'ready', deep: true, pre: ['A-D02'] }],
+        ['D07', 'Seerosen: logistisches Wachstum', '睡莲：逻辑斯蒂增长', 'Water lilies: logistic growth', { status: 'ready', deep: true, pre: ['F-C11', 'A-D01'] }]
       ]
     },
     {

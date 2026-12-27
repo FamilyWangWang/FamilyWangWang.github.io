@@ -84,7 +84,7 @@ window.VSPACE_PATHS = {
       ['Potenzen und Wurzeln', '幂与根号', 'Powers and roots', 'I-C10 I-C01', 'I-C12 I-C11'],
       ['Satz des Pythagoras', '勾股定理', 'Pythagoras’ theorem', 'G-C13 G-C04', 'G-C23 G-C24 G-C09'],
       ['Ähnlichkeit', '相似', 'Similarity', 'G-C12 G-C06', 'G-C27'],
-      ['Quadratische Funktionen', '二次函数', 'Quadratic functions', 'F-C02 F-C05', 'F-C08 F-C06'],
+      ['Quadratische Funktionen', '二次函数', 'Quadratic functions', 'F-C02 F-C09 F-C05', 'F-C08 F-C06'],
       ['Kreis und Zylinder', '圆与圆柱', 'Circle and cylinder', 'I-C02 G-C01', 'G-C26 G-C19 G-C20 G-C18'],
       ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C06 P-C03 P-C05 P-C07 P-C04']
     ],
@@ -106,7 +106,8 @@ window.VSPACE_PATHS = {
     ],
     mathe: [
       ['Trigonometrie', '三角学', 'Trigonometry', 'G-C14 G-C17 G-C25 G-C22 F-C01', 'F-C03'],
-      ['Exponentielles Wachstum', '指数增长', 'Exponential growth', 'F-C04 F-C07 I-C13', 'I-C14'],
+      ['Exponentielles Wachstum', '指数增长', 'Exponential growth', 'F-C04 F-C07 F-C11 I-C13', 'I-C14'],
+      ['Potenzfunktionen und Hyperbeln', '幂函数与双曲线', 'Power functions and hyperbolas', 'F-C10 F-C12'],
       ['Pyramide, Kegel, Kugel', '棱锥、圆锥与球', 'Pyramid, cone, sphere', 'G-C02 G-C21 G-C15 G-C03', 'G-C11 G-C16 G-C07 G-C10 G-C08 G-C05'],
       ['Unendlich und vierdimensional', '无穷与四维', 'Infinite and four-dimensional', 'I-C03', 'I-C06 I-C08 I-C04 I-C05 I-C07 I-C09'],
       ['Koordinaten im Raum', '空间坐标', 'Coordinates in space', 'V-C01']
@@ -131,6 +132,7 @@ window.VSPACE_PATHS = {
     mathe: [
       ['Ableitung', '导数', 'Derivatives', 'A-D01 A-D26 A-D02 A-D25', 'A-D31 F-D02 F-D01'],
       ['Ableitungsregeln', '求导法则', 'Rules of differentiation', 'A-D27 A-D28 A-D29 A-D30'],
+      ['Funktionen untersuchen und finden', '研究函数和求函数', 'Studying and finding functions', 'F-D05 F-D06', 'F-D07'],
       ['Vektoren und Geraden', '向量与直线', 'Vectors and lines', 'V-D01 V-D02 V-D04'],
       ['Binomialverteilung', '二项分布', 'Binomial distribution', 'P-D01 P-D02', 'P-D04']
     ],

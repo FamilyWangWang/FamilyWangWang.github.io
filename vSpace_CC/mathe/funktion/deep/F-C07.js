@@ -162,21 +162,21 @@ The **rule of thumb** for doubling is n ≈ 72 ÷ p. At 5 % it gives 14.4 years.
 
 **Natur:** Bakterien, die sich in festen Zeitabständen teilen, verdoppeln unter idealen Bedingungen in jedem Abstand ihre Anzahl. Irgendwann werden Nahrung und Platz knapp, dann gilt das Modell nicht mehr.
 
-**Ausblick:** Für jeden Zinssatz p erhältst du eine eigene Wachstumskurve. Legt man alle nebeneinander, entsteht eine Fläche. Darum geht es in der nächsten Lektion **„Funktionenscharen als Fläche“**.`,
+**Ausblick:** Für jeden Zinssatz p erhältst du eine eigene Wachstumskurve. Auch Parabeln kann man mit Zahlen in der Gleichung verändern. Das probierst du in der nächsten Lektion **Parabeln verschieben und strecken: der Draht und die Ringe** aus.`,
     zh: `**物价：** 如果物价每年按同一个百分率上涨，这里同样有复利效应。根据经验法则，每年上涨 2 % 时，大约 36 年后物价翻倍。
 
 **债务：** 如果债务的利息没有偿还，而是加到欠款里，债务也会按指数增长。
 
 **自然界：** 按固定时间间隔分裂的细菌，在理想条件下每过一个间隔数量就乘以 2。到了一定时候食物和空间不够了，这个模型就不再适用。
 
-**展望：** 每一个利率 p 都对应一条自己的增长曲线。把它们全部并排放在一起，就形成一个曲面。这就是下一课**“函数族构成的曲面”**的内容。`,
+**展望：** 每一个利率 p 都对应一条自己的增长曲线。抛物线也可以通过改变方程中的数来改变。在下一课**平移和伸缩抛物线：铁丝与圆环**中，你就来试一试。`,
     en: `**Prices:** if prices rise by the same percentage every year, compounding is at work here too. At 2 % a year they would have doubled after about 36 years, says the rule of thumb.
 
 **Debts:** if interest on a debt is not paid but added to the debt, the debt grows exponentially as well.
 
 **Nature:** bacteria that divide at fixed time intervals multiply, under ideal conditions, by a factor of 2 per interval. Sooner or later food and space run short, and then the model no longer holds.
 
-**Looking ahead:** each interest rate p gives its own growth curve. Put them all side by side and you get a surface. That is the topic of the next lesson, **"Families of functions as a surface"**.`
+**Looking ahead:** each interest rate p gives its own growth curve. Parabolas, too, can be changed by the numbers in their equation. You try this out in the next lesson, **Shifting and stretching parabolas: the wire and the rings**.`
   },
   quiz: [
     {
