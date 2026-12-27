@@ -11,6 +11,15 @@
   let maxGrade = Store.get('maxGrade', 13);
   if (!GRADES.includes(maxGrade)) maxGrade = 13;
   let open = new Set(Store.get('openFields', []));
+  const revealed = new Set(); // fields whose lessons above the chosen grade are shown anyway (this visit only)
+  const HIDDEN = {
+    note:  { de: '{n} Lektionen für höhere Klassen sind ausgeblendet.', zh: '有 {n} 节更高年级的课没有显示。', en: '{n} lessons for higher years are hidden.' },
+    note1: { de: '1 Lektion für höhere Klassen ist ausgeblendet.', zh: '有 1 节更高年级的课没有显示。', en: '1 lesson for higher years is hidden.' },
+    all:   { de: 'Alle zeigen', zh: '全部显示', en: 'Show all' },
+    more:  { de: '+ {n} weitere Lektionen zeigen · {r}', zh: '+ 再显示 {n} 节课 · {r}', en: '+ Show {n} more lessons · {r}' },
+    more1: { de: '+ 1 weitere Lektion zeigen · {r}', zh: '+ 再显示 1 节课 · {r}', en: '+ Show 1 more lesson · {r}' }
+  };
+  function setGrade(g) { maxGrade = g; Store.set('maxGrade', g); revealed.clear(); render(); }
 
   function pickSubject() {
     const ready = Curriculum.subjects().filter(x => x.status === 'ready');
@@ -69,12 +78,18 @@
     GRADES.forEach(g => filter.append(el('button', {
       type: 'button', text: g === 13 ? U('all') : U('upTo').replace('{g}', g),
       'aria-pressed': String(g === maxGrade),
-      onclick: () => { maxGrade = g; Store.set('maxGrade', g); render(); }
+      onclick: () => setGrade(g)
     })));
 
     const map = document.getElementById('map');
     map.innerHTML = '';
     const levels = data.levels.filter(l => l.maxGrade <= maxGrade);
+    const note = document.getElementById('grade-note');
+    const hiddenN = all.filter(l => !levels.some(lv => lv.id === l.level)).length;
+    note.innerHTML = '';
+    note.hidden = !hiddenN;
+    if (hiddenN) note.append(el('span', { text: T(hiddenN === 1 ? HIDDEN.note1 : HIDDEN.note).replace('{n}', hiddenN) }),
+      el('button', { type: 'button', text: T(HIDDEN.all), onclick: () => setGrade(13) }));
     data.fields.forEach((f, i) => map.append(renderField(f, i, levels, data.levels)));
 
     // the other subjects
@@ -169,11 +184,9 @@
     ));
 
     const body = el('div', { class: 'field-body' });
-    let shown = 0;
-    levels.forEach(lv => {
+    (revealed.has(f.id) ? allLevels : levels).forEach(lv => {
       const lessons = f.lessons.filter(l => l.level === lv.id);
       if (!lessons.length) return;
-      shown++;
       const list = el('ul', { class: 'entries' });
       lessons.forEach(l => list.append(el('li', {}, entry(l))));
       body.append(el('section', { class: 'level' },
@@ -183,9 +196,18 @@
           el('span', { class: 'level-grades', text: T(lv.gradeLabel) })),
         list));
     });
-    if (!shown) {
-      const first = used[0];
-      body.append(el('p', { class: 'field-empty', text: first ? `→ ${T(first.gradeLabel)}` : '' }));
+    const above = revealed.has(f.id) ? [] : used.filter(lv => !levels.includes(lv));
+    if (above.length) {
+      const n = f.lessons.filter(l => above.some(lv => lv.id === l.level)).length;
+      const range = gradeRange(above[0].grades.split('–')[0], above[above.length - 1].grades.split('–').pop());
+      body.append(el('button', { type: 'button', class: 'field-more',
+        text: T(n === 1 ? HIDDEN.more1 : HIDDEN.more).replace('{n}', n).replace('{r}', range),
+        onclick: () => {
+          revealed.add(f.id); open.add(f.id);
+          const neu = renderField(f, i, levels, allLevels);
+          det.replaceWith(neu);
+          neu.querySelector('summary').focus({ preventScroll: true });
+        } }));
     }
     det.append(body);
     return det;
