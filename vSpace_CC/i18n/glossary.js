@@ -1165,5 +1165,13 @@ window.GLOSSARY = {
   rezessiv:        { de: 'rezessiv', zh: '隐性', en: 'recessive' },
   impfung:         { de: 'Impfung', zh: '接种疫苗', en: 'vaccination' },
   gedaechtniszelle:{ de: 'Gedächtniszelle', zh: '记忆细胞', en: 'memory cell' },
-  immunsystem:     { de: 'Immunsystem', zh: '免疫系统', en: 'immune system' }
+  immunsystem:     { de: 'Immunsystem', zh: '免疫系统', en: 'immune system' },
+  bandscheibe:     { de: 'Bandscheibe', zh: '椎间盘', en: 'disc' },
+  zahnschmelz:     { de: 'Zahnschmelz', zh: '牙釉质', en: 'enamel' },
+  nephron:         { de: 'Nephron', zh: '肾单位', en: 'nephron' },
+  harnstoff:       { de: 'Harnstoff', zh: '尿素', en: 'urea' },
+  insulin:         { de: 'Insulin', zh: '胰岛素', en: 'insulin' },
+  diabetes:        { de: 'Diabetes', zh: '糖尿病', en: 'diabetes' },
+  bogengang:       { de: 'Bogengang', zh: '半规管', en: 'semicircular canal' },
+  einzeller:       { de: 'Einzeller', zh: '单细胞生物', en: 'single-celled organism' }
 };

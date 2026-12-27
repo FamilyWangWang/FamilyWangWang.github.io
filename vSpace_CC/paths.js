@@ -49,8 +49,8 @@ window.VSPACE_PATHS = {
       ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13']
     ],
     biologie: [
-      ['Zellen', '细胞', 'Cells', 'L-B01'],
-      ['Knochen und Gelenke', '骨骼与关节', 'Bones and joints', 'Y-B03'],
+      ['Zellen', '细胞', 'Cells', 'L-B01 L-B02'],
+      ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
       ['Pflanzen', '植物', 'Plants', 'J-B01']
     ]
   },
@@ -110,7 +110,8 @@ window.VSPACE_PATHS = {
       ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
       ['Blut', '血液', 'Blood', 'Y-C01'],
       ['Immunsystem', '免疫系统', 'The immune system', 'Y-C03'],
-      ['Nerven', '神经', 'Nerves', 'Y-C02'],
+      ['Niere und Hormone', '肾脏与激素', 'Kidney and hormones', 'Y-C04 Y-C05'],
+      ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C06'],
       ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01']
     ]
   },
