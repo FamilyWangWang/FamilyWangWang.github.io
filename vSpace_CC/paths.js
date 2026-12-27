@@ -50,7 +50,8 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Zellen', '细胞', 'Cells', 'L-B01'],
-      ['Knochen und Gelenke', '骨骼与关节', 'Bones and joints', 'Y-B03']
+      ['Knochen und Gelenke', '骨骼与关节', 'Bones and joints', 'Y-B03'],
+      ['Pflanzen', '植物', 'Plants', 'J-B01']
     ]
   },
   8: {
@@ -75,7 +76,8 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02'],
-      ['Verdauung', '消化', 'Digestion', 'Y-B04']
+      ['Verdauung', '消化', 'Digestion', 'Y-B04'],
+      ['Das Blatt', '叶子', 'The leaf', 'J-B02']
     ]
   },
   9: {
@@ -107,7 +109,9 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
       ['Blut', '血液', 'Blood', 'Y-C01'],
-      ['Nerven', '神经', 'Nerves', 'Y-C02']
+      ['Immunsystem', '免疫系统', 'The immune system', 'Y-C03'],
+      ['Nerven', '神经', 'Nerves', 'Y-C02'],
+      ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01']
     ]
   },
   10: {
@@ -134,7 +138,8 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02 L-C05'],
-      ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04']
+      ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04'],
+      ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02']
     ]
   },
   11: {

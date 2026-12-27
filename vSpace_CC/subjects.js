@@ -91,9 +91,9 @@ window.VSPACE = {
       },
       figure: { img: 'biologie/img/hero.jpg', lesson: 'Y-B02',
                 caption: { de: 'Abb. 1 — Das Herz im Schnitt', zh: '图 1 — 心脏剖面', en: 'Fig. 1 — The heart cut open' } },
-      teaser: { de: 'Zelle, DNA, Atmung, Herz und Blut an beweglichen Modellen – {n} Versuche',
-                zh: '用会动的模型认识细胞、DNA、呼吸、心脏和血液——{n} 个实验',
-                en: 'Cells, DNA, breathing, heart and blood on moving models – {n} experiments' }
+      teaser: { de: 'Zellen, Körper und Natur an beweglichen Modellen – {n} Versuche',
+                zh: '用会动的模型认识细胞、人体和自然——{n} 个实验',
+                en: 'Cells, body and nature on moving models – {n} experiments' }
     }
   ]
 };

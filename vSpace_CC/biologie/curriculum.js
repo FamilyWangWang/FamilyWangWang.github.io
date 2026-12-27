@@ -3,7 +3,7 @@
    Topics that gain from a 3D bench: cut-open models (cell, heart, chest) and the particle world (osmosis, DNA, blood groups).
    The arm as a lever is already in physics (M-B15).
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes L (Leben) / Y (Körper) must not clash with other subjects; still free: D J X. */
+   Lesson-id prefixes L (Leben) / Y (Körper) must not clash with other subjects; J (Natur); still free: D X. */
 (window.CURRICULA = window.CURRICULA || {}).biologie = {
   fields: [
     {
@@ -18,7 +18,8 @@
         ['C02', 'DNA: der Bauplan in der Doppelhelix', 'DNA：双螺旋里的蓝图', 'DNA: the blueprint in the double helix', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['C03', 'Mitose: Aus einer Zelle werden zwei', '有丝分裂：一个细胞变成两个', 'Mitosis: one cell becomes two', { status: 'ready', deep: true, pre: ['L-C02'] }],
         ['C04', 'Meiose: Warum Geschwister verschieden sind', '减数分裂：兄弟姐妹为什么不一样', 'Meiosis: why brothers and sisters differ', { status: 'ready', deep: true, pre: ['L-C03'] }],
-        ['C05', 'Vom Gen zum Protein', '从基因到蛋白质', 'From gene to protein', { status: 'ready', deep: true, pre: ['L-C02'] }]
+        ['C05', 'Vom Gen zum Protein', '从基因到蛋白质', 'From gene to protein', { status: 'ready', deep: true, pre: ['L-C02'] }],
+        ['C06', 'Mendels Erbsen: Regeln der Vererbung', '孟德尔的豌豆：遗传的规律', 'Mendel’s peas: rules of heredity', { status: 'ready', deep: true, pre: ['L-C04'] }]
       ]
     },
     {
@@ -33,7 +34,21 @@
         ['B03', 'Gelenke: Scharnier, Sattel und Kugel', '关节：铰链、鞍形和球窝', 'Joints: hinge, saddle and ball', { status: 'ready', deep: true }],
         ['B04', 'Der Dünndarm: riesige Fläche auf kleinem Raum', '小肠：小空间里的大面积', 'The small intestine: a huge surface in a small space', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['C01', 'Blutgruppen: Wer darf wem spenden?', '血型：谁能给谁输血？', 'Blood groups: who can donate to whom?', { status: 'ready', deep: true, pre: ['Y-B02'] }],
-        ['C02', 'Reflexe: schneller als das Denken', '反射：比思考还快', 'Reflexes: faster than thinking', { status: 'ready', deep: true }]
+        ['C02', 'Reflexe: schneller als das Denken', '反射：比思考还快', 'Reflexes: faster than thinking', { status: 'ready', deep: true }],
+        ['C03', 'Impfen: Wie der Körper sich erinnert', '接种疫苗：身体怎样记住病毒', 'Vaccination: how the body remembers', { status: 'ready', deep: true, pre: ['Y-C01'] }]
+      ]
+    },
+    {
+      id: 'natur', prefix: 'J', dir: 'natur', color: '#2f7d78', icon: 'leaf',
+      name: { de: 'Natur und Umwelt', zh: '自然与环境', en: 'Nature and environment' },
+      desc: { de: 'Blüten und Blätter aufschneiden, Energie durch Nahrungsketten verfolgen und der Evolution zusehen.',
+              zh: '切开花和叶子，追踪食物链中的能量，再看看进化怎样发生。',
+              en: 'Cut open flowers and leaves, follow energy through food chains and watch evolution at work.' },
+      lessons: [
+        ['B01', 'Von der Blüte zur Kirsche', '从花到樱桃', 'From flower to cherry', { status: 'ready', deep: true }],
+        ['B02', 'Das Blatt und seine Spaltöffnungen', '叶子和它的气孔', 'The leaf and its stomata', { status: 'ready', deep: true, pre: ['L-B01'] }],
+        ['C01', 'Energiepyramide: Warum gibt es so wenige Störche?', '能量金字塔：鹳为什么这么少？', 'The energy pyramid: why are there so few storks?', { status: 'ready', deep: true, pre: ['J-B02'] }],
+        ['C02', 'Natürliche Auslese: der Birkenspanner', '自然选择：桦尺蛾', 'Natural selection: the peppered moth', { status: 'ready', deep: true }]
       ]
     }
   ]
