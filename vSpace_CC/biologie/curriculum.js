@@ -20,7 +20,11 @@
         ['C03', 'Mitose: Aus einer Zelle werden zwei', '有丝分裂：一个细胞变成两个', 'Mitosis: one cell becomes two', { status: 'ready', deep: true, pre: ['L-C02'] }],
         ['C04', 'Meiose: Warum Geschwister verschieden sind', '减数分裂：兄弟姐妹为什么不一样', 'Meiosis: why brothers and sisters differ', { status: 'ready', deep: true, pre: ['L-C03'] }],
         ['C05', 'Vom Gen zum Protein', '从基因到蛋白质', 'From gene to protein', { status: 'ready', deep: true, pre: ['L-C02'] }],
-        ['C06', 'Mendels Erbsen: Regeln der Vererbung', '孟德尔的豌豆：遗传的规律', 'Mendel’s peas: rules of heredity', { status: 'ready', deep: true, pre: ['L-C04'] }]
+        ['C06', 'Mendels Erbsen: Regeln der Vererbung', '孟德尔的豌豆：遗传的规律', 'Mendel’s peas: rules of heredity', { status: 'ready', deep: true, pre: ['L-C04'] }],
+        ['D01', 'PCR: Aus einem DNA-Stück werden Milliarden', 'PCR：一段 DNA 变成几十亿段', 'PCR: one piece of DNA becomes billions', { status: 'ready', deep: true, pre: ['L-C02'] }],
+        ['D02', 'ATP-Synthase: der Motor in jeder Zelle', 'ATP 合酶：每个细胞里的马达', 'ATP synthase: the motor in every cell', { status: 'ready', deep: true, pre: ['L-C01'] }],
+        ['D03', 'CRISPR: die Genschere', 'CRISPR：基因剪刀', 'CRISPR: the gene scissors', { status: 'ready', deep: true, pre: ['L-C05'] }],
+        ['D04', 'Gendrift: Evolution durch Zufall', '遗传漂变：偶然造成的进化', 'Genetic drift: evolution by chance', { status: 'ready', deep: true, pre: ['L-C06', 'J-C02'] }]
       ]
     },
     {
@@ -41,7 +45,9 @@
         ['C03', 'Impfen: Wie der Körper sich erinnert', '接种疫苗：身体怎样记住病毒', 'Vaccination: how the body remembers', { status: 'ready', deep: true, pre: ['Y-C01'] }],
         ['C04', 'Die Niere: filtern und zurückholen', '肾脏：过滤再收回', 'The kidney: filtering and taking back', { status: 'ready', deep: true, pre: ['Y-B02'] }],
         ['C05', 'Blutzucker und Insulin', '血糖与胰岛素', 'Blood sugar and insulin', { status: 'ready', deep: true, pre: ['Y-B04'] }],
-        ['C06', 'Gleichgewicht: Drehsinn im Innenohr', '平衡：内耳里的转动感觉', 'Balance: the sense of turning in the inner ear', { status: 'ready', deep: true }]
+        ['C06', 'Gleichgewicht: Drehsinn im Innenohr', '平衡：内耳里的转动感觉', 'Balance: the sense of turning in the inner ear', { status: 'ready', deep: true }],
+        ['D01', 'Das Aktionspotenzial: Strom in Nerven', '动作电位：神经里的电信号', 'The action potential: electricity in nerves', { status: 'ready', deep: true, pre: ['Y-C02'] }],
+        ['D02', 'Die Synapse: Curare, Botox und Nervengift', '突触：箭毒、肉毒毒素与神经毒剂', 'The synapse: curare, botox and nerve agents', { status: 'ready', deep: true, pre: ['Y-D01'] }]
       ]
     },
     {

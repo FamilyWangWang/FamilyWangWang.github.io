@@ -167,6 +167,9 @@ window.VSPACE_PATHS = {
       ['Energie und Entropie', '能量与熵', 'Energy and entropy', 'R-D05 R-D07 R-D08', 'R-D06'],
       ['Kinetik', '反应动力学', 'Kinetics', 'R-D09 R-D11', 'R-D10 R-D17 R-D18 R-D19 R-D20 R-D13 R-D14'],
       ['Trennen und Analysieren', '分离与分析', 'Separating and analysing', 'T-D01', 'T-D02 T-D03 T-D04 T-D05 T-D06 T-D07 T-D08 T-D09']
+    ],
+    biologie: [
+      ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02']
     ]
   },
   12: {
@@ -189,6 +192,10 @@ window.VSPACE_PATHS = {
       ['Elektrochemie', '电化学', 'Electrochemistry', 'Z-D03 Z-D04 Z-D06 Z-D01 Z-D02', 'Z-D11 Z-D05 Z-D07 Z-D08 Z-D09 Z-D10'],
       ['Reaktionsmechanismen', '反应机理', 'Reaction mechanisms', 'C-D08 C-D09 C-D01 C-D10', 'C-D12 C-D13 C-D18 R-D12'],
       ['Isomerie und Stereochemie', '同分异构与立体化学', 'Isomerism and stereochemistry', 'C-D19', 'C-D24 C-D25 C-D26 C-D27']
+    ],
+    biologie: [
+      ['Gentechnik', '基因技术', 'Genetic engineering', 'L-D01 L-D03'],
+      ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D02']
     ]
   },
   13: {
@@ -215,6 +222,9 @@ window.VSPACE_PATHS = {
       ['Strukturaufklärung', '结构测定', 'Finding structures', 'C-D22 C-D23'],
       ['Kristalle und Festkörper', '晶体与固体', 'Crystals and solids', 'B-D10', 'B-D01 B-D02 B-D13 B-D11 B-D12'],
       ['Komplexverbindungen', '配位化合物', 'Coordination compounds', 'B-D04', 'B-D05 B-D07 B-D06']
+    ],
+    biologie: [
+      ['Evolution', '进化', 'Evolution', 'L-D04']
     ]
   }
 };

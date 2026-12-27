@@ -1,0 +1,37 @@
+/* Genetic drift – lesson L-D04, built on mathe/idee/sims/kit3d.js (ES module).
+   teil 'drift':   8 islands, n animals each (10 | 100 | 1000, two gene copies per animal), gen 0…60 step 2; two variants 50 : 50 without any advantage;
+                   every generation draws 2n copies at random from the last one (fixed pseudo random numbers, start number 'wurf' 1…5, button neu)
+                   seen 'd:<n>' at gen = 60, 'wurf'
+   teil 'engpass': rest 4 | 10 | 50 | 500 animals survive at random from a population with 8 variants (30 20 15 10 10 5 5 5 %)     seen 'b:<rest>'
+   Registers window.Sims.drift3d(init). */
+import { THREE, T, L3, V, COL, nz, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const rng = a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, cache = {};
+export function inseln(n, w) { const k = n + ':' + w; if (cache[k]) return cache[k]; const z = rng(w * 7919 + n), o = []; for (let j = 0; j < 8; j++) { let p = 0.5; const a = [p]; for (let g = 1; g <= 60; g++) { if (p > 0 && p < 1) { let c = 0; for (let i = 0; i < 2 * n; i++) if (z() < p) c++; p = c / (2 * n); } a.push(p); } o.push(a); } return (cache[k] = o); }
+export const fest = (n, w, g) => inseln(n, w).filter(a => a[g] === 0 || a[g] === 1).length;
+export const FR = [0.3, 0.2, 0.15, 0.1, 0.1, 0.05, 0.05, 0.05], ziehe = z => { let u = z(), i = 0; while (i < 7 && u >= FR[i]) u -= FR[i++]; return i; };
+export function rest(r, w) { const z = rng(w * 104729 + r), c = Array(8).fill(0); for (let i = 0; i < 2 * r; i++) c[ziehe(z)]++; return c; } export const arten = (r, w) => rest(r, w).filter(x => x).length;
+const VF = [0x2f6fae, 0xb8862b, 0x2e8a6e, 0xc44832, 0x7a4fa3, 0x58b0b8, 0xd98aa0, 0x4a3a30], dr = s => s.teil === 'drift', hex = c => '#' + c.toString(16).padStart(6, '0');
+const modell = {
+  cam: [V(0.3, 1.45, 1.75), V(0, 0.06, 0)], schem: L3('Häufigkeit', '频率', 'Frequency'),
+  init: { teil: 'drift', n: 10, gen: 0, wurf: 1, rest: 500 },
+  ctl: {
+    n: { t: 'seg', label: L3('Tiere je Insel', '每个岛上的动物', 'Animals per island'), opts: [[10, '10'], [100, '100'], [1000, '1000']], vis: dr, on: s => { s.gen = 0; } },
+    gen: { t: 'sl', min: 0, max: 60, step: 2, label: L3('Generation', '第几代', 'Generation'), vis: dr },
+    rest: { t: 'seg', label: L3('Überlebende Tiere', '幸存的动物', 'Surviving animals'), opts: [[500, '500'], [50, '50'], [10, '10'], [4, '4']], vis: s => !dr(s) },
+    neu: { t: 'btn', label: L3('neuer Zufall', '重新随机', 'new random draw') }
+  },
+  act: { neu(s) { s.wurf = s.wurf % 5 + 1; if (!s.seen.includes('wurf')) s.seen.push('wurf'); } },
+  see: s => (s.hide ? [] : dr(s) ? (s.gen === 60 ? ['d:' + s.n] : []) : ['b:' + s.rest]),
+  ro: s => (dr(s) ? fill(L3('Generation {g}: Auf {f} von 8 Inseln gibt es nur noch eine Farbe.', '第 {g} 代：8 个岛中有 {f} 个只剩一种颜色。', 'generation {g}: on {f} of 8 islands only one colour is left.'), { g: s.gen, f: fest(s.n, s.wurf, s.gen) }) : fill(L3('{r} Tiere überleben: {a} von 8 Varianten sind noch da.', '{r} 只动物幸存：8 种变体中还剩 {a} 种。', '{r} animals survive: {a} of 8 variants are still there.'), { r: s.rest, a: arten(s.rest, s.wurf) })),
+  draw(s, g) {
+    if (dr(s)) { const A = g.axes({ x0: 0, x1: 60, y0: 0, y1: 100, xs: [0, 10, 20, 30, 40, 50, 60], ys: [0, 25, 50, 75, 100], xl: '', yl: '', t: 24, b: 152 }); g.tx(180, 14, T(L3('Anteil der blauen Variante in %', '蓝色变体的比例（%）', 'Share of the blue variant in %')), 9.5, 'middle', 'var(--text)', 700); g.tx(326, 176, T(L3('Generation', '代', 'generation')), 9, 'end'); if (s.hide) return A.dot(0, 50, COL.blue, 5); inseln(s.n, s.wurf).forEach((a, j) => { if (s.gen) A.fn(x => 100 * a[Math.round(x)], hex(VF[j]), 1.6, 0, s.gen); A.dot(s.gen, 100 * a[s.gen], hex(VF[j]), 3.4); }); return; }
+    const c = rest(s.rest, s.wurf); g.tx(170, 14, T(L3('Anteil der 8 Varianten: vorher und danach', '8 种变体的比例：之前和之后', 'Share of the 8 variants: before and after')), 9.5, 'middle', 'var(--text)', 700); FR.forEach((f, i) => { const x = 22 + i * 40; g.rect(x, 150 - f * 220, 13, f * 220, `fill:${hex(VF[i])};opacity:.35`); if (!s.hide) { const v = c[i] / (2 * s.rest); g.rect(x + 14, 150 - Math.min(0.6, v) * 220, 13, Math.min(0.6, v) * 220, `fill:${hex(VF[i])}`); if (!v) g.tx(x + 20, 147, '✕', 11, 'middle', COL.red, 700); } }); g.line(14, 150, 330, 150, 'stroke:var(--text);stroke-width:1'); g.tx(170, 170, T(L3('blass: vorher · kräftig: danach', '浅色：之前 · 深色：之后', 'pale: before · strong: after')), 9, 'middle');
+  },
+  build(s, k) {
+    const hg = new THREE.SphereGeometry(0.0165, 16, 12), bg = new THREE.SphereGeometry(0.0225, 18, 12).scale(1, 0.75, 1.35), pilz = (L) => { const A = new THREE.InstancedMesh(bg, k.mat(0xffffff), L.length), B = new THREE.InstancedMesh(hg, k.mat(0xffffff), L.length), O = new THREE.Object3D(), C = new THREE.Color(); A.castShadow = true; L.forEach(([x, y, z, c, w], i) => { O.position.set(x, y + 0.02, z); O.rotation.set(0, w, 0); O.updateMatrix(); A.setMatrixAt(i, O.matrix); A.setColorAt(i, C.set(c)); O.position.set(x + 0.028 * Math.sin(w), y + 0.028, z + 0.028 * Math.cos(w)); O.updateMatrix(); B.setMatrixAt(i, O.matrix); B.setColorAt(i, C.set(c)); }); k.dyn.add(A, B); }, platz = (i, n, R) => { const r = R * Math.sqrt((i + 0.5) / n), a = i * 2.39996; return [r * Math.cos(a), r * Math.sin(a)]; };
+    if (dr(s)) { k.box(1.9, 0.02, 1.06, 0x7fb3c9, 0, 0.01, 0); const I = inseln(s.n, s.wurf), L = []; for (let j = 0; j < 8; j++) { const x = (j % 4 - 1.5) * 0.46, z = (Math.floor(j / 4) - 0.5) * 0.5, p = s.hide ? 0.5 : I[j][s.gen], b = p === 0 ? 0 : p === 1 ? 20 : Math.min(19, Math.max(1, Math.round(p * 20))); k.cyl(0.215, 0.05, 0xd8c08a, x, 0.035, z, 44); k.cyl(0.195, 0.02, 0x86a85e, x, 0.065, z, 44); for (let i = 0; i < 20; i++) { const [a, c] = platz(i, 20, 0.17); L.push([x + a, 0.075, z + c, (i * 7) % 20 < b ? 0x2f6fae : 0xd9a22e, i * 2.1 + j]); } } pilz(L); return null; }
+    const L = [], z = rng(5), c = rest(s.rest, s.wurf), tot = 2 * s.rest, um = [[-0.62, 0.3], [0.62, 0.3]]; um.forEach(([x, R]) => { k.cyl(R + 0.03, 0.05, 0xd8c08a, x, 0.025, 0, 56); k.cyl(R, 0.02, 0x86a85e, x, 0.055, 0, 56); }); for (let i = 0; i < 60; i++) { const [a, b] = platz(i, 60, 0.27); let u = ((i * 37) % 60 + 0.5) / 60, v = 0; while (v < 7 && u >= FR[v]) u -= FR[v++]; L.push([-0.62 + a, 0.065, b, VF[v], i * 2.1]); } if (!s.hide) { const m = Math.min(12, s.rest); /* survivors on the bridge */ const li = []; c.forEach((x, v) => { for (let i = 0; i < x; i++) li.push(v); }); for (let i = 0; i < m; i++) L.push([(i % 3 - 1) * 0.09, 0.075, (Math.floor(i / 3) - (Math.ceil(m / 3) - 1) / 2) * 0.12, VF[li[Math.floor((i + 0.5) * tot / m)]], 1.57]); const da = c.map((x, v) => [x / tot, v]).filter(x => x[0]), pl = da.map(x => Math.max(1, Math.round(x[0] * 60))); let q = []; da.forEach((x, i) => { for (let j = 0; j < pl[i]; j++) q.push(x[1]); }); while (q.length < 60) q.push(da[0][1]); q = q.slice(0, 60); for (let i = 0; i < 60; i++) { const [a, b] = platz(i, 60, 0.27); L.push([0.62 + a, 0.065, b, VF[q[(i * 37) % 60]], i * 2.1]); } } k.box(0.6, 0.05, 0.6, 0xb9b2a2, 0, 0.026, 0); pilz(L); k.label(V(-0.62, 0.16, -0.3), T(L3('vorher', '之前', 'before'))); k.label(V(0, 0.16, -0.3), T(L3('Überlebende', '幸存者', 'survivors'))); k.label(V(0.62, 0.16, -0.3), T(L3('viele Generationen später', '许多代以后', 'many generations later'))); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.drift3d = makeSim({ modell });

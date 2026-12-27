@@ -1185,5 +1185,19 @@ window.GLOSSARY = {
   herdenschutz:    { de: 'Herdenschutz', zh: '群体免疫', en: 'herd protection' },
   auxin:           { de: 'Auxin', zh: '生长素', en: 'auxin' },
   homologie:       { de: 'Homologie', zh: '同源性', en: 'homology' },
-  analogie:        { de: 'Analogie', zh: '同功', en: 'analogy' }
+  analogie:        { de: 'Analogie', zh: '同功', en: 'analogy' },
+  pcr:             { de: 'PCR', zh: 'PCR', en: 'PCR' },
+  primer:          { de: 'Primer', zh: '引物', en: 'primer' },
+  dnapolymerase:   { de: 'DNA-Polymerase', zh: 'DNA 聚合酶', en: 'DNA polymerase' },
+  atp:             { de: 'ATP', zh: 'ATP', en: 'ATP' },
+  crispr:          { de: 'CRISPR', zh: 'CRISPR', en: 'CRISPR' },
+  leitrna:         { de: 'Leit-RNA', zh: '向导 RNA', en: 'guide RNA' },
+  leseraster:      { de: 'Leseraster', zh: '阅读框', en: 'reading frame' },
+  gendrift:        { de: 'Gendrift', zh: '遗传漂变', en: 'genetic drift' },
+  flaschenhals:    { de: 'Flaschenhals (genetischer Engpass)', zh: '瓶颈效应', en: 'bottleneck' },
+  ruhepotenzial:   { de: 'Ruhepotenzial', zh: '静息电位', en: 'resting potential' },
+  aktionspotenzial: { de: 'Aktionspotenzial', zh: '动作电位', en: 'action potential' },
+  schwelle:        { de: 'Schwelle', zh: '阈值', en: 'threshold' },
+  botenstoff:      { de: 'Botenstoff', zh: '递质', en: 'messenger' },
+  rezeptor:        { de: 'Rezeptor', zh: '受体', en: 'receptor' }
 };

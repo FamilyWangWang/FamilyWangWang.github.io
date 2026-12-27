@@ -1,0 +1,38 @@
+/* Action potential – lesson Y-D01, built on mathe/idee/sims/kit3d.js (ES module).
+   keys: reiz 0…30 mV step 1 (sudden depolarisation at 0.5 ms) · na sodium outside 100 | 50 | 20 % of sea water · zeit 0…8 ms step 0.1
+   Model: Hodgkin and Huxley 1952 (squid giant axon, 6.3 °C), resting potential shifted to −70 mV; E_Na = 45 mV, E_K = −82 mV, step 0.005 ms.
+   Results at 100 %: 6 mV no spike, 7 mV spike; peak 32 … 36 mV; at 50 % from 9 mV on, peak 16 … 20 mV; at 20 % peak below 0 mV
+   seen 'r:<reiz>:<na>', 'na-offen' / 'k-offen' (time slider at a moment when that channel conducts most)
+   Registers window.Sims.aktion3d(init). */
+import { THREE, T, L3, V, COL, nz, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const cache = {};
+export function lauf(reiz, na) { // rows every 0.1 ms: [V, gNa, gK]
+  const key = reiz + ':' + na; if (cache[key]) return cache[key]; const EN = 45 + 25.2 * Math.log(na / 100), EK = -82, EL = -59.387, am = u => (Math.abs(25 - u) < 1e-6 ? 1 : 0.1 * (25 - u) / (Math.exp((25 - u) / 10) - 1)), bm = u => 4 * Math.exp(-u / 18), ah = u => 0.07 * Math.exp(-u / 20), bh = u => 1 / (Math.exp((30 - u) / 10) + 1), an = u => (Math.abs(10 - u) < 1e-6 ? 0.1 : 0.01 * (10 - u) / (Math.exp((10 - u) / 10) - 1)), bn = u => 0.125 * Math.exp(-u / 80);
+  let U = -70, m = am(0) / (am(0) + bm(0)), h = ah(0) / (ah(0) + bh(0)), n = an(0) / (an(0) + bn(0)); const o = [], dt = 0.005; for (let i = 0; i <= 1600; i++) { if (i === 100) U += reiz; const gN = 120 * m ** 3 * h, gK = 36 * n ** 4; if (i % 20 === 0) o.push([U, gN, gK]); const u = U + 70; U -= dt * (gN * (U - EN) + gK * (U - EK) + 0.3 * (U - EL)); m += dt * (am(u) * (1 - m) - bm(u) * m); h += dt * (ah(u) * (1 - h) - bh(u) * h); n += dt * (an(u) * (1 - n) - bn(u) * n); } return (cache[key] = o);
+}
+export const gipfel = (r, na) => Math.max(...lauf(r, na).map(x => x[0])), spike = (r, na) => gipfel(r, na) > -30; const jetzt = s => lauf(s.reiz, s.na)[Math.round(s.zeit * 10)], offN = g => (g > 22 ? 3 : g > 12 ? 2 : g > 3 ? 1 : 0), offK = g => (g > 9 ? 3 : g > 5 ? 2 : g > 2 ? 1 : 0); let uhr = 0;
+const modell = {
+  cam: [V(0.35, 0.95, 1.95), V(0, 0.46, 0)], schem: L3('Spannung an der Membran', '膜两侧的电压', 'Voltage across the membrane'),
+  init: { reiz: 0, na: 100, zeit: 0 },
+  ctl: {
+    reiz: { t: 'sl', min: 0, max: 30, step: 1, fmt: v => v + ' mV', label: L3('Stärke des Reizes', '刺激强度', 'Strength of the stimulus') },
+    zeit: { t: 'sl', min: 0, max: 8, step: 0.1, fmt: v => nz(v, 1) + ' ms', label: L3('Zeit', '时间', 'Time') },
+    na: { t: 'seg', label: L3('Natrium außen', '膜外的钠', 'Sodium outside'), opts: [[100, '100 %'], [50, '50 %'], [20, '20 %']] }
+  },
+  see: s => { if (s.hide) return []; const [, a, b] = jetzt(s); return [`r:${s.reiz}:${s.na}`, ...(offN(a) === 3 ? ['na-offen'] : []), ...(offK(b) === 3 && offN(a) === 0 ? ['k-offen'] : [])]; },
+  ro: s => { const [U, a, b] = jetzt(s), p = gipfel(s.reiz, s.na); return fill(L3('{t} ms: {u} mV', '{t} ms：{u} mV', '{t} ms: {u} mV'), { t: nz(s.zeit, 1), u: sg(U) }) + ' · ' + T(offN(a) && offK(b) ? L3('Natrium- und Kaliumkanäle offen', '钠通道和钾通道开着', 'sodium and potassium channels open') : offN(a) ? L3('Natriumkanäle offen', '钠通道开着', 'sodium channels open') : offK(b) ? L3('Kaliumkanäle offen', '钾通道开着', 'potassium channels open') : L3('spannungsgesteuerte Kanäle fast alle zu', '电压门控通道几乎全关', 'voltage-gated channels almost all closed')) + ' · ' + (spike(s.reiz, s.na) ? fill(L3('Aktionspotenzial, Spitze {p} mV', '有动作电位，峰值 {p} mV', 'action potential, peak {p} mV'), { p: sg(p) }) : T(L3('kein Aktionspotenzial', '没有动作电位', 'no action potential'))); },
+  draw(s, g) {
+    const A = g.axes({ x0: 0, x1: 8, y0: -100, y1: 60, xs: [0, 1, 2, 3, 4, 5, 6, 7, 8], ys: [-100, -70, -40, 0, 40], xl: '', yl: '', t: 24, b: 158 }); g.tx(180, 14, T(L3('Spannung innen gegen außen in mV', '膜内相对膜外的电压（mV）', 'Voltage inside against outside in mV')), 9.5, 'middle', 'var(--text)', 700); g.tx(326, 178, T(L3('Zeit in ms', '时间（ms）', 'time in ms')), 9, 'end'); A.seg(0, -70, 8, -70, 'stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3'); if (s.hide) return A.dot(0, -70, COL.gold, 4);
+    const kur = (r, na, c, w) => { const L = lauf(r, na); A.fn(x => L[Math.min(80, Math.round(x * 10))][0], c, w); }; [...new Set(s.seen.filter(x => x[0] === 'r'))].filter(x => x !== `r:${s.reiz}:${s.na}`).slice(-6).forEach(x => { const [, r, na] = x.split(':'); kur(+r, +na, COL.grey, 0.9); }); const L = lauf(s.reiz, s.na); kur(s.reiz, s.na, COL.gold, 2.4); [[1, 40, COL.red], [2, 40, COL.violet]].forEach(([q, f, c]) => A.fn(x => -98 + L[Math.min(80, Math.round(x * 10))][q] * 1.1, c, 1.2, 0, 8, '3 2')); g.tx(322, A.Y(52), T(L3('gestrichelt: offene Kanäle', '虚线：打开的通道', 'dashed: open channels')), 8, 'end'); g.tx(322, A.Y(52) + 11, T(L3('rot Na⁺ · violett K⁺', '红 Na⁺ · 紫 K⁺', 'red Na⁺ · violet K⁺')), 8, 'end'); g.line(A.X(s.zeit), 24, A.X(s.zeit), 158, 'stroke:var(--text);stroke-width:.8'); A.dot(s.zeit, L[Math.round(s.zeit * 10)][0], COL.gold, 4.5);
+  },
+  build(s, k) {
+    const ym = 0.46, h = 0.07, zf = i => { const x = Math.sin(i * 45.3 + 2.1) * 7919.3; return x - Math.floor(x); }, xs = [-0.6, -0.36, -0.12, 0.12, 0.36, 0.6]; k.box(1.66, 0.03, 0.62, 0x59636b, 0, 0.015, 0); [[-0.8, 0.27], [0.8, 0.27], [-0.8, -0.27], [0.8, -0.27]].forEach(p => k.rod(V(p[0], 0.03, p[1]), V(p[0], ym - h, p[1]), 0.01, k.mat(0x59636b)));
+    const kopf = new THREE.SphereGeometry(0.023, 14, 10), O = new THREE.Object3D(), P = []; for (let i = 0; i < 34; i++) for (let j = 0; j < 9; j++) { const x = -0.8 + i * 0.0485, z = -0.2 + j * 0.05; if (z > -0.09 && z < 0.12 && xs.some(q => Math.abs(q - x) < 0.075)) continue; P.push([x, ym + h, z], [x, ym - h, z]); } const M = new THREE.InstancedMesh(kopf, k.mat(0xd9b77a), P.length); M.castShadow = true; P.forEach((p, i) => { O.position.set(...p); O.updateMatrix(); M.setMatrixAt(i, O.matrix); }); k.dyn.add(M); const inn = k.box(1.64, 0.11, 0.42, k.glass(0xe6cf9a, 0.5), 0, ym, 0); inn.renderOrder = 2;
+    const [U, a, b] = s.hide ? [-70, 0, 0] : jetzt(s), nN = offN(a), nK = offK(b), mN = k.mat(0xc44832), mK = k.mat(0x7a4fa3), auf = [], hal = new THREE.CylinderGeometry(0.052, 0.052, 0.21, 22, 1, false, 0, Math.PI); xs.forEach((x, i) => { const na = i % 2 === 0, r = Math.floor(i / 2), o = r < (na ? nN : nK), d = o ? 0.032 : 0.003; [-1, 1].forEach(q => { const c = k.add(hal.clone(), na ? mN : mK, x + q * d, ym, 0.02); c.rotation.y = q > 0 ? 0 : Math.PI; }); if (o) auf.push([x, na]); });
+    const vN = k.mat(0xe06a4e), vK = k.mat(0x9a74c4), nA = Math.round(34 * s.na / 100); for (let i = 0; i < 34; i++) { if (i < nA) k.ball(0.017, vN, (zf(i) - 0.5) * 1.5, 0.61 + 0.2 * zf(i + 40), (zf(i + 80) - 0.5) * 0.42); k.ball(0.02, vK, (zf(i + 120) - 0.5) * 1.5, 0.08 + 0.23 * zf(i + 160), (zf(i + 200) - 0.5) * 0.42); } for (let i = 0; i < 4; i++) { k.ball(0.017, vN, (zf(i + 300) - 0.5) * 1.4, 0.1 + 0.2 * zf(i + 310), 0.18); k.ball(0.02, vK, (zf(i + 320) - 0.5) * 1.4, 0.64 + 0.16 * zf(i + 330), 0.18); }
+    const fl = []; auf.forEach(([x, na]) => { for (let i = 0; i < 3; i++) fl.push([k.ball(na ? 0.017 : 0.02, na ? vN : vK, x, ym, 0.02), na, i / 3]); }); k.label(V(-0.66, 0.86, 0), T(L3('außen: viel Na⁺', '膜外：Na⁺ 多', 'outside: much Na⁺'))); k.label(V(-0.66, 0.1, 0.24), T(L3('innen: viel K⁺', '膜内：K⁺ 多', 'inside: much K⁺'))); if (!s.hide) k.label(V(0.66, 0.86, 0), sg(U) + ' mV'); return { fl, ym };
+  },
+  frame(s, dt, r) { uhr = (uhr + Math.min(dt, 0.05) * 1.1) % 1; r.fl.forEach(([o, na, p]) => { const u = (uhr + p) % 1; o.position.y = r.ym + (na ? 1 : -1) * 0.22 * (1 - 2 * u); }); }
+};
+window.Sims = window.Sims || {};
+window.Sims.aktion3d = makeSim({ modell });
