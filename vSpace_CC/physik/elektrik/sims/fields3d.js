@@ -88,11 +88,11 @@ function makeFlat(init) {
     svg.innerHTML = ''; const s = svgKit(svg); svg.setAttribute('viewBox', '0 0 340 170');
     if (st.mode === 'coil') {
       s.txt(170, 14, T(STR.vec), 9.5, 'middle', 'var(--muted)', 600);
-      const ox = 170, oy = 140, sc = 4;           // 1 µT = 4 px (B_h = 80 px)
+      const ox = 170, oy = 140, sc = st.hide ? 4 : Math.min(4, 100 / Math.max(1e-9, Math.abs(coilField(st.N, st.l, st.I, st.rev).B) * 1e6));   // 4 px/µT, smaller if B_Spule > 25 µT (keeps φ true)
       s.txt(ox - 112, oy + 4, T(STR.west), 8.5, 'middle', 'var(--muted)', 500); s.txt(ox + 112, oy + 4, T(STR.east), 8.5, 'middle', 'var(--muted)', 500);
       arrowS(s, ox, oy, ox, oy - BH * 1e6 * sc, '#2f8a3a'); s.txt(ox - 4, oy - BH * 1e6 * sc - 4, T(STR.bh), 8.5, 'end', '#2f8a3a', 700);
       if (st.hide) return;
-      const r = coilField(st.N, st.l, st.I, st.rev), bx = Math.max(-100, Math.min(100, r.B * 1e6 * sc));
+      const r = coilField(st.N, st.l, st.I, st.rev), bx = r.B * 1e6 * sc;
       if (Math.abs(bx) >= 2) { arrowS(s, ox, oy, ox + bx, oy, '#c44832'); s.txt(ox + bx, oy + 14, T(STR.bc), 8.5, 'middle', '#c44832', 700); }
       const rx = ox + bx, ry = oy - BH * 1e6 * sc; arrowS(s, ox, oy, rx, ry, '#2c3e66', 1.6);
       if (Math.abs(bx) >= 2) { s.el('line', { x1: ox, y1: ry, x2: rx, y2: ry, style: 'stroke:#c44832;stroke-dasharray:3 3' }); s.el('line', { x1: rx, y1: oy, x2: rx, y2: ry, style: 'stroke:#2f8a3a;stroke-dasharray:3 3' }); }
@@ -105,9 +105,9 @@ function makeFlat(init) {
       [600, 0, -600].forEach(p => s.txt(26, Y(p) + 3, N(p, 0).replace('-', '−'), 8, 'end', 'var(--muted)', 500)); s.txt(30, 24, 'φ / V', 8, 'start', 'var(--muted)', 500);
       if (st.hide) return;
       let d = '', up = false;
-      for (let i = 0; i <= 400; i++) { const x = -10 + i * 20 / 400, p = potAt(st.cfg, x / 100, 0); if (!p) { up = false; continue; } d += (up ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(p.phi).toFixed(1); up = true; }
+      for (let i = 0; i <= 400; i++) { const x = -10 + i * 20 / 400, p = potAt(st.cfg, x / 100, 0); if (!p || Math.abs(p.phi) > 600) { up = false; continue; } d += (up ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(p.phi).toFixed(1); up = true; }
       s.el('path', { d, style: 'fill:none;stroke:#b07c14;stroke-width:1.8' });
-      if (st.py === 0) { const p = potAt(st.cfg, st.px / 100, 0); if (p) s.el('circle', { cx: X(st.px), cy: Y(p.phi), r: 3.5, style: 'fill:#2c3e66' }); }
+      if (st.py === 0) { const p = potAt(st.cfg, st.px / 100, 0); if (p && Math.abs(p.phi) <= 600) s.el('circle', { cx: X(st.px), cy: Y(p.phi), r: 3.5, style: 'fill:#2c3e66' }); }
     }
   }
   return {

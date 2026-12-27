@@ -348,7 +348,7 @@
       }
       // final image
       const img = res.img;
-      if (!img.inf && img.x > -20 && img.x < 110 && Math.abs(img.y) < 16) {
+      if (!st.hideImg && !img.inf && img.x > -20 && img.x < 110 && Math.abs(img.y) < 16) {
         if (img.virtual) {
           arrowShape(X(img.x), img.y, { stroke: '#e07b12', 'stroke-dasharray': '5 4', opacity: 0.8 });
           // keep clear of the eye, the intermediate image and the lens labels
@@ -383,6 +383,7 @@
       apply(cfg) {
         const { opts, ...rest } = cfg;
         Object.assign(st, rest);
+        st.hideImg = !!cfg.hideImg;
         if (!cfg.locked) st.locked = [];
         update(true);
       },

@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { cfg: 'n', cfgs: ['n'], px: 5, py: 0, locked: ['cfg', 'probe', 'record'] },
+      sim: { cfg: 'n', cfgs: ['n'], px: 5, py: 0, hideDir: true, locked: ['cfg', 'probe', 'record'] },
       text: {
         de: 'Die Elektrode trägt jetzt die negative Ladung −Q. Die Probeladung ist weiterhin positiv (q = +1 nC). In welche Richtung wirkt die Kraft auf sie?',
         zh: '电极现在带负电荷 −Q。试探电荷仍然是正的（q = +1 nC）。它受到的力指向哪个方向？',

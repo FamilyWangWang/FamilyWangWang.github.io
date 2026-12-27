@@ -100,7 +100,8 @@
       if (pts.length > 1) S('polyline', { points: pts.map(p => `${X(p.T)},${Y(p.h)}`).join(' '), fill: 'none', stroke: '#1f5fd6', 'stroke-width': 1.5, opacity: 0.6 }, svg);
       pts.forEach(p => S('circle', { cx: X(p.T), cy: Y(p.h), r: 5, fill: '#1f5fd6' }, svg));
       if (!st.frozen) S('circle', { cx: X(st.T), cy: Y(st.res.h), r: 7, fill: 'none', stroke: '#c0392b', 'stroke-width': 2 }, svg);
-      // lake in winter
+      // lake in winter (hidden while a step asks about it)
+      if (!st.hideLake) {
       const lx = 430, ly = 46, lw = 190, lh = 180;
       txt(lx + lw / 2, 18, T_(STR.lake));
       const ib = 28;   // ice band: tall enough for the phone font
@@ -111,6 +112,7 @@
         txt(lx + lw / 2, y + lay / 2 + 6, `${temp} °C${i === 3 ? ' (ρ max)' : ''}`, { fill: '#fff', class: 'ray-small' });
       });
       txt(lx + lw / 2, ly + ib / 2 + 6, T_(STR.ice), { class: 'ray-small', fill: '#336' });
+      }
       readout.textContent = st.frozen ? T_(STR.ice) : `ϑ = ${N(st.T, 0)} °C  ·  ${T_(STR.level)}: h = ${N(st.res.h, 1)} mm`;
       frBtn.textContent = T_(st.frozen ? STR.thaw : STR.freeze);
       note.textContent = st.frozen ? T_(STR.burst) : '';
@@ -138,6 +140,7 @@
         Object.assign(st, cfg);
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
+        st.hideLake = !!cfg.hideLake;
         if ('T' in cfg) st.seen = [st.T];
         update(true);
       },

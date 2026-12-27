@@ -113,7 +113,7 @@ function makeFlat(init) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'walk-svg'); stage.append(svg);
     const guard = (k, fn) => v => { if (locked(k)) { ctl[k].set(st[k]); update(); return; } fn(v); update(); };
     const seg = (k, opts, lab) => Controls.segmented({ label: () => T(STR[k]), value: st[k], options: opts.map(v => ({ value: v, label: () => lab(v) })), onChange: guard(k, v => { st[k] = v; }) });
-    const sl = (k, min, max, step, fmt) => Controls.slider({ label: () => T(STR[k]), min, max, step, value: st[k], format: fmt, onChange: guard(k, v => { st[k] = Math.round(Math.round(v / step) * step * 1000) / 1000; }) });
+    const sl = (k, min, max, step, fmt) => Controls.slider({ label: () => T(STR[k]), min, max, step, value: st[k], format: fmt, onChange: guard(k, v => { st[k] = Math.round((min + Math.round((v - min) / step) * step) * 1000) / 1000; }) });
     const tg = (k, fn) => Controls.toggle({ label: () => T(STR[k]), value: st[k], onChange: guard(k, v => { st[k] = !!v; if (fn) fn(); }) });
     ctl.surf = seg('surf', ['sphere', 'cube'], v => T(STR.surfO[v])); ctl.r = sl('r', 0.2, 1.2, 0.2, v => N(v, 1)); ctl.Q1 = sl('Q1', -3, 3, 1, v => N(v, 0)); ctl.Q2 = sl('Q2', -3, 3, 1, v => N(v, 0)); ctl.x2 = sl('x2', 0.3, 1.5, 0.2, v => N(v, 1));
     ctl.obj = seg('obj', ['none', 'metal', 'mesh', 'plastic'], v => T(STR.objO[v])); ctl.E0 = sl('E0', 0, 20, 5, v => N(v, 0)); ctl.Qs = sl('Qs', 0, 300, 50, v => N(v, 0)); ctl.pz = sl('pz', -0.7, 0.7, 0.1, v => N(v, 1));

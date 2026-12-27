@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { T: 12, frozen: false, records: [], locked: ['T', 'freeze', 'record'] },
+      sim: { T: 12, frozen: false, records: [], hideLake: true, locked: ['T', 'freeze', 'record'] },
       text: {
         de: 'Fast alle Stoffe ziehen sich beim Abkühlen zusammen. Gilt das auch für Wasser?\n\nEin Glaskolben ist randvoll mit Wasser gefüllt und mit einem Stopfen verschlossen, durch den ein sehr dünnes [[steigrohr]] führt. Schon winzige Änderungen des Wasservolumens lassen den Wasserstand im Röhrchen deutlich steigen oder sinken. Der Kolben steht in einem Kältebad; wir warten jeweils, bis das Wasser die Temperatur des Bades angenommen hat.',
         zh: '几乎所有物质冷却时都会收缩。水也是这样吗？\n\n一个玻璃烧瓶装满了水，用塞子塞紧，塞子中插着一根很细的[[steigrohr]]。水的体积哪怕有极小的变化，细管中的水位也会明显升降。烧瓶放在冷却浴中；每次都等到水温和冷却浴的温度相同。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['freeze'] },
+      sim: { hideLake: true, locked: ['freeze'] },
       text: {
         de: 'Kühle das Wasser schrittweise von **12 °C bis 0 °C** ab (Schieberegler oder Knopf am Thermostat) und trage mindestens bei **12, 8, 6, 4, 2 und 0 °C** den Wasserstand ein.',
         zh: '把水从 **12 °C** 一步一步冷却到 **0 °C**（使用滑块或恒温器上的旋钮），至少在 **12、8、6、4、2 和 0 °C** 时记录水位。',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'explain',
-      sim: { locked: ['freeze', 'record'] },
+      sim: { hideLake: true, locked: ['freeze', 'record'] },
       text: {
         de: 'Das ist die [[anomalie_wasser]] („Anomalie“ = Abweichung von der Regel): Wasser hat bei **4 °C** sein kleinstes Volumen und damit seine größte [[dichte]] (1,000 g/cm³). Wärmeres und kälteres Wasser ist etwas leichter.\n\nDie Unterschiede sind winzig – zwischen 4 °C und 0 °C nur 0,03 ml bei 250 ml. Nur das dünne Steigrohr macht sie sichtbar.',
         zh: '这就是[[anomalie_wasser]]（“反常”= 与一般规律不同）：水在 **4 °C** 时体积最小，因此[[dichte]]最大（1.000 g/cm³）。比 4 °C 热或冷的水都稍轻一些。\n\n这种差别非常小——250 ml 水在 4 °C 和 0 °C 之间只差 0.03 ml。只有细管才能让它显现出来。',
@@ -39,6 +39,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
+      sim: { hideLake: true, locked: ['freeze', 'record'] },
       text: {
         de: 'Ein tiefer See im Winter: Oben ist er zugefroren. Welche Temperatur hat das Wasser am Grund?',
         zh: '冬天的一个深湖：湖面已经结冰了。湖底的水温是多少？',

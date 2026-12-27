@@ -94,9 +94,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: [] },
       text: {
-        de: '**Zusammenfassung**\n\n<ul><li>Die [[amplitude]] ist die größte Auslenkung einer Schwingung.</li><li>Große Amplitude – lauter Ton; die Tonhöhe hängt davon nicht ab.</li><li>Mit wachsendem Abstand von der Schallquelle wird der Schall leiser: doppelter Abstand – halbe Amplitude.</li><li>Der [[schallpegel]] wird in [[dezibel]] (dB) gemessen; +10 dB wirken etwa doppelt so laut. Über 85 dB auf Dauer schadet dem Gehör.</li></ul>',
-        zh: '**小结**\n\n<ul><li>[[amplitude]]是振动偏离平衡位置的最大距离。</li><li>振幅大，声音响；音调与振幅无关。</li><li>离声源越远，声音越轻：距离加倍，振幅减半。</li><li>[[schallpegel]]用[[dezibel]]（dB）表示；增加 10 dB 听起来大约响一倍。长期处于 85 dB 以上会损害听力。</li></ul>',
-        en: '**Summary**\n\n<ul><li>The [[amplitude]] is the largest displacement of an oscillation.</li><li>Large amplitude – loud tone; the pitch does not depend on it.</li><li>The further from the source, the quieter the sound: twice the distance – half the amplitude.</li><li>The [[schallpegel]] is measured in [[dezibel]]s (dB); +10 dB sounds roughly twice as loud. More than 85 dB for long periods damages hearing.</li></ul>'
+        de: '**Zusammenfassung**\n\n<ul><li>Die [[amplitude]] ist die größte Auslenkung einer Schwingung.</li><li>Große Amplitude – lauter Ton; die Tonhöhe hängt davon nicht ab.</li><li>Mit wachsendem Abstand von der Schallquelle wird der Schall leiser: im Freien (ohne Wände) gilt: doppelter Abstand – halbe Amplitude.</li><li>Der [[schallpegel]] wird in [[dezibel]] (dB) gemessen; +10 dB wirken etwa doppelt so laut. Über 85 dB auf Dauer schadet dem Gehör.</li></ul>',
+        zh: '**小结**\n\n<ul><li>[[amplitude]]是振动偏离平衡位置的最大距离。</li><li>振幅大，声音响；音调与振幅无关。</li><li>离声源越远，声音越轻：在空旷处（没有墙）：距离加倍，振幅减半。</li><li>[[schallpegel]]用[[dezibel]]（dB）表示；增加 10 dB 听起来大约响一倍。长期处于 85 dB 以上会损害听力。</li></ul>',
+        en: '**Summary**\n\n<ul><li>The [[amplitude]] is the largest displacement of an oscillation.</li><li>Large amplitude – loud tone; the pitch does not depend on it.</li><li>The further from the source, the quieter the sound: in the open (no walls), twice the distance – half the amplitude.</li><li>The [[schallpegel]] is measured in [[dezibel]]s (dB); +10 dB sounds roughly twice as loud. More than 85 dB for long periods damages hearing.</li></ul>'
       }
     },
     {

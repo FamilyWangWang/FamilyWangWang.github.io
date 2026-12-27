@@ -208,7 +208,7 @@ The next lesson is about the reverse connection: how a changing magnetic field p
         { de: 'Die Umlaufdauer verdoppelt sich.', zh: '周期加倍。', en: 'The period doubles.' }
       ],
       answer: 0,
-      explain: { de: 'In T = 2π · m / (e · B) kommt v nicht vor. Der doppelt so schnelle Elektron läuft auf einem doppelt so großen Kreis, braucht aber für den längeren Weg genauso lange.', zh: 'T = 2π · m / (e · B) 中没有 v。速度加倍的电子走半径加倍的圆，路程更长，但所用的时间相同。', en: 'In T = 2π · m / (e · B) the speed v does not appear. The electron with twice the speed runs on a circle of twice the radius, but needs just as long for the longer path.' }
+      explain: { de: 'In T = 2π · m / (e · B) kommt v nicht vor. Das doppelt so schnelle Elektron läuft auf einem doppelt so großen Kreis, braucht aber für den längeren Weg genauso lange.', zh: 'T = 2π · m / (e · B) 中没有 v。速度加倍的电子走半径加倍的圆，路程更长，但所用的时间相同。', en: 'In T = 2π · m / (e · B) the speed v does not appear. The electron with twice the speed runs on a circle of twice the radius, but needs just as long for the longer path.' }
     }
   ],
   ledger: [

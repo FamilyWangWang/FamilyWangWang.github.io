@@ -251,7 +251,7 @@
         label(`1 A`, x0 + sw - 30, Ym - sh * 0.2 - 12, '#f1c40f', 'right', 16);
         label(`±${uMax} mV`, x0 + sw - 30, Yu - sh * 0.2 - 12, '#5fe0ff', 'right', 16);
         label(`${N_(0.1, 1)} s / Div`, x0 + sw, h - 30, '#aab4be', 'right', 18);
-        readout.textContent = `N = ${st.N}  ·  A = ${st.A} cm²  ·  dB/dt = ${N_(r.dB * 1000, 1)} mT/s  ·  ` + (st.wave === 'tri' ? `|U| = ${N_(r.Uind, 2)} mV` : `|U|max = ${N_(r.Upk, 2)} mV`);
+        readout.textContent = `N = ${st.N}  ·  A = ${st.A} cm²  ·  ${st.wave === 'tri' ? 'dB/dt' : '|dB/dt|max'} = ${N_(r.dB * (st.wave === 'tri' ? 1 : Math.PI / 2) * 1000, 1)} mT/s  ·  ` + (st.wave === 'tri' ? `|U| = ${N_(r.Uind, 2)} mV` : `|U|max = ${N_(r.Upk, 2)} mV`);
         note.textContent = '';
       } else if (m === 'ring') {
         const S = 9, base = h - 60, cx = w / 2 - 60, Y = cm => base - cm * S;
@@ -313,7 +313,7 @@
         A: () => row('A', x => `${x.A} cm²`),
         tr: () => row(T_({ de: 'Anstiegszeit', zh: '上升时间', en: 'Rise time' }), x => `${N_(x.tr, 1)} s`),
         dB: () => row('dB/dt', x => `${N_(x.dB * 1000, 1)} mT/s`),
-        Uind: () => row('|U|', x => `${N_(x.Uind, 2)} mV`),
+        Uind: () => row('|U|', x => `${N_(x.Uind, 2)} mV` + (x.wave === 'sine' ? ' (max)' : '')),
         ratio: () => row('|U| / (N · A · dB/dt)', x => N_(x.Uind / 1000 / (x.N * x.A * 1e-4 * x.dB), 3)),
         L: () => row('L', x => `${N_(x.L, 2)} H`),
         C: () => row('C', x => `${x.C} µF`),
@@ -386,7 +386,7 @@
           rec = { U: st.U, I: st.I, B: r.B, d: r.d };
           st.records = st.records.filter(q => !(q.U === rec.U && q.I === rec.I));
         } else if (st.mode === 'ramp') {
-          rec = { N: st.N, A: st.A, tr: st.tr, dB: r.dB, Uind: r.Uind, wave: st.wave };
+          rec = { N: st.N, A: st.A, tr: st.tr, dB: st.wave === 'tri' ? r.dB : r.dB * Math.PI / 2, Uind: r.Upk, wave: st.wave };
           st.records = st.records.filter(q => !(q.N === rec.N && q.A === rec.A && q.tr === rec.tr && q.wave === rec.wave));
         } else if (st.mode === 'lc') {
           rec = { L: st.L, C: st.C, R: st.R, dt: r.dt, Td: r.Td };

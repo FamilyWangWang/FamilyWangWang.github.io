@@ -252,7 +252,7 @@ function createView(container, flat) {
     scene.remove(beams);
     beams = new THREE.Group();
     res.rays.forEach(r => {
-      const o = r.I < 0.002 ? 0 : 0.18 + 0.82 * Math.sqrt(r.I);
+      const o = r.I < 0.002 || (st.hideOut && !st.angles && r.kind === 'refl') || (st.hide && r.kind !== 'in') ? 0 : 0.18 + 0.82 * Math.sqrt(r.I);
       if (!o) return;
       const from = r.kind === 'in' ? [S[0] * (DR + 0.15) / DR, S[1] * (DR + 0.15) / DR] : r.from;
       beams.add(beamSegment(W(from), W(r.to), o, BEAM_Y + (r.kind === 'in' ? 0.002 : 0.001)));
@@ -268,7 +268,9 @@ function createView(container, flat) {
       setLabel(labA, pa);
       const refl = res.rays.find(r => r.kind === 'refl');
       const trans = res.rays.find(r => r.kind === 'trans');
-      if (st.setup === 'mirror' || res.tir) {
+      if (st.hide) {
+        // result hidden until the prediction is made
+      } else if (st.setup === 'mirror' || res.tir) {
         const pb = arc(1.25, lotIn, Math.atan2(refl.to[1], refl.to[0]), arcMat.b);
         labB.text = `α' = ${Math.round(res.alpha)}°`;
         setLabel(labB, pb);

@@ -15,7 +15,7 @@ Trennst du die Kugeln, **während** der Stab in der Nähe ist, und nimmst ihn da
 
 Schaltest du die Spiegelladung ein, sitzt −q (−2 nC) 0,3 m **unter** der Plattenoberfläche. Die Anzeige „Kraft zur Platte F“ nennt für verschiedene Höhen (Regler „Höhe über der Platte“) diese Werte:
 
-<table><tr><th>Höhe h</th><th>Abstand 2h</th><th>Kraft F</th></tr><tr><td>0,5 m</td><td>1,0 m</td><td>36 nN</td></tr><tr><td>0,3 m</td><td>0,6 m</td><td>100 nN</td></tr><tr><td>0,15 m</td><td>0,3 m</td><td>400 nN</td></tr><tr><td>0,1 m</td><td>0,2 m</td><td>899 nN</td></tr></table>
+<table><tr><th>Höhe h</th><th>Abstand 2h</th><th>Kraft F</th></tr><tr><td>0,5 m</td><td>1,0 m</td><td>36 nN</td></tr><tr><td>0,3 m</td><td>0,6 m</td><td>100 nN</td></tr><tr><td>0,15 m</td><td>0,3 m</td><td>399 nN</td></tr><tr><td>0,1 m</td><td>0,2 m</td><td>899 nN</td></tr></table>
 
 Halbe Höhe, vierfache Kraft: Das ist das Abstandsgesetz von Coulomb, nur mit dem Abstand 2h zur Spiegelladung.`,
     zh: `**实验 1：两个球。** 金属球 A 和 B 彼此接触，立在绝缘底座上；两者合起来是中性的。把带正电的玻璃棒放在 A 的左侧时，棒上的电荷吸引自由电子。电子向左移动：A 的左侧出现电子过剩（−），B 的右侧出现电子不足（+）。当电子自身的排斥作用与玻璃棒的吸引作用平衡时，就不会再有更多电子移动。总的来说没有产生电荷，只是电荷被移动了。
@@ -26,7 +26,7 @@ Halbe Höhe, vierfache Kraft: Das ist das Abstandsgesetz von Coulomb, nur mit de
 
 打开镜像电荷后，−q（−2 nC）位于板面**下方** 0.3 m 处。显示栏“指向金属板的力 F”在不同高度（滑块“离板高度”）给出这些值：
 
-<table><tr><th>高度 h</th><th>距离 2h</th><th>力 F</th></tr><tr><td>0.5 m</td><td>1.0 m</td><td>36 nN</td></tr><tr><td>0.3 m</td><td>0.6 m</td><td>100 nN</td></tr><tr><td>0.15 m</td><td>0.3 m</td><td>400 nN</td></tr><tr><td>0.1 m</td><td>0.2 m</td><td>899 nN</td></tr></table>
+<table><tr><th>高度 h</th><th>距离 2h</th><th>力 F</th></tr><tr><td>0.5 m</td><td>1.0 m</td><td>36 nN</td></tr><tr><td>0.3 m</td><td>0.6 m</td><td>100 nN</td></tr><tr><td>0.15 m</td><td>0.3 m</td><td>399 nN</td></tr><tr><td>0.1 m</td><td>0.2 m</td><td>899 nN</td></tr></table>
 
 高度减半，力变为四倍：这就是库仑的距离定律，只不过距离取的是到镜像电荷的 2h。`,
     en: `**Experiment 1: two spheres.** The metal spheres A and B touch and stand on insulating feet; together they are neutral. When you hold the positive glass rod to the left of A, its charges attract the free electrons. They move to the left: on the left of A an excess of electrons (−) appears, on the right of B a shortage (+). No more electrons can move once their own repulsion balances the attraction of the rod. Altogether no charge was created, only shifted.
@@ -37,7 +37,7 @@ If you separate the spheres **while** the rod is near and then take the rod away
 
 When you switch on the mirror charge, −q (−2 nC) sits 0.3 m **below** the surface of the plate. The display "Force towards the plate F" gives these values for different heights (slider "Height above the plate"):
 
-<table><tr><th>Height h</th><th>Distance 2h</th><th>Force F</th></tr><tr><td>0.5 m</td><td>1.0 m</td><td>36 nN</td></tr><tr><td>0.3 m</td><td>0.6 m</td><td>100 nN</td></tr><tr><td>0.15 m</td><td>0.3 m</td><td>400 nN</td></tr><tr><td>0.1 m</td><td>0.2 m</td><td>899 nN</td></tr></table>
+<table><tr><th>Height h</th><th>Distance 2h</th><th>Force F</th></tr><tr><td>0.5 m</td><td>1.0 m</td><td>36 nN</td></tr><tr><td>0.3 m</td><td>0.6 m</td><td>100 nN</td></tr><tr><td>0.15 m</td><td>0.3 m</td><td>399 nN</td></tr><tr><td>0.1 m</td><td>0.2 m</td><td>899 nN</td></tr></table>
 
 Half the height, four times the force: this is Coulomb's law of distance, only with the distance 2h to the mirror charge.`
   },

@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.some(k => k.startsWith('tr|dc|')) && s.seen.some(k => k.startsWith('tr|ac|')) && s.src === 'ac',
       done: {
-        de: 'Bei Gleichspannung: **0 V** (nur beim Ein- und Ausschalten zuckt der Zeiger kurz). Bei Wechselspannung: **3 V**. Die Primärspule macht den Eisenkern zu einem Elektromagneten. Nur bei Wechselspannung ändert sich sein Feld ständig – und dieses wechselnde Feld induziert in der Sekundärspule eine Spannung.',
-        zh: '接直流电压：**0 V**（只有在接通和断开的瞬间指针才会跳一下）。接交流电压：**3 V**。原线圈使铁芯成为电磁铁。只有接交流电压时，它的磁场才不断变化——这个变化的磁场在副线圈中感应出电压。',
-        en: 'With direct voltage: **0 V** (the needle only twitches briefly when switching on and off). With alternating voltage: **3 V**. The primary coil turns the iron core into an electromagnet. Only with alternating voltage does its field keep changing – and this changing field induces a voltage in the secondary coil.'
+        de: 'Bei Gleichspannung: **0 V** (in Wirklichkeit entsteht nur beim Ein- und Ausschalten kurz eine Spannung; das zeigt die Simulation nicht). Bei Wechselspannung: **3 V**. Die Primärspule macht den Eisenkern zu einem Elektromagneten. Nur bei Wechselspannung ändert sich sein Feld ständig – und dieses wechselnde Feld induziert in der Sekundärspule eine Spannung.',
+        zh: '接直流电压：**0 V**（实际上只有在接通和断开的瞬间才会出现短暂的电压；本实验没有模拟这一点）。接交流电压：**3 V**。原线圈使铁芯成为电磁铁。只有接交流电压时，它的磁场才不断变化——这个变化的磁场在副线圈中感应出电压。',
+        en: 'With direct voltage: **0 V** (in reality a brief voltage appears only when switching on and off; the simulation does not show it). With alternating voltage: **3 V**. The primary coil turns the iron core into an electromagnet. Only with alternating voltage does its field keep changing – and this changing field induces a voltage in the secondary coil.'
       }
     },
     {
@@ -92,9 +92,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode', 'record'] },
       text: {
-        de: '**Warum Hochspannungsleitungen?** Eine Leitung mit dem Widerstand R erwärmt sich mit der Verlustleistung P = I² · R. Transformiert man die Spannung auf das 1000-Fache hoch, braucht man für dieselbe Leistung nur ein Tausendstel des Stroms – die Verluste sinken auf ein **Millionstel**. Vor den Städten wird die Spannung mit Transformatoren wieder heruntergesetzt.\n\nEchte Transformatoren haben einen Wirkungsgrad von 95 % bis über 99 %; ein kleiner Rest erwärmt Spulen und Kern.',
-        zh: '**为什么要用高压输电？**电阻为 R 的输电线发热损失的功率是 P = I² · R。如果把电压升高到原来的 1000 倍，输送同样的功率只需要千分之一的电流——损失降到原来的**百万分之一**。在城市附近，再用变压器把电压降下来。\n\n真实变压器的效率在 95 % 到 99 % 以上；剩下的一小部分能量使线圈和铁芯发热。',
-        en: '**Why high-voltage lines?** A line with resistance R heats up with a power loss P = I² · R. If you step the voltage up 1000 times, you need only a thousandth of the current for the same power – the losses drop to a **millionth**. Near the towns, transformers step the voltage down again.\n\nReal transformers have an efficiency of 95 % to over 99 %; a small rest heats the coils and the core.'
+        de: '**Warum Hochspannungsleitungen?** Eine Leitung mit dem Widerstand R erwärmt sich mit der Verlustleistung P = I² · R. Transformiert man die Spannung auf das 1000-Fache hoch, braucht man für dieselbe Leistung nur ein Tausendstel des Stroms – die Verluste sinken auf ein **Millionstel**. Vor den Städten wird die Spannung mit Transformatoren wieder heruntergesetzt.\n\nGroße Transformatoren haben einen Wirkungsgrad von 95 % bis über 99 %, kleine oft deutlich weniger; ein kleiner Rest erwärmt Spulen und Kern.',
+        zh: '**为什么要用高压输电？**电阻为 R 的输电线发热损失的功率是 P = I² · R。如果把电压升高到原来的 1000 倍，输送同样的功率只需要千分之一的电流——损失降到原来的**百万分之一**。在城市附近，再用变压器把电压降下来。\n\n大型变压器的效率在 95 % 到 99 % 以上，小型变压器往往低得多；剩下的一小部分能量使线圈和铁芯发热。',
+        en: '**Why high-voltage lines?** A line with resistance R heats up with a power loss P = I² · R. If you step the voltage up 1000 times, you need only a thousandth of the current for the same power – the losses drop to a **millionth**. Near the towns, transformers step the voltage down again.\n\nLarge transformers have an efficiency of 95 % to over 99 %, small ones often much less; a small rest heats the coils and the core.'
       }
     },
     {

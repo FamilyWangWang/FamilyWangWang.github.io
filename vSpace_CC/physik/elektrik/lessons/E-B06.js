@@ -39,7 +39,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { comp: 'r50', U: 12, locked: ['comp', 'U', 'record'] },
+      sim: { comp: 'r50', U: 0, locked: ['comp', 'U', 'record'] },
       text: {
         de: 'Jetzt steckt ein Widerstand mit **50 Ω** im Halter. Wie groß ist der Strom bei 12 V?',
         zh: '现在支架上换成了一个 **50 Ω** 的电阻。在 12 V 时电流是多少？',

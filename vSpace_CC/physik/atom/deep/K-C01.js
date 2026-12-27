@@ -20,7 +20,7 @@ Der entscheidende Test war **θ = 120°** oder mehr. Dort kommen im Mittel nur e
 Zum Schluss hast du gesehen, dass die gelbe Kurve (Rutherfords Formel) zu deinen Punkten passt.`,
     zh: `首先你预测了汤姆孙的“葡萄干蛋糕”会带来什么结果：正电荷均匀分布，电子又很轻——所以所有 α 粒子都会穿过，最多偏转几度。
 
-然后你做了测量。α 粒子从放射源射出，在抽成真空的实验室里穿过金箔（厚度约 0.4 µm），装在可转动臂上的探测器在角度 θ 处对它们计数，每次 1 分钟。典型的数值如下：
+然后你做了测量。α 粒子从放射源射出，在抽成真空的腔室里穿过金箔（厚度约 0.4 µm），装在可转动臂上的探测器在角度 θ 处对它们计数，每次 1 分钟。典型的数值如下：
 
 <table><tr><th>θ</th><th>每分钟脉冲数（平均）</th></tr><tr><td>10°</td><td>5000</td></tr><tr><td>30°</td><td>64</td></tr><tr><td>60°</td><td>4.6</td></tr></table>
 

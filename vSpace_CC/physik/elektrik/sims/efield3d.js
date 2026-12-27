@@ -93,8 +93,8 @@ function createView(container, flat) {
   let builtCfg = '';
   function buildElectrodes() {
     const st = flat.state;
-    if (builtCfg === st.cfg) return;
-    builtCfg = st.cfg;
+    if (builtCfg === st.cfg + I18N.lang) return;
+    builtCfg = st.cfg + I18N.lang;
     elGroup.clear();
     elLabels.forEach(l => l.remove()); elLabels.length = 0;
     const toHV = (x, z, pos) => cable(elGroup, [[x, 0.32, z], [x * 0.7, 0.45, z - 0.6], [pos ? -0.35 : 0.35, 0.3, -1.6], [pos ? -0.35 : 0.35, 0.12, -1.92]], pos ? M.red : M.blue);
@@ -226,7 +226,7 @@ function createView(container, flat) {
     if (m === 'field') {
       buildElectrodes();
       probe.position.set(st.px * U, 0, st.py * U);
-      if (r.E) {
+      if (r.E && !st.hideDir) {
         arrowE.visible = true;
         arrowE.position.set(st.px * U, OIL + 0.035, st.py * U);
         arrowE.setDirection(new THREE.Vector3(r.Ex, 0, r.Ey).normalize());

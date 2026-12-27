@@ -72,8 +72,8 @@ function makeFlat(init) {
     tx(170, 13, T(STR[{ drift: 'tD', kenn: 'tK', relais: 'tR', laut: 'tL' }[Mo]]), 9.5, 'middle', 'var(--muted)', 600);
     if (Mo === 'drift') {
       const X = I => 40 + I / 10 * 270, Y = v => 145 - v / 0.8 * 115;
-      axes([0, 2, 4, 6, 8, 10].map(I => [N(I, 0), X(I)]), [0, 0.2, 0.4, 0.6, 0.8].map(v => [N(v, 1), Y(v)]), 'A', 'mm/s');
-      line(40, Y(1000 / 3600), 310, Y(1000 / 3600), 'stroke:#d0632c;stroke-dasharray:3 2'); tx(306, Y(1000 / 3600) - 3, '1 m/h', 7, 'end', '#d0632c', 600);
+      axes([0, 2, 4, 6, 8, 10].map(I => [N(I, 0), X(I)]), st.hide ? [] : [0, 0.2, 0.4, 0.6, 0.8].map(v => [N(v, 1), Y(v)]), 'A', st.hide ? '' : 'mm/s');
+      if (!st.hide) { line(40, Y(1000 / 3600), 310, Y(1000 / 3600), 'stroke:#d0632c;stroke-dasharray:3 2'); tx(306, Y(1000 / 3600) - 3, '1 m/h', 7, 'end', '#d0632c', 600); }
       if (st.hide) { tx(X(st.I), 80, '?', 16, 'middle', 'var(--text)', 700); return; }
       [1, 2.5].forEach(A => line(X(0), Y(0), X(10), Y(driftMm(10, A)), `stroke:#2f6fae;stroke-width:${A === st.A ? 2 : 0.8};opacity:${A === st.A ? 1 : 0.4}`));
       mark(X(st.I), Y(driftMm(st.I, st.A)));
@@ -158,7 +158,7 @@ function createView(container, flat) {
       const mot = add(new THREE.CylinderGeometry(0.02, 0.02, 0.04, 24), mat(0x4a5058, { metalness: 0.5 }), 0.08, 0.02, 0); mot.rotation.x = Math.PI / 2;
       const fan = add(new THREE.BoxGeometry(0.05, 0.008, 0.002), mat(0xd0d4d8), 0.08, 0.02, 0.024); fan.rotation.z = (st.hide || !on) ? 0 : 0.8;
       label(0, V3(-0.04, 0.075, 0), N(st.N, 0) + ' · ' + N(st.iR, 2) + ' A');
-      if (!st.hide) label(1, V3(0.08, 0.055, 0), on ? 'ON' : 'OFF');
+      if (!st.hide) label(1, V3(0.08, 0.055, 0), T(on ? L3('EIN', '开', 'ON') : L3('AUS', '关', 'OFF')));
     } else {
       const cone = add(new THREE.CylinderGeometry(0.05, 0.015, 0.04, 32, 1, true), mat(0x2a2a2e, { side: THREE.DoubleSide }), 0, 0.06, 0); cone.rotation.z = Math.PI / 2;
       const amp = st.hide ? 0 : st.betrieb === 'lautsprecher' ? st.iL * 0.006 : st.v / 20 * 0.006; cone.position.x = amp;
@@ -170,7 +170,7 @@ function createView(container, flat) {
   }
   bench.onFrame && bench.onFrame(dt => {
     if (!electrons.length) return; const st = flat.state; t0 += dt;
-    const sp = driftMm(st.I, st.A) * 0.004;
+    const sp = st.hide ? 0 : driftMm(st.I, st.A) * 0.004;
     electrons.forEach(e => { const u = e.userData; let x = u.x0 - t0 * sp; x = ((x + 0.13) % 0.26 + 0.26) % 0.26 - 0.13; e.position.set(x, 0.03 + Math.sin(u.a + t0 * 3) * u.rr, Math.cos(u.a + t0 * 3) * u.rr); });
   });
   return { sync, bench };

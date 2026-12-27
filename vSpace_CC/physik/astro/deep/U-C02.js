@@ -12,7 +12,7 @@
       en: 'The stars seem to sit on a huge sphere around us, the celestial sphere. Because the Earth turns once a day (exactly: one sidereal day of 23 h 56 min), this sphere seems to turn around the **Earth\'s axis**. Its centre of rotation in the sky is the [[himmelspol|celestial pole]]: its altitude above the horizon equals your geographic latitude φ – and it decides which stars never set.'
     },
     seen: {
-      de: `Du standest zuerst auf **50° N** und hast nach Norden geschaut. Unter dem Bild zeigt das Labor eine Zeile, zum Beispiel „Polarstern in 50,6° Höhe“. Der Regler „Uhrzeit (Sternzeit)“ springt in Schritten von 1 Stunde von 0 bis 23 h. Du hast mindestens vier Zeiten eingestellt und gesehen: Der Große Wagen wandert, der Polarstern bleibt fast an derselben Stelle. Pro Stunde dreht sich der Himmel um 360° / 24 = 15° (Näherung: genau sind es 360° in einem Sterntag); der Große Wagen kreist gegen den Uhrzeigersinn.
+      de: `Du standest zuerst auf **50° N** und hast nach Norden geschaut. Nach deiner Vermutung zeigt das Labor unter dem Bild eine Zeile, zum Beispiel „Polarstern in 50,6° Höhe“. Der Regler „Uhrzeit (Sternzeit)“ springt in Schritten von 1 Stunde von 0 bis 23 h. Du hast mindestens vier Zeiten eingestellt und gesehen: Der Große Wagen wandert, der Polarstern bleibt fast an derselben Stelle. Pro Stunde dreht sich der Himmel um 360° / 24 = 15° (Näherung: genau sind es 360° in einem Sterntag); der Große Wagen kreist gegen den Uhrzeigersinn.
 
 So veränderte sich die Höhe des Polarsterns (die Zeile im Labor):
 
@@ -21,7 +21,7 @@ So veränderte sich die Höhe des Polarsterns (die Zeile im Labor):
 In 50° N liegt er also immer bei etwa 50°, und die kleinen Abweichungen kommen daher, dass er 0,7° vom Himmelspol entfernt ist und selbst einen winzigen Kreis zieht. Am Nordpol steht er fast im Zenit, am Äquator bei etwa 0°, also am Horizont.
 
 Dann hast du die **Sternspuren** eingeschaltet: Jeder Stern zeichnet in einem Tag einen Kreis um den Himmelspol. In 50° N blieben Großer Wagen und Kassiopeia ganz über dem Horizont, die Kreise des Orion tauchten darunter. Das Labor nannte als zirkumpolar: „Großer Wagen, Kassiopeia“. Bei **90° N** lief jeder sichtbare Stern auf gleicher Höhe parallel zum Horizont (der Große Wagen immer zwischen etwa 49° und 62°). Am **Äquator** (0°) stand bei „zirkumpolar“ nur „keines“.`,
-      zh: `你先站在**北纬 50°**，面朝北方。图下面的实验室会显示一行文字，例如“北极星高度 50.6°”。“时间（恒星时）”滑块以 1 小时为步长，从 0 调到 23 h。你至少调了四个时间，看到：北斗七星在移动，北极星几乎停在原处。天空每小时转 360° / 24 = 15°（近似值：准确说是一个恒星日转 360°）；北斗七星逆时针转动。
+      zh: `你先站在**北纬 50°**，面朝北方。在你作出猜测之后，图下面会显示一行文字，例如“北极星高度 50.6°”。“时间（恒星时）”滑块以 1 小时为步长，从 0 调到 23 h。你至少调了四个时间，看到：北斗七星在移动，北极星几乎停在原处。天空每小时转 360° / 24 = 15°（近似值：准确说是一个恒星日转 360°）；北斗七星逆时针转动。
 
 北极星的高度（实验室中的那一行）是这样变化的：
 
@@ -30,7 +30,7 @@ Dann hast du die **Sternspuren** eingeschaltet: Jeder Stern zeichnet in einem Ta
 所以在北纬 50° 处它总在 50° 左右；小小的偏差来自于它离天极有 0.7°，自己也画一个很小的圆。在北极它几乎在天顶，在赤道约为 0°，也就是在地平线上。
 
 接着你打开了**星迹**：每颗星在一天内绕天极画出一个圆。在北纬 50° 处，北斗七星和仙后座始终在地平线以上，猎户座的圆则沉到地平线以下。实验室在“拱极”一栏写的是“北斗七星、仙后座”。在**北纬 90°** 处，每颗可见的星都在同一高度平行于地平线转圈（北斗七星始终在约 49° 到 62° 之间）。在**赤道**（0°）上，“拱极”一栏只写着“无”。`,
-      en: `You first stood at **50° N** and looked north. Below the picture the lab shows a line such as "Polaris at altitude 50.6°". The "Time (sidereal time)" slider jumps in steps of 1 hour from 0 to 23 h. You set at least four times and saw: the Big Dipper moves, the Pole Star stays almost in the same place. The sky turns 360° / 24 = 15° per hour (an approximation: exactly, 360° per sidereal day); the Big Dipper circles anticlockwise.
+      en: `You first stood at **50° N** and looked north. After your prediction the lab shows a line below the picture, such as "Polaris at altitude 50.6°". The "Time (sidereal time)" slider jumps in steps of 1 hour from 0 to 23 h. You set at least four times and saw: the Big Dipper moves, the Pole Star stays almost in the same place. The sky turns 360° / 24 = 15° per hour (an approximation: exactly, 360° per sidereal day); the Big Dipper circles anticlockwise.
 
 This is how the altitude of the Pole Star changed (the line in the lab):
 

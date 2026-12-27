@@ -197,8 +197,8 @@
 
       // rays
       res.rays.forEach(r => {
-        const o = vis(r.I);
-        if (!o) return;
+        const o = st.hideOut && !st.angles && r.kind === 'refl' ? 0 : vis(r.I);
+        if (!o || (st.hide && r.kind !== 'in')) return;
         const from = r.kind === 'in' ? [r.from[0] * 1.08, r.from[1] * 1.08] : r.from;
         const [x1, y1] = P(from), [x2, y2] = P(r.to);
         S('polyline', {
@@ -224,12 +224,12 @@
         arc(0.26, lotIn, res.S, 'ang-a', `α = ${deg(res.alpha)}`);
         const refl = res.rays.find(r => r.kind === 'refl');
         const trans = res.rays.find(r => r.kind === 'trans');
-        if (st.setup === 'mirror' || res.tir) arc(0.4, lotIn, refl.to, 'ang-b', `α' = ${deg(res.alpha)}`);
-        if (trans) arc(0.26, lotOut, trans.to, 'ang-b', `β = ${deg(res.beta)}`);
+        if (!st.hide && (st.setup === 'mirror' || res.tir)) arc(0.4, lotIn, refl.to, 'ang-b', `α' = ${deg(res.alpha)}`);
+        if (!st.hide && trans) arc(0.26, lotOut, trans.to, 'ang-b', `β = ${deg(res.beta)}`);
       }
 
       // readout and table
-      const out = res.tir ? T(STR.tr) : `${outName()} = ${deg(res.beta)}`;
+      const out = st.hide ? `${st.setup === 'mirror' ? "α'" : 'β'} = ?` : res.tir ? T(STR.tr) : `${outName()} = ${st.hideOut && !st.angles ? '?' : deg(res.beta)}`;
       readout.textContent = `α = ${deg(res.alpha)}  ·  ${out}` + (res.critical ? '' : '');
       recBtn.textContent = '＋ ' + T(STR.record);
       clrBtn.textContent = T(STR.clear);
@@ -253,9 +253,10 @@
       apply(cfg) {
         const reset = ('setup' in cfg && cfg.setup !== st.setup);
         Object.assign(st, cfg);
-        if (reset && !cfg.records) st.records = [];
+        st.hideOut = !!cfg.hideOut; if (reset && !cfg.records) st.records = [];
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
+        st.hide = !!cfg.hide;
         update(true);
       },
       /** Point on the disc (diagram coords) → angle of incidence and side. */

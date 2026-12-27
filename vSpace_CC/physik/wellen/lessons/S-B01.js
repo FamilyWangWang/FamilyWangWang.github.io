@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => [220, 440, 880].every(f => s.records.some(r => r.f === f)),
       done: {
-        de: '220 Hz: eine Schwingung dauert 4,5 Kästchen = **4,5 ms**; 440 Hz: **2,3 ms**; 880 Hz: **1,1 ms**. Je höher die Frequenz, desto kürzer dauert eine Schwingung – und desto **höher** klingt der Ton. Doppelte Frequenz klingt genau eine [[oktave]] höher.',
-        zh: '220 Hz：一次振动占 4.5 格，即 **4.5 ms**；440 Hz：**2.3 ms**；880 Hz：**1.1 ms**。频率越高，一次振动的时间越短——声音听起来也越**高**。频率加倍，声音正好高一个[[oktave]]。',
-        en: '220 Hz: one oscillation lasts 4.5 squares = **4.5 ms**; 440 Hz: **2.3 ms**; 880 Hz: **1.1 ms**. The higher the frequency, the shorter one oscillation – and the **higher** the tone sounds. Twice the frequency sounds exactly one [[oktave]] higher.'
+        de: '220 Hz: eine Schwingung ist etwa 4,5 Kästchen lang, T = **4,55 ms**; 440 Hz: **2,27 ms**; 880 Hz: **1,14 ms**. Je höher die Frequenz, desto kürzer dauert eine Schwingung – und desto **höher** klingt der Ton. Doppelte Frequenz klingt genau eine [[oktave]] höher.',
+        zh: '220 Hz：一次振动约占 4.5 格，T = **4.55 ms**；440 Hz：**2.27 ms**；880 Hz：**1.14 ms**。频率越高，一次振动的时间越短——声音听起来也越**高**。频率加倍，声音正好高一个[[oktave]]。',
+        en: '220 Hz: one oscillation is about 4.5 squares long, T = **4.55 ms**; 440 Hz: **2.27 ms**; 880 Hz: **1.14 ms**. The higher the frequency, the shorter one oscillation – and the **higher** the tone sounds. Twice the frequency sounds exactly one [[oktave]] higher.'
       }
     },
     {
@@ -39,7 +39,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { f: 100, tb: 0.5, locked: ['f', 'a', 'wave', 'd', 'tb', 'yd', 'record'] },
+      sim: { f: 100, tb: 0.5, hideT: true, locked: ['f', 'a', 'wave', 'd', 'tb', 'yd', 'record'] },
       text: {
         de: 'Jetzt sind **100 Hz** eingestellt. Bei der Zeitbasis 0,5 ms pro Kästchen sieht man nur ein kurzes Stück der Kurve. Wie lang ist eine Schwingung?',
         zh: '现在调到了 **100 Hz**。时基为每格 0.5 ms 时，只能看到曲线的一小段。一次振动有多长时间？',

@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'task',
       sim: { records: [], cols: ['Um', 'fRot', 'fU'], locked: ['mode', 'comm', 'swapU'] },
       text: {
-        de: 'Lass den Motor bei **2 V, 4 V und 6 V** laufen und trage jeweils die Drehfrequenz ein (vorher je 2 s warten).',
-        zh: '让电动机分别在 **2 V、4 V 和 6 V** 下转动，每次等 2 秒后记录转速。',
-        en: 'Run the motor at **2 V, 4 V and 6 V** and record the rotation frequency each time (wait 2 s each time first).'
+        de: 'Lass den Motor bei **2 V, 4 V und 6 V** laufen und trage jeweils die Drehfrequenz ein (vorher jeweils warten, bis sich die Anzeige kaum noch ändert, mindestens 5 s).',
+        zh: '让电动机分别在 **2 V、4 V 和 6 V** 下转动，每次等读数基本不再变化（至少 5 秒）后记录转速。',
+        en: 'Run the motor at **2 V, 4 V and 6 V** and record the rotation frequency each time (each time first wait until the reading hardly changes any more, at least 5 s).'
       },
       goal: s => [2, 4, 6].every(u => s.records.some(r => r.Um === u && r.comm)),
       done: {

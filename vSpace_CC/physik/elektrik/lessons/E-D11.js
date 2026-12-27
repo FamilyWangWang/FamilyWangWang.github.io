@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, pat: false, locked: ['th', 'rr', 'rot', 'pat'] },
+      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, pat: false, hideLobe: true, locked: ['th', 'rr', 'rot', 'pat'] },
       text: {
         de: 'Im [[schwingkreis]] pendelt Energie zwischen Kondensator und Spule hin und her. Biegt man die Kondensatorplatten auseinander und streckt die Spule zu einem geraden Draht, erhält man einen [[hertzdipol]]: einen Stab, in dem die Elektronen hin und her schwingen. Die beiden Enden sind abwechselnd positiv (rot) und negativ (blau) geladen.\n\nDas elektrische Feld (braune Feldlinien) bleibt dabei nicht am Stab: Die Feldlinien schnüren sich ab und laufen mit Lichtgeschwindigkeit nach außen. Das ist eine [[em_welle]]. Am stärksten schwingt der Dipol, wenn seine Länge eine halbe Wellenlänge beträgt (λ/2-Dipol).',
         zh: '在[[schwingkreis]]中，能量在电容器和线圈之间来回转换。如果把电容器的两块极板拉开，再把线圈拉直成一根直导线，就得到一个[[hertzdipol]]：一根电子在其中来回振荡的金属棒。两端交替地带正电（红）和负电（蓝）。\n\n电场（棕色电场线）并不停留在棒上：电场线会脱离开来，以光速向外传播。这就是[[em_welle]]。当偶极子的长度为半个波长时（λ/2 偶极子），它的振荡最强。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, hide: true, locked: ['th', 'rr', 'rot', 'pat'] },
+      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, hide: true, hideLobe: true, locked: ['th', 'rr', 'rot', 'pat'] },
       text: {
         de: 'Rechts steht ein Empfangsdipol mit einem Lämpchen in der Mitte, parallel zum Sender. Nun dreht man ihn um die Verbindungslinie zum Sender um 90°, sodass er quer zum Sender steht. Was passiert mit dem Lämpchen?',
         zh: '右边是一个中间装有小灯泡的接收偶极子，它与发射天线平行。现在让它绕着与发射天线的连线转过 90°，使它与发射天线垂直。小灯泡会怎样？',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, reset: true, locked: ['th', 'rr', 'pat'] },
+      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, reset: true, hideLobe: true, locked: ['th', 'rr', 'pat'] },
       text: {
         de: 'Drehe den Empfänger auf 45° und auf 90°.',
         zh: '把接收器转到 45° 和 90°。',
@@ -45,7 +45,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, hide: true, locked: ['th', 'rr', 'rot', 'pat'] },
+      sim: { mode: 'dipole', th: 90, rr: 1, rot: 0, hide: true, hideLobe: true, locked: ['th', 'rr', 'rot', 'pat'] },
       text: {
         de: 'Jetzt bleibt der Empfänger immer parallel zum Feld ausgerichtet (Drehung 0°), wird aber im gleichen Abstand um den Sender herum nach oben bewegt, bis er genau über dem Senderstab steht (0° zur Dipolachse). Wie hell ist das Lämpchen dort?',
         zh: '现在接收器始终与电场方向平行（转角 0°），但在相同距离上绕着发射天线向上移动，直到正好位于发射棒的正上方（与偶极子轴成 0°）。这时小灯泡有多亮？',

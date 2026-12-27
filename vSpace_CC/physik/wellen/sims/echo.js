@@ -145,7 +145,7 @@
         const shown = st.fired && (st.anim >= 1 || t <= st.anim * tMax);
         if (shown) pulse(X(t) - 8, y, 40, 30 * Math.min(1, a / 0.5 + 0.05), i ? '#c0392b' : '#1f5fd6', st.sig === 'us' && st.mode === 'echo');
       });
-      for (let t = 0; t <= tMax; t += tMax / 5) { S('line', { x1: X(t), y1: 200, x2: X(t), y2: 206, stroke: 'var(--muted)' }, svg); txt(X(t), 224, N(t, 0)); }
+      for (let t = 0; t <= tMax; t += tMax / 5) { S('line', { x1: X(t), y1: 200, x2: X(t), y2: 206, stroke: 'var(--muted)' }, svg); if (!st.hideAxis) txt(X(t), 224, N(t, 0)); }
       S('line', { x1: x0, y1: 200, x2: x0 + w, y2: 200, stroke: 'var(--muted)' }, svg);
       txt(x0 + w, 244, 't / ms', { 'text-anchor': 'end' });
       if (st.fired && st.dt != null) {
@@ -200,6 +200,7 @@
         Object.assign(st, cfg);
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
+        st.hideAxis = !!cfg.hideAxis;
         if (re) clearShot();
         update(true);
       },

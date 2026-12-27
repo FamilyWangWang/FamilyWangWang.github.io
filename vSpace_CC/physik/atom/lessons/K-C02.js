@@ -75,7 +75,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { src: 'co', srcs: ['co'], abss: ['none', 'al5', 'pb10'], abs: 'none', r: 4, cols: ['src', 'abs', 'N'], locked: ['src', 'r'] },
+      sim: { src: 'co', srcs: ['co'], abss: ['none', 'al5', 'pb10'], abs: 'none', r: 4, cols: ['src', 'abs', 'r', 'N'], locked: ['src', 'r'] },
       text: {
         de: 'Zum Schluss Co-60 (γ-Strahler) in 4 cm Abstand: Miss **ohne Absorber**, mit **5 mm Aluminium** und mit **10 mm Blei**.',
         zh: '最后是 Co-60（γ 放射源），距离 4 cm：分别在**无吸收体**、放 **5 mm 铝板**和放 **10 mm 铅板**时测量。',

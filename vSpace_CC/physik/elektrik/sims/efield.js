@@ -286,7 +286,7 @@
       c.strokeStyle = 'rgba(241,196,15,0.85)'; c.lineWidth = 2;
       lines(st.cfg).forEach(({ pts, dir }) => {
         c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke();
-        for (let i = 40; i < pts.length - 5; i += 70) {
+        for (let i = 40; !st.hideDir && i < pts.length - 5; i += 70) {
           const [x1, y1] = pts[i], [x2, y2] = pts[i + 3];
           const s = dir;   // pts run along +E for dir = 1, along −E for dir = −1
           const ax = s > 0 ? X(x2) : X(x1), ay = s > 0 ? Y(y2) : Y(y1), bx = s > 0 ? X(x1) : X(x2), by = s > 0 ? Y(y1) : Y(y2);
@@ -318,7 +318,7 @@
         const X = x => (x + W / 2) / W * w, Y = y => (y + H / 2) / H * h, S = w / W;
         // probe
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X(st.px), Y(st.py), 9, 0, 2 * Math.PI); ctx.stroke();
-        if (r.E) { const a = Math.atan2(r.Ey, r.Ex); arrow(X(st.px), Y(st.py), X(st.px) + 60 * Math.cos(a), Y(st.py) + 60 * Math.sin(a), '#7CFC9A', 4, 14); }
+        if (r.E && !st.hideDir) { const a = Math.atan2(r.Ey, r.Ex); arrow(X(st.px), Y(st.py), X(st.px) + 60 * Math.cos(a), Y(st.py) + 60 * Math.sin(a), '#7CFC9A', 4, 14); }
         ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(20, h - 24, 5 * S, 6);
         label('5 cm', 20 + 2.5 * S, h - 44, '#fff', 'center', 20);
         readout.textContent = r.E == null ? T_(STR.inside)
@@ -458,6 +458,7 @@
       apply(cfg) {
         const re = ['mode', 'R'].some(k => k in cfg && cfg[k] !== st[k]) || cfg.reset;
         Object.assign(st, cfg);
+        st.hideDir = !!cfg.hideDir;
         if (cfg.reset) { st.seen = []; delete st.reset; }
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];

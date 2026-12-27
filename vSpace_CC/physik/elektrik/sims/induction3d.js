@@ -209,9 +209,9 @@ function createView(container, flat) {
   const magG = new THREE.Group(); lz.add(magG);
   const magMeshes = [];
   for (let i = 0; i < 3; i++) {
-    const top = mesh(new RoundedBoxGeometry(0.2, 0.22, 0.3, 2, 0.02), M.green), bot = mesh(new RoundedBoxGeometry(0.2, 0.22, 0.3, 2, 0.02), M.red);
-    const yoke = mesh(new THREE.BoxGeometry(0.2, 0.62, 0.06), M.iron);
-    top.position.set(0, 0.98, 0); bot.position.set(0, 0.6, 0); yoke.position.set(0, 0.79, -0.2);
+    const top = mesh(new RoundedBoxGeometry(0.2, 0.2, 0.22, 2, 0.02), M.green), bot = mesh(new RoundedBoxGeometry(0.2, 0.2, 0.22, 2, 0.02), M.red);
+    const yoke = mesh(new THREE.BoxGeometry(0.2, 0.06, 0.6), M.iron);
+    top.position.set(0, 0.76, 0.19); bot.position.set(0, 0.76, -0.19); yoke.position.set(0, 0.63, 0);
     const g = new THREE.Group(); g.add(top, bot, yoke); magG.add(g); magMeshes.push({ g, top, bot });
   }
   magG.position.z = -0.3;
@@ -252,7 +252,7 @@ function createView(container, flat) {
       for (let i = 0; i <= 200; i++) {
         const back = (1 - i / 200) * 2, th = st.th - 2 * Math.PI * st.f * back;
         const s = Math.sin(th), u = r.Uhat * (st.comm ? Math.abs(s) : s);
-        const x = i / 200 * w, y = h / 2 - u / 1 * h / 2;
+        const x = i / 200 * w, y = h / 2 - u / (r.Uhat > 1 ? 2 : 1) * h / 2;
         i ? c.lineTo(x, y) : c.moveTo(x, y);
       }
       c.stroke();
@@ -269,7 +269,7 @@ function createView(container, flat) {
       needle.rotation.z = -v * Math.PI / 4;
     }
     if (m === 'gen' || m === 'motor') {
-      rotor.rotation.y = st.th;
+      rotor.rotation.y = st.th + (m === 'gen' ? Math.PI / 2 : 0);
       scope.visible = crankArm.visible = crankKnob.visible = m === 'gen'; msup.visible = m === 'motor';
       const ringsOn = !st.comm;
       ringA.visible = ringB.visible = ringsOn; commut.visible = commut2.visible = !ringsOn;
@@ -299,7 +299,7 @@ function createView(container, flat) {
       arrow.position.set(L / 2 + 0.15, 0.8, -0.3);
       cond.position.y = 0.8 + F / 60 * 0.02;
       digits(fscr, `${I18N.num(Math.abs(F), 1)} mN`, '#7dff6a');
-      digits(lsscr, `${st.idir > 0 ? '' : '-'}${st.Ia}.00 A`, '#7dff6a');
+      digits(lsscr, `${st.idir > 0 ? '' : '-'}${I18N.num(st.Ia, 2)} A`, '#7dff6a');
       fLab.text = F === 0 ? 'F = 0' : `F = ${I18N.num(Math.abs(F), 1)} mN ${F > 0 ? '↑' : '↓'}`;
       lLab.text = `l = ${st.l} cm · B = ${I18N.num(r.B, 2)} T`;
     }
@@ -312,7 +312,7 @@ function createView(container, flat) {
     lampG.visible = lampWire.visible = st.load;
     bulbMat.emissive.setHex(st.load && r.U2 > 0.3 ? 0xffc040 : 0x000000);
     bulbMat.emissiveIntensity = Math.min(2, (r.U2 || 0) / 3);
-    digits(pscr, `6.0 V ${st.src === 'ac' ? '~' : '='}`, '#7dff6a');
+    digits(pscr, `${I18N.num(6, 1)} V ${st.src === 'ac' ? '~' : '='}`, '#7dff6a');
     digits(vscr, `${I18N.num(r.U2 || 0, 2)} V`, '#7dff6a');
   }
   return { sync, bench };

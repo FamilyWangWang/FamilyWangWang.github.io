@@ -29,7 +29,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['sub', 'm', 'record'] },
+      sim: { stopAt: 20, locked: ['sub', 'm', 'record'] },
       text: {
         de: 'Schalte den Tauchsieder ein und beobachte Thermometer, Diagramm und Teilchenmodell, bis alles Eis geschmolzen ist und das Wasser **20 °C** erreicht hat.',
         zh: '接通电热器，观察温度计、图像和粒子模型，直到冰全部熔化、水温达到 **20 °C**。',
@@ -44,7 +44,7 @@ Lab.lesson({
     },
     {
       type: 'explain',
-      sim: { locked: ['sub', 'm', 'record'] },
+      sim: { on: false, stopAt: 0, stopped: '', locked: ['sub', 'm', 'on', 'record', 'reset'] },
       text: {
         de: 'Der Übergang von fest zu flüssig heißt [[schmelzen]]. Eis schmilzt bei der [[schmelztemperatur]] 0 °C.\n\nWährend des Schmelzens wird die zugeführte Energie nicht zum Erwärmen gebraucht, sondern um die Teilchen aus ihren festen Plätzen zu lösen. Diese Energie heißt [[schmelzwaerme]]: Für 1 kg Eis sind es 334 kJ – so viel, wie man braucht, um 1 kg Wasser um 80 K zu erwärmen!\n\nUmgekehrt gibt Wasser beim [[erstarren]] (Gefrieren) bei 0 °C genau diese Energie wieder ab.',
         zh: '由固态变为液态叫做[[schmelzen]]。冰的[[schmelztemperatur]]是 0 °C。\n\n在熔化过程中，吸收的能量不是用来升温，而是用来使粒子脱离固定的位置。这部分能量叫做[[schmelzwaerme]]：1 kg 冰需要 334 kJ——相当于把 1 kg 水加热 80 K 所需的能量！\n\n反过来，水在 0 °C [[erstarren]]（结冰）时，又会放出同样多的能量。',

@@ -312,7 +312,7 @@
       runBtn.textContent = st.run || st.t > 0 ? T_(STR.again) : T_(STR.start);
       recBtn.textContent = '＋ ' + T_(STR.record); clrBtn.textContent = T_(STR.clear); clrBtn.hidden = !st.records.length;
       drawTable();
-      hint.textContent = T_(STR.hint) + (st.mode === 'double' ? ' ' + T_(STR.clickHint) : '');
+      hint.textContent = st.mode === 'slit' ? '' : st.mode === 'double' ? T_({ de: 'Im 3D-Bild: Messfühler auf dem Wasser ziehen.', zh: '在 3D 画面中：在水面上拖动探针。', en: 'In the 3D view: drag the probe on the water.' }) + ' ' + T_(STR.clickHint) : T_({ de: 'Im 3D-Bild: Quelle anklicken: starten.', zh: '在 3D 画面中：点击波源：开始运动。', en: 'In the 3D view: click the source: start.' });
       canvas.setAttribute('aria-label', s);
     }
 

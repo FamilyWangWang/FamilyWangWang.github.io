@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { setup: 'mirror', alpha: 30, side: -1, angles: false, records: [], locked: ['alpha', 'angles', 'record'] },
+      sim: { setup: 'mirror', alpha: 30, side: -1, angles: false, hideOut: true, records: [], locked: ['alpha', 'angles', 'record'] },
       text: {
         de: 'Auf dem Tisch liegt eine [[optische_scheibe]] mit einer Gradeinteilung. In ihrer Mitte steht ein [[spiegel]]. Die [[lichtquelle]] schickt durch einen schmalen Spalt einen roten [[lichtstrahl]] genau auf die Mitte.\n\nDie gestrichelte Linie ist das [[lot]]: Sie steht **senkrecht** auf dem Spiegel, genau dort, wo der Strahl auftrifft.\n\nDer [[einfallswinkel]] **α** liegt zwischen einfallendem Strahl und Lot, der [[reflexionswinkel]] **α\'** zwischen reflektiertem Strahl und Lot. Wichtig: Beide Winkel misst man **vom Lot aus**, nicht vom Spiegel!',
         zh: '桌上放着一块带角度刻度的[[optische_scheibe]]，中间立着一面[[spiegel]]。[[lichtquelle]]通过一条窄缝，把一束红色的[[lichtstrahl]]正对着圆心射过去。\n\n虚线是[[lot]]：它在光线射到的地方，与镜面**垂直**。\n\n[[einfallswinkel]] **α** 是入射光线与法线的夹角，[[reflexionswinkel]] **α\'** 是反射光线与法线的夹角。注意：两个角都要**从法线量起**，而不是从镜面量起！',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { alpha: 40, locked: ['alpha', 'angles', 'record'] },
+      sim: { alpha: 40, hideOut: true, locked: ['alpha', 'angles', 'record'] },
       text: {
         de: 'Der Lichtstrahl trifft unter **α = 40°** auf den Spiegel. Wie groß ist der Reflexionswinkel **α\'**?',
         zh: '光线以 **α = 40°** 射到镜面上。反射角 **α\'** 是多少？',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { alpha: 40, locked: ['alpha', 'record'] },
+      sim: { alpha: 40, hideOut: true, locked: ['alpha', 'record'] },
       text: {
         de: 'Schalte **„Winkel anzeigen“** ein und lies α\' auf der Scheibe ab.',
         zh: '打开**“显示角度”**，在圆盘上读出 α\'。',
@@ -120,7 +120,7 @@ Lab.lesson({
           q: { de: 'Von wo aus misst man Einfalls- und Reflexionswinkel?', zh: '入射角和反射角从哪里量起？', en: 'From where are the angles of incidence and reflection measured?' },
           options: [{ de: 'Vom Lot aus', zh: '从法线量起', en: 'From the normal' }, { de: 'Von der Spiegelfläche aus', zh: '从镜面量起', en: 'From the mirror surface' }, { de: 'Vom anderen Strahl aus', zh: '从另一条光线量起', en: 'From the other ray' }],
           answer: 0,
-          explain: { de: 'Beide Winkel misst man zum Lot, der Senkrechten auf dem Spiegel im Auftreffpunkt. Nur so gilt einfach α′ = α – auch bei gekrümmten Spiegeln.', zh: '两个角都从法线量起，法线是入射点处垂直于镜面的直线。只有这样才有简单的 α′ = α——对弯曲的镜子也成立。', en: 'Both angles are measured from the normal, the perpendicular to the mirror at the point where the ray hits. Only then does the simple rule α′ = α hold – for curved mirrors too.' }
+          explain: { de: 'Beide Winkel misst man zum Lot, der Senkrechten auf dem Spiegel im Auftreffpunkt. So ist es festgelegt. Ein Lot gibt es in jedem Auftreffpunkt – auch bei gekrümmten Spiegeln, und auch dort gilt α′ = α.', zh: '两个角都从法线量起，法线是入射点处垂直于镜面的直线。这是统一的约定。每个入射点都有法线——弯曲的镜子也一样，在那里同样有 α′ = α。', en: 'Both angles are measured from the normal, the perpendicular to the mirror at the point where the ray hits. That is the agreed convention. There is a normal at every point of incidence – on curved mirrors too, and α′ = α holds there as well.' }
         }
       ]
     }

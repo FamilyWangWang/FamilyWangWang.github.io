@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { f: 10, g: 30, s: 8, rays: false, records: [], locked: ['g', 's', 'f', 'rays', 'record'] },
+      sim: { f: 10, g: 30, s: 8, rays: false, hideImg: true, records: [], locked: ['g', 's', 'f', 'rays', 'record'] },
       text: {
         de: 'Eine [[sammellinse]] ist in der Mitte dicker als am Rand. Auf der [[optische_bank]] stehen hintereinander: eine brennende **Kerze**, die **Linse** und ein weißer [[schirm]]. Der Raum ist abgedunkelt.\n\nIm Moment siehst du auf dem Schirm nur einen verschwommenen Lichtfleck. Das ändern wir gleich.',
         zh: '[[sammellinse]]中间厚、边缘薄。在[[optische_bank]]上依次放着：一支点燃的**蜡烛**、**透镜**和一块白色的[[schirm]]。房间已经调暗。\n\n现在光屏上只有一块模糊的光斑。我们马上来改变它。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'explain',
-      sim: { rays: true, locked: ['g', 's', 'f', 'record'] },
+      sim: { rays: true, hideImg: true, locked: ['g', 's', 'f', 'record'] },
       text: {
         de: 'Fällt paralleles Licht (z. B. Sonnenlicht) auf eine Sammellinse, so wird es hinter der Linse in einem Punkt gesammelt: im [[brennpunkt]] **F\'**. Auf der anderen Seite liegt ein zweiter Brennpunkt **F**.\n\nDer Abstand zwischen Linse und Brennpunkt heißt [[brennweite]] **f**. Unsere Linse hat **f = 10 cm**. Im 3D-Bild sind F und 2F (doppelte Brennweite) auf der Schiene markiert.\n\nDie Linie durch die Mitte der Linse ist die [[optische_achse]].',
         zh: '平行光（例如太阳光）照到凸透镜上，会在透镜后面会聚到一点：[[brennpunkt]] **F\'**。透镜另一侧还有一个焦点 **F**。\n\n透镜到焦点的距离叫做[[brennweite]] **f**。我们这块透镜 **f = 10 cm**。3D 画面里，导轨上标出了 F 和 2F（两倍焦距）。\n\n穿过透镜中心的那条线叫做[[optische_achse]]。',
@@ -24,7 +24,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { rays: false, locked: ['g', 's', 'f', 'record'] },
+      sim: { rays: false, hideImg: true, locked: ['g', 's', 'f', 'record'] },
       text: {
         de: 'Die Kerze steht 30 cm vor der Linse. Wenn du den Schirm an die richtige Stelle schiebst, erscheint ein scharfes Bild der Flamme. Wie sieht es aus?',
         zh: '蜡烛在透镜前 30 cm。把光屏移到合适的位置，就会出现清晰的火焰的像。它是什么样子的？',
@@ -123,7 +123,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { g: 8, locked: ['g', 's', 'f', 'record'] },
+      sim: { g: 8, rays: false, locked: ['g', 's', 'f', 'record'] },
       text: {
         de: 'Und wenn die Kerze **näher als die Brennweite** an der Linse steht, z. B. bei g = 8 cm?',
         zh: '如果蜡烛离透镜比**焦距还近**，例如 g = 8 cm，会怎样？',

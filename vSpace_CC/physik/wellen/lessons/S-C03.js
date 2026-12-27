@@ -90,17 +90,17 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { n: 2, r: 1, prots: ['none', 'wall', 'muffs'], cols: ['n', 'r', 'prot', 'L'], locked: ['n'] },
+      sim: { n: 2, r: 2, prots: ['none', 'wall', 'muffs'], cols: ['n', 'r', 'prot', 'L'], locked: ['n'] },
       text: {
-        de: 'Zwei Lautsprecher, 1 m: 93 dB – auf Dauer gefährlich. Probiere die Schutzmaßnahmen aus: Miss mit der **Lärmschutzwand** (sie dämpft hier um 15 dB) und mit **Gehörschutz** (25 dB).',
-        zh: '两个扬声器，1 m：93 dB——长期听很危险。试一试防护措施：分别在有**隔音墙**（这里减弱 15 dB）和戴**护耳器**（25 dB）时测量。',
-        en: 'Two loudspeakers, 1 m: 93 dB – dangerous over time. Try the protective measures: measure with the **noise barrier** (here it damps by 15 dB) and with **ear defenders** (25 dB).'
+        de: 'Zwei Lautsprecher, 2 m: 87 dB – auf Dauer gefährlich. Probiere die Schutzmaßnahmen in 2 m Abstand aus: Miss mit der **Lärmschutzwand** (sie dämpft hier um 15 dB) und mit **Gehörschutz** (25 dB).',
+        zh: '两个扬声器，2 m：87 dB——长期听很危险。在 2 m 处试一试防护措施：分别在有**隔音墙**（这里减弱 15 dB）和戴**护耳器**（25 dB）时测量。',
+        en: 'Two loudspeakers, 2 m: 87 dB – dangerous over time. Try the protective measures at 2 m: measure with the **noise barrier** (here it damps by 15 dB) and with **ear defenders** (25 dB).'
       },
-      goal: s => ['wall', 'muffs'].every(p => s.records.some(x => x.prot === p && x.n === 2 && x.r === 1)),
+      goal: s => ['wall', 'muffs'].every(p => s.records.some(x => x.prot === p && x.n === 2 && x.r === 2)),
       done: {
-        de: 'Wand: 78,0 dB, Gehörschutz: 68,0 dB – beide unter der Gefahrengrenze von 85 dB. Lärmschutz hat drei Möglichkeiten: **an der Quelle** (leisere Geräte), **auf dem Weg** (Abstand, Wände, Schallschutzfenster) und **am Ohr** (Gehörschutz).',
-        zh: '隔音墙：78.0 dB，护耳器：68.0 dB——都低于 85 dB 的危险界限。防噪声有三个途径：**在声源处**（更安静的设备）、**在传播途中**（距离、墙、隔音窗）和**在人耳处**（护耳器）。',
-        en: 'Wall: 78.0 dB, ear defenders: 68.0 dB – both below the danger limit of 85 dB. Noise protection has three options: **at the source** (quieter machines), **on the way** (distance, walls, soundproof windows) and **at the ear** (ear defenders).'
+        de: 'Wand: 72,0 dB, Gehörschutz: 62,0 dB – beide unter der Gefahrengrenze von 85 dB. Lärmschutz hat drei Möglichkeiten: **an der Quelle** (leisere Geräte), **auf dem Weg** (Abstand, Wände, Schallschutzfenster) und **am Ohr** (Gehörschutz).',
+        zh: '隔音墙：72.0 dB，护耳器：62.0 dB——都低于 85 dB 的危险界限。防噪声有三个途径：**在声源处**（更安静的设备）、**在传播途中**（距离、墙、隔音窗）和**在人耳处**（护耳器）。',
+        en: 'Wall: 72.0 dB, ear defenders: 62.0 dB – both below the danger limit of 85 dB. Noise protection has three options: **at the source** (quieter machines), **on the way** (distance, walls, soundproof windows) and **at the ear** (ear defenders).'
       }
     },
     {

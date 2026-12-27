@@ -207,10 +207,11 @@
       txt(mx + 55, y0 + 104, 'dB', { fill: '#e8eaec' });
       txt(mx + 55, y0 + 196, T_(STR.level), { class: 'ray-small' });
       // frequency and period
-      txt(mx + 55, y0 + 236, fmtF(st.f), { 'font-weight': 600 });
-      txt(mx + 55, y0 + 262, `T = ${N(r.T, r.T < 1 ? 3 : r.T < 10 ? 2 : 1)} ms`);
+      const noT = st.wave === 'noise';
+      if (!noT) txt(mx + 55, y0 + 236, fmtF(st.f), { 'font-weight': 600 });
+      if (!noT && !st.hideT) txt(mx + 55, y0 + 262, `T = ${N(r.T, r.T < 1 ? 3 : r.T < 10 ? 2 : 1)} ms`);
 
-      readout.textContent = `f = ${fmtF(st.f)}  ·  T = 1/f = ${N(r.T, r.T < 1 ? 3 : 2)} ms  ·  ${T_(STR.scope)}: ${N(r.divT, 1)} ${T_(STR.div)} / T, û = ${N(r.u, 1)} mV  ·  ${T_(STR.level)}: ${r.Lshown} dB`;
+      readout.textContent = [noT ? '' : `f = ${fmtF(st.f)}`, noT || st.hideT ? '' : `T = 1/f = ${N(r.T, r.T < 1 ? 3 : 2)} ms`, `${T_(STR.scope)}: ${noT || st.hideT ? '' : `${N(r.divT, 1)} ${T_(STR.div)} / T, `}û = ${N(r.u, 1)} mV`, `${T_(STR.level)}: ${r.Lshown} dB`].filter(Boolean).join('  ·  ');
       playBtn.textContent = T_(st.playing ? STR.off : STR.on);
       note.textContent = T_(STR.hearNo);
       note.style.display = st.f < 20 || st.f > 20000 ? '' : 'none';
@@ -228,10 +229,10 @@
       const tbl = el('table', { class: 'meter-table' });
       const row = (hd, f) => tbl.append(el('tr', {}, el('th', { html: hd }), ...st.records.map(x => el('td', { text: f(x) }))));
       const COLS = {
-        f: () => row('f', x => fmtF(x.f)),
+        f: () => row('f', x => x.wave === 'noise' ? '–' : fmtF(x.f)),
         tb: () => row(T_(STR.tb), x => `${N(x.tb, x.tb < 1 ? 1 : 0)} ms/${T_(STR.div)}`),
-        divT: () => row(`T (${T_(STR.div)})`, x => N(x.divT, 1)),
-        T: () => row('T', x => `${N(x.T, 2)} ms`),
+        divT: () => row(`T (${T_(STR.div)})`, x => x.wave === 'noise' ? '–' : N(x.divT, 1)),
+        T: () => row('T', x => x.wave === 'noise' ? '–' : `${N(x.T, 2)} ms`),
         fT: () => row('f · T', x => N(x.f * x.T / 1000, 2)),
         a: () => row(T_(STR.a), x => N(x.a, 0)),
         d: () => row('d', x => `${N(x.d, 2)} m`),
@@ -255,6 +256,7 @@
         Object.assign(st, cfg);
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
+        st.hideT = !!cfg.hideT;
         if (st.playing && st.locked.includes('sound')) { st.playing = false; audioStop(); }
         if (st.playing && 'wave' in cfg) audioStart(st);
         update(true);

@@ -15,13 +15,14 @@ Lab.lesson({
     },
     {
       type: 'predict',
+      sim: { hideAxis: true, locked: ['mode', 's', 'temp', 'wall', 'fire', 'record'] },
       text: {
         de: 'Welche Laufzeit erwartest du bei s = 1,5 m? (In 1 ms legt der Schall etwa 34 cm zurück.)',
         zh: 's = 1.5 m 时，你预计传播时间是多少？（声音 1 ms 大约传播 34 cm。）',
         en: 'What travel time do you expect for s = 1.5 m? (In 1 ms sound covers about 34 cm.)'
       },
       options: [
-        { de: 'etwa 8,7 ms – hin und zurück sind 3 m', zh: '大约 8.7 ms——一来一回共 3 m', en: 'about 8.7 ms – there and back is 3 m' },
+        { de: 'etwa 8,7 ms', zh: '大约 8.7 ms', en: 'about 8.7 ms' },
         { de: 'etwa 4,4 ms', zh: '大约 4.4 ms', en: 'about 4.4 ms' },
         { de: 'etwa 0,44 s', zh: '大约 0.44 s', en: 'about 0.44 s' }
       ],

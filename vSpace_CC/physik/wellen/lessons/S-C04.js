@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { s: 3, med: 'water', showMed: true, locked: ['mode', 's', 'temp', 'sig', 'med', 'wall', 'fire', 'record'] },
+      sim: { s: 3, med: 'water', showMed: true, hideAxis: true, locked: ['mode', 's', 'temp', 'sig', 'med', 'wall', 'fire', 'record'] },
       text: {
         de: 'Jetzt liegt die Anordnung in einem langen Wassertank, die Wand steht 3 m entfernt. In Wasser ist der Schall 1480 m/s schnell. Wie lange braucht das Echo?',
         zh: '现在整套装置放在一个长水槽里，墙在 3 m 远处。声音在水中的速度是 1480 m/s。回声需要多长时间？',
@@ -62,9 +62,9 @@ Lab.lesson({
       type: 'explain',
       sim: { locked: ['mode', 'record'] },
       text: {
-        de: '**Anwendungen**\n\n<ul><li>[[echolot]]: Ein Schiff sendet Ultraschall zum Meeresgrund. Kommt das Echo nach 0,135 s zurück, ist das Wasser 1480 m/s · 0,135 s / 2 = 100 m tief.</li><li>**Medizin**: Bei der Sonografie wird Ultraschall an Grenzflächen im Körper reflektiert; aus den Laufzeiten entsteht ein Bild, z. B. vom Baby im Mutterleib – ohne schädliche Strahlung.</li><li>**Tiere**: Fledermäuse orientieren sich mit Ultraschall-Rufen (bis über 100 kHz) und fangen so im Dunkeln Insekten; Delfine ebenso unter Wasser.</li><li>**Technik**: Einparkhilfen, Füllstandsmesser, Reinigungsbäder, Werkstoffprüfung (Risse in Bauteilen).</li></ul>',
-        zh: '**应用**\n\n<ul><li>[[echolot]]：船向海底发出超声波。如果回声 0.135 s 后返回，水深就是 1480 m/s × 0.135 s ÷ 2 = 100 m。</li><li>**医学**：做 B 超时，超声波在体内各组织的分界面上反射；由传播时间得到图像，例如母亲腹中的胎儿——没有有害的辐射。</li><li>**动物**：蝙蝠发出超声波叫声（可达 100 kHz 以上）来辨别方向，在黑暗中捕捉昆虫；海豚在水下也是这样。</li><li>**技术**：倒车雷达、液位计、超声波清洗、材料探伤（检查零件里的裂缝）。</li></ul>',
-        en: '**Applications**\n\n<ul><li>[[echolot]]: a ship sends ultrasound to the sea floor. If the echo returns after 0.135 s, the water is 1480 m/s × 0.135 s / 2 = 100 m deep.</li><li>**Medicine**: in sonography ultrasound is reflected at boundaries inside the body; the travel times build an image, e.g. of a baby in the womb – without harmful radiation.</li><li>**Animals**: bats find their way with ultrasound calls (up to over 100 kHz) and catch insects in the dark; dolphins do the same under water.</li><li>**Technology**: parking sensors, level gauges, cleaning baths, material testing (cracks in parts).</li></ul>'
+        de: '**Anwendungen**\n\n<ul><li>[[echolot]]: Ein Schiff sendet Ultraschall zum Meeresgrund. Kommt das Echo nach 0,135 s zurück, ist das Wasser 1480 m/s · 0,135 s / 2 ≈ 100 m tief.</li><li>**Medizin**: Bei der Sonografie wird Ultraschall an Grenzflächen im Körper reflektiert; aus den Laufzeiten entsteht ein Bild, z. B. vom Baby im Mutterleib – ohne schädliche Strahlung.</li><li>**Tiere**: Fledermäuse orientieren sich mit Ultraschall-Rufen (bis über 100 kHz) und fangen so im Dunkeln Insekten; Delfine ebenso unter Wasser.</li><li>**Technik**: Einparkhilfen, Füllstandsmesser, Reinigungsbäder, Werkstoffprüfung (Risse in Bauteilen).</li></ul>',
+        zh: '**应用**\n\n<ul><li>[[echolot]]：船向海底发出超声波。如果回声 0.135 s 后返回，水深就是 1480 m/s × 0.135 s ÷ 2 ≈ 100 m。</li><li>**医学**：做 B 超时，超声波在体内各组织的分界面上反射；由传播时间得到图像，例如母亲腹中的胎儿——没有有害的辐射。</li><li>**动物**：蝙蝠发出超声波叫声（可达 100 kHz 以上）来辨别方向，在黑暗中捕捉昆虫；海豚在水下也是这样。</li><li>**技术**：倒车雷达、液位计、超声波清洗、材料探伤（检查零件里的裂缝）。</li></ul>',
+        en: '**Applications**\n\n<ul><li>[[echolot]]: a ship sends ultrasound to the sea floor. If the echo returns after 0.135 s, the water is 1480 m/s × 0.135 s / 2 ≈ 100 m deep.</li><li>**Medicine**: in sonography ultrasound is reflected at boundaries inside the body; the travel times build an image, e.g. of a baby in the womb – without harmful radiation.</li><li>**Animals**: bats find their way with ultrasound calls (up to over 100 kHz) and catch insects in the dark; dolphins do the same under water.</li><li>**Technology**: parking sensors, level gauges, cleaning baths, material testing (cracks in parts).</li></ul>'
       }
     },
     {

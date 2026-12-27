@@ -60,7 +60,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { r: 4, abss: ['none', 'pb5', 'pb10', 'pb20'], cols: ['abs', 'N', 'net'], locked: ['src', 'r'] },
+      sim: { r: 4, abss: ['none', 'pb5', 'pb10', 'pb20'], cols: ['r', 'abs', 'N', 'net'], locked: ['src', 'r'] },
       text: {
         de: 'Jetzt die Abschirmung: Miss in 4 cm Abstand mit **5 mm, 10 mm und 20 mm Blei**.',
         zh: '现在研究屏蔽：在 4 cm 处分别放 **5 mm、10 mm 和 20 mm 铅板**测量。',

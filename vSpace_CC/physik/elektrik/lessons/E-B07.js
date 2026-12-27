@@ -38,9 +38,9 @@ Lab.lesson({
       },
       goal: s => s.records.some(r => r.c2 === 'wire' && r.I > 5000),
       done: {
-        de: 'Ein [[kurzschluss]]! Der Strom nimmt den bequemen Weg durch den Draht, fast ohne Widerstand: Das Amperemeter zeigt **10,9 A** – zwanzigmal so viel wie vorher. An der Lampe liegen nur noch 0,54 V, sie geht aus. Die Kabel werden heiß – in einer Wohnung könnte das einen Brand auslösen.',
-        zh: '这就是[[kurzschluss]]！电流从几乎没有电阻的导线中“抄近路”流过：电流表显示 **10.9 A**——是原来的二十倍。灯泡两端只剩 0.54 V，灯泡熄灭了。导线会发烫——在家里这可能引起火灾。',
-        en: 'A [[kurzschluss]]! The current takes the easy path through the wire with almost no resistance: the ammeter shows **10.9 A** – twenty times as much as before. Only 0.54 V is left across the bulb, so it goes out. The leads get hot – in a home this could start a fire.'
+        de: 'Ein [[kurzschluss]]! Der Strom nimmt den bequemen Weg durch den Draht, fast ohne Widerstand: Das Amperemeter zeigt **10,9 A** – rund 22-mal so viel wie vorher. An der Lampe liegen nur noch 0,54 V, sie geht aus. Die Kabel werden heiß – in einer Wohnung könnte das einen Brand auslösen.',
+        zh: '这就是[[kurzschluss]]！电流从几乎没有电阻的导线中“抄近路”流过：电流表显示 **10.9 A**——约为原来的 22 倍。灯泡两端只剩 0.54 V，灯泡熄灭了。导线会发烫——在家里这可能引起火灾。',
+        en: 'A [[kurzschluss]]! The current takes the easy path through the wire with almost no resistance: the ammeter shows **10.9 A** – about 22 times as much as before. Only 0.54 V is left across the bulb, so it goes out. The leads get hot – in a home this could start a fire.'
       }
     },
     {

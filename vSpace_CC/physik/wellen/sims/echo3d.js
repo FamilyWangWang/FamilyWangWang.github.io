@@ -125,7 +125,8 @@ function createView(container, flat) {
   bench.onFrame(() => {
     const st = flat.state, r = st.res;
     const echo = st.mode === 'echo';
-    mic1.visible = !echo;
+    mic1.visible = !echo || st.sig !== 'us';
+    mic1.position.set(xOf(0) + (echo ? -0.15 : 0.12), 0, echo ? 0.42 : 0);
     mic2.visible = !echo;
     mic2.position.set(xOf(st.d) + 0.12, 0, 0);
     wall.visible = echo;
@@ -149,7 +150,7 @@ function createView(container, flat) {
         // the returning front is the mirror image: its radius from the image source is pos
       }
     }
-    const v = st.fired && st.dt != null && (st.anim >= 1) ? st.dt.toFixed(2) : st.fired && st.anim < 1 ? '…' : '0.00';
+    const v = st.fired && st.dt != null && (st.anim >= 1) ? st.dt.toFixed(2) : st.fired && (st.anim < 1 || st.dt == null) ? '…' : '0.00';
     const key = v + I18N.locale;
     if (key !== shown) {
       shown = key;

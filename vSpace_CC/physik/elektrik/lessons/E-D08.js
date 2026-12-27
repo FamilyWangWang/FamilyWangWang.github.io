@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('L:i:hot'),
       done: {
-        de: 'Durch die Wärmebewegung brechen einzelne Bindungen auf. Dabei entstehen immer **paarweise** ein freies Elektron und eine Lücke in der Bindung, ein [[loch]]. Je heißer, desto mehr Paare und desto besser leitet der Halbleiter. Bei Metallen ist es umgekehrt: Ihr Widerstand steigt mit der Temperatur.\n\nDas Bild übertreibt stark: Bei 20 °C ist in Silicium nur etwa jede 10¹²-te Bindung aufgebrochen.',
-        zh: '由于热运动，个别共价键断开了。每断开一个键，就**成对**地产生一个自由电子和键中的一个空位，即[[loch]]。温度越高，电子–空穴对越多，半导体导电越好。金属正好相反：它的电阻随温度升高而增大。\n\n图中画得非常夸张：20 °C 时硅中大约只有 10¹² 个键中的 1 个是断开的。',
-        en: 'Thermal motion breaks individual bonds. Each time, a free electron and a gap in the bond, a [[loch]], are created **as a pair**. The hotter, the more pairs and the better the semiconductor conducts. Metals are the other way round: their resistance increases with temperature.\n\nThe picture exaggerates strongly: at 20 °C only about one bond in 10¹² is broken in silicon.'
+        de: 'Durch die Wärmebewegung brechen einzelne Bindungen auf. Dabei entstehen immer **paarweise** ein freies Elektron und eine Lücke in der Bindung, ein [[loch]]. Je heißer, desto mehr Paare und desto besser leitet der Halbleiter. Bei Metallen ist es umgekehrt: Ihr Widerstand steigt mit der Temperatur.\n\nDas Bild übertreibt stark: Bei 20 °C ist in Silicium nur etwa jede 10¹³-te Bindung aufgebrochen.',
+        zh: '由于热运动，个别共价键断开了。每断开一个键，就**成对**地产生一个自由电子和键中的一个空位，即[[loch]]。温度越高，电子–空穴对越多，半导体导电越好。金属正好相反：它的电阻随温度升高而增大。\n\n图中画得非常夸张：20 °C 时硅中大约只有 10¹³ 个键中的 1 个是断开的。',
+        en: 'Thermal motion breaks individual bonds. Each time, a free electron and a gap in the bond, a [[loch]], are created **as a pair**. The hotter, the more pairs and the better the semiconductor conducts. Metals are the other way round: their resistance increases with temperature.\n\nThe picture exaggerates strongly: at 20 °C only about one bond in 10¹³ is broken in silicon.'
       }
     },
     {

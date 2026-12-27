@@ -90,7 +90,7 @@ Lab.lesson({
     },
     {
       type: 'explain',
-      sim: { mode: 'trans', base: 'ldr', light: 'bright', locked: ['base', 'UB', 'light'] },
+      sim: { mode: 'trans', base: 'ldr', light: 'dusk', locked: ['base', 'UB', 'light'] },
       text: {
         de: '**Anwendung: Dämmerungsschalter.** Die Basis hängt jetzt an einem Spannungsteiler: ein fester Widerstand von 10 kΩ zwischen +6 V und dem Basisknoten, und ein Fotowiderstand (LDR) zwischen Basisknoten und Minuspol.\n\nDer Widerstand eines LDR hängt vom Licht ab: hell etwa 1 kΩ, in der Dämmerung etwa 10 kΩ, im Dunkeln etwa 100 kΩ. Je größer sein Widerstand, desto größer ist sein Anteil an den 6 V, desto höher die Spannung am Basisknoten.',
         zh: '**应用：光控开关（暮光开关）。**现在基极接在一个分压器上：+6 V 和基极节点之间是一个 10 kΩ 的固定电阻，基极节点和负极之间是一个光敏电阻（LDR）。\n\n光敏电阻的阻值随光照变化：明亮时约 1 kΩ，黄昏时约 10 kΩ，黑暗中约 100 kΩ。它的电阻越大，分到的电压在 6 V 中占的比例越大，基极节点的电压就越高。',
@@ -99,7 +99,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mode: 'trans', base: 'ldr', light: 'bright', hide: true, locked: ['base', 'UB', 'light'] },
+      sim: { mode: 'trans', base: 'ldr', light: 'dusk', hide: true, locked: ['base', 'UB', 'light'] },
       text: {
         de: 'Wann leuchtet die Lampe in dieser Schaltung?',
         zh: '在这个电路中，灯泡什么时候亮？',

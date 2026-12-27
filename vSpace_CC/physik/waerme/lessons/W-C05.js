@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { cols: ['n', 'dT', 'E'], locked: ['mat', 'L', 'm', 'cool'] },
+      sim: { cols: ['n', 'dT', 'E'], locked: ['mat', 'L', 'm'] },
       text: {
         de: 'Drehe das Rohr **50-mal** um (Knopf „10× umdrehen“ oder das Rohr im 3D-Bild anklicken) und trage die Temperaturerhöhung ein. Wir nehmen an, dass keine Wärme an das Rohr und die Luft verloren geht.',
         zh: '把管子翻转 **50 次**（按“翻转 10 次”按钮，或在 3D 画面中点击管子），记录温度的升高。我们假设没有热量散失到管子和空气中。',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { cols: ['n', 'dT', 'E'], locked: ['mat', 'L', 'm', 'cool'] },
+      sim: { cols: ['n', 'dT', 'E'], locked: ['mat', 'L', 'm'] },
       text: {
         de: 'Drehe weiter, bis es insgesamt **100** Umdrehungen sind, und trage den Wert wieder ein.',
         zh: '继续翻转，直到总共 **100** 次，再记录一次。',
@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.records.some(r => r.mat === 'pb' && r.L === 1 && r.m === 200 && r.n === 100),
       done: {
-        de: 'Wieder 7,6 K. Die doppelte Masse bekommt zwar doppelt so viel Energie (98 J statt 49 J), braucht aber auch doppelt so viel für dieselbe Erwärmung. Es gilt\n\n<span class="formula">n · m · g · h = c · m · Δϑ   →   Δϑ = n · g · h / c</span>\n\nDie Masse kürzt sich heraus.',
-        zh: '仍是 7.6 K。质量加倍，得到的能量虽然也加倍（98 J 而不是 49 J），但升高同样的温度也需要两倍的能量。有\n\n<span class="formula">n · m · g · h = c · m · Δϑ   →   Δϑ = n · g · h / c</span>\n\n质量被约掉了。',
-        en: '7.6 K again. Twice the mass does get twice the energy (98 J instead of 49 J), but it also needs twice as much for the same warming. We have\n\n<span class="formula">n · m · g · h = c · m · Δϑ   →   Δϑ = n · g · h / c</span>\n\nThe mass cancels out.'
+        de: 'Wieder 7,6 K. Die doppelte Masse bekommt zwar doppelt so viel Energie (196 J statt 98 J), braucht aber auch doppelt so viel für dieselbe Erwärmung. Es gilt\n\n<span class="formula">n · m · g · h = c · m · Δϑ   →   Δϑ = n · g · h / c</span>\n\nDie Masse kürzt sich heraus.',
+        zh: '仍是 7.6 K。质量加倍，得到的能量虽然也加倍（196 J 而不是 98 J），但升高同样的温度也需要两倍的能量。有\n\n<span class="formula">n · m · g · h = c · m · Δϑ   →   Δϑ = n · g · h / c</span>\n\n质量被约掉了。',
+        en: '7.6 K again. Twice the mass does get twice the energy (196 J instead of 98 J), but it also needs twice as much for the same warming. We have\n\n<span class="formula">n · m · g · h = c · m · Δϑ   →   Δϑ = n · g · h / c</span>\n\nThe mass cancels out.'
       }
     },
     {

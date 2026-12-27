@@ -105,7 +105,7 @@
       U1 = volOf(k1, I); U2 = U - U1;
     }
     const Uv = { src: U, s1: U1, s2: U2, w: 0, both: st.topo === 'series' ? U : U1 }[st.vAt] ?? 0;
-    const bright = (k, Ux, Ix) => isLamp(k) ? Ux * Ix / (PARTS[k].Un * PARTS[k].In) : 0;
+    const bright = (k, Ux, Ix) => isLamp(k) ? Ux * Ix / 3 : 0;   // relative to 3 W, so the 1.2 W bulb glows dimmer
     return { I, I1, I2, U1, U2, Uv, P: U * I, P1: U1 * I1, P2: U2 * I2,
       b1: bright(k1, U1, I1), b2: st.topo === 'single' ? 0 : bright(k2, U2, I2), open };
   }
@@ -131,7 +131,7 @@
       I1 = load(k1, open[0], V); I2 = par ? load(k2, open[1], V) : 0; I = I1 + I2;
     }
     const Uv = { src: V, s1: U1, s2: U2, w: 0, both: st.topo === 'series' ? V : U1 }[st.vAt] ?? 0;
-    const bright = (k, Ux, Ix) => isLamp(k) ? Ux * Ix / (PARTS[k].Un * PARTS[k].In) : 0;
+    const bright = (k, Ux, Ix) => isLamp(k) ? Ux * Ix / 3 : 0;   // relative to 3 W, so the 1.2 W bulb glows dimmer
     return { I, I1, I2, U1, U2, Uv, P: V * I, P1: U1 * I1, P2: U2 * I2,
       b1: bright(k1, U1, I1), b2: st.topo === 'single' ? 0 : bright(k2, U2, I2), open, V };
   }
@@ -151,7 +151,7 @@
       if (v === 'both') return slotNameOf(s, 1) + ' + ' + slotNameOf(s, 2);
       return slotNameOf(s, v === 's1' ? 1 : 2);
     };
-    const slotNameOf = (s, i) => { const k = i === 1 ? s.c1 : s.c2; return (isLamp(k) ? 'L' : isMat(k) ? 'X' : PARTS[k].R ? 'R' : '#') + (i === 1 ? '₁' : '₂'); };
+    const slotNameOf = (s, i) => { const k = i === 1 ? s.c1 : s.c2; return k === 'none' ? T(i === 1 ? STR.c1 : STR.c2) : (isLamp(k) ? 'L' : isMat(k) ? 'X' : 'R') + (i === 1 ? '₁' : '₂'); };
 
     function build(stage, controls) {
       svg = S('svg', { viewBox: '0 0 640 330', role: 'img', class: 'ray-svg lens-svg' });
@@ -279,6 +279,10 @@
       const AX = 170;
       line([[L, TOP], [AX - 15, TOP]]);
       meter(AX, TOP, 'A', aCol);
+      if (st.showFuse && st.fuse > 0) {
+        S('rect', { x: 92, y: TOP - 7, width: 36, height: 14, fill: 'var(--surface)', stroke: 'var(--wire, #333)', 'stroke-width': 2.5 }, svg);
+        if (!st.fuseBlown) line([[92, TOP], [128, TOP]]);
+      }
       txt(AX, TOP - 22, `${N(r.shownI, 1)} mA`, { fill: aCol });
       const names = [1, 2].map(i => slotNameOf(st, i));
       const lab = (x, y, i) => {
@@ -293,7 +297,7 @@
         line([[NL, Y1], [X - 40, Y1]]); line([[X + 40, Y1], [NR, Y1]]);
         line([[NL, Y2], [X - 40, Y2]]); line([[X + 40, Y2], [NR, Y2]]);
         line([[NR, Y1], [NR, BOT + 40], [L, BOT + 40], [L, BOT]]);
-        [[NL, Y1], [NL, Y2], [NR, Y2]].forEach(([x, y]) => S('circle', { cx: x, cy: y, r: 5, fill: 'var(--wire, #333)' }, svg));
+        [[NL, Y1], [NR, Y2]].forEach(([x, y]) => S('circle', { cx: x, cy: y, r: 5, fill: 'var(--wire, #333)' }, svg));
         part(st.c1, X, Y1, r.b1, st.blown[0]); part(st.c2, X, Y2, r.b2, st.blown[1]);
         lab(X, Y1 + 42, 1); lab(X, Y2 + 42, 2);
         P.s1 = [[X - 40, Y1], [X + 40, Y1], [X, Y1 - 38]];

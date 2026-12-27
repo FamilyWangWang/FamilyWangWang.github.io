@@ -139,7 +139,7 @@ Lab.lesson({
           q: { de: 'Welches T-Shirt ist in der Sommersonne angenehmer?', zh: '夏天在太阳下，穿哪件 T 恤更舒服？', en: 'Which T-shirt is more comfortable in the summer sun?' },
           options: [{ de: 'Ein weißes', zh: '白色的', en: 'A white one' }, { de: 'Ein schwarzes', zh: '黑色的', en: 'A black one' }, { de: 'Das ist egal.', zh: '都一样。', en: 'It makes no difference.' }],
           answer: 0,
-          explain: { de: 'Sonnenlicht ist vor allem sichtbares Licht. Weißer Stoff wirft es zum großen Teil zurück, schwarzer absorbiert es fast ganz. Im Versuch erreichte die schwarze Dose 34,6 °C, die weiße nur 25,4 °C.', zh: '阳光主要是可见光。白色布料把大部分阳光反射回去，黑色布料几乎全部吸收。实验中黑色罐子达到 34.6 °C，白色罐子只有 25.4 °C。', en: 'Sunlight is mainly visible light. White fabric reflects most of it, black fabric absorbs almost all of it. In the experiment the black can reached 34.6 °C, the white one only 25.4 °C.' }
+          explain: { de: 'Ein großer Teil der Sonnenstrahlung ist sichtbares Licht. Weißer Stoff wirft dieses zum großen Teil zurück, schwarzer absorbiert es fast ganz. Im Versuch erreichte die schwarze Dose 34,6 °C, die weiße nur 25,4 °C.', zh: '太阳辐射中很大一部分是可见光。白色布料把大部分可见光反射回去，黑色布料几乎全部吸收。实验中黑色罐子达到 34.6 °C，白色罐子只有 25.4 °C。', en: 'A large part of the Sun’s radiation is visible light. White fabric reflects most of that light, black fabric absorbs almost all of it. In the experiment the black can reached 34.6 °C, the white one only 25.4 °C.' }
         }
       ]
     }

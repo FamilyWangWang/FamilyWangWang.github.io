@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { mode: 'sky', slat: 50, lst: 0, trails: false, locked: ['slat', 'lst', 'trails'] },
+      sim: { mode: 'sky', slat: 50, lst: 0, trails: false, hide: true, locked: ['slat', 'lst', 'trails'] },
       text: {
         de: 'Für einen Beobachter sieht es so aus, als säßen alle Sterne auf einer riesigen Kugel um ihn herum: der **Himmelskugel**. Die Halbkugel über dem Horizont ist hier als durchsichtige Kuppel gezeichnet, du blickst nach Norden.\n\nWeil sich die Erde dreht, scheint sich die Himmelskugel in umgekehrter Richtung zu drehen, einmal am Tag. Ihre Drehachse zeigt auf den **[[himmelspol]]**, der fast genau beim Polarstern (Polaris) liegt. Der rote gestrichelte Kreis ist der Himmelsäquator, die Verlängerung des Erdäquators.\n\nEingezeichnet sind der Große Wagen, die Kassiopeia und der Orion.',
         zh: '对观察者来说，所有恒星看起来都镶嵌在环绕他的一个巨大球面上：这就是**天球**。地平线以上的半个天球在这里画成透明的穹顶，你正面朝北方。\n\n由于地球自转，天球看起来以相反的方向转动，每天一圈。它的转轴指向**[[himmelspol]]**，天极几乎正好在北极星附近。红色虚线圆是天赤道，即地球赤道的延伸。\n\n图中画出了北斗七星、仙后座和猎户座。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { mode: 'sky', slat: 50, lst: 0, trails: false, reset: true, locked: ['slat', 'trails'] },
+      sim: { mode: 'sky', slat: 50, lst: 0, trails: false, reset: true, hide: true, locked: ['slat', 'trails'] },
       text: {
         de: 'Lass die Zeit laufen: Stelle nacheinander mindestens vier verschiedene Uhrzeiten ein und beobachte den Großen Wagen und den Polarstern.',
         zh: '让时间流逝：依次调到至少四个不同的时间，观察北斗七星和北极星。',
@@ -23,9 +23,9 @@ Lab.lesson({
       },
       goal: s => s.seen.filter(x => x.startsWith('k:50:')).length >= 4,
       done: {
-        de: 'Der Große Wagen kreist gegen den Uhrzeigersinn um den Polarstern, der fast still steht. Alle Sterne gehen im Osten auf (rechts, wenn man nach Norden schaut, liegt Osten) und im Westen unter, wie die Sonne. (Die Simulation zeigt die Sterne auch tagsüber.)',
-        zh: '北斗七星绕着几乎不动的北极星逆时针转动。所有恒星都像太阳一样东升西落（面朝北方时，东在右边）。（模拟中白天也显示星星。）',
-        en: 'The Big Dipper circles anticlockwise around the Pole Star, which barely moves. All stars rise in the east (on the right when you face north) and set in the west, like the Sun. (The simulation also shows the stars in daytime.)'
+        de: 'Der Große Wagen kreist gegen den Uhrzeigersinn um den Polarstern, der fast still steht. Sterne weiter weg vom Pol gehen im Osten auf (rechts, wenn man nach Norden schaut, liegt Osten) und im Westen unter, wie die Sonne; Sterne nahe am Pol gehen nie unter. (Die Simulation zeigt die Sterne auch tagsüber.)',
+        zh: '北斗七星绕着几乎不动的北极星逆时针转动。离天极较远的恒星像太阳一样东升西落（面朝北方时，东在右边）；天极附近的恒星永不落下。（模拟中白天也显示星星。）',
+        en: 'The Big Dipper circles anticlockwise around the Pole Star, which barely moves. Stars farther from the pole rise in the east (on the right when you face north) and set in the west, like the Sun; stars near the pole never set. (The simulation also shows the stars in daytime.)'
       }
     },
     {
@@ -92,9 +92,9 @@ Lab.lesson({
       },
       goal: s => s.seen.some(x => x.startsWith('k:90:')),
       done: {
-        de: 'Der Himmelspol steht im Zenit, der Himmelsäquator fällt mit dem Horizont zusammen. Jeder Stern der Nordhalbkugel des Himmels kreist auf gleicher Höhe und ist immer sichtbar. Sterne südlich des Himmelsäquators sieht man dort nie, darum ist Orion halb versunken.',
-        zh: '天极位于天顶，天赤道与地平线重合。北天的每颗恒星都在同一高度上绕圈，永远可见。天赤道以南的恒星在那里永远看不到，所以猎户座有一半沉在下面。',
-        en: 'The celestial pole is at the zenith and the celestial equator coincides with the horizon. Every star of the northern sky circles at constant altitude and is always visible. Stars south of the celestial equator are never seen there, which is why Orion is half sunk.'
+        de: 'Der Himmelspol steht im Zenit, der Himmelsäquator fällt mit dem Horizont zusammen. Jeder Stern der Nordhalbkugel des Himmels kreist auf gleicher Höhe und ist immer sichtbar. Sterne südlich des Himmelsäquators sieht man dort nie, darum sieht man von Orion hier nur die beiden Schultersterne.',
+        zh: '天极位于天顶，天赤道与地平线重合。北天的每颗恒星都在同一高度上绕圈，永远可见。天赤道以南的恒星在那里永远看不到，所以这里只能看到猎户座肩部的两颗星。',
+        en: 'The celestial pole is at the zenith and the celestial equator coincides with the horizon. Every star of the northern sky circles at constant altitude and is always visible. Stars south of the celestial equator are never seen there, which is why only Orion\'s two shoulder stars are visible here.'
       }
     },
     {

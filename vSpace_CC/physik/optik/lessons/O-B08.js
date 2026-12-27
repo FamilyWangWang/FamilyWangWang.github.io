@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { mode: 'prism', filter: 'none', locked: ['filter'] },
+      sim: { mode: 'prism', filter: 'none', hide: true, locked: ['filter'] },
       text: {
         de: 'Sonnenlicht und das Licht einer Glühlampe nennen wir **weiß**. Aber ist weißes Licht wirklich „eine“ Farbe?\n\nIsaac Newton hat das um 1670 untersucht: Er ließ einen schmalen Lichtstrahl durch ein **[[prisma]]** aus Glas fallen – genau wie hier im abgedunkelten Raum.',
         zh: '太阳光和白炽灯的光，我们叫它**白光**。可白光真的只是“一种”颜色吗？\n\n牛顿在 1670 年前后研究过这个问题：他让一束很窄的光穿过一块玻璃**[[prisma]]**——就像这里暗室里的实验一样。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['filter'] },
+      sim: { hide: true, locked: ['filter'] },
       text: {
         de: 'Was siehst du auf dem Schirm hinter dem Prisma?',
         zh: '棱镜后面的光屏上会出现什么？',

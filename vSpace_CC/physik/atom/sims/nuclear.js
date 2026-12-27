@@ -294,7 +294,7 @@
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
         if (!('cols' in cfg)) st.cols = null;
-        if (st.mode !== prev) { st.last = null; st.busy = 0; }
+        if (st.mode !== prev || (st.last && ['theta', 'gate', 'src', 'abs', 'r'].some(k => k in st.last && st.last[k] !== st[k]))) { st.last = null; st.busy = 0; }
         update(true);
       },
       set(k, v) {

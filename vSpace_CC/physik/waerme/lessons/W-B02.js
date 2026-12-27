@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { l0: 0.3, T: 80, locked: ['mode', 'mat', 'l0', 'T', 'record'] },
+      sim: { l0: 0.3, T: 20, locked: ['mode', 'mat', 'l0', 'T', 'record'] },
       text: {
         de: 'Jetzt sitzt die Klemme nur **30 cm** vor der Messuhr – das Rohrstück, das sich zur Messuhr hin ausdehnt, ist halb so lang. Wie stark verlängert es sich bei 80 °C?',
         zh: '现在夹子离百分表只有 **30 cm**——向百分表方向膨胀的那段管子只有原来的一半长。加热到 80 °C 时它伸长多少？',
@@ -47,9 +47,9 @@ Lab.lesson({
       type: 'task',
       sim: { locked: ['mode', 'mat', 'l0'] },
       text: {
-        de: 'Trage den Wert für **30 cm bei 80 °C** ein.',
-        zh: '记录 **30 cm、80 °C** 时的读数。',
-        en: 'Record the value for **30 cm at 80 °C**.'
+        de: 'Erwärme das Wasser auf **80 °C** und trage den Wert für **30 cm** ein.',
+        zh: '把水加热到 **80 °C**，记录 **30 cm** 时的读数。',
+        en: 'Heat the water to **80 °C** and record the value for **30 cm**.'
       },
       goal: s => s.records.some(r => r.mat === 'al' && r.l0 === 0.3 && r.T === 80),
       done: {

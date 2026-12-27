@@ -93,7 +93,7 @@ Lab.lesson({
       sim: { mode: 'parallel', n: 2, closed: true, meters: false, locked: ['mode', 'n', 'meters', 'bulbs'] },
       text: {
         de: 'Jetzt die **Parallelschaltung**: Jede Lampe hat ihren **eigenen Weg** – einen eigenen [[zweig]] – zum Netzgerät.\n\nAn den [[knoten]] (die dicken Punkte) teilt sich der Strom auf und fließt danach wieder zusammen. Achte auf die blauen Punkte: In der [[hauptleitung]] zum Netzgerät laufen sie schneller als in den Zweigen.',
-        zh: '现在看**并联电路**：每个灯泡都有**自己的一条路**——自己的[[zweig]]——通到电源。\n\n在[[knoten]]（粗黑点）处电流分开，之后又汇合在一起。注意看蓝色小点：在通往电源的[[hauptleitung]]里，它们比在支路里跑得更快。',
+        zh: '现在看**并联电路**：每个灯泡都有**自己的一条路**——自己的[[zweig]]——通到电源。\n\n在[[knoten]]（大圆点）处电流分开，之后又汇合在一起。注意看蓝色小点：在通往电源的[[hauptleitung]]里，它们比在支路里跑得更快。',
         en: 'Now the **parallel circuit**: each bulb has its **own path** – its own [[zweig]] – to the power supply.\n\nAt the [[knoten]] (the big dots) the current splits up and later joins again. Watch the blue dots: in the [[hauptleitung]] to the power supply they move faster than in the branches.'
       }
     },

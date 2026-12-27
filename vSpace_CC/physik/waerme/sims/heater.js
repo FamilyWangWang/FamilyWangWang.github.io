@@ -42,6 +42,7 @@
     liquid: { de: 'flüssig', zh: '液态', en: 'liquid' },
     boiling:{ de: 'siedet', zh: '正在沸腾', en: 'boiling' },
     stopOil:{ de: 'Bei 120 °C abgeschaltet (Öl nicht überhitzen).', zh: '在 120 °C 时自动断开（油不能过热）。', en: 'Switched off at 120 °C (do not overheat oil).' },
+    stopAt: { de: 'Automatisch abgeschaltet: Zieltemperatur erreicht.', zh: '已自动断开：达到目标温度。', en: 'Switched off automatically: target temperature reached.' },
     stopBoil:{ de: 'Abgeschaltet: ein Viertel des Wassers ist verdampft.', zh: '已自动断开：四分之一的水已经汽化。', en: 'Switched off: a quarter of the water has boiled away.' },
     energy: { de: 'Energiemessgerät', zh: '电能表', en: 'Energy meter' },
     thermo: { de: 'Thermometer', zh: '温度计', en: 'Thermometer' },
@@ -124,6 +125,7 @@
         compute();
         if (st.sub === 'oil' && st.res.T >= OIL_MAX) { st.on = false; st.stopped = 'oil'; }
         if (st.res.phase === 'boiling' && st.res.frac >= BOIL_STOP) { st.on = false; st.stopped = 'boil'; }
+        if (st.stopAt && st.res.phase === 'liquid' && st.res.T >= st.stopAt) { st.on = false; st.stopped = 'target'; }
         const last = st.curve[st.curve.length - 1];
         const step = Math.max(1, tAxis() / 300);
         if (st.t - last[0] >= step || !st.on) st.curve.push([st.t, st.res.T]);
@@ -184,7 +186,7 @@
       readout.textContent = `t = ${N(st.t, 0)} s  ·  ${T_(STR.thermo)}: T = ${N(r.Tshown, 1)} °C  ·  ${T_(STR.energy)}: E = ${N(r.E, 2)} kJ  ·  ΔT = ${N(r.dT, 1)} K`;
       runBtn.textContent = T_(st.on ? STR.off : STR.on);
       resetBtn.textContent = T_(STR.reset);
-      note.textContent = st.stopped === 'oil' ? T_(STR.stopOil) : st.stopped === 'boil' ? T_(STR.stopBoil) : '';
+      note.textContent = st.stopped === 'oil' ? T_(STR.stopOil) : st.stopped === 'boil' ? T_(STR.stopBoil) : st.stopped === 'target' ? T_(STR.stopAt) : '';
       note.style.display = st.stopped ? '' : 'none';
       recBtn.textContent = '＋ ' + T_(STR.record);
       clrBtn.textContent = T_(STR.clear);

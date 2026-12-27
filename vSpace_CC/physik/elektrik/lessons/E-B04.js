@@ -31,7 +31,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['mode', 'n', 'meters', 'meter', 'switch', 'bulbs'] },
+      sim: { meterAt: 'A', closed: true, hideFlow: true, locked: ['mode', 'n', 'meters', 'meter', 'switch', 'bulbs'] },
       text: {
         de: 'Der Strom fließt von A aus durch L2, dann durch L1 und schließlich zum Minuspol. Was misst du **hinter** den Lampen, an der Messstelle **C**?',
         zh: '电流从 A 出发，先流过 L2，再流过 L1，最后回到负极。在灯泡**后面**的测量点 **C**，你会测到多少？',
@@ -71,7 +71,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['mode', 'n', 'meters', 'meter', 'switch', 'bulbs'] },
+      sim: { hideFlow: true, locked: ['mode', 'n', 'meters', 'meter', 'switch', 'bulbs'] },
       text: {
         de: 'Wie hängen die Stromstärke **I** in der Hauptleitung und die Ströme **I₁** und **I₂** in den Zweigen zusammen?',
         zh: '干路电流 **I** 和两条支路的电流 **I₁**、**I₂** 之间有什么关系？',
@@ -101,7 +101,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { meterAt: 'b1', locked: ['mode', 'n', 'meters', 'meter', 'switch', 'bulbs'] },
+      sim: { meterAt: 'b1', measured: {}, locked: ['mode', 'n', 'meters', 'meter', 'switch', 'bulbs'] },
       text: {
         de: 'Das Amperemeter misst jetzt **I₁**. Was zeigt es, wenn du die Lampe **L2** herausdrehst? (Das Netzgerät hält seine Spannung.)',
         zh: '电流表现在测的是 **I₁**。如果把灯泡 **L2** 拧下来，电流表会显示多少？（电源电压保持不变。）',

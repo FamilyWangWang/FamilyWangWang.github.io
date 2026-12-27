@@ -13,7 +13,7 @@ Zuerst schwingt E nur in x-Richtung (Ax = 1, Ay = 0): Die Anzeige meldet „line
 
 Danach hast du zwei gleich starke Komponenten in x und y überlagert (Ax = Ay = 1) und Δφ = 0 gelassen. Die Spitze von E läuft auf einer Geraden unter **45°** hin und her. Die beiden Komponenten wachsen und schrumpfen gemeinsam.
 
-Schließlich hast du die y-Komponente um eine Viertelperiode verschoben, Δφ = 90°. Die Anzeige meldet „zirkular polarisiert“: Die Spitze von E läuft auf einem Kreis, in der Welle bildet sie eine Schraube. Andere Werte von Δφ (der Regler springt in 15°-Schritten) oder ungleiche Amplituden (Schritte von 0,25) gaben eine Ellipse. Mit Δφ = 180° und Ax = Ay wird es wieder eine Gerade, jetzt unter **135°**.
+Schließlich hast du die y-Komponente um eine Viertelperiode verschoben, Δφ = 90°. Die Anzeige meldet „zirkular polarisiert“: Die Spitze von E läuft auf einem Kreis, in der Welle bildet sie eine Schraube. Andere Werte von Δφ zwischen 0° und 180° (der Regler springt in 15°-Schritten) oder, bei Δφ = 90°, ungleiche Amplituden (Schritte von 0,25) geben eine Ellipse. Mit Δφ = 180° und Ax = Ay wird es wieder eine Gerade, jetzt unter **135°**.
 
 <table><tr><th>Ax</th><th>Ay</th><th>Δφ</th><th>Bahn der E-Spitze</th></tr><tr><td>1</td><td>0</td><td>beliebig</td><td>Gerade, 0°</td></tr><tr><td>0</td><td>1</td><td>beliebig</td><td>Gerade, 90°</td></tr><tr><td>1</td><td>1</td><td>0°</td><td>Gerade, 45°</td></tr><tr><td>1</td><td>1</td><td>180°</td><td>Gerade, 135°</td></tr><tr><td>1</td><td>1</td><td>90°</td><td>Kreis</td></tr><tr><td>0,75</td><td>1</td><td>45°</td><td>Ellipse</td></tr></table>`,
     zh: `实验室的布置是固定的：波沿 **z 方向**传播，x 水平，y 向上。E 为红色，B 为蓝色。传播路径末端有一块深色屏幕，显示 E 矢量末端所走的轨迹——迎着波看，波向你迎面而来。
@@ -22,7 +22,7 @@ Schließlich hast du die y-Komponente um eine Viertelperiode verschoben, Δφ = 
 
 接着你把 x 和 y 两个同样强的分量叠加（Ax = Ay = 1），Δφ 保持为 0。E 的末端沿一条 **45°** 的直线来回运动。两个分量同时增大、同时减小。
 
-最后你把 y 分量移动四分之一周期，即 Δφ = 90°。读数显示“圆偏振”：E 的末端沿圆周运动，在空间中形成一条螺旋线。其他的 Δφ（滑块以 15° 为步长）或不相等的振幅（步长 0.25）给出椭圆。Ax = Ay 且 Δφ = 180° 时又得到一条直线，这次是 **135°**。
+最后你把 y 分量移动四分之一周期，即 Δφ = 90°。读数显示“圆偏振”：E 的末端沿圆周运动，在空间中形成一条螺旋线。0° 与 180° 之间的其他 Δφ（滑块以 15° 为步长），或 Δφ = 90° 时不相等的振幅（步长 0.25），给出椭圆。Ax = Ay 且 Δφ = 180° 时又得到一条直线，这次是 **135°**。
 
 <table><tr><th>Ax</th><th>Ay</th><th>Δφ</th><th>E 末端的轨迹</th></tr><tr><td>1</td><td>0</td><td>任意</td><td>直线，0°</td></tr><tr><td>0</td><td>1</td><td>任意</td><td>直线，90°</td></tr><tr><td>1</td><td>1</td><td>0°</td><td>直线，45°</td></tr><tr><td>1</td><td>1</td><td>180°</td><td>直线，135°</td></tr><tr><td>1</td><td>1</td><td>90°</td><td>圆</td></tr><tr><td>0.75</td><td>1</td><td>45°</td><td>椭圆</td></tr></table>`,
     en: `The lab has a fixed set-up: the wave travels in the **z direction**, x points horizontally, y upwards. E is red, B blue. At the end of the path a dark screen shows the path traced by the tip of E – seen head-on, the wave coming towards you.
@@ -31,7 +31,7 @@ First E oscillates only in the x direction (Ax = 1, Ay = 0): the readout says "l
 
 Next you superposed two equally strong components in x and y (Ax = Ay = 1) and left Δφ = 0. The tip of E moves back and forth along a line at **45°**. The two components grow and shrink together.
 
-Finally you shifted the y component by a quarter period, Δφ = 90°. The readout says "circularly polarised": the tip of E runs round a circle, and in the wave it forms a helix. Other values of Δφ (the slider moves in steps of 15°) or unequal amplitudes (steps of 0.25) gave an ellipse. With Δφ = 180° and Ax = Ay you get a line again, now at **135°**.
+Finally you shifted the y component by a quarter period, Δφ = 90°. The readout says "circularly polarised": the tip of E runs round a circle, and in the wave it forms a helix. Other values of Δφ between 0° and 180° (the slider moves in steps of 15°), or unequal amplitudes at Δφ = 90° (steps of 0.25), give an ellipse. With Δφ = 180° and Ax = Ay you get a line again, now at **135°**.
 
 <table><tr><th>Ax</th><th>Ay</th><th>Δφ</th><th>path of the tip of E</th></tr><tr><td>1</td><td>0</td><td>any</td><td>line, 0°</td></tr><tr><td>0</td><td>1</td><td>any</td><td>line, 90°</td></tr><tr><td>1</td><td>1</td><td>0°</td><td>line, 45°</td></tr><tr><td>1</td><td>1</td><td>180°</td><td>line, 135°</td></tr><tr><td>1</td><td>1</td><td>90°</td><td>circle</td></tr><tr><td>0.75</td><td>1</td><td>45°</td><td>ellipse</td></tr></table>`
   },

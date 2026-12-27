@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { g: 20, b2: 32, z2: 6, ez: 14, rays: false, records: [], locked: ['g', 'b2', 'z2', 'ez', 'rays', 'record'] },
+      sim: { g: 20, b2: 32, z2: 6, ez: 14, rays: false, hideImg: true, records: [], locked: ['g', 'b2', 'z2', 'ez', 'rays', 'record'] },
       text: {
         de: 'Wenn du in einen Spiegel schaust, scheint dein Spiegelbild **hinter** dem Spiegel zu stehen. Aber wo genau?\n\nHinter einen echten Spiegel kann man nicht greifen. Darum nehmen wir eine **Glasscheibe**: Sie spiegelt ein wenig – und man kann trotzdem hindurchsehen.\n\nVor der Scheibe brennt **Kerze 1**. Hinter der Scheibe steht eine gleich große, **nicht brennende Kerze 2**. In der Scheibe siehst du das Spiegelbild der brennenden Kerze.',
         zh: '照镜子时，镜子里的像好像站在镜子**后面**。可它到底在哪里呢？\n\n真正的镜子后面是摸不到的。所以我们用一块**玻璃板**：它能反射一点光，同时又能看穿它。\n\n玻璃板前面点着**蜡烛 1**，玻璃板后面放着一支一样大、**没点燃的蜡烛 2**。在玻璃板里，你能看到点燃的那支蜡烛的像。',
@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['g', 'b2', 'z2', 'ez', 'rays', 'record'] },
+      sim: { hideImg: true, locked: ['g', 'b2', 'z2', 'ez', 'rays', 'record'] },
       text: {
         de: 'Kerze 1 steht 20 cm vor der Scheibe. Wo erscheint ihr Spiegelbild?',
         zh: '蜡烛 1 在玻璃板前 20 cm。它的像出现在哪里？',
@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['g', 'ez', 'rays', 'record'] },
+      sim: { hideImg: true, locked: ['g', 'ez', 'rays', 'record'] },
       text: {
         de: 'Schiebe **Kerze 2** (im 3D-Bild ziehen oder Schieberegler) so lange, bis sie zu brennen **scheint** – bis also das Spiegelbild der Flamme genau auf ihrem Docht sitzt.',
         zh: '移动**蜡烛 2**（在 3D 画面里拖动或用滑块），直到它**看起来**被点燃了——也就是火焰的像正好落在它的烛芯上。',
@@ -45,7 +45,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { records: [], locked: ['ez', 'rays'] },
+      sim: { hideImg: true, records: [], locked: ['ez', 'rays'] },
       text: {
         de: 'Prüfe das mit anderen Abständen: Stelle Kerze 1 auf **mindestens 3 verschiedene** Abstände, suche jeweils den Ort des Bildes mit Kerze 2 und trage das Ergebnis mit „Messwert eintragen“ ein.',
         zh: '换几个距离验证一下：把蜡烛 1 放在**至少 3 个不同的**距离上，每次都用蜡烛 2 找到像的位置，然后点“记录这组数据”。',
@@ -75,7 +75,7 @@ Lab.lesson({
         zh: '把**观察者**（眼睛）向旁边移动。像会跟着移动吗？',
         en: 'Move the **observer** (the eye) sideways. Does the mirror image move along?'
       },
-      goal: s => Math.abs(s.ez - 14) >= 15,
+      goal: s => Math.abs(s.ez - 14) >= 11,
       done: {
         de: 'Nein! Die Reflexionsstellen auf der Scheibe verschieben sich, aber alle gestrichelten Verlängerungen treffen sich **immer am selben Punkt**. Darum sehen alle Personen im Raum das Spiegelbild am gleichen Ort.',
         zh: '不会！玻璃板上的反射点移动了，但所有虚线延长线**始终相交于同一点**。所以房间里的每个人看到的像都在同一个位置。',

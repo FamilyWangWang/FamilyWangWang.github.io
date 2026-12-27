@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { mode: 'day', utc: 12, locked: ['utc'] },
+      sim: { mode: 'day', utc: 0, locked: ['utc'] },
       text: {
         de: 'Die Erde dreht sich in 24 Stunden einmal um ihre Achse, von West nach Ost. Die Hälfte, die gerade zur Sonne zeigt, hat Tag, die andere Hälfte Nacht. Die Grenze dazwischen wandert so über die Erde.\n\nWir betrachten die Erde zur **Tagundnachtgleiche** (um den 21. März oder 23. September): Dann ist es überall auf der Erde 12 Stunden hell. Die Sonne geht um 6 Uhr Ortszeit auf und um 18 Uhr unter.\n\nDie Weltzeit **UTC** ist die Uhrzeit am Nullmeridian durch Greenwich (London).',
         zh: '地球每 24 小时绕自己的轴自西向东转一圈。朝向太阳的那一半是白天，另一半是黑夜。昼夜分界线就这样在地球上移动。\n\n我们观察**春分或秋分**（3月21日或9月23日前后）时的地球：这时地球上各处都有 12 小时白昼。太阳在当地时间 6 时升起，18 时落下。\n\n世界时 **UTC** 是经过格林尼治（伦敦）的本初子午线上的时间。',

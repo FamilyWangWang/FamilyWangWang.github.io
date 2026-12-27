@@ -13,21 +13,21 @@ Lab.deep({
 
 Von Zeile zu Zeile wurde der Abstand verdoppelt, und jedes Mal sank der Pegel um 6 dB. Dreimal verdoppelt (1 m → 8 m) macht 3 · 6 dB = 18 dB weniger: 90 dB − 18 dB ≈ 72 dB. Der Pegel hat sich also **nicht** halbiert, und er ist auch nicht „90 dB geteilt durch 8“.
 
-Danach standen **zwei** gleiche Lautsprecher nebeneinander, unabhängig voneinander. In 1 m Abstand zeigte der Messer 93,0 dB, nicht 180 dB. Zuletzt hast du mit zwei Lautsprechern in 1 m Abstand die Schutzmaßnahmen getestet: Mit der Lärmschutzwand (−15 dB) waren es 78,0 dB, mit Gehörschutz (−25 dB) 68,0 dB. Beide Werte liegen unter 85 dB. Als Faustregel schädigt Lärm ab etwa 85 dB das Gehör, wenn man ihm über Jahre täglich viele Stunden ausgesetzt ist. Im Alltag misst man meist in dB(A): Diese Messung gewichtet die Töne so, wie das Ohr sie empfindet. Das Labor rechnet vereinfacht in dB.`,
+Danach standen **zwei** gleiche Lautsprecher nebeneinander, unabhängig voneinander. In 1 m Abstand zeigte der Messer 93,0 dB, nicht 180 dB. Zuletzt hast du mit zwei Lautsprechern in 2 m Abstand (ohne Schutz 87,0 dB) die Schutzmaßnahmen getestet: Mit der Lärmschutzwand (−15 dB) waren es 72,0 dB, mit Gehörschutz (−25 dB) 62,0 dB. Beide Werte liegen unter 85 dB. Als Faustregel schädigt Lärm ab etwa 85 dB das Gehör, wenn man ihm über Jahre täglich viele Stunden ausgesetzt ist. Im Alltag misst man meist in dB(A): Diese Messung gewichtet die Töne so, wie das Ohr sie empfindet. Das Labor rechnet vereinfacht in dB.`,
     zh: `实验在一大片草地上进行，附近没有会把声音反射回来的墙。一个扬声器在 1 m 处产生 90 dB。移动人头模型时，耳朵里的[[schallpegelmesser]]显示：
 
 <table><tr><th>距离 r</th><th>声级 L</th></tr><tr><td>1 m</td><td>90.0 dB</td></tr><tr><td>2 m</td><td>84.0 dB</td></tr><tr><td>4 m</td><td>78.0 dB</td></tr><tr><td>8 m</td><td>71.9 dB</td></tr></table>
 
 每往下一行，距离就加倍一次，声级每次都降低 6 dB。加倍三次（1 m → 8 m）就是 3 · 6 dB = 18 dB：90 dB − 18 dB ≈ 72 dB。声级**没有**减半，也不是“90 dB 除以 8”。
 
-然后把**两个**相同的扬声器并排放置，它们彼此独立。在 1 m 处，测量仪显示 93.0 dB，而不是 180 dB。最后你用两个扬声器在 1 m 处试验了防护措施：有隔音墙（−15 dB）时是 78.0 dB，戴护耳器（−25 dB）时是 68.0 dB。两个值都低于 85 dB。经验规则是：如果多年每天长时间处在约 85 dB 以上的噪声中，听力就会受损。日常生活中人们多用 dB(A) 来测量，它按耳朵的感受方式给不同音调加权。实验室为简化起见只用 dB 计算。`,
+然后把**两个**相同的扬声器并排放置，它们彼此独立。在 1 m 处，测量仪显示 93.0 dB，而不是 180 dB。最后你用两个扬声器在 2 m 处（无防护时 87.0 dB）试验了防护措施：有隔音墙（−15 dB）时是 72.0 dB，戴护耳器（−25 dB）时是 62.0 dB。两个值都低于 85 dB。经验规则是：如果多年每天长时间处在约 85 dB 以上的噪声中，听力就会受损。日常生活中人们多用 dB(A) 来测量，它按耳朵的感受方式给不同音调加权。实验室为简化起见只用 dB 计算。`,
     en: `The experiment took place on a large meadow, without walls that throw the sound back. A loudspeaker produced 90 dB at 1 m. The [[schallpegelmesser]] in the ear of the dummy head showed, as you moved it:
 
 <table><tr><th>distance r</th><th>level L</th></tr><tr><td>1 m</td><td>90.0 dB</td></tr><tr><td>2 m</td><td>84.0 dB</td></tr><tr><td>4 m</td><td>78.0 dB</td></tr><tr><td>8 m</td><td>71.9 dB</td></tr></table>
 
 From row to row the distance was doubled, and each time the level dropped by 6 dB. Doubled three times (1 m → 8 m) gives 3 · 6 dB = 18 dB less: 90 dB − 18 dB ≈ 72 dB. So the level did **not** halve, and it is not "90 dB divided by 8" either.
 
-Then **two** identical loudspeakers stood side by side, independent of each other. At 1 m the meter showed 93.0 dB, not 180 dB. Finally you tested the protective measures with two loudspeakers at 1 m: with the noise barrier (−15 dB) it was 78.0 dB, with ear defenders (−25 dB) 68.0 dB. Both values are below 85 dB. As a rule of thumb, noise damages hearing from about 85 dB if you are exposed to it for many hours a day over years. In everyday life the level is usually measured in dB(A): this weights the tones the way the ear senses them. The lab calculates in plain dB for simplicity.`
+Then **two** identical loudspeakers stood side by side, independent of each other. At 1 m the meter showed 93.0 dB, not 180 dB. Finally you tested the protective measures with two loudspeakers at 2 m (87.0 dB without protection): with the noise barrier (−15 dB) it was 72.0 dB, with ear defenders (−25 dB) 62.0 dB. Both values are below 85 dB. As a rule of thumb, noise damages hearing from about 85 dB if you are exposed to it for many hours a day over years. In everyday life the level is usually measured in dB(A): this weights the tones the way the ear senses them. The lab calculates in plain dB for simplicity.`
   },
   why: {
     de: `**Warum sinkt der Pegel mit dem Abstand?** Der Lautsprecher strahlt seine Schallleistung in alle Richtungen ab. Im Abstand r verteilt sie sich auf eine Kugelfläche, und die wächst mit r². Bei doppeltem Abstand ist die Fläche 4-mal so groß, jeder Quadratzentimeter bekommt nur noch ein Viertel der Leistung. Ein Viertel entspricht 6 dB weniger (genauer 6,02 dB). Das gilt im freien Feld für eine kleine Schallquelle, also ohne Wände und Echos vom Boden.
@@ -75,17 +75,17 @@ Perception follows another rule of thumb: at medium levels a sound 10 dB higher 
 
 **Zwei Lautsprecher, 1 m:** lg(2) ≈ 0,301, also 10 · 0,301 ≈ 3,01 dB. Mit lg(1) = 0 folgt L = 90 dB + 3,01 dB = **93,0 dB**.
 
-**Zwei Lautsprecher, Wand:** L = 93,01 dB − 15 dB = **78,0 dB**. Mit Gehörschutz: 93,01 dB − 25 dB = **68,0 dB**.`,
+**Zwei Lautsprecher, 2 m, Wand:** Ohne Schutz sind es 93,01 dB − 6,02 dB = 86,99 dB. Mit Wand: 86,99 dB − 15 dB = **72,0 dB**. Mit Gehörschutz: 86,99 dB − 25 dB = **62,0 dB**.`,
       zh: `**8 m，一个扬声器：** lg(8) ≈ 0.903，所以 20 · 0.903 ≈ 18.06 dB。L = 90 dB − 18.06 dB = **71.9 dB**，与测量仪一致。
 
 **两个扬声器，1 m：** lg(2) ≈ 0.301，所以 10 · 0.301 ≈ 3.01 dB。因为 lg(1) = 0，得 L = 90 dB + 3.01 dB = **93.0 dB**。
 
-**两个扬声器，有墙：** L = 93.01 dB − 15 dB = **78.0 dB**。戴护耳器：93.01 dB − 25 dB = **68.0 dB**。`,
+**两个扬声器，2 m，有墙：** 无防护时是 93.01 dB − 6.02 dB = 86.99 dB。有墙：86.99 dB − 15 dB = **72.0 dB**。戴护耳器：86.99 dB − 25 dB = **62.0 dB**。`,
       en: `**8 m, one loudspeaker:** lg(8) ≈ 0.903, so 20 · 0.903 ≈ 18.06 dB. L = 90 dB − 18.06 dB = **71.9 dB**, as on the meter.
 
 **Two loudspeakers, 1 m:** lg(2) ≈ 0.301, so 10 · 0.301 ≈ 3.01 dB. With lg(1) = 0 this gives L = 90 dB + 3.01 dB = **93.0 dB**.
 
-**Two loudspeakers, wall:** L = 93.01 dB − 15 dB = **78.0 dB**. With ear defenders: 93.01 dB − 25 dB = **68.0 dB**.`
+**Two loudspeakers, 2 m, wall:** without protection it is 93.01 dB − 6.02 dB = 86.99 dB. With the wall: 86.99 dB − 15 dB = **72.0 dB**. With ear defenders: 86.99 dB − 25 dB = **62.0 dB**.`
     },
     deeper: {
       de: 'Woher kommen 6 dB und 3 dB? Ein Pegelunterschied ist ΔL = 10 · lg(P₂ / P₁), mit dem Verhältnis P₂ / P₁ der Schallleistungen oder Intensitäten. Verdoppelung der Leistung: 10 · lg 2 ≈ 3,01 dB. Verdoppelung des Abstands: Die Intensität sinkt auf ein Viertel, also −10 · lg 4 = −20 · lg 2 ≈ −6,02 dB. Deshalb steht vor dem Abstand der Faktor 20, vor n der Faktor 10.',
@@ -196,8 +196,10 @@ The next lesson is about sound we cannot hear at all: in **ultrasound** (lesson 
     { v: 78.0, calc: () => Math.round((90 - 20 * Math.log10(4)) * 10) / 10, note: 'L at 4 m' },
     { v: 71.9, calc: () => Math.round((90 - 20 * Math.log10(8)) * 10) / 10, note: 'L at 8 m' },
     { v: 93.0, calc: () => Math.round((90 + 10 * Math.log10(2)) * 10) / 10, note: 'L two speakers 1 m' },
-    { v: 78.0, calc: () => Math.round((90 + 10 * Math.log10(2) - 15) * 10) / 10, note: 'L wall' },
-    { v: 68.0, calc: () => Math.round((90 + 10 * Math.log10(2) - 25) * 10) / 10, note: 'L ear defenders' },
+    { v: 72.0, calc: () => Math.round((90 + 10 * Math.log10(2) - 20 * Math.log10(2) - 15) * 10) / 10, note: 'L wall at 2 m' },
+    { v: 86.99, calc: () => 90 + 10 * Math.log10(2) - 20 * Math.log10(2), note: 'L two speakers 2 m' },
+    { v: 6.02, calc: () => 20 * Math.log10(2), note: 'doubling of the distance' },
+    { v: 62.0, calc: () => Math.round((90 + 10 * Math.log10(2) - 20 * Math.log10(2) - 25) * 10) / 10, note: 'L ear defenders at 2 m' },
     { v: 18, calc: () => 3 * 6, note: 'three doublings of distance' },
     { v: 72, calc: () => 90 - 18, note: 'rounded level at 8 m', approx: true },
     { v: 18.06, calc: () => 20 * Math.log10(8), note: '20 lg 8' },

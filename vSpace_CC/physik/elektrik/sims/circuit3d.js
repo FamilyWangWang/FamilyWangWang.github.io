@@ -611,6 +611,7 @@ function createView(container, flat, opts = {}) {
       if (st.meters && present) lab.html = `<strong>${name}</strong><span>${I18N.num(sol.Ib[i], 2)} A</span><span>${I18N.num(sol.Ub[i], 1)} V</span>`;
       else lab.html = `<strong>${name}</strong>`;
     });
+    dots.visible = !st.hideFlow;
     psu.setDisplay(st.U, sol.I);
     if (meter) meter.setValue(sol.meterI || 0, !!st.meterAt);
   }

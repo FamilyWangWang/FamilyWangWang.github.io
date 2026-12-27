@@ -108,11 +108,11 @@ function makeFlat(init) {
       s.el('polyline', { points: pts.join(' '), style: 'fill:none;stroke:#b07c14;stroke-width:1.8' });
       if (!st.hide) s.el('circle', { cx: px(st.U), cy: py(diodeI(st.U)), r: 4, style: 'fill:#c44832;stroke:#fff' });
     } else if (st.mode === 'trans') {
-      const X0 = 40, Y0 = 160, W = 230, H = 130, ibMax = 0.7e-3, px = i => X0 + W * i / ibMax, py = i => Y0 - H * i / 0.11;
+      const X0 = 40, Y0 = 160, W = 230, H = 130, ibMax = 1.2e-3, px = i => X0 + W * i / ibMax, py = i => Y0 - H * i / 0.11;
       s.txt(150, 16, T(STR.skT), 10, 'middle', 'var(--muted)', 600);
       s.el('line', { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: 'stroke:var(--muted)' });
       s.el('line', { x1: X0, y1: Y0, x2: X0, y2: Y0 - H - 6, style: 'stroke:var(--muted)' });
-      [0.2, 0.4, 0.6].forEach(m => s.txt(px(m / 1000), Y0 + 12, N(m, 1) + ' mA', 8, 'middle', 'var(--muted)', 600));
+      [0.2, 0.4, 0.6, 0.8, 1].forEach(m => s.txt(px(m / 1000), Y0 + 12, N(m, 1) + ' mA', 8, 'middle', 'var(--muted)', 600));
       [50, 100].forEach(m => s.txt(X0 - 4, py(m / 1000) + 3, m + ' mA', 7.5, 'end', 'var(--muted)', 600));
       s.txt(X0 + W, Y0 - 4, 'I_B', 9, 'end', 'var(--muted)', 700); s.txt(X0 + 5, Y0 - H, 'I_C', 9, 'start', 'var(--muted)', 700);
       s.el('polyline', { points: `${px(0)},${py(0)} ${px(ICMAX / BETA)},${py(ICMAX)} ${px(ibMax)},${py(ICMAX)}`, style: 'fill:none;stroke:#b07c14;stroke-width:1.8' });

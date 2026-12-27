@@ -6,7 +6,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { topo: 'series', topos: ['series'], c1: 'r100', c2: 'r50', comps: ['r50', 'r100', 'r200'], U: 12, vAt: 'both', cols: ['circ', 'U', 'I', 'R'], records: [], locked: ['topo', 'c1', 'c2', 'U', 'vAt', 'record'] },
+      sim: { topo: 'series', topos: ['series'], c1: 'r100', c2: 'r50', comps: ['r50', 'r100', 'r200'], U: 0, vAt: 'both', cols: ['circ', 'U', 'I', 'R'], records: [], locked: ['topo', 'c1', 'c2', 'U', 'vAt', 'record'] },
       text: {
         de: 'Zwei Widerstände kann man hintereinander ([[reihe]]) oder nebeneinander ([[parallel]]) schalten. Für das Netzgerät wirken beide zusammen wie **ein einziger** Widerstand – der [[ersatzwiderstand]] R.\n\nIhn misst man genau wie in der letzten Stunde: Spannung U am Netzgerät und Strom I in der Hauptleitung, dann\n\n<span class="formula">R = U / I</span>\n\nIm Bild sind ein 100-Ω- und ein 50-Ω-Widerstand in Reihe geschaltet.',
         zh: '两个电阻可以一个接一个地连接（[[reihe]]），也可以并排连接（[[parallel]]）。对电源来说，两个电阻合起来就像**一个**电阻——这就是[[ersatzwiderstand]] R。\n\n测量方法和上一课一样：测出电源电压 U 和干路电流 I，然后\n\n<span class="formula">R = U / I</span>\n\n画面中一个 100 Ω 电阻和一个 50 Ω 电阻串联。',
@@ -29,7 +29,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['topo', 'U', 'vAt'] },
+      sim: { U: 12, locked: ['topo', 'U', 'vAt'] },
       text: {
         de: 'Trage die Messwerte für **100 Ω + 50 Ω** ein. Stecke dann in Halter 2 ebenfalls **100 Ω** und trage auch **100 Ω + 100 Ω** ein.',
         zh: '记录 **100 Ω + 50 Ω** 的测量值。然后在支架 2 中也换上 **100 Ω**，再记录 **100 Ω + 100 Ω** 的数据。',
@@ -71,7 +71,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { topo: 'parallel', topos: ['parallel'], c1: 'r100', c2: 'r100', U: 12, vAt: 'src', records: [], cols: ['circ', 'U', 'I', 'R'], locked: ['topo', 'c1', 'c2', 'U', 'vAt', 'record'] },
+      sim: { topo: 'parallel', topos: ['parallel'], c1: 'r100', c2: 'r100', U: 0, vAt: 'src', records: [], cols: ['circ', 'U', 'I', 'R'], locked: ['topo', 'c1', 'c2', 'U', 'vAt', 'record'] },
       text: {
         de: 'Jetzt zwei Widerstände mit je **100 Ω parallel**. Der Strom hat nun zwei Wege. Wie groß ist der Ersatzwiderstand?',
         zh: '现在两个各为 **100 Ω** 的电阻**并联**。电流有两条路可走。等效电阻是多少？',
@@ -86,7 +86,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['topo', 'U', 'vAt'] },
+      sim: { U: 12, locked: ['topo', 'U', 'vAt'] },
       text: {
         de: 'Trage **100 Ω ‖ 100 Ω** ein. Wechsle dann Halter 2 auf **50 Ω** und trage auch **100 Ω ‖ 50 Ω** ein.',
         zh: '记录 **100 Ω ‖ 100 Ω** 的数据。然后把支架 2 换成 **50 Ω**，再记录 **100 Ω ‖ 50 Ω**。',

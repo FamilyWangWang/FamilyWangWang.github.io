@@ -161,7 +161,7 @@ Lab.lesson({
           q: { de: 'Eine Pendeluhr geht im Sommer nach, weil sich die Pendelstange ausdehnt. Warum?', zh: '摆钟在夏天会走慢，因为摆杆受热伸长了。为什么会这样？', en: 'A pendulum clock runs slow in summer because the rod expands. Why?' },
           options: [{ de: 'Längeres Pendel – größere Periodendauer', zh: '摆长变长，周期变大', en: 'Longer pendulum – longer period' }, { de: 'Das Pendel wird schwerer.', zh: '摆变重了。', en: 'The pendulum gets heavier.' }, { de: 'Die Auslenkung wird kleiner.', zh: '摆角变小了。', en: 'The angle gets smaller.' }],
           answer: 0,
-          explain: { de: 'Die Periodendauer hängt nur von l und g ab, nicht von Masse oder Auslenkung. Eine längere Stange gibt eine größere Periodendauer: Jeder Takt dauert etwas länger, die Uhr geht nach.', zh: '周期只取决于 l 和 g，与质量和摆幅无关。摆杆变长，周期就变大：每一拍都稍长一点，钟就走慢了。', en: 'The period depends only on l and g, not on mass or amplitude. A longer rod gives a larger period: each tick lasts a little longer, so the clock runs slow.' }
+          explain: { de: 'Die Periodendauer hängt von l und g ab, nicht von der Masse und bei kleinen Winkeln kaum von der Auslenkung. Eine längere Stange gibt eine größere Periodendauer: Jeder Takt dauert etwas länger, die Uhr geht nach.', zh: '周期取决于 l 和 g，与质量无关，摆角小时也几乎与摆角无关。摆杆变长，周期就变大：每一拍都稍长一点，钟就走慢了。', en: 'The period depends on l and g, not on the mass and, for small angles, hardly on the amplitude. A longer rod gives a larger period: each tick lasts a little longer, so the clock runs slow.' }
         }
       ]
     }

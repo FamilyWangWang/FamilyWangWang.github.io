@@ -4,7 +4,7 @@
        Δφ = 90°; elliptical otherwise. Linear angle from the x axis: atan2(±Ay, Ax).
    mode 'three': three coils at 0°, 120°, 240° around the centre, currents I_k = cos(φ − k·120°) (k = 0, 1, 2), each coil
        gives a field B₀·I_k along its axis. Sum: 1.5·B₀ rotating with the phase φ (anticlockwise seen from above).
-       'swap' exchanges coils 2 and 3 → the field turns the other way. coils: 1 (only coil 1) or 3.
+       'swap' exchanges the currents of coils 2 and 3 → the field turns the other way. coils: 1 (only coil 1) or 3.
        Phase–phase voltage √3 · 230 V ≈ 400 V; 50 Hz → 3000 turns per minute.
    apply(cfg) keys: mode, Ax, Ay, dp, ph, swap, coils, hide, reset, locked
    seen: 'pol:lin:<angle>' / 'pol:circ' / 'pol:ell' · 'ph:<φ>' (3 coils, no swap) · 'sw:<φ>' (swap) · 'one:<φ>' (1 coil).
@@ -41,10 +41,10 @@ export function polType(Ax, Ay, dp) {
   if (dp === 90 && Ax === Ay) return { t: 'circ' };
   return { t: 'ell' };
 }
-export const coilAng = (k, swap) => (swap ? [0, 240, 120][k] : k * 120);
-export const coilI = (k, ph) => Math.cos((ph - k * 120) * R);
+export const coilAng = k => k * 120;
+export const coilI = (k, ph, swap) => Math.cos((ph - (swap ? [0, 2, 1][k] : k) * 120) * R);
 export function bSum(ph, swap, coils) {
-  let x = 0, y = 0; for (let k = 0; k < (coils === 1 ? 1 : 3); k++) { const i = coilI(k, ph), a = coilAng(k, swap) * R; x += i * Math.cos(a); y += i * Math.sin(a); }
+  let x = 0, y = 0; for (let k = 0; k < (coils === 1 ? 1 : 3); k++) { const i = coilI(k, ph, swap), a = coilAng(k) * R; x += i * Math.cos(a); y += i * Math.sin(a); }
   let d = Math.atan2(y, x) / R; if (d < 0) d += 360; return { x, y, m: Math.hypot(x, y), d };
 }
 
@@ -96,7 +96,7 @@ function makeFlat(init) {
       s.txt(170, 13, T(STR.tT), 9.5, 'middle', 'var(--muted)', 600);
       const X = p => 30 + p / 360 * 290, Y = v => 88 - v * 52; s.el('line', { x1: 30, y1: 88, x2: 320, y2: 88, style: 'stroke:var(--muted)' });
       [0, 90, 180, 270, 360].forEach(p => s.txt(X(p), 158, p + '°', 8, 'middle', 'var(--muted)', 500));
-      for (let k = 0; k < (st.coils === 1 ? 1 : 3); k++) { let d = ''; for (let p = 0; p <= 360; p += 4) d += (p ? 'L' : 'M') + X(p).toFixed(1) + ',' + Y(coilI(k, p)).toFixed(1); s.el('path', { d, style: `fill:none;stroke:${CSS[k]};stroke-width:1.6` }); s.txt(X(k * 120) + 2, Y(1) - 4, (k + 1) + '', 8.5, 'start', CSS[k], 700); }
+      for (let k = 0; k < (st.coils === 1 ? 1 : 3); k++) { let d = ''; for (let p = 0; p <= 360; p += 4) d += (p ? 'L' : 'M') + X(p).toFixed(1) + ',' + Y(coilI(k, p, st.swap)).toFixed(1); s.el('path', { d, style: `fill:none;stroke:${CSS[k]};stroke-width:1.6` }); s.txt(X((st.swap ? [0, 2, 1][k] : k) * 120) + 2, Y(1) - 4, (k + 1) + '', 8.5, 'start', CSS[k], 700); }
       if (st.hide) return;
       s.el('line', { x1: X(st.ph), y1: 26, x2: X(st.ph), y2: 150, style: 'stroke:var(--text);stroke-dasharray:3 2' });
     }
@@ -148,8 +148,8 @@ function createView(container, flat) {
     lE.show(M === 'wave' && !st.hide); lB.show(M === 'wave' && !st.hide); lDir.show(M === 'wave'); lCoil.forEach((l, k) => l.show(M === 'three' && (st.coils === 3 || k === 0)));
     const key = JSON.stringify([M, st.Ax, st.Ay, st.dp, st.ph, st.swap, st.coils, st.hide, I18N.lang]); if (key === k0) return; k0 = key;
     if (M === 'three') {
-      for (let k = 0; k < 3; k++) { const d = dirOf(coilAng(k, st.swap)), on = st.coils === 3 || k === 0; coils[k].position.copy(d.clone().multiplyScalar(CR)).setY(CY); coils[k].rotation.y = coilAng(k, st.swap) * R; coils[k].visible = on;
-        const i = coilI(k, st.ph); bArrK[k].visible = on && !st.hide && Math.abs(i) > 0.02; if (bArrK[k].visible) { bArrK[k].setDirection(d.clone().multiplyScalar(Math.sign(i))); bArrK[k].setLength(0.3 * Math.abs(i), 0.06, 0.04); }
+      for (let k = 0; k < 3; k++) { const d = dirOf(coilAng(k)), on = st.coils === 3 || k === 0; coils[k].position.copy(d.clone().multiplyScalar(CR)).setY(CY); coils[k].rotation.y = coilAng(k) * R; coils[k].visible = on;
+        const i = coilI(k, st.ph, st.swap); bArrK[k].visible = on && !st.hide && Math.abs(i) > 0.02; if (bArrK[k].visible) { bArrK[k].setDirection(d.clone().multiplyScalar(Math.sign(i))); bArrK[k].setLength(0.3 * Math.abs(i), 0.06, 0.04); }
         lCoil[k].retarget(coils[k].position); lCoil[k].text = T(STR.coil) + ' ' + (k + 1); lCoil[k].el && (lCoil[k].el.style.color = CSS[k]); }
       const b = bSum(st.ph, st.swap, st.coils); bTot.visible = !st.hide && b.m > 0.02; if (bTot.visible) { bTot.setDirection(V(b.x, 0, -b.y).normalize()); bTot.setLength(0.3 * b.m, 0.08, 0.06); }
       rotor.rotation.y = b.m > 0.02 ? b.d * R : rotor.rotation.y; rotor.visible = !st.hide;

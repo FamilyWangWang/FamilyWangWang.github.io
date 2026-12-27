@@ -171,7 +171,7 @@ function makeFlat(init) {
     apply(cfg) {
       if (cfg.reset) st.seen = [];
       ['mode', 'mat', 'I', 'B', 'Bc', 'U', 'f', 'alpha', 'part', 'setup', 'plate', 'mag', 'tube', 't'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
-      st.hide = !!cfg.hide; st.locked = cfg.locked ? cfg.locked.slice() : [];
+      st.hide = !!cfg.hide; st.start = !!cfg.start; st.locked = cfg.locked ? cfg.locked.slice() : [];
       update();
     },
     relabel() { update(); }
@@ -241,7 +241,7 @@ function createView(container, flat) {
     Object.keys(G3).forEach(k => { G3[k].visible = k === M; });
     if (bench.table) bench.table.visible = M !== 'bot';
     [lMeter, lFront, lI, lB].forEach(l => l.show(M === 'hall')); lSrc.show(M === 'cyc'); lEarth.show(M === 'bot'); lMag.show(M === 'pend'); lTube.show(M === 'tube');
-    const key = JSON.stringify([M, st.mat, st.I, st.B, st.Bc, st.U, st.f, st.alpha, st.part, st.plate, st.mag, st.tube, st.t, st.hide, I18N.lang]); if (key === k0) return; k0 = key;
+    const key = JSON.stringify([M, st.mat, st.I, st.B, st.Bc, st.U, st.f, st.alpha, st.part, st.plate, st.mag, st.tube, st.t, st.hide, st.start, I18N.lang]); if (key === k0) return; k0 = key;
     if (M === 'hall') {
       const md = MAT[st.mat], col = md.s < 0 ? 0x2f6fae : 0xc0392b, u = hallU(st.mat, st.I, st.B), q = Math.min(1, Math.abs(u) / Math.abs(hallU('nge', 30, 300)));
       carriers.forEach(c => c.material.color.set(col));
@@ -263,7 +263,7 @@ function createView(container, flat) {
       const lm = mirrorLat(st.alpha), lost = lm == null, lmax = lost ? LATM : lm, sgn = st.part === 'p' ? -1 : 1, pts = [];
       const gc = (lam, phi) => { const r = LSH * Math.cos(lam * R) ** 2; return V(r * Math.cos(lam * R) * Math.cos(phi), r * Math.sin(lam * R), -r * Math.cos(lam * R) * Math.sin(phi)).multiplyScalar(ER); };
       const NB = lost ? 1 : 5, NS = 360;
-      if (!st.hide) for (let k = 0; k <= NB * NS; k++) {
+      if (!st.hide || st.start) for (let k = st.hide ? NS / 2 : 0; k <= (st.hide ? NS * 0.75 : NB * NS); k++) {
         const tau = k / NS, lam = lost ? lmax * Math.min(1, tau) : lmax * Math.sin(Math.PI * (tau - 0.5)), phi = 0.6 + (lost ? 0 : (st.part === 'p' ? 1 : -1) * 0.1 * tau);
         const p = gc(lam, phi), tg = gc(lam + 0.5, phi).sub(gc(lam - 0.5, phi)).normalize(), ph = V(-Math.sin(phi), 0, -Math.cos(phi)), n2 = tg.clone().cross(ph);
         const rho = ER * 0.16 * Math.max(0.15, Math.sin(st.alpha * R)) / Math.sqrt(bRatio(lam)), th = sgn * TAU * 9 * tau;

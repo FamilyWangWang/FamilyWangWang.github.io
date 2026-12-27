@@ -103,14 +103,14 @@ function makeFlat(init) {
       title('tP'); const X = a => 20 + a / 31 * 300; line(20, 90, 320, 90, 'stroke:var(--muted)'); s.el('circle', { cx: 20, cy: 90, r: 6, style: 'fill:#f5c542' });
       PL.forEach((p, i) => { const on = i + 1 === st.p; s.el('circle', { cx: X(p[2]), cy: 90, r: on ? 5 : 3, style: `fill:${hex(p[3])};stroke:${on ? 'var(--text)' : 'none'}` });
         if (i >= 3 || on) tx(X(p[2]), i % 2 ? 112 : 76, T(p[0]), 7, 'middle', on ? 'var(--text)' : 'var(--muted)', on ? 700 : 500); });
-      for (const a of [0, 10, 20, 30]) tx(X(a), 150, N(a, 0) + ' AE', 7);
+      for (const a of [0, 10, 20, 30]) tx(X(a), 150, N(a, 0) + T({ de: ' AE', zh: ' AU', en: ' AU' }), 7);
     } else if (M === 'mond') {
       title('tM'); s.el('circle', { cx: 170, cy: 90, r: 50, style: 'fill:#d8d8d0;stroke:var(--muted)' });
       if (!st.hide) { const th = 2 * Math.PI * st.t / 27.3, rot = st.gebunden ? th : 0, rel = rot - th, f = Math.cos(rel); if (f > 0) s.el('circle', { cx: 170 + 50 * Math.sin(rel), cy: 90, r: 6, style: 'fill:#c0392b' }); }
       else tx(170, 95, '?', 20, 'middle', 'var(--text)', 700);
     } else if (M === 'schatten') {
       title('tS'); const X = h => 30 + (h - 6) * 24, Y = e => 150 - e * 1.6; line(30, 150, 318, 150, 'stroke:var(--muted)');
-      ['winter', 'fruehling', 'sommer'].forEach((jz, k) => { const pts = []; for (let h = 6; h <= 18; h += 0.25) { const e = elev(jz, h); if (e > 0) pts.push(`${X(h)},${Y(e)}`); }
+      (st.hide ? [] : ['winter', 'fruehling', 'sommer']).forEach((jz, k) => { const pts = []; for (let h = 6; h <= 18; h += 0.25) { const e = elev(jz, h); if (e > 0) pts.push(`${X(h)},${Y(e)}`); }
         if (pts.length) s.el('polyline', { points: pts.join(' '), style: `fill:none;stroke:${['#2f6fae', '#2f8f5b', '#d0632c'][k]};stroke-width:${jz === st.jz ? 2.2 : 1};opacity:${jz === st.jz ? 1 : 0.5}` }); });
       for (const h of [6, 9, 12, 15, 18]) tx(X(h), 162, N(h, 0) + ':00', 7);
       if (!st.hide) { const e = elev(st.jz, st.h); if (e > 0) s.el('circle', { cx: X(st.h), cy: Y(e), r: 4, style: 'fill:#f5c542;stroke:#b07d00' }); }
@@ -174,14 +174,14 @@ function createView(container, flat) {
       add(new THREE.SphereGeometry(r, 32, 20), mat(p[3], { emissive: p[3], emissiveIntensity: 0.35 }), 0.75, 0.6, 0);
       if (st.p === 6) { const ring = add(new THREE.RingGeometry(r * 1.3, r * 2.2, 40), new THREE.MeshBasicMaterial({ color: 0xd9c38f, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }), 0.75, 0.6, 0); ring.rotation.x = -1.2; }
       label(1, V(0.75, 0.6 + r + 0.02, 0), T(p[0]) + ' · ' + fmLen(modelDiam(st.p)));
-      label(2, V(0.75, 0.48, 0), '→ ' + fmDist(modelDist(st.p)));
+      if (!st.hide) label(2, V(0.75, 0.48, 0), '→ ' + fmDist(modelDist(st.p)));
     } else if (M === 'mond') {
       const y = 0.3, Rr = 0.6, th = 2 * Math.PI * st.t / 27.3;
       add(new THREE.SphereGeometry(0.12, 32, 20), mat(0x3f7fd0, { emissive: 0x0d2a55, emissiveIntensity: 0.6 }), 0, y, 0); label(0, V(0, y + 0.14, 0), T(STR.erde));
       const pts = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * 2 * Math.PI; pts.push(V(Rr * Math.cos(a), y, -Rr * Math.sin(a))); } lineOf(pts, 0x6f7f99, 0.6);
       const g = new THREE.Group(); g.position.set(Rr * Math.cos(th), y, -Rr * Math.sin(th)); g.rotation.y = st.gebunden ? th : 0; dyn.add(g);
       add(new THREE.SphereGeometry(0.05, 32, 20), mat(0xcfcfc8, { emissive: 0x303030 }), 0, 0, 0, g);
-      const mk = add(new THREE.ConeGeometry(0.014, 0.035, 12), new THREE.MeshBasicMaterial({ color: 0xe03a2a }), -0.055, 0, 0, g); mk.rotation.z = -Math.PI / 2;
+      if (!st.hide) { const mk = add(new THREE.ConeGeometry(0.014, 0.035, 12), new THREE.MeshBasicMaterial({ color: 0xe03a2a }), -0.055, 0, 0, g); mk.rotation.z = -Math.PI / 2; }
       const amb = new THREE.AmbientLight(0xffffff, 0.6); dyn.add(amb);
       if (!st.hide) label(1, V(g.position.x, y + 0.09, g.position.z), T(STR.t) + ' ' + N(st.t, 0));
     } else if (M === 'schatten') {
@@ -190,7 +190,7 @@ function createView(container, flat) {
       [['N', 0, -0.56], ['S', 0, 0.56], [T({ de: 'O', zh: '东', en: 'E' }), 0.56, 0], [T({ de: 'W', zh: '西', en: 'W' }), -0.56, 0]].forEach(([t, x, z], i) => label(2 + i, V(x, 0.02, z), t));
       add(new THREE.CylinderGeometry(0.01, 0.01, Lr, 12), mat(0x333333), 0, 0.01 + Lr / 2, 0);
       if (!st.hide && s.u > 0.005) {
-        const sp = V(s.e, s.u, -s.n).normalize().multiplyScalar(0.9); add(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffd34a }), sp.x, sp.y, sp.z);
+        const sp = V(s.e, s.u, -s.n).normalize().multiplyScalar(0.6).add(V(0, 0.01 + Lr, 0)); add(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffd34a }), sp.x, sp.y, sp.z);
         const sx = -s.e / s.u * Lr, sz = s.n / s.u * Lr, len = Math.hypot(sx, sz), sh = add(new THREE.BoxGeometry(0.03, 0.002, Math.min(len, 1.6)), new THREE.MeshBasicMaterial({ color: 0x222222, transparent: true, opacity: 0.75 }), 0, 0.012, 0);
         const ux = sx / len, uz = sz / len, ll = Math.min(len, 1.6); sh.position.set(ux * ll / 2, 0.012, uz * ll / 2); sh.rotation.y = Math.atan2(ux, uz);
         lineOf([V(0, 0.01 + Lr, 0), sp], 0xffd34a, 0.5); label(0, V(ux * ll, 0.03, uz * ll), N(len / Lr, 2) + ' m');

@@ -147,11 +147,11 @@ function makeFlat(init) {
       s.el('path', { d: `M${cx - rr},${cy} A${rr},${rr} 0 0 1 ${cx + rr},${cy}`, style: 'fill:none;stroke:var(--muted);stroke-dasharray:3 3' });
       s.el('line', { x1: cx - rr - 10, y1: cy, x2: cx + rr + 10, y2: cy, style: 'stroke:#5a7d3a;stroke-width:2' });
       s.txt(cx - rr - 10, cy + 13, T(STR.N), 9, 'start', 'var(--muted)', 700); s.txt(cx + rr + 10, cy + 13, T(STR.S), 9, 'end', 'var(--muted)', 700); if (st.slat <= 80) s.txt(cx, cy - rr - 4, T(STR.Z), 8, 'middle', 'var(--muted)', 600);
-      s.el('line', { x1: cx, y1: cy, x2: cx + rr * Math.cos(pa), y2: cy - rr * Math.sin(pa), style: 'stroke:#8a3f8f;stroke-width:1.6' });
-      s.txt(cx + (rr + 4) * Math.cos(pa), cy - (rr + 4) * Math.sin(pa) - 2, st.slat > 80 ? `${T(STR.pole)} = ${T(STR.Z)}` : T(STR.pole), 8, st.slat > 80 ? 'middle' : 'end', '#8a3f8f', 700);
+      if (!st.hide) s.el('line', { x1: cx, y1: cy, x2: cx + rr * Math.cos(pa), y2: cy - rr * Math.sin(pa), style: 'stroke:#8a3f8f;stroke-width:1.6' });
+      if (!st.hide) s.txt(cx + (rr + 4) * Math.cos(pa), cy - (rr + 4) * Math.sin(pa) - 2, st.slat > 80 ? `${T(STR.pole)} = ${T(STR.Z)}` : T(STR.pole), 8, st.slat > 80 ? 'middle' : 'end', '#8a3f8f', 700);
       const ea = pa - Math.PI / 2; s.el('line', { x1: cx, y1: cy, x2: cx + rr * Math.cos(ea), y2: cy - rr * Math.sin(ea), style: 'stroke:#c44832;stroke-dasharray:4 2' });
       s.txt(cx + (rr - 6) * Math.cos(ea) + 4, cy - (rr - 6) * Math.sin(ea) - 4, T(STR.equ), 8, 'start', '#c44832', 700);
-      if (st.slat > 0) { s.el('path', { d: `M${cx - 30},${cy} A30,30 0 0 1 ${cx + 30 * Math.cos(pa)},${cy - 30 * Math.sin(pa)}`, style: 'fill:none;stroke:#8a3f8f' }); s.txt(cx - 36, cy - 8, 'φ', 10, 'end', '#8a3f8f', 700); }
+      if (st.slat > 0 && !st.hide) { s.el('path', { d: `M${cx - 30},${cy} A30,30 0 0 1 ${cx + 30 * Math.cos(pa)},${cy - 30 * Math.sin(pa)}`, style: 'fill:none;stroke:#8a3f8f' }); s.txt(cx - 36, cy - 8, 'φ', 10, 'end', '#8a3f8f', 700); }
     }
   }
   function update() {

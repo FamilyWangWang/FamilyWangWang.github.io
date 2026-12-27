@@ -13,7 +13,7 @@
   const T = I18N.t, N = (x, d = 1) => I18N.num(x, d);
   const NS = 'http://www.w3.org/2000/svg';
   const EYE_X = -55;
-  const MATCH = 0.6;
+  const MATCH = 0.25;
 
   const STR = {
     g:     { de: 'Kerze 1 (brennt): Abstand zur Scheibe', zh: '蜡烛 1（点燃）：到玻璃板的距离', en: 'Candle 1 (lit): distance to the plate' },
@@ -122,7 +122,7 @@
       S('rect', { x: X(0) - 3, y: Y(-28), width: 6, height: 56 * 4.4, rx: 2, fill: 'var(--medium)', stroke: 'var(--medium-line)', 'stroke-width': 1.5 }, g0);
       txt(X(0) + 8, Y(-25), T(STR.plate), 'ray-medium ray-small', 'start');
       // perpendicular helper line candle1 → image
-      line([-st.g, 0], [st.g, 0], { stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '3 5' }, g0);
+      line([-st.g, 0], [st.hideImg ? 0 : st.g, 0], { stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '3 5' }, g0);
       // rays
       if (st.rays) {
         res.refl.forEach(({ E, P }) => {
@@ -134,8 +134,8 @@
         arrowMid(res.refl[0].P, res.refl[0].E);
       }
       // image (virtual)
-      S('circle', { cx: X(st.g), cy: Y(0), r: 7, fill: 'none', stroke: '#e07b12', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, g1);
-      txt(X(st.g), Y(0) + 26, T(STR.image));
+      if (!st.hideImg) S('circle', { cx: X(st.g), cy: Y(0), r: 7, fill: 'none', stroke: '#e07b12', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, g1);
+      if (!st.hideImg) txt(X(st.g), Y(0) + 26, T(STR.image));
       // candle 2
       S('circle', { cx: X(st.b2), cy: Y(st.z2), r: 8, fill: '#efe6cf', stroke: '#9b8c66', 'stroke-width': 1.5 }, g1);
       if (res.match) S('circle', { cx: X(st.b2), cy: Y(st.z2), r: 4, fill: '#ffae3b' }, g1);
@@ -151,7 +151,7 @@
       txt(X(EYE_X), Y(st.ez) + (st.ez > 15 ? -22 : 32), T(STR.eye));
       // distances
       const dy = VH - 12;
-      [[-st.g, 0, 'g'], [0, st.g, 'b']].forEach(([a, b, s]) => {
+      [[-st.g, 0, 'g'], [0, st.g, 'b']].slice(0, st.hideImg ? 1 : 2).forEach(([a, b, s]) => {
         S('line', { x1: X(a), y1: dy, x2: X(b), y2: dy, stroke: 'var(--muted)', 'stroke-width': 1.2 }, g0);
         [a, b].forEach(x => S('line', { x1: X(x), y1: dy - 5, x2: X(x), y2: dy + 5, stroke: 'var(--muted)', 'stroke-width': 1.2 }, g0));
         txt((X(a) + X(b)) / 2, dy - 6, s);
@@ -179,7 +179,7 @@
       get state() { return st; },
       EYE_X,
       mount(stage, controls, a) { api = a; build(stage, controls); update(true); },
-      apply(cfg) { Object.assign(st, cfg); if (cfg.records) st.records = cfg.records.slice(); if (!cfg.locked) st.locked = []; update(true); },
+      apply(cfg) { Object.assign(st, cfg); st.hideImg = !!cfg.hideImg; if (cfg.records) st.records = cfg.records.slice(); if (!cfg.locked) st.locked = []; update(true); },
       moveCandle1(g) { if (locked('g')) return; const o = st.g; st.g = g; clamp(); if (st.g !== o) update(); },
       moveCandle2(x, z) {
         const o = [st.b2, st.z2];

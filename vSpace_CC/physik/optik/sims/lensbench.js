@@ -280,7 +280,7 @@
       S('path', { d: flameD(xO, AX, -G * HS, 15), fill: '#ffae3b', stroke: '#e07b12', 'stroke-width': 1.2 }, gStatic);
 
       // image (real)
-      if (res.real && res.b < 75) {
+      if (res.real && res.b < 75 && !st.hideImg) {
         const xi = X(LENS_AT + res.b);
         if (xi < VW + 40) {
           const op = res.sharp ? 1 : 0.45;
@@ -320,7 +320,7 @@
 
       // readout, status, preview
       readout.textContent = res.sharp
-        ? `g = ${cm(st.g)}  ·  b = ${cm(st.s)}  ·  B = ${cm(res.B)} (${T(STR.size[res.size])})`
+        ? `g = ${cm(st.g)}  ·  b = ${cm(st.s)}` + (st.hideB ? '' : `  ·  B = ${cm(res.B)} (${T(STR.size[res.size])})`)
         : `g = ${cm(st.g)}  ·  ${T(eye ? STR.retina : STR.screen)}: ${cm(st.s)}`;
       status.textContent = res.sharp ? '✓ ' + T(STR.sharp) : T(STR.blurry);
       status.classList.toggle('is-sharp', res.sharp);
@@ -362,6 +362,7 @@
       mount(stage, controls, a) { api = a; build(stage, controls); update(true); },
       apply(cfg) {
         Object.assign(st, cfg);
+        st.hideImg = !!cfg.hideImg; st.hideB = !!cfg.hideB;
         if (cfg.records) st.records = cfg.records.slice();
         if (!cfg.locked) st.locked = [];
         update(true);

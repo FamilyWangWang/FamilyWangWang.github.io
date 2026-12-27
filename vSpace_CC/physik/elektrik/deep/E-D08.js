@@ -7,7 +7,7 @@ Lab.deep({
     en: 'In a [[halbleiter]] such as silicon there are very few free charge carriers at 20 °C. Building in foreign atoms on purpose ([[dotierung]]) creates n regions with mobile electrons and p regions with mobile [[loch|holes]]. Put both side by side and you get a [[diode]]: it conducts well in the forward direction and blocks in the other.'
   },
   seen: {
-    de: `Zuerst war der Siliciumkristall ganz kalt (−200 °C): Jedes Atom teilte seine 4 Valenzelektronen mit 4 Nachbarn, alle Elektronen saßen in Bindungen, und es gab keine freien Ladungsträger. Beim Erwärmen auf 150 °C brachen immer mehr Bindungen auf, **jedes Mal** entstand ein freies Elektron **und** ein Loch. Die Zahl der Paare wuchs, die Leitfähigkeit auch. (Das Bild übertreibt: Bei 20 °C ist nur etwa 1 von 10¹² Bindungen gebrochen.)
+    de: `Zuerst war der Siliciumkristall ganz kalt (−200 °C): Jedes Atom teilte seine 4 Valenzelektronen mit 4 Nachbarn, alle Elektronen saßen in Bindungen, und es gab keine freien Ladungsträger. Beim Erwärmen auf 150 °C brachen immer mehr Bindungen auf, **jedes Mal** entstand ein freies Elektron **und** ein Loch. Die Zahl der Paare wuchs, die Leitfähigkeit auch. (Das Bild übertreibt: Bei 20 °C ist nur etwa 1 von 10¹³ Bindungen gebrochen.)
 
 Dann kam die Dotierung. Ein Phosphor-Atom (5 Valenzelektronen) liefert ein freies Elektron: n-Silicium. Ein Bor-Atom (3 Valenzelektronen) lässt eine Bindung unbesetzt: ein Loch, p-Silicium. Mit angelegter Spannung (+ rechts) wanderten die Löcher nach links zum Minuspol.
 
@@ -16,7 +16,7 @@ Zuletzt der pn-Übergang. Ohne Spannung bildete sich in der Mitte die Sperrschic
 <table><tr><th>U</th><th>Strom I</th><th>Sperrschicht</th></tr><tr><td>−2 V (Sperrrichtung)</td><td>−2,5 nA</td><td>191 % (breit)</td></tr><tr><td>0,5 V</td><td>0,066 mA</td><td>58 %</td></tr><tr><td>0,6 V</td><td>0,51 mA</td><td>45 %</td></tr><tr><td>0,7 V</td><td>3,9 mA</td><td>26 %</td></tr><tr><td>0,8 V</td><td>30 mA</td><td>2 %</td></tr></table>
 
 In Sperrrichtung fließen nur Nanoampere, in Durchlassrichtung schon bei 0,7 V Milliampere. Zwischen 0,6 V und 0,7 V wächst der Strom auf etwa das 7,7-Fache. Die Lampe leuchtet erst auf, wenn der Strom deutlich wächst.`,
-    zh: `一开始硅晶体非常冷（−200 °C）：每个原子与 4 个相邻原子共用它的 4 个价电子，所有电子都在键中，没有自由载流子。加热到 150 °C 时，越来越多的键断开，**每断开一个**就产生一个自由电子**和**一个空穴。电子–空穴对增多，导电性也随之增强。（图中画得很夸张：20 °C 时大约只有 10¹² 个键中的 1 个是断开的。）
+    zh: `一开始硅晶体非常冷（−200 °C）：每个原子与 4 个相邻原子共用它的 4 个价电子，所有电子都在键中，没有自由载流子。加热到 150 °C 时，越来越多的键断开，**每断开一个**就产生一个自由电子**和**一个空穴。电子–空穴对增多，导电性也随之增强。（图中画得很夸张：20 °C 时大约只有 10¹³ 个键中的 1 个是断开的。）
 
 接着是掺杂。磷原子（5 个价电子）提供一个自由电子：n 型硅。硼原子（3 个价电子）使一个键缺一个电子：产生空穴，p 型硅。加上电压（右边为 +）后，空穴向左移向负极。
 
@@ -25,7 +25,7 @@ In Sperrrichtung fließen nur Nanoampere, in Durchlassrichtung schon bei 0,7 V M
 <table><tr><th>U</th><th>电流 I</th><th>耗尽层</th></tr><tr><td>−2 V（反向）</td><td>−2.5 nA</td><td>191 %（变宽）</td></tr><tr><td>0.5 V</td><td>0.066 mA</td><td>58 %</td></tr><tr><td>0.6 V</td><td>0.51 mA</td><td>45 %</td></tr><tr><td>0.7 V</td><td>3.9 mA</td><td>26 %</td></tr><tr><td>0.8 V</td><td>30 mA</td><td>2 %</td></tr></table>
 
 反向时只有几纳安，正向到 0.7 V 就已是几毫安。从 0.6 V 到 0.7 V，电流增大到大约 7.7 倍。电流明显增大时，灯泡才会亮起来。`,
-    en: `At first the silicon crystal was very cold (−200 °C): each atom shared its 4 valence electrons with 4 neighbours, all electrons sat in bonds, and there were no free charge carriers. When heated to 150 °C more and more bonds broke, **each time** creating a free electron **and** a hole. The number of pairs grew, and so did the conductivity. (The picture exaggerates: at 20 °C only about 1 bond in 10¹² is broken.)
+    en: `At first the silicon crystal was very cold (−200 °C): each atom shared its 4 valence electrons with 4 neighbours, all electrons sat in bonds, and there were no free charge carriers. When heated to 150 °C more and more bonds broke, **each time** creating a free electron **and** a hole. The number of pairs grew, and so did the conductivity. (The picture exaggerates: at 20 °C only about 1 bond in 10¹³ is broken.)
 
 Then came doping. A phosphorus atom (5 valence electrons) supplies a free electron: n-silicon. A boron atom (3 valence electrons) leaves one bond short of an electron: a hole, p-silicon. With a voltage applied (+ on the right) the holes moved left, to the minus pole.
 

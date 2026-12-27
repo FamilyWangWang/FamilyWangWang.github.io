@@ -117,7 +117,7 @@
   const SPOTS = { r: { u: -3.2, v: 2, c: [1, 0, 0] }, g: { u: 3.2, v: 2, c: [0, 1, 0] }, b: { u: 0, v: -3.4, c: [0, 0.25, 1] } };
   const SPOT_R = 6;
   const LAMP_X = { r: -20, g: 0, b: 20 };   // lamp positions (lateral, cm), 60 cm in front of the screen
-  const STICK_D = 18;                        // stick in front of the screen
+  const STICK_D = 5.5;                       // stick in front of the screen
   const stickShadow = k => -LAMP_X[k] * STICK_D / (60 - STICK_D);
 
   function mixName(st) {
@@ -134,7 +134,7 @@
     if (st.mode === 'prism') {
       const px = W / (2 * SCR_HALF), pass = FILTER[st.filter];
       RAYS.forEach(r => {
-        if (!pass(r.l)) return;
+        if (st.hide || !pass(r.l)) return;
         const x = W / 2 + r.s * px;
         const g = c.createLinearGradient(x - 0.9 * px, 0, x + 0.9 * px, 0);
         const [R, G, B] = r.rgb.map(v => Math.round(v * 255));
@@ -236,7 +236,7 @@
       S('polygon', { points: TRI.map(p => `${PX(p[0])},${PZ(p[1])}`).join(' '), fill: 'var(--medium)', stroke: 'var(--medium-line)', 'stroke-width': 2 }, g0);
       txt(PX(0), PZ(CR / 2) + 22, T(STR.prism));
       // rays inside and after
-      passing.forEach(r => {
+      (st.hide ? [] : passing).forEach(r => {
         const col = rgbStr(r.rgb);
         line(r.A, r.B, col, 1.6, 0.8);
         line(r.B, r.Q, col, 1.8, 0.9);
@@ -245,7 +245,8 @@
       const e1 = [SCR_C[0] - SCR_U[0] * SCR_HALF, SCR_C[1] - SCR_U[1] * SCR_HALF], e2 = [SCR_C[0] + SCR_U[0] * SCR_HALF, SCR_C[1] + SCR_U[1] * SCR_HALF];
       line(e1, e2, 'var(--mirror)', 6);
       txt(PX(e1[0]) + 14, PZ(e1[1]) - 6, T(STR.screen), 'start');
-      if (!passing.length) readout.textContent = T(STR.nothing);
+      if (st.hide) readout.textContent = '?';
+      else if (!passing.length) readout.textContent = T(STR.nothing);
       else {
         const a = hueName(passing[0].l), b = hueName(passing[passing.length - 1].l);
         readout.textContent = a === b ? T(HUE[a]) : T(STR.spec).replace('{a}', T(HUE[a])).replace('{b}', T(HUE[b]));
@@ -283,7 +284,7 @@
       RAYS, TRI, SRC, IN_DIR, AIM, FILTER_AT, SCR_C, SCR_U, SCR_HALF, OUT_DIR, SPOTS, SPOT_R, LAMP_X, STICK_D, FILTER,
       mixRGB, mixName: () => mixName(st),
       mount(stage, controls, a) { api = a; build(stage, controls); update(true); },
-      apply(cfg) { Object.assign(st, cfg); if (!cfg.locked) st.locked = []; update(true); },
+      apply(cfg) { Object.assign(st, cfg); st.hide = !!cfg.hide; if (!cfg.locked) st.locked = []; update(true); },
       drawScreen(c, w, h) { drawScreen(c, w, h, st); },
       relabel() { Object.keys(ctl).forEach(k => ctl[k].relabel()); draw(); }
     };

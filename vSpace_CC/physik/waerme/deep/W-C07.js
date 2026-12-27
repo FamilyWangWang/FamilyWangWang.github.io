@@ -115,7 +115,7 @@ This also explains the egg on the mountain: the cooking water there is only abou
 
 **Schnellkochtopf:** Der Deckel schließt dicht, der entstehende Dampf kann nicht entweichen, und der Druck im Topf steigt auf etwa 2000 hPa. Darin ist das Wasser etwa 120 °C heiß, und das Essen gart wegen der höheren Temperatur deutlich schneller. Ein Sicherheitsventil lässt Dampf ab, damit der Druck nicht zu hoch wird.
 
-**Wie geht es weiter?** Auch im nächsten Experiment, „Der Heißluftballon“, spielen Luft und Temperatur die Hauptrolle: Warme Luft ist weniger dicht als kalte – und deshalb Lasten tragen kann.`,
+**Wie geht es weiter?** Auch im nächsten Experiment, „Der Heißluftballon“, spielen Luft und Temperatur die Hauptrolle: Warme Luft ist weniger dicht als kalte – und deshalb kann ein Ballon mit warmer Luft Lasten tragen.`,
     zh: `**在山上做饭：** 山间小屋里煮面条、鸡蛋和土豆要更久，因为那里的水没有山谷里那么热。在珠峰上水大约 71 °C 就沸腾——把鸡蛋煮硬要很久。
 
 **高压锅：** 锅盖盖得很严，产生的蒸汽跑不出去，锅里的压强升到约 2000 hPa。这时水大约有 120 °C，由于温度更高，食物熟得明显更快。安全阀会放出蒸汽，使压强不至于过高。

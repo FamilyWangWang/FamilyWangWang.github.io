@@ -7,7 +7,7 @@ Lab.lesson({
   steps: [
     {
       type: 'explain',
-      sim: { x1: 65, g: 40, f1: -20, two: false, view: 'screen', s: 10, rays: true, locked: ['g', 'f1', 'two', 'd', 'f2', 's', 'view'] },
+      sim: { x1: 65, g: 40, f1: -20, two: false, view: 'screen', s: 10, rays: true, hideImg: false, locked: ['g', 'f1', 'two', 'd', 'f2', 's', 'view'] },
       text: {
         de: 'Eine [[zerstreuungslinse]] ist in der Mitte **dünner** als am Rand. Sie bricht paralleles Licht so, dass es **auseinanderläuft** – als käme es von einem Punkt **vor** der Linse. Dieser Punkt ist ihr (virtueller) [[brennpunkt]].\n\nDamit man die beiden Linsenarten unterscheiden kann, gibt man die [[brennweite]] einer Zerstreuungslinse **negativ** an. Unsere Linse hat **f = −20 cm**.',
         zh: '[[zerstreuungslinse]]中间**薄**、边缘厚。平行光经过它以后会**发散开**——好像是从透镜**前方**的某一点发出来的。这一点就是它的（虚）[[brennpunkt]]。\n\n为了区分两种透镜，凹透镜的[[brennweite]]记作**负值**。我们这块透镜 **f = −20 cm**。',
@@ -16,7 +16,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['g', 'f1', 'two', 'd', 'f2', 's', 'view'] },
+      sim: { rays: false, hideImg: true, locked: ['g', 'f1', 'two', 'd', 'f2', 's', 'view', 'rays'] },
       text: {
         de: 'Die Kerze steht 40 cm vor der Zerstreuungslinse. Wo findest du auf dem Schirm ein scharfes Bild?',
         zh: '蜡烛在凹透镜前 40 cm。光屏放在哪里能得到清晰的像？',
@@ -31,7 +31,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['g', 'f1', 'two', 'd', 'f2', 'view'] },
+      sim: { rays: true, hideImg: false, locked: ['g', 'f1', 'two', 'd', 'f2', 'view'] },
       text: {
         de: 'Schiebe den Schirm langsam nach hinten – bis **mindestens 30 cm** hinter die Linse – und suche ein scharfes Bild.',
         zh: '把光屏慢慢往后移——至少移到透镜后 **30 cm**——找一找清晰的像。',

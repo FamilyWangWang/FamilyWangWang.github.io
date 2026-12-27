@@ -30,7 +30,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mode: 'pot', cfg: 'pn', px: 0, py: 0, land: true, lines: true, hide: true, locked: ['cfg', 'px', 'py', 'land', 'lines'] },
+      sim: { mode: 'pot', cfg: 'pn', px: 0, py: 0, land: false, lines: false, hide: true, locked: ['cfg', 'px', 'py', 'land', 'lines'] },
       text: {
         de: 'Jetzt ein Dipol: +1 nC bei x = −4 cm und −1 nC bei x = +4 cm. Die Potentiale beider Ladungen addieren sich. Wie groß ist das Potential genau in der Mitte bei (0 cm | 0 cm)?',
         zh: '现在是一个偶极子：+1 nC 位于 x = −4 cm，−1 nC 位于 x = +4 cm。两个电荷的电势相加。正中间 (0 cm | 0 cm) 处的电势是多少？',
@@ -60,7 +60,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { mode: 'pot', cfg: 'pp', px: 0, py: 0, land: true, lines: true, hide: true, locked: ['cfg', 'px', 'py', 'land', 'lines'] },
+      sim: { mode: 'pot', cfg: 'pp', px: 0, py: 0, land: false, lines: false, hide: true, locked: ['cfg', 'px', 'py', 'land', 'lines'] },
       text: {
         de: 'Zwei **gleiche** Ladungen: +1 nC bei x = −4 cm und +1 nC bei x = +4 cm. Was misst die Sonde genau in der Mitte?',
         zh: '两个**相同**的电荷：+1 nC 位于 x = −4 cm，+1 nC 位于 x = +4 cm。探针在正中间测得什么？',

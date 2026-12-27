@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { mode: 'slit', modes: ['slit'], f: 2, w: 12, huy: false, reset: true, records: [], locked: ['mode', 'f', 'w', 'huy', 'record'] },
       text: {
-        de: 'Ist Licht ein Strom winziger Teilchen oder eine Welle? Um 1700 stritten darüber Isaac Newton (Teilchen) und Christiaan Huygens (Welle). Entscheiden lässt sich das an Dingen, die nur Wellen können: hinter Hindernisse laufen (**Beugung**) und sich gegenseitig auslöschen (**Interferenz**).\n\nWas Wellen tun, sieht man gut an Wasserwellen. In der Wellenwanne laufen gerade Wellen (λ = 5 cm) von links auf eine Wand mit einer Öffnung zu.',
-        zh: '光是一束极小的粒子，还是一种波？大约在 1700 年，牛顿（粒子说）和惠更斯（波动说）为此争论不休。只有波才能做到的事可以作出判断：绕到障碍物后面（**衍射**），以及相互抵消（**干涉**）。\n\n水波最能清楚地显示波的行为。在水波槽里，直线形的水波（λ = 5 cm）从左边传向一堵带有开口的墙。',
-        en: 'Is light a stream of tiny particles or a wave? Around 1700 Isaac Newton (particles) and Christiaan Huygens (wave) argued about it. It can be decided by things only waves can do: spread behind obstacles (**diffraction**) and cancel each other out (**interference**).\n\nWater waves show nicely what waves do. In the ripple tank straight waves (λ = 5 cm) run from the left towards a wall with an opening.'
+        de: 'Ist Licht ein Strom winziger Teilchen oder eine Welle? Ende des 17. Jahrhunderts vertraten Isaac Newton (Teilchen) und Christiaan Huygens (Welle) dazu gegensätzliche Ansichten. Entscheiden lässt sich das an Dingen, die nur Wellen können: hinter Hindernisse laufen (**Beugung**) und sich gegenseitig auslöschen (**Interferenz**).\n\nWas Wellen tun, sieht man gut an Wasserwellen. In der Wellenwanne laufen gerade Wellen (λ = 5 cm) von links auf eine Wand mit einer Öffnung zu.',
+        zh: '光是一束极小的粒子，还是一种波？17 世纪末，牛顿（粒子说）和惠更斯（波动说）对此持相反的观点。只有波才能做到的事可以作出判断：绕到障碍物后面（**衍射**），以及相互抵消（**干涉**）。\n\n水波最能清楚地显示波的行为。在水波槽里，直线形的水波（λ = 5 cm）从左边传向一堵带有开口的墙。',
+        en: 'Is light a stream of tiny particles or a wave? In the late 17th century Isaac Newton (particles) and Christiaan Huygens (wave) held opposing views on it. It can be decided by things only waves can do: spread behind obstacles (**diffraction**) and cancel each other out (**interference**).\n\nWater waves show nicely what waves do. In the ripple tank straight waves (λ = 5 cm) run from the left towards a wall with an opening.'
       }
     },
     {

@@ -39,7 +39,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { g: 25, s: 8, locked: ['g', 's', 'f', 'record'] },
+      sim: { g: 25, s: 8, hideImg: true, locked: ['g', 's', 'f', 'record'] },
       text: {
         de: 'Rechne zuerst: Die Kerze steht bei **g = 25 cm**, die Linse hat f = 10 cm. Wo entsteht das scharfe Bild?\n\n<span class="formula">1/b = 1/f − 1/g = 1/10 − 1/25</span>',
         zh: '先算一算：蜡烛在 **g = 25 cm** 处，透镜 f = 10 cm。清晰的像在哪里？\n\n<span class="formula">1/b = 1/f − 1/g = 1/10 − 1/25</span>',
@@ -54,7 +54,7 @@ Lab.lesson({
     },
     {
       type: 'task',
-      sim: { locked: ['g', 'f', 'record'] },
+      sim: { hideB: true, locked: ['g', 'f', 'record'] },
       text: {
         de: 'Prüfe deine Rechnung: Schiebe den Schirm dorthin, wo das Bild scharf ist.',
         zh: '检验你的计算：把光屏移到像最清晰的地方。',
@@ -69,7 +69,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { locked: ['g', 's', 'f', 'record'] },
+      sim: { s: 8, hideImg: true, locked: ['g', 's', 'f', 'record'] },
       text: {
         de: 'Wie groß ist das Bild der 2,5 cm hohen Flamme? Nutze den Abbildungsmaßstab B = G · b/g.',
         zh: '2.5 cm 高的火焰，成的像有多大？用放大率公式 B = G · b/g 算一算。',

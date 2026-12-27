@@ -9,23 +9,23 @@ Lab.deep({
   seen: {
     de: `Lautsprecher und Mikrofon standen nebeneinander am Anfang der Schiene, die Wand bei s = 1,5 m, die Luft hatte 20 °C. Die Uhr lief beim Senden los und stoppte beim Echo. Deine Messwerte:
 
-<table><tr><th>Abstand s</th><th>Weg des Schalls</th><th>Laufzeit Δt</th><th>v = 2 s / Δt</th></tr><tr><td>1,5 m</td><td>3 m</td><td>8,73 ms</td><td>344 m/s</td></tr><tr><td>3 m</td><td>6 m</td><td>17,47 ms</td><td>344 m/s</td></tr></table>
+<table><tr><th>Abstand s</th><th>Weg des Schalls</th><th>Laufzeit Δt</th><th>v = 2 s / Δt</th></tr><tr><td>1,5 m</td><td>3 m</td><td>8,73 ms</td><td>344 m/s</td></tr><tr><td>3 m</td><td>6 m</td><td>17,47 ms</td><td>343 m/s</td></tr></table>
 
-Der doppelte Abstand ergab die doppelte Laufzeit, und beide Male kam dieselbe Geschwindigkeit heraus: die Schallgeschwindigkeit in Luft von 20 °C.
+Der doppelte Abstand ergab die doppelte Laufzeit, und beide Male kam (bis auf die Rundung) dieselbe Geschwindigkeit heraus: die Schallgeschwindigkeit in Luft von 20 °C.
 
 Dann hast du statt der harten Wand den **Vorhang** gewählt, wieder bei 1,5 m. Die Uhr blieb nicht stehen: Das Echo war so schwach, dass die Messung es nicht mehr erfasste. Der Vorhang schluckt einen großen Teil des Schalls.`,
     zh: `扬声器和话筒并排放在导轨起点，墙在 s = 1.5 m 处。发出声音时计时器开始计时，回声到达时停止。空气温度为 20 °C。你的测量数据是这样的：
 
-<table><tr><th>距离 s</th><th>声音走的路程</th><th>传播时间 Δt</th><th>v = 2 s / Δt</th></tr><tr><td>1.5 m</td><td>3 m</td><td>8.73 ms</td><td>344 m/s</td></tr><tr><td>3 m</td><td>6 m</td><td>17.47 ms</td><td>344 m/s</td></tr></table>
+<table><tr><th>距离 s</th><th>声音走的路程</th><th>传播时间 Δt</th><th>v = 2 s / Δt</th></tr><tr><td>1.5 m</td><td>3 m</td><td>8.73 ms</td><td>344 m/s</td></tr><tr><td>3 m</td><td>6 m</td><td>17.47 ms</td><td>343 m/s</td></tr></table>
 
-距离加倍，传播时间也加倍。两次算出的速度相同：这就是 20 °C 空气中的声速。
+距离加倍，传播时间也加倍。两次算出的速度几乎相同（只差取整）：这就是 20 °C 空气中的声速。
 
 然后你把硬墙换成了**布帘**，仍在 1.5 m 处。计时器没有停下：回声太弱，测量已经捕捉不到它。布帘吸收了声音的很大一部分。`,
     en: `The loudspeaker and the microphone stood side by side at the start of the rail, the wall at s = 1.5 m. The timer started when the signal was sent and stopped when the echo arrived. The air was at 20 °C. This is what your measurements looked like:
 
-<table><tr><th>distance s</th><th>path of the sound</th><th>travel time Δt</th><th>v = 2 s / Δt</th></tr><tr><td>1.5 m</td><td>3 m</td><td>8.73 ms</td><td>344 m/s</td></tr><tr><td>3 m</td><td>6 m</td><td>17.47 ms</td><td>344 m/s</td></tr></table>
+<table><tr><th>distance s</th><th>path of the sound</th><th>travel time Δt</th><th>v = 2 s / Δt</th></tr><tr><td>1.5 m</td><td>3 m</td><td>8.73 ms</td><td>344 m/s</td></tr><tr><td>3 m</td><td>6 m</td><td>17.47 ms</td><td>343 m/s</td></tr></table>
 
-Double the distance gave double the travel time. And both times the same speed came out: the speed of sound in air at 20 °C.
+Double the distance gave double the travel time. And both times the same speed came out (apart from rounding): the speed of sound in air at 20 °C.
 
 Then you chose the **curtain** instead of the hard wall, again at 1.5 m. The timer did not stop: the echo was so weak that the measurement no longer picked it up. The curtain swallows a large part of the sound.`
   },

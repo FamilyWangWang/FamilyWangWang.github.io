@@ -77,9 +77,9 @@ Lab.lesson({
       type: 'task',
       sim: { N: 600, records: [], cols: ['pol', 'dir', 'peak'], locked: ['mode', 'v', 'N'] },
       text: {
-        de: 'Drehe den Magneten um (Südpol zur Spule; er muss dazu ganz draußen liegen) und schiebe ihn hinein. Trage den Ausschlag ein und vergleiche mit dem Nordpol.',
-        zh: '把磁铁调头（S 极朝向线圈；磁铁必须完全在线圈外面才能调头），然后插进去。记录偏转，并与 N 极比较。',
-        en: 'Turn the magnet round (south pole towards the coil; it must be fully outside to do so) and push it in. Record the reading and compare with the north pole.'
+        de: 'Schiebe den Magneten zuerst mit dem Nordpol voran hinein und trage den Ausschlag ein. Ziehe ihn ganz heraus, drehe ihn um (Südpol zur Spule), schiebe ihn wieder hinein, trage ein und vergleiche.',
+        zh: '先让 N 极朝前把磁铁插进去，记录偏转。然后把磁铁完全拔出来，调头（S 极朝向线圈），再插进去，记录并比较。',
+        en: 'First push the magnet in with the north pole leading and record the reading. Pull it fully out, turn it round (south pole towards the coil), push it in again, record and compare.'
       },
       goal: s => [1, -1].every(p => s.records.some(r => r.dir === 'in' && r.pol === p)),
       done: {

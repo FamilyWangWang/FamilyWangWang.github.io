@@ -88,7 +88,7 @@
     record: { de: 'Messwerte eintragen', zh: '记录这组数据', en: 'Record values' },
     clear:  { de: 'Tabelle leeren', zh: '清空表格', en: 'Clear table' },
     table:  { de: 'Messtabelle', zh: '测量记录', en: 'Readings' },
-    needP:  { de: 'Erst den Magneten bewegen.', zh: '请先移动磁铁。', en: 'Move the magnet first.' },
+    needP:  { de: 'Erst den Magneten mit einem Knopf bewegen.', zh: '请先用按钮移动磁铁。', en: 'Move the magnet with a button first.' },
     needR:  { de: 'Erst die Kurbel drehen.', zh: '请先转动手柄。', en: 'Turn the crank first.' },
     hint:   { de: 'Im 3D-Bild: Magnet ziehen (oder Knöpfe) · Kurbel anklicken: drehen / anhalten · Joch anklicken: auflegen / abnehmen.',
               zh: '在 3D 画面中：拖动磁铁（或用按钮）· 点击手柄：转动 / 停下 · 点击铁轭：装上 / 取下。',
@@ -235,7 +235,7 @@
     }
 
     function drawGen(r) {
-      const x0 = 40, y0 = 40, w = 560, h = 190, Tw = 2, Umax = 1;
+      const x0 = 40, y0 = 40, w = 560, h = 190, Tw = 2, Umax = r.Uhat > 1 ? 2 : 1;
       txt(x0 + w / 2, 22, T_(STR.scope));
       S('rect', { x: x0, y: y0, width: w, height: h, fill: '#10202a', stroke: 'var(--line)' }, svg);
       for (let i = 1; i < 8; i++) S('line', { x1: x0 + i * w / 8, y1: y0, x2: x0 + i * w / 8, y2: y0 + h, stroke: '#28404d', 'stroke-width': 0.8 }, svg);
@@ -246,8 +246,8 @@
         S('polyline', { points: gtrace.filter(p => t1 - p[0] <= Tw).map(([t, u]) => `${(x0 + w - (t1 - t) / Tw * w).toFixed(1)},${Y(u).toFixed(1)}`).join(' '), fill: 'none', stroke: '#5dff7a', 'stroke-width': 2.2 }, svg);
       }
       txt(x0 + 6, y0 + 16, `${N_(0.25, 2)} s / Div`, { 'text-anchor': 'start', fill: '#9fe3ff' });
-      txt(x0 + w - 6, y0 + 16, `${N_(0.5, 1)} V / Div`, { 'text-anchor': 'end', fill: '#9fe3ff' });
-      txt(x0 + w / 2, y0 + h + 22, `Û = ${N_(r.Uhat, 2)} V  ·  T = ${N_(1 / st.f, 2)} s`);
+      txt(x0 + w - 6, y0 + 16, `${N_(Umax / 2, 1)} V / Div`, { 'text-anchor': 'end', fill: '#9fe3ff' });
+      txt(x0 + w / 2, y0 + h + 22, `Û = ${N_(r.Uhat, 2)} V  ·  T = ${N_(1 / st.f / (st.comm ? 2 : 1), 2)} s`);
     }
 
     function drawTrafo(r) {
@@ -298,16 +298,17 @@
       const cx = 260, top = 40;
       S('rect', { x: cx - 60, y: top, width: 120, height: 40, rx: 4, fill: '#3a4048' }, svg);
       txt(cx, top + 27, `${N_(Math.abs(r.F), 1)} mN`, { fill: '#7dff6a', class: 'ray-medium' });
-      S('line', { x1: cx - 40, y1: top + 40, x2: cx - 40, y2: 160, stroke: '#888', 'stroke-width': 3 }, svg);
-      S('line', { x1: cx + 40, y1: top + 40, x2: cx + 40, y2: 160, stroke: '#888', 'stroke-width': 3 }, svg);
-      S('line', { x1: cx - 40 - st.l * 3, y1: 160, x2: cx + 40 + st.l * 3, y2: 160, stroke: '#b8692c', 'stroke-width': 6 }, svg);
-      for (let i = 0; i < st.nm; i++) {
-        const w = 26, x = cx - st.nm * w / 2 + i * w;
-        S('rect', { x, y: 168, width: w - 4, height: 40, fill: st.bdir > 0 ? '#c0392b' : '#27ae60' }, svg);
-        S('rect', { x, y: 112, width: w - 4, height: 40, fill: st.bdir > 0 ? '#27ae60' : '#c0392b' }, svg);
-      }
-      txt(cx, 236, `l = ${st.l} cm`, { class: 'ray-small' });
-      txt(cx + 120, 130, `B = ${N_(r.B, 2)} T ${st.bdir > 0 ? '↑' : '↓'}`, { 'text-anchor': 'start' });
+      S('line', { x1: cx, y1: top + 40, x2: cx, y2: 151, stroke: '#888', 'stroke-width': 3 }, svg);
+      const nL = st.bdir > 0;   // field horizontal, conductor seen end-on
+      S('rect', { x: cx - 72, y: 185, width: 144, height: 18, fill: '#6d737a' }, svg);
+      S('rect', { x: cx - 72, y: 135, width: 44, height: 50, fill: nL ? '#c0392b' : '#27ae60' }, svg);
+      S('rect', { x: cx + 28, y: 135, width: 44, height: 50, fill: nL ? '#27ae60' : '#c0392b' }, svg);
+      txt(cx - 50, 166, nL ? 'N' : 'S', { fill: '#fff', 'font-weight': 700 });
+      txt(cx + 50, 166, nL ? 'S' : 'N', { fill: '#fff', 'font-weight': 700 });
+      S('circle', { cx, cy: 160, r: 9, fill: '#b8692c' }, svg);
+      txt(cx, 165, st.idir > 0 ? '⊙' : '⊗', { fill: '#fff', 'font-weight': 700 });
+      txt(cx, 236, `l = ${st.l} cm · ${st.nm} × N–S`, { class: 'ray-small' });
+      txt(cx + 120, 130, `B = ${N_(r.B, 2)} T ${st.bdir > 0 ? '→' : '←'}`, { 'text-anchor': 'start' });
       txt(cx + 120, 164, `I = ${st.Ia} A ${st.idir > 0 ? '⊙' : '⊗'}`, { 'text-anchor': 'start' });
       if (r.F !== 0) {
         const len = Math.min(90, Math.abs(r.F) * 1.5 + 10), dir = r.F > 0 ? -1 : 1, ax = cx + 90;
@@ -474,6 +475,7 @@
       /** 3D drag: move the magnet to x (m) — the voltage follows from the real drag speed */
       dragTo(x, dt) {
         if (locked('move') || st.mode !== 'magnet' || motion) return;
+        lastMotion = null;
         const nx = Math.max(X0, Math.min(0, x));
         if (dt > 0) dragV = (nx - st.x) / dt;
         st.x = nx; st.target = nx;

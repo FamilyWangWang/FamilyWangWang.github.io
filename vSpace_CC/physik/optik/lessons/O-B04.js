@@ -15,7 +15,7 @@ Lab.lesson({
     },
     {
       type: 'predict',
-      sim: { alpha: 0, locked: ['alpha', 'angles', 'record', 'material'] },
+      sim: { alpha: 0, hide: true, locked: ['alpha', 'angles', 'record', 'material'] },
       text: {
         de: 'Der Strahl trifft **senkrecht** auf die Grenzfläche (α = 0°). Was passiert?',
         zh: '光线**垂直**射到分界面上（α = 0°）。会怎样？',
@@ -38,14 +38,14 @@ Lab.lesson({
       },
       goal: s => s.angles,
       done: {
-        de: 'Bei α = 0° ist auch β = 0°: Ein Strahl, der **senkrecht** auf die Grenzfläche trifft, wird **nicht gebrochen**. Siehst du den schwachen Strahl, der zurückläuft? Ein kleiner Teil des Lichts wird an der Grenzfläche immer reflektiert.',
-        zh: 'α = 0° 时 β 也是 0°：**垂直**射到分界面上的光线**不发生折射**。看到那条往回走的暗淡光线了吗？在分界面上，总有一小部分光被反射回去。',
-        en: 'At α = 0°, β = 0° too: a ray that hits the boundary **perpendicularly** is **not bent**. Do you see the faint ray going back? A small part of the light is always reflected at the boundary.'
+        de: 'Bei α = 0° ist auch β = 0°: Ein Strahl, der **senkrecht** auf die Grenzfläche trifft, wird **nicht gebrochen**. Ein kleiner Teil des Lichts wird an der Grenzfläche immer reflektiert. Bei α = 0° läuft er genau auf dem einfallenden Strahl zurück – deshalb siehst du ihn hier nicht.',
+        zh: 'α = 0° 时 β 也是 0°：**垂直**射到分界面上的光线**不发生折射**。在分界面上，总有一小部分光被反射回去。α = 0° 时，反射光正好沿着入射光线原路返回，所以这里看不出来。',
+        en: 'At α = 0°, β = 0° too: a ray that hits the boundary **perpendicularly** is **not bent**. A small part of the light is always reflected at the boundary. At α = 0° it runs back exactly along the incoming ray, so you cannot see it here.'
       }
     },
     {
       type: 'predict',
-      sim: { alpha: 50, locked: ['alpha', 'record', 'material'] },
+      sim: { hide: true, alpha: 50, locked: ['alpha', 'record', 'material'] },
       text: {
         de: 'Jetzt fällt der Strahl unter **α = 50°** ein. Wie verläuft er im Plexiglas?',
         zh: '现在光线以 **α = 50°** 射入。它在有机玻璃里怎样传播？',

@@ -34,6 +34,7 @@ const STR = {
   roD: L3('Empfänger: θ = {t}°, r = {r} λ, gedreht um {a}° · Lampe: {p} % (bezogen auf θ = 90°, r = 1 λ, nicht gedreht)', '接收器：θ = {t}°，r = {r} λ，转过 {a}° · 灯：{p} %（以 θ = 90°、r = 1 λ、不转动时为 100 %）', 'Receiver: θ = {t}°, r = {r} λ, turned by {a}° · lamp: {p} % (relative to θ = 90°, r = 1 λ, not turned)'),
   scope: L3('Oszilloskop: u(t) gelb, i(t) blau', '示波器：u(t) 黄色，i(t) 蓝色', 'Oscilloscope: u(t) yellow, i(t) blue'),
   skD: L3('Empfangene Leistung ∝ sin²θ (Polardiagramm)', '接收功率 ∝ sin²θ（极坐标图）', 'Received power ∝ sin²θ (polar plot)'),
+  skD0: L3('Richtung zum Empfänger', '指向接收器的方向', 'Direction to the receiver'),
   gen: L3('Generator', '信号发生器', 'Generator'), tx: L3('Sender', '发射天线', 'Transmitter'), rx: L3('Empfänger', '接收天线', 'Receiver'),
   hint: L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'), schem: L3('Skizze', '示意图', 'Sketch')
 };
@@ -78,10 +79,10 @@ function makeFlat(init) {
       s.txt(X0 + W, 186, '2 T = ' + N(2000 / st.f, 0) + ' ms', 8.5, 'end', 'var(--muted)', 600);
     } else {
       const cx = 150, cy = 112, R = 62;
-      s.txt(150, 16, T(STR.skD), 10, 'middle', 'var(--muted)', 600);
+      s.txt(150, 16, T(st.hideLobe ? STR.skD0 : STR.skD), 10, 'middle', 'var(--muted)', 600);
       s.el('line', { x1: cx, y1: cy - R - 8, x2: cx, y2: cy + R + 8, style: 'stroke:#c44832;stroke-width:3' });
       const lobe = []; for (let k = 0; k <= 360; k++) { const a = k * Math.PI / 180, r = R * Math.sin(a) ** 2; lobe.push(`${cx + r * Math.sin(a)},${cy - r * Math.cos(a)}`); }
-      s.el('polyline', { points: lobe.join(' '), style: 'fill:rgba(176,124,20,0.15);stroke:#b07c14;stroke-width:1.5' });
+      if (!st.hideLobe) s.el('polyline', { points: lobe.join(' '), style: 'fill:rgba(176,124,20,0.15);stroke:#b07c14;stroke-width:1.5' });
       [0, 30, 60, 90].forEach(t => { const a = t * Math.PI / 180; s.el('line', { x1: cx, y1: cy, x2: cx + (R + 10) * Math.sin(a), y2: cy - (R + 10) * Math.cos(a), style: 'stroke:var(--muted);stroke-width:0.5;stroke-dasharray:2 2' }); s.txt(cx + (R + 18) * Math.sin(a), cy - (R + 18) * Math.cos(a) + 3, t + '°', 8, 'middle', 'var(--muted)', 600); });
       const a = st.th * Math.PI / 180, r = R * Math.sin(a) ** 2;
       if (!st.hide) s.el('circle', { cx: cx + r * Math.sin(a), cy: cy - r * Math.cos(a), r: 4, style: 'fill:#2c63b8;stroke:#fff' });
@@ -97,7 +98,7 @@ function makeFlat(init) {
     if (M === 'ac') {
       see(`ac:${st.comp}:${st.f}`);
       const X = react(st.comp, st.f), I = 10 / X;
-      ro = T(STR.roAC).replace('{f}', st.f).replace('{x}', T({ R: STR.xR, L: STR.xL, C: STR.xC }[st.comp]).replace('{x}', N(X, 0)))
+      ro = T(STR.roAC).replace('{f}', st.f).replace('{x}', st.hide && st.comp !== 'R' ? (st.comp === 'L' ? 'X_L = ?' : 'X_C = ?') : T({ R: STR.xR, L: STR.xL, C: STR.xC }[st.comp]).replace('{x}', N(X, 0)))
         .replace('{I}', st.hide ? '?' : N(I * 1000, 0) + ' mA').replace('{ph}', st.hide ? '?' : T({ R: STR.pR, L: STR.pL, C: STR.pC }[st.comp]));
     } else {
       see(`rx:${st.th}:${st.rr}:${st.rot}`); if (st.pat) see('pat');
@@ -114,7 +115,7 @@ function makeFlat(init) {
     apply(cfg) {
       if (cfg.reset) st.seen = [];
       ['mode', 'comp', 'f', 'th', 'rr', 'rot', 'pat'].forEach(k => { if (k in cfg) st[k] = cfg[k]; });
-      st.hide = !!cfg.hide; st.locked = cfg.locked ? cfg.locked.slice() : [];
+      st.hide = !!cfg.hide; st.hideLobe = !!cfg.hideLobe; st.locked = cfg.locked ? cfg.locked.slice() : [];
       update();
     },
     relabel() { update(); }

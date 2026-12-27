@@ -216,7 +216,7 @@ function createView(container, flat) {
       if (passing.length) beams.add(beam(W(flat.FILTER_AT), W(flat.AIM), flat.mixRGB(passing), 0.045, 0.18));
     }
     const k = 1 / Math.max(6, passing.length * 0.45);
-    passing.forEach(r => {
+    (st.hide ? [] : passing).forEach(r => {
       beams.add(beam(W(r.A), W(r.B), r.rgb.map(v => v * k * 3), 0.04, 0));
       beams.add(beam(W(r.B), W(r.Q, BY - 0.002), r.rgb, 0.035, 0.03, 0.42));
     });

@@ -36,11 +36,11 @@ Lab.lesson({
         zh: '现在双缝间距减半（g = 0.25 mm）。再测量第 3 条亮纹的位置。',
         en: 'Now the slit distance is halved (g = 0.25 mm). Measure the position of the 3rd bright fringe again.'
       },
-      goal: s => s.records.some(r => r.mode === 'double' && r.lam === 650 && r.g === 0.25 && r.a === 2 && Math.abs(r.x - 15.6) <= 0.3),
+      goal: s => s.records.some(r => r.mode === 'double' && r.lam === 650 && r.g === 0.25 && r.a === 2 && r.x >= 14.8 && r.x <= 15.9),
       done: {
-        de: 'x₃ = 15,6 mm: halber Spaltabstand – doppelter Streifenabstand (Δx = 5,2 mm). Für kleine Winkel gilt\n\n<span class="formula">Δx = λ · a / g</span>',
-        zh: 'x₃ = 15.6 mm：双缝间距减半——条纹间距加倍（Δx = 5.2 mm）。角度小时：\n\n<span class="formula">Δx = λ · a / g</span>',
-        en: 'x₃ = 15.6 mm: half the slit distance – twice the fringe spacing (Δx = 5.2 mm). For small angles\n\n<span class="formula">Δx = λ · a / g</span>'
+        de: 'x₃ ≈ 15,6 mm (Rechenwert; wegen der Beugung am einzelnen Spalt liegt die hellste Stelle etwas weiter innen, bei etwa 15,1 mm): halber Spaltabstand – doppelter Streifenabstand (Δx = 5,2 mm). Für kleine Winkel gilt\n\n<span class="formula">Δx = λ · a / g</span>',
+        zh: 'x₃ ≈ 15.6 mm（计算值；由于每条缝本身的衍射，最亮处略靠内，约在 15.1 mm）：双缝间距减半——条纹间距加倍（Δx = 5.2 mm）。角度小时：\n\n<span class="formula">Δx = λ · a / g</span>',
+        en: 'x₃ ≈ 15.6 mm (calculated value; because of the diffraction at each single slit the brightest spot lies slightly further in, at about 15.1 mm): half the slit distance – twice the fringe spacing (Δx = 5.2 mm). For small angles\n\n<span class="formula">Δx = λ · a / g</span>'
       }
     },
     {

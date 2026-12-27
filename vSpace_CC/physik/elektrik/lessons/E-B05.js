@@ -71,9 +71,9 @@ Lab.lesson({
       type: 'predict',
       sim: { c1: 'l6', c2: 'l12h', comps: ['l6', 'l12h'], U: 12, vAt: 'src', locked: ['topo', 'c1', 'c2', 'U', 'vAt', 'record'] },
       text: {
-        de: 'Halter 1: Lampe **6 V / 3 W** (kleiner Widerstand, etwa 12 Ω). Halter 2: Lampe **12 V / 3 W** (großer Widerstand, etwa 48 Ω). Beide in Reihe an 12 V. An welcher Lampe liegt die größere Spannung?',
-        zh: '支架 1：**6 V / 3 W** 灯泡（电阻小，约 12 Ω）。支架 2：**12 V / 3 W** 灯泡（电阻大，约 48 Ω）。两者串联接在 12 V 上。哪个灯泡两端的电压更大？',
-        en: 'Holder 1: bulb **6 V / 3 W** (small resistance, about 12 Ω). Holder 2: bulb **12 V / 3 W** (large resistance, about 48 Ω). Both in series on 12 V. Which bulb has the larger voltage across it?'
+        de: 'Halter 1: Lampe **6 V / 3 W** (kleiner Widerstand, bei Nennspannung etwa 12 Ω). Halter 2: Lampe **12 V / 3 W** (großer Widerstand, bei Nennspannung etwa 48 Ω). Beide in Reihe an 12 V. An welcher Lampe liegt die größere Spannung?',
+        zh: '支架 1：**6 V / 3 W** 灯泡（电阻小，额定电压下约 12 Ω）。支架 2：**12 V / 3 W** 灯泡（电阻大，额定电压下约 48 Ω）。两者串联接在 12 V 上。哪个灯泡两端的电压更大？',
+        en: 'Holder 1: bulb **6 V / 3 W** (small resistance, about 12 Ω at rated voltage). Holder 2: bulb **12 V / 3 W** (large resistance, about 48 Ω at rated voltage). Both in series on 12 V. Which bulb has the larger voltage across it?'
       },
       options: [
         { de: 'An der 12-V-Lampe mit dem größeren Widerstand', zh: '电阻较大的 12 V 灯泡', en: 'The 12 V bulb with the larger resistance' },

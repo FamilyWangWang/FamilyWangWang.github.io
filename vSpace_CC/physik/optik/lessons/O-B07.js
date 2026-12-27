@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { eye: 'normal', g: 38, f: 11, glasses: 0, rays: false, locked: ['g', 'f', 'eye', 'glasses', 'rays'] },
       text: {
-        de: 'Unser Auge funktioniert ähnlich wie die optische Bank: Hornhaut und [[augenlinse]] wirken zusammen wie eine **Sammellinse**. Die [[netzhaut]] hinten im Auge ist der **Schirm**. Dort entsteht ein umgekehrtes, verkleinertes Bild – das Gehirn dreht es für uns wieder richtig herum.\n\nIm 3D-Bild siehst du ein aufgeschnittenes **Augenmodell** auf der Schiene. Im Modell ist die Netzhaut 20 cm hinter der Linse (im echten Auge sind es etwa 2,4 cm).',
-        zh: '我们的眼睛和光具座很像：角膜和[[augenlinse]]合起来就像一块**凸透镜**，眼睛后部的[[netzhaut]]就是**光屏**。视网膜上形成一个倒立、缩小的像——大脑再帮我们把它“正”过来。\n\n3D 画面里，导轨上放着一个剖开的**眼睛模型**。模型里视网膜在透镜后 20 cm（真实的眼睛大约只有 2.4 cm）。',
-        en: 'Our eye works much like the optical bench: the cornea and the [[augenlinse]] together act as a **converging lens**. The [[netzhaut]] at the back of the eye is the **screen**. An inverted, smaller image forms there – the brain turns it the right way up for us.\n\nThe 3D view shows a cut-open **eye model** on the rail. In the model, the retina is 20 cm behind the lens (in a real eye it is about 2.4 cm).'
+        de: 'Unser Auge funktioniert ähnlich wie die optische Bank: Hornhaut und [[augenlinse]] wirken zusammen wie eine **Sammellinse**. Die [[netzhaut]] hinten im Auge ist der **Schirm**. Dort entsteht ein umgekehrtes, verkleinertes Bild – das Gehirn dreht es für uns wieder richtig herum.\n\nIm 3D-Bild siehst du ein aufgeschnittenes **Augenmodell** auf der Schiene. Im Modell ist die Netzhaut 20 cm hinter der Linse (im echten Auge sind es nur knapp 2 cm).',
+        zh: '我们的眼睛和光具座很像：角膜和[[augenlinse]]合起来就像一块**凸透镜**，眼睛后部的[[netzhaut]]就是**光屏**。视网膜上形成一个倒立、缩小的像——大脑再帮我们把它“正”过来。\n\n3D 画面里，导轨上放着一个剖开的**眼睛模型**。模型里视网膜在透镜后 20 cm（真实的眼睛里还不到 2 cm）。',
+        en: 'Our eye works much like the optical bench: the cornea and the [[augenlinse]] together act as a **converging lens**. The [[netzhaut]] at the back of the eye is the **screen**. An inverted, smaller image forms there – the brain turns it the right way up for us.\n\nThe 3D view shows a cut-open **eye model** on the rail. In the model, the retina is 20 cm behind the lens (in a real eye it is just under 2 cm).'
       }
     },
     {

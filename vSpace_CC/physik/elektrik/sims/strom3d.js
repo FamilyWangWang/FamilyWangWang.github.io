@@ -139,8 +139,8 @@ function makeFlat(init) {
     } else if (M === 'draht') {
       title('tR'); const X = l => 40 + l * 64, rMax = resist(st.mat, 4, st.A), Y = r => 150 - r / rMax * 110;
       line(40, 150, 310, 150, 'stroke:var(--muted)'); line(40, 150, 40, 30, 'stroke:var(--muted)');
-      line(X(0), Y(0), X(4), Y(rMax), 'stroke:#2f6fae;stroke-width:1.5'); for (const l of [1, 2, 3, 4]) tx(X(l), 162, N(l, 0) + ' m', 7);
-      tx(44, 36, sig3(rMax) + ' Ω', 7.5, 'start');
+      if (!st.hide) line(X(0), Y(0), X(4), Y(rMax), 'stroke:#2f6fae;stroke-width:1.5'); for (const l of [1, 2, 3, 4]) tx(X(l), 162, N(l, 0) + ' m', 7);
+      if (!st.hide) tx(44, 36, sig3(rMax) + ' Ω', 7.5, 'start');
       if (!st.hide) s.el('circle', { cx: X(st.l), cy: Y(resist(st.mat, st.l, st.A)), r: 4, style: 'fill:#d0632c' });
     } else {
       title('tO'); const cx = 170, cy = 92, red = '#c0392b';

@@ -40,7 +40,7 @@ In both beakers the ink spread by itself, in the hot water about twice as far.
 
 **Diffusion.** Die Tintenteilchen werden von den Wasserteilchen von allen Seiten angestoßen und taumeln dadurch ziellos umher. Niemand schiebt sie in eine Richtung, aber weil anfangs alle Tintenteilchen an einer Stelle sitzen, wandern mit der Zeit mehr nach außen als zurück – die Tinte breitet sich aus. Im heißen Wasser bewegen sich die Wasserteilchen schneller und stoßen kräftiger, also geht es dort schneller.
 
-**Brownsche Bewegung.** Das Pollenkörnchen ist riesig im Vergleich zu einem Wasserteilchen, aber leicht genug, um die Stöße zu spüren. Von allen Seiten prasseln Wasserteilchen auf es ein. Weil das nie ganz gleichmäßig geschieht, bekommt es mal von links, mal von rechts einen stärkeren Stoß – und zittert. Bei 70 °C sind die Stöße häufiger und kräftiger.
+**Brownsche Bewegung.** Das Körnchen aus dem Pollenkorn ist riesig im Vergleich zu einem Wasserteilchen, aber leicht genug, um die Stöße zu spüren. Von allen Seiten prasseln Wasserteilchen auf es ein. Weil das nie ganz gleichmäßig geschieht, bekommt es mal von links, mal von rechts einen stärkeren Stoß – und zittert. Bei 70 °C sind die Stöße häufiger und kräftiger.
 
 **Vergleich:** Stell dir einen großen Gymnastikball in einer riesigen Menge herumrennender Kinder vor. Jedes Kind ist winzig im Vergleich zum Ball, aber alle zusammen schubsen ihn mal in die eine, mal in die andere Richtung.
 
@@ -49,7 +49,7 @@ In both beakers the ink spread by itself, in the hot water about twice as far.
 
 **扩散。** 墨水粒子被水分子从四面八方撞击，于是漫无目的地乱走。没有谁把它们推向某个方向，但开始时所有墨水粒子都挤在一处，所以随着时间推移，向外走的比走回来的多——墨水就散开了。热水中的水分子运动得更快、撞得更有力，所以那里散得更快。
 
-**布朗运动。** 花粉颗粒比水分子大得多，但足够轻，能感觉到撞击。水分子从四面八方撞向它。撞击从来不会完全均匀，所以它有时左边受到的撞击更强，有时右边更强——于是不停颤动。70 °C 时撞击更频繁、更有力。
+**布朗运动。** 花粉粒里的小颗粒比水分子大得多，但足够轻，能感觉到撞击。水分子从四面八方撞向它。撞击从来不会完全均匀，所以它有时左边受到的撞击更强，有时右边更强——于是不停颤动。70 °C 时撞击更频繁、更有力。
 
 **比方：** 想象一个大体操球落在一大群乱跑的小孩中间。每个小孩比球小得多，但所有人合起来，一会儿把球推向这边，一会儿推向那边。
 
@@ -58,7 +58,7 @@ In both beakers the ink spread by itself, in the hot water about twice as far.
 
 **Diffusion.** The ink particles are hit by water particles from all sides, so they stumble around aimlessly. Nobody pushes them in one direction, but because at first all the ink particles are in one spot, over time more of them wander outwards than back – the ink spreads. In hot water the water particles move faster and hit harder, so it goes faster there.
 
-**Brownian motion.** The pollen grain is huge compared with a water particle, but light enough to feel the hits. Water particles rain down on it from all sides. This is never perfectly even, so sometimes it gets a stronger hit from the left, sometimes from the right – and it jiggles. At 70 °C the hits are more frequent and harder.
+**Brownian motion.** The particle from the pollen grain is huge compared with a water particle, but light enough to feel the hits. Water particles rain down on it from all sides. This is never perfectly even, so sometimes it gets a stronger hit from the left, sometimes from the right – and it jiggles. At 70 °C the hits are more frequent and harder.
 
 **Comparison:** imagine a big gym ball in the middle of a huge crowd of running children. Each child is tiny compared with the ball, but all together they shove it now this way, now that way.
 
@@ -82,7 +82,7 @@ In both beakers the ink spread by itself, in the hot water about twice as far.
       }
     },
     {
-      claim: { de: '„Das Pollenkörnchen zittert, weil es lebt.“', zh: '“花粉颗粒颤动，是因为它是活的。”', en: '"The pollen grain jiggles because it is alive."' },
+      claim: { de: '„Das Körnchen aus dem Pollenkorn zittert, weil es lebt.“', zh: '“花粉粒里的小颗粒颤动，是因为它是活的。”', en: '"The particle from the pollen grain jiggles because it is alive."' },
       fix: {
         de: 'Das Zittern kommt von den Stößen der unsichtbaren Wasserteilchen. Es tritt auch bei Staubkörnchen auf, die gar nicht leben. Albert Einstein hat das 1905 so erklärt.',
         zh: '颤动来自看不见的水分子的撞击。灰尘等并不是活的颗粒也会这样。爱因斯坦在 1905 年就是这样解释的。',
@@ -139,9 +139,9 @@ In both beakers the ink spread by itself, in the hot water about twice as far.
     },
     {
       q: {
-        de: 'Ein Pollenkörnchen schwimmt in Wasser und zittert unter dem Mikroskop. Was ist die Ursache?',
-        zh: '一颗花粉颗粒浮在水中，在显微镜下颤动。原因是什么？',
-        en: 'A pollen grain floats in water and jiggles under the microscope. What is the cause?'
+        de: 'Ein winziges Körnchen aus einem Pollenkorn schwimmt in Wasser und zittert unter dem Mikroskop. Was ist die Ursache?',
+        zh: '一颗来自花粉粒的微小颗粒浮在水中，在显微镜下颤动。原因是什么？',
+        en: 'A tiny particle from a pollen grain floats in water and jiggles under the microscope. What is the cause?'
       },
       options: [
         { de: 'Unsichtbare Wasserteilchen stoßen es unregelmäßig von allen Seiten an.', zh: '看不见的水分子从各个方向不规则地撞击它。', en: 'Invisible water particles hit it irregularly from all sides.' },

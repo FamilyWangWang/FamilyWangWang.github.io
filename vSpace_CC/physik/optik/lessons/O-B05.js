@@ -83,9 +83,9 @@ Lab.lesson({
       },
       goal: s => s.material === 'wasser' && s.res && !s.res.tir && s.alpha === Math.floor(s.res.critical),
       done: {
-        de: 'Bei Wasser ist α<sub>G</sub> ≈ 49° – größer als bei Plexiglas. Je optisch dichter ein Stoff ist, desto **kleiner** ist sein Grenzwinkel. Diamant hat einen sehr kleinen Grenzwinkel (≈ 24°) – deshalb funkelt er so stark.',
-        zh: '水的临界角 α<sub>G</sub> ≈ 49°——比有机玻璃大。介质越光密，临界角越**小**。钻石的临界角很小（约 24°），所以它闪闪发光。',
-        en: 'For water α<sub>G</sub> ≈ 49° – larger than for acrylic. The optically denser a material, the **smaller** its critical angle. Diamond has a very small critical angle (≈ 24°) – that is why it sparkles so much.'
+        de: 'Bei Wasser tritt bei 48° noch Licht aus, bei 49° nicht mehr: α<sub>G</sub> ≈ 49° (genau 48,8°) – größer als bei Plexiglas. Je optisch dichter ein Stoff ist, desto **kleiner** ist sein Grenzwinkel. Diamant hat einen sehr kleinen Grenzwinkel (≈ 24°) – deshalb funkelt er so stark.',
+        zh: '对水来说，48° 时还有光射出，49° 时就没有了：临界角 α<sub>G</sub> ≈ 49°（更精确为 48.8°）——比有机玻璃大。介质越光密，临界角越**小**。钻石的临界角很小（约 24°），所以它闪闪发光。',
+        en: 'With water, light still gets out at 48° but no longer at 49°: α<sub>G</sub> ≈ 49° (more precisely 48.8°) – larger than for acrylic. The optically denser a material, the **smaller** its critical angle. Diamond has a very small critical angle (≈ 24°) – that is why it sparkles so much.'
       }
     },
     {

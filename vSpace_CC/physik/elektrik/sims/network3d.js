@@ -146,7 +146,7 @@ function createView(container, flat) {
 
   function relayout() {
     const st = flat.state;
-    const key = [st.topo, st.vAt, st.c1 === 'none', st.c2 === 'none', !!st.showFuse].join('|');
+    const key = [st.topo, st.vAt, st.c1 === 'none', st.c2 === 'none', !!st.showFuse && st.fuse > 0].join('|');
     if (key === layoutKey) return;
     layoutKey = key;
     const POS = { single: [[0.3, 0], null], series: [[-1.3, 0], [1.9, 0]], parallel: [[0.3, -1.75], [0.3, 0.85]] }[st.topo];
@@ -158,9 +158,9 @@ function createView(container, flat) {
     if (wLead) { bench.unpick(wLead); wLead = null; }
     const [l1, r1] = H[0].posts.map(wp), [l2, r2] = H[1].posts.map(wp);
     const plus = wp(psu.sockets.plus), minus = wp(psu.sockets.minus);
-    fuse.visible = !!st.showFuse;
-    fuseLab.show(!!st.showFuse);
-    if (st.showFuse) {
+    fuse.visible = !!st.showFuse && st.fuse > 0;
+    fuseLab.show(fuse.visible);
+    if (fuse.visible) {
       wires.add(makeFrontLead(plus, wp(fsock[0]), mRed));
       wires.add(makeLead(wp(fsock[1]), wp(am.sockets.hi), mRed, 0.8, 0));
     } else wires.add(makeFrontLead(plus, wp(am.sockets.hi), mRed));

@@ -191,6 +191,7 @@
         dots.push({ seg, items, phase: 0, spacing: seg.len / count });
       });
       placeDots();
+      gFlow.style.display = st.hideFlow ? 'none' : '';
 
       drawBattery();
       drawSwitch(geo.sw);
@@ -335,6 +336,7 @@
       apply(cfg) {
         const reset = ('mode' in cfg && cfg.mode !== st.mode) || ('n' in cfg && cfg.n !== st.n);
         Object.assign(st, cfg);
+        st.hideFlow = !!cfg.hideFlow;
         if (reset && !cfg.present) st.present = [true, true, true];
         if (cfg.present) st.present = cfg.present.slice();
         if (reset && !('meterAt' in cfg)) st.meterAt = null;

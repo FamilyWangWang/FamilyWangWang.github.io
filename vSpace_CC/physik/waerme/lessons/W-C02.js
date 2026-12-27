@@ -53,9 +53,9 @@ Lab.lesson({
       },
       goal: s => s.records.some(r => r.mode === 'cond' && r.t >= 600),
       done: {
-        de: 'Nach 10 Minuten: Kupfer 9, Aluminium 9, Eisen nur **5**, Glas **0**. Am Eisenstab wird es weiter außen nie 55 °C warm: Das Eisen gibt die Wärme schneller an die Luft ab, als es sie nachleitet.',
-        zh: '10 分钟后：铜 9 颗，铝 9 颗，铁只有 **5** 颗，玻璃 **0** 颗。铁棒外段的温度永远达不到 55 °C：铁把热散到空气中的速度比传导过来的速度快。',
-        en: 'After 10 minutes: copper 9, aluminium 9, iron only **5**, glass **0**. Further out the iron rod never reaches 55 °C: the iron gives heat off to the air faster than it conducts it along.'
+        de: 'Nach 10 Minuten: Kupfer 9, Aluminium 9, Eisen nur **5**, Glas **0**. Die äußeren Perlen am Eisenstab hängen noch: Eisen leitet die Wärme nur langsam nach, und ein Teil geht unterwegs an die Luft verloren. Ganz außen würde es selbst bei viel längerem Heizen keine 55 °C warm.',
+        zh: '10 分钟后：铜 9 颗，铝 9 颗，铁只有 **5** 颗，玻璃 **0** 颗。铁棒外段的蜡珠还挂着：铁传导热量很慢，途中还有一部分散失到空气里。最外端即使加热更久也达不到 55 °C。',
+        en: 'After 10 minutes: copper 9, aluminium 9, iron only **5**, glass **0**. The outer beads on the iron rod are still on: iron passes heat along only slowly, and some is lost to the air on the way. At the far end it would not reach 55 °C even with much longer heating.'
       }
     },
     {

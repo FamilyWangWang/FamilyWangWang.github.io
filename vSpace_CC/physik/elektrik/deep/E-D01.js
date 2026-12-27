@@ -155,9 +155,9 @@ Plates: E = U / d = 2000 V / 0.08 m = **25,000 V/m = 25 kV/m**. If you halve the
     {
       claim: { de: '„Die Feldlinien sind die Bahnen, auf denen die Ladungen fliegen.“', zh: '“电场线就是电荷运动的轨迹。”', en: '"Field lines are the paths on which charges fly."' },
       fix: {
-        de: 'Eine Feldlinie zeigt an jeder Stelle die Richtung der Kraft, nicht der Bewegung. Eine Ladung, die losgelassen wird, beginnt zwar in Feldlinienrichtung zu beschleunigen, ihre Bahn folgt der Linie aber nur in Sonderfällen (zum Beispiel bei einer geraden Linie).',
-        zh: '电场线表示每一点上力的方向，而不是运动的方向。电荷被放开后确实开始沿电场线方向加速，但它的轨迹只在特殊情况下才沿着电场线（例如电场线是直线时）。',
-        en: 'A field line shows the direction of the force at each point, not of the motion. A charge that is released does start to accelerate along the field line, but its path follows the line only in special cases (for example for a straight line).'
+        de: 'Eine Feldlinie zeigt an jeder Stelle die Richtung der Kraft, nicht der Bewegung. Eine positive Ladung, die losgelassen wird, beginnt zwar in Feldlinienrichtung zu beschleunigen (eine negative entgegengesetzt), ihre Bahn folgt der Linie aber nur in Sonderfällen (zum Beispiel bei einer geraden Linie).',
+        zh: '电场线表示每一点上力的方向，而不是运动的方向。正电荷被放开后确实开始沿电场线方向加速（负电荷则沿反方向），但它的轨迹只在特殊情况下才沿着电场线（例如电场线是直线时）。',
+        en: 'A field line shows the direction of the force at each point, not of the motion. A positive charge that is released does start to accelerate along the field line (a negative one the opposite way), but its path follows the line only in special cases (for example for a straight line).'
       }
     }
   ],
