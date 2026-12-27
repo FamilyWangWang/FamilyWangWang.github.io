@@ -1173,5 +1173,17 @@ window.GLOSSARY = {
   insulin:         { de: 'Insulin', zh: '胰岛素', en: 'insulin' },
   diabetes:        { de: 'Diabetes', zh: '糖尿病', en: 'diabetes' },
   bogengang:       { de: 'Bogengang', zh: '半规管', en: 'semicircular canal' },
-  einzeller:       { de: 'Einzeller', zh: '单细胞生物', en: 'single-celled organism' }
+  einzeller:       { de: 'Einzeller', zh: '单细胞生物', en: 'single-celled organism' },
+  aussenskelett:   { de: 'Außenskelett', zh: '外骨骼', en: 'exoskeleton' },
+  haeutung:        { de: 'Häutung', zh: '蜕皮', en: 'moult' },
+  metamorphose:    { de: 'Metamorphose (Verwandlung)', zh: '变态发育', en: 'metamorphosis' },
+  puppe:           { de: 'Puppe', zh: '蛹', en: 'pupa' },
+  kieme:           { de: 'Kieme', zh: '鳃', en: 'gill' },
+  gegenstrom:      { de: 'Gegenstrom', zh: '逆流', en: 'counterflow' },
+  vogelfeder:      { de: 'Feder', zh: '羽毛', en: 'feather' },
+  reproduktionszahl: { de: 'Reproduktionszahl', zh: '再生数', en: 'reproduction number' },
+  herdenschutz:    { de: 'Herdenschutz', zh: '群体免疫', en: 'herd protection' },
+  auxin:           { de: 'Auxin', zh: '生长素', en: 'auxin' },
+  homologie:       { de: 'Homologie', zh: '同源性', en: 'homology' },
+  analogie:        { de: 'Analogie', zh: '同功', en: 'analogy' }
 };

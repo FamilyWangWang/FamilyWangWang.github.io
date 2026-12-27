@@ -47,14 +47,20 @@
     {
       id: 'natur', prefix: 'J', dir: 'natur', color: '#2f7d78', icon: 'leaf',
       name: { de: 'Natur und Umwelt', zh: '自然与环境', en: 'Nature and environment' },
-      desc: { de: 'Blüten und Blätter aufschneiden, Energie durch Nahrungsketten verfolgen und der Evolution zusehen.',
-              zh: '切开花和叶子，追踪食物链中的能量，再看看进化怎样发生。',
-              en: 'Cut open flowers and leaves, follow energy through food chains and watch evolution at work.' },
+      desc: { de: 'Blüten und Blätter aufschneiden, Insekten, Fische und Vögel untersuchen, Energie durch Nahrungsketten verfolgen und der Evolution zusehen.',
+              zh: '切开花和叶子，研究昆虫、鱼和鸟，追踪食物链中的能量，再看看进化怎样发生。',
+              en: 'Cut open flowers and leaves, examine insects, fish and birds, follow energy through food chains and watch evolution at work.' },
       lessons: [
         ['B01', 'Von der Blüte zur Kirsche', '从花到樱桃', 'From flower to cherry', { status: 'ready', deep: true }],
         ['B02', 'Das Blatt und seine Spaltöffnungen', '叶子和它的气孔', 'The leaf and its stomata', { status: 'ready', deep: true, pre: ['L-B01'] }],
+        ['B03', 'Insekten: Raupe, Puppe, Schmetterling', '昆虫：毛虫、蛹、蝴蝶', 'Insects: caterpillar, pupa, butterfly', { status: 'ready', deep: true }],
+        ['B04', 'Fische: atmen und schweben im Wasser', '鱼：在水中呼吸和悬浮', 'Fish: breathing and floating in water', { status: 'ready', deep: true }],
+        ['B05', 'Vögel: die Feder und das Ei', '鸟：羽毛和蛋', 'Birds: the feather and the egg', { status: 'ready', deep: true }],
         ['C01', 'Energiepyramide: Warum gibt es so wenige Störche?', '能量金字塔：鹳为什么这么少？', 'The energy pyramid: why are there so few storks?', { status: 'ready', deep: true, pre: ['J-B02'] }],
-        ['C02', 'Natürliche Auslese: der Birkenspanner', '自然选择：桦尺蛾', 'Natural selection: the peppered moth', { status: 'ready', deep: true }]
+        ['C02', 'Natürliche Auslese: der Birkenspanner', '自然选择：桦尺蛾', 'Natural selection: the peppered moth', { status: 'ready', deep: true }],
+        ['C03', 'Epidemie: Wie eine Krankheit sich ausbreitet', '流行病：疾病怎样传播', 'Epidemic: how a disease spreads', { status: 'ready', deep: true, pre: ['Y-C03'] }],
+        ['C04', 'Warum Pflanzen zum Licht wachsen', '植物为什么向光生长', 'Why plants grow towards light', { status: 'ready', deep: true, pre: ['J-B02'] }],
+        ['C05', 'Arm, Huf, Flosse, Flügel: ein Bauplan', '手臂、马蹄、鳍与翅膀：同一张蓝图', 'Arm, hoof, flipper, wing: one building plan', { status: 'ready', deep: true, pre: ['J-C02'] }]
       ]
     }
   ]
