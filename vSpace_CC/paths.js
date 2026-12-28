@@ -99,7 +99,7 @@ window.VSPACE_PATHS = {
       ['Schiffe und Städte', '船与城市', 'Ships and cities', 'GM-B03 GM-B04']
     ],
     informatik: [
-      ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IR-B01']
+      ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IR-B01 IR-B03']
     ]
   },
   9: {
@@ -151,8 +151,8 @@ window.VSPACE_PATHS = {
       ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
     ],
     informatik: [
-      ['Geheimschriften', '密码', 'Secret writing', 'IN-B05 IN-C01'],
-      ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01 IR-C03']
+      ['Codes und Geheimschriften', '编码与密码', 'Codes and secret writing', 'IN-B05 IN-C01 IN-C04'],
+      ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01 IR-C03 IR-C04']
     ]
   },
   10: {
@@ -183,7 +183,7 @@ window.VSPACE_PATHS = {
       ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05']
     ],
     informatik: [
-      ['Algorithmen und KI', '算法与人工智能', 'Algorithms and AI', 'IN-C02 IN-C03 IR-C02']
+      ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IR-C02 IR-C05 IR-C06']
     ]
   },
   11: {

@@ -1315,5 +1315,12 @@ window.GLOSSARY = {
   rekursion: { de: 'Rekursion', zh: '递归', en: 'recursion' },
   graph_netz: { de: 'Graph', zh: '图', en: 'graph' },
   schleife: { de: 'Schleife', zh: '循环', en: 'loop' },
-  flipflop: { de: 'Flipflop', zh: '触发器', en: 'flip-flop' }
+  flipflop: { de: 'Flipflop', zh: '触发器', en: 'flip-flop' },
+  kompression: { de: 'Kompression', zh: '压缩', en: 'compression' },
+  breitensuche: { de: 'Breitensuche', zh: '广度优先搜索', en: 'breadth-first search' },
+  emergenz: { de: 'Emergenz', zh: '涌现', en: 'emergence' },
+  automat_info: { de: 'endlicher Automat', zh: '有限自动机', en: 'finite automaton' },
+  prozessor: { de: 'Prozessor', zh: '处理器', en: 'processor' },
+  bestaerkendes_lernen: { de: 'bestärkendes Lernen', zh: '强化学习', en: 'reinforcement learning' },
+  tiefenpuffer: { de: 'Tiefenpuffer', zh: '深度缓冲', en: 'depth buffer' }
 };
