@@ -54,6 +54,8 @@
         ['C08', 'Hormone: Botschaften im Blut', '激素：血液里的信使', 'Hormones: messages in the blood', { status: 'ready', deep: true, pre: ['Y-C05'] }],
         ['C09', 'Schwangerschaft: neun Monate in der Gebärmutter', '怀孕：在子宫里的九个月', 'Pregnancy: nine months in the womb', { status: 'ready', deep: true, pre: ['Y-B02'] }],
         ['C10', 'Blutgerinnung: Wie eine Wunde sich schließt', '血液凝固：伤口怎样封上', 'Blood clotting: how a wound closes', { status: 'ready', deep: true, pre: ['Y-B02'] }],
+        ['C11', 'Das Gehirn: Wer macht was?', '大脑：谁负责什么？', 'The brain: who does what?', { status: 'ready', deep: true, pre: ['Y-C02'] }],
+        ['C12', 'Blutgefäße: Arterien, Kapillaren, Venen', '血管：动脉、毛细血管、静脉', 'Blood vessels: arteries, capillaries, veins', { status: 'ready', deep: true, pre: ['Y-B02'] }],
         ['D01', 'Das Aktionspotenzial: Strom in Nerven', '动作电位：神经里的电信号', 'The action potential: electricity in nerves', { status: 'ready', deep: true, pre: ['Y-C02'] }],
         ['D02', 'Die Synapse: Curare, Botox und Nervengift', '突触：箭毒、肉毒毒素与神经毒剂', 'The synapse: curare, botox and nerve agents', { status: 'ready', deep: true, pre: ['Y-D01'] }]
       ]
@@ -74,13 +76,15 @@
         ['B07', 'Fossilien: Leben aus Stein', '化石：石头里的生命', 'Fossils: life in stone', { status: 'ready', deep: true }],
         ['B08', 'Der Wald: ein Haus mit vier Stockwerken', '森林：一座四层的房子', 'The forest: a house with four storeys', { status: 'ready', deep: true }],
         ['B09', 'Der Tanz der Honigbiene', '蜜蜂的舞蹈', 'The dance of the honeybee', { status: 'ready', deep: true, pre: ['J-B03'] }],
+        ['B10', 'Pilze: Das Wichtigste ist unter der Erde', '蘑菇：最重要的部分在地下', 'Mushrooms: the main part is underground', { status: 'ready', deep: true, pre: ['J-B08'] }],
         ['C01', 'Energiepyramide: Warum gibt es so wenige Störche?', '能量金字塔：鹳为什么这么少？', 'The energy pyramid: why are there so few storks?', { status: 'ready', deep: true, pre: ['J-B02'] }],
         ['C02', 'Natürliche Auslese: der Birkenspanner', '自然选择：桦尺蛾', 'Natural selection: the peppered moth', { status: 'ready', deep: true }],
         ['C03', 'Epidemie: Wie eine Krankheit sich ausbreitet', '流行病：疾病怎样传播', 'Epidemic: how a disease spreads', { status: 'ready', deep: true, pre: ['Y-C03'] }],
         ['C04', 'Warum Pflanzen zum Licht wachsen', '植物为什么向光生长', 'Why plants grow towards light', { status: 'ready', deep: true, pre: ['J-B02'] }],
         ['C05', 'Arm, Huf, Flosse, Flügel: ein Bauplan', '手臂、马蹄、鳍与翅膀：同一张蓝图', 'Arm, hoof, flipper, wing: one building plan', { status: 'ready', deep: true, pre: ['J-C02'] }],
         ['C06', 'Der See im Jahreslauf: Atmen und Umkippen', '湖泊的一年：呼吸与“翻塘”', 'A lake through the year: breathing and dying', { status: 'ready', deep: true, pre: ['J-C01'] }],
-        ['C07', 'Korallenriff: eine Wohngemeinschaft in Gefahr', '珊瑚礁：陷入危险的共同体', 'Coral reef: a partnership in danger', { status: 'ready', deep: true, pre: ['J-C01'] }]
+        ['C07', 'Korallenriff: eine Wohngemeinschaft in Gefahr', '珊瑚礁：陷入危险的共同体', 'Coral reef: a partnership in danger', { status: 'ready', deep: true, pre: ['J-C01'] }],
+        ['C08', 'Wie kommt das Wasser in den Wipfel?', '水怎样到达树梢？', 'How does water get to the treetop?', { status: 'ready', deep: true, pre: ['J-B02'] }]
       ]
     }
   ]

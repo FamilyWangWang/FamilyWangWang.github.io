@@ -1371,5 +1371,16 @@ window.GLOSSARY = {
   verdichter: { de: 'Verdichter', zh: '压气机', en: 'compressor' },
   turbine: { de: 'Turbine', zh: '涡轮', en: 'turbine' },
   nutzlast: { de: 'Nutzlast', zh: '有效载荷', en: 'payload' },
-  umlaufbahn: { de: 'Umlaufbahn', zh: '轨道', en: 'orbit' }
+  umlaufbahn: { de: 'Umlaufbahn', zh: '轨道', en: 'orbit' },
+  grosshirnrinde: { de: 'Großhirnrinde', zh: '大脑皮层', en: 'cerebral cortex' },
+  kleinhirn: { de: 'Kleinhirn', zh: '小脑', en: 'cerebellum' },
+  hirnstamm: { de: 'Hirnstamm', zh: '脑干', en: 'brain stem' },
+  arterie: { de: 'Arterie', zh: '动脉', en: 'artery' },
+  kapillare: { de: 'Kapillare', zh: '毛细血管', en: 'capillary' },
+  vene: { de: 'Vene', zh: '静脉', en: 'vein' },
+  venenklappe: { de: 'Venenklappe', zh: '静脉瓣', en: 'venous valve' },
+  holzgefaess: { de: 'Gefäß (im Holz)', zh: '导管', en: 'vessel (in wood)' },
+  myzel: { de: 'Myzel', zh: '菌丝体', en: 'mycelium' },
+  mykorrhiza: { de: 'Mykorrhiza', zh: '菌根', en: 'mycorrhiza' },
+  spore: { de: 'Spore', zh: '孢子', en: 'spore' }
 };

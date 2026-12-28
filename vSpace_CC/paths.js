@@ -91,7 +91,7 @@ window.VSPACE_PATHS = {
       ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02'],
       ['Verdauung', '消化', 'Digestion', 'Y-B04'],
       ['Haut und Auge', '皮肤与眼睛', 'Skin and eye', 'Y-B07 Y-B08'],
-      ['Blatt und Wald', '叶子与森林', 'Leaf and forest', 'J-B02 J-B08']
+      ['Blatt, Wald und Pilze', '叶子、森林与蘑菇', 'Leaf, forest and mushrooms', 'J-B02 J-B08 J-B10']
     ],
     geografie: [
       ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04'],
@@ -136,14 +136,14 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
-      ['Blut', '血液', 'Blood', 'Y-C01 Y-C10'],
+      ['Blut', '血液', 'Blood', 'Y-C01 Y-C12 Y-C10'],
       ['Immunsystem und Epidemien', '免疫系统与流行病', 'Immune system and epidemics', 'Y-C03 J-C03'],
       ['Bakterien und Viren', '细菌与病毒', 'Bacteria and viruses', 'L-C07 L-C08'],
       ['Niere und Hormone', '肾脏与激素', 'Kidney and hormones', 'Y-C04 Y-C05 Y-C08'],
-      ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C06'],
+      ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C11 Y-C06'],
       ['Muskeln', '肌肉', 'Muscles', 'Y-C07'],
       ['Schwangerschaft', '怀孕', 'Pregnancy', 'Y-C09'],
-      ['Pflanzen und Licht', '植物与光', 'Plants and light', 'J-C04'],
+      ['Pflanzen: Licht und Wasser', '植物：光与水', 'Plants: light and water', 'J-C04 J-C08'],
       ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01 J-C06 J-C07']
     ],
     geografie: [
