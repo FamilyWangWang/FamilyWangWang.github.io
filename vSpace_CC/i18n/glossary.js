@@ -1327,5 +1327,12 @@ window.GLOSSARY = {
   zweierkomplement: { de: 'Zweierkomplement', zh: '补码', en: 'two’s complement' },
   hashwert: { de: 'Hashwert', zh: '哈希值', en: 'hash value' },
   suchbaum: { de: 'Suchbaum', zh: '搜索树', en: 'search tree' },
-  gieriges_verfahren: { de: 'gieriges Verfahren', zh: '贪心算法', en: 'greedy method' }
+  gieriges_verfahren: { de: 'gieriges Verfahren', zh: '贪心算法', en: 'greedy method' },
+  spannbaum: { de: 'Spannbaum', zh: '生成树', en: 'spanning tree' },
+  regelkreis: { de: 'Regelkreis', zh: '控制回路', en: 'control loop' },
+  betriebssystem: { de: 'Betriebssystem', zh: '操作系统', en: 'operating system' },
+  verklemmung: { de: 'Verklemmung', zh: '死锁', en: 'deadlock' },
+  cache_info: { de: 'Cache', zh: '缓存', en: 'cache' },
+  faltung: { de: 'Faltung', zh: '卷积', en: 'convolution' },
+  sprachmodell: { de: 'Sprachmodell', zh: '语言模型', en: 'language model' }
 };

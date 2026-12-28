@@ -115,3 +115,47 @@ export function kreuzungen(r) { const n = r.length, o = []; for (let i = 0; i < 
 /** untangle the first crossing: turn the part in between round */
 export const entwirre = r => { const k = kreuzungen(r)[0]; if (!k) return r; const [i, j] = k; return [...r.slice(0, i + 1), ...r.slice(i + 1, j + 1).reverse(), ...r.slice(j + 1)]; };
 export const reisen = n => { let f = 1; for (let i = 2; i < n; i++) f *= i; return f / 2; };                       // (n − 1)! / 2
+
+/* ---- cheapest cable network: seven villages, possible cables [a, b, cost in 1000 euros] ---- */
+export const DORF = [[1, 1], [4, 0], [8, 1], [0, 4], [4.4, 3.4], [8.4, 5], [3.4, 6.4]];
+export const KABEL = [[0, 1, 32], [0, 3, 31], [0, 4, 45], [1, 2, 43], [1, 4, 35], [2, 4, 47], [2, 5, 41], [3, 4, 46], [3, 6, 42], [4, 5, 44], [4, 6, 33]];
+const wurzel = (P, i) => { while (P[i] !== i) i = P[i]; return i; };
+/** all cables by price with 'ja' (built) or 'nein' (both ends already connected), sum so far and number of separate parts */
+export function kruskal() { const P = DORF.map((_, i) => i); let s = 0, t = DORF.length; return [...KABEL].sort((a, b) => a[2] - b[2]).map(k => { const a = wurzel(P, k[0]), b = wurzel(P, k[1]), ja = a !== b; if (ja) { P[a] = b; s += k[2]; t--; } return { k, ja, summe: s, teile: t }; }); }
+/** costs of all networks that connect everything with six cables */
+export function alleNetze() { const o = [], n = KABEL.length; for (let m = 0; m < 1 << n; m++) { let c = 0, s = 0; const P = DORF.map((_, i) => i); let ok = true; for (let i = 0; i < n && ok; i++) if ((m >> i) & 1) { c++; s += KABEL[i][2]; const a = wurzel(P, KABEL[i][0]), b = wurzel(P, KABEL[i][1]); if (a === b) ok = false; else P[a] = b; } if (ok && c === DORF.length - 1) o.push(s); } return o.sort((a, b) => a - b); }
+
+/* ---- line follower: line y = spur(x); rule 'blind' | 'hart' | 'weich', reaction delay in steps of 0.02 s; positions [x, y, heading] ---- */
+export const spur = x => 0.55 * Math.sin(1.25 * x) + 0.2 * Math.sin(2.6 * x);
+const steig = x => 0.6875 * Math.cos(1.25 * x) + 0.52 * Math.cos(2.6 * x), kru = x => { const d2 = -0.859375 * Math.sin(1.25 * x) - 1.352 * Math.sin(2.6 * x), s = steig(x); return d2 / (1 + s * s) ** 1.5; };
+export function linie(regel, traege, n = 420) { const dt = 0.02, v = 0.7, W = 3.2, o = [[0, 0, Math.atan(steig(0))]], M = []; let bx = 0; for (let i = 0; i < n; i++) { let [x, y, h] = o[i]; const fx = x + 0.1 * Math.cos(h), fy = y + 0.1 * Math.sin(h), e = (fy - spur(fx)) / Math.sqrt(1 + steig(fx) ** 2); M.push(e); const m = M[Math.max(0, i - traege)]; let w; if (regel === 'blind') { w = v * kru(bx) - 0.045; bx += v * dt * Math.cos(Math.atan(steig(bx))); } else w = (regel === 'hart' ? (m > 0 ? -W : W) : Math.max(-W, Math.min(W, -22 * m))) - (regel === 'blind' ? 0 : 0.045); h += w * dt; o.push([x + v * dt * Math.cos(h), y + v * dt * Math.sin(h), h]); } return o; }
+export const abstand = ([x, y]) => { let b = 9; for (let u = x - 1; u < x + 1; u += 0.02) b = Math.min(b, Math.hypot(u - x, spur(u) - y)); return b; };
+
+/* ---- one core: three programs [ms]; slices of q ms; returns pieces [program, from, to] and the finishing times ---- */
+export const AUFG = [80, 20, 10];
+export function planen(q) { const r = [...AUFG], S = [], f = []; let t = 0; while (r.some(x => x > 0)) for (let i = 0; i < 3; i++) if (r[i] > 0) { const d = Math.min(q, r[i]); S.push([i, t, t + d]); t += d; r[i] -= d; if (!r[i]) f[i] = t; } return { S, f }; }
+/** five at a table; fork i lies left of person i, fork i + 1 right; state per step: owner of each fork (−1 free), who eats, who is finished */
+export function tisch(anders) { const G = Array(5).fill(-1), satt = new Set(), o = [{ G: [...G], isst: [], satt: [] }], erst = i => (anders && i === 4 ? 0 : i), zweit = i => (anders && i === 4 ? 4 : (i + 1) % 5); for (let i = 0; i < 5; i++) if (G[erst(i)] < 0) G[erst(i)] = i; o.push({ G: [...G], isst: [], satt: [] }); for (let n = 0; n < 5; n++) { let e = -1; for (let i = 4; i >= 0 && e < 0; i--) if (!satt.has(i)) { const a = G[erst(i)] === i || G[erst(i)] < 0, b = G[zweit(i)] < 0; if (a && b) e = i; } if (e < 0) { o.push({ G: [...G], isst: [], satt: [...satt] }); continue; } G[erst(e)] = G[zweit(e)] = e; o.push({ G: [...G], isst: [e], satt: [...satt] }); G[erst(e)] = G[zweit(e)] = -1; satt.add(e); } o.push({ G: [...G], isst: [], satt: [...satt] }); return o; }
+
+/* ---- cache: table 8 × 8 stored row by row, blocks of 4 numbers, room for g blocks, the longest unused one goes ---- */
+export function cache(spalten, g) { const L = []; let f = 0; return [...Array(64).keys()].map(i => { const z = spalten ? i % 8 : i >> 3, s = spalten ? i >> 3 : i % 8, b = (z * 8 + s) >> 2, j = L.indexOf(b), da = j >= 0; if (da) L.splice(j, 1); else { f++; if (L.length >= g) L.shift(); } L.push(b); return { z, s, b, da, fehl: f, inhalt: [...L] }; }); }
+
+const zuf = seed => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+/* ---- groups without a teacher (k-means): 24 songs [speed, loudness] 0…10 ---- */
+export const LIEDER = (() => { const r = zuf(7), P = []; [[2.2, 2.6], [7.6, 2.9], [5.2, 8]].forEach(([x, y]) => { for (let i = 0; i < 8; i++) { const a = 2 * Math.PI * r(), d = 1.5 * Math.sqrt(r()); P.push([x + d * Math.cos(a), y + d * Math.sin(a)]); } }); return P; })();
+const naeher = (C, p) => C.map((c, i) => [Math.hypot(c[0] - p[0], c[1] - p[1]), i]).sort((a, b) => a[0] - b[0])[0];
+/** list of states { C centres, z group of every song, s sum of squared distances }: assign, move, assign, … until nothing changes */
+export function gruppen(C0) { let C = C0.map(c => [...c]); const o = []; for (let n = 0; n < 40; n++) { const N = LIEDER.map(p => naeher(C, p)), z = N.map(x => x[1]); o.push({ C: C.map(c => [...c]), z, s: N.reduce((a, x) => a + x[0] ** 2, 0) }); const D = C.map((c, i) => { const m = LIEDER.filter((_, j) => z[j] === i); return m.length ? [0, 1].map(d => m.reduce((a, p) => a + p[d], 0) / m.length) : c; }); if (D.every((d, i) => Math.hypot(d[0] - C[i][0], d[1] - C[i][1]) < 1e-9)) break; C = D; } return o; }
+export function besteGruppen(k) { const r = zuf(3); let b = null; for (let n = 0; n < 150; n++) { const S = new Set(); while (S.size < k) S.add(Math.floor(r() * LIEDER.length)); const e = gruppen([...S].map(i => LIEDER[i])).at(-1); if (!b || e.s < b.s - 1e-9) b = e; } return b; }
+
+/* ---- picture filters on a 12 × 12 picture, brightness 0…9 ---- */
+export const BILD = Array.from({ length: 12 }, (_, z) => Array.from({ length: 12 }, (_, s) => (z >= 3 && z <= 8 && s >= 3 && s <= 8 ? 8 : 1)));
+export const STOER = BILD.map((r, z) => r.map((v, s) => ((z === 1 && s === 9) || (z === 10 && s === 2) ? 9 : z === 6 && s === 5 ? 0 : v)));
+export const fenster = (B, z, s) => [-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => B[Math.max(0, Math.min(11, z + a))][Math.max(0, Math.min(11, s + b))]));
+export const rechne = { nichts: F => F[4], weich: F => F.reduce((a, b) => a + b, 0) / 9, kante: F => Math.min(9, Math.abs(9 * F[4] - F.reduce((a, b) => a + b, 0)) / 3), mitte: F => [...F].sort((a, b) => a - b)[4] };
+export const filtern = (B, art) => B.map((r, z) => r.map((_, s) => rechne[art](fenster(B, z, s))));
+
+/* ---- next word: K cat, M mouse, E duck, j chases, s sees, l sleeps, u and, . ---- */
+export const TEXT = 'K j M . M s K u E l . K j M u M s K . E s K . K l . M s E . K j E .'.split(' ');
+export const folgt = w => { const c = {}; TEXT.forEach((x, i) => { if (x === w && i + 1 < TEXT.length) c[TEXT[i + 1]] = (c[TEXT[i + 1]] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); };
+export function schreibe(start, n, seed) { const r = seed ? zuf(seed) : null, o = [start]; while (o.length < n) { const f = folgt(o.at(-1)), S = f.reduce((a, x) => a + x[1], 0); let u = r ? r() * S : 0, w = f[0][0]; if (r) for (const [x, c] of f) { if (u < c) { w = x; break; } u -= c; } o.push(w); } return o; }

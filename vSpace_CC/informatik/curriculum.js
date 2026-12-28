@@ -30,7 +30,8 @@
         ['C07', 'Digitale Fingerabdrücke und Blockketten', '数字指纹与区块链', 'Digital fingerprints and block chains', { status: 'ready', deep: true, pre: ['IN-C01'] }],
         ['C08', 'Suchbäume: Ordnung, die mitwächst', '搜索树：会生长的秩序', 'Search trees: order that grows', { status: 'ready', deep: true, pre: ['IN-B03', 'IN-C02'] }],
         ['C09', 'Der volle Rucksack: gierig oder schlau?', '装满背包：贪心还是聪明？', 'The full rucksack: greedy or clever?', { status: 'ready', deep: true }],
-        ['C10', 'Die kürzeste Rundreise: zu viele Möglichkeiten', '最短环游：可能性太多', 'The shortest round trip: too many possibilities', { status: 'ready', deep: true, pre: ['IN-C03'] }]
+        ['C10', 'Die kürzeste Rundreise: zu viele Möglichkeiten', '最短环游：可能性太多', 'The shortest round trip: too many possibilities', { status: 'ready', deep: true, pre: ['IN-C03'] }],
+        ['C11', 'Das billigste Netz: Kabel für sieben Dörfer', '最便宜的网络：给七个村庄铺电缆', 'The cheapest network: cables for seven villages', { status: 'ready', deep: true, pre: ['IN-C09'] }]
       ]
     },
     {
@@ -43,12 +44,18 @@
         ['B01', 'Das Internet: Pakete suchen ihren Weg', '互联网：数据包自己找路', 'The internet: packets find their way', { status: 'ready', deep: true }],
         ['B02', 'Einen Roboter programmieren', '给机器人编程', 'Programming a robot', { status: 'ready', deep: true }],
         ['B03', 'Automaten: Was sich eine Maschine merkt', '自动机：机器记住了什么', 'Machines with states: what a machine remembers', { status: 'ready', deep: true }],
+        ['B04', 'Der Roboter auf der Linie: messen und nachsteuern', '沿线行驶的机器人：测量与修正', 'The robot on the line: measuring and correcting', { status: 'ready', deep: true, pre: ['IR-B02'] }],
         ['C01', 'Logikgatter: wie ein Computer addiert', '逻辑门：计算机怎样做加法', 'Logic gates: how a computer adds', { status: 'ready', deep: true, pre: ['IN-B01', 'E-B02'] }],
         ['C02', 'Künstliche Intelligenz: ein Netz lernt', '人工智能：一个网络在学习', 'Artificial intelligence: a network learns', { status: 'ready', deep: true }],
         ['C03', 'Speicher: wie sich ein Computer ein Bit merkt', '存储器：计算机怎样记住一个比特', 'Memory: how a computer remembers a bit', { status: 'ready', deep: true, pre: ['IR-C01'] }],
         ['C04', 'Der Prozessor: holen, entschlüsseln, ausführen', '处理器：取指令、译码、执行', 'The processor: fetch, decode, execute', { status: 'ready', deep: true, pre: ['IR-C01', 'IR-C03'] }],
         ['C05', 'Lernen durch Belohnung: ein Roboter übt', '靠奖励学习：机器人在练习', 'Learning by reward: a robot practises', { status: 'ready', deep: true }],
-        ['C06', '3D-Grafik: Welten aus Dreiecken', '三维图形：三角形组成的世界', '3D graphics: worlds made of triangles', { status: 'ready', deep: true, pre: ['IN-B04'] }]
+        ['C06', '3D-Grafik: Welten aus Dreiecken', '三维图形：三角形组成的世界', '3D graphics: worlds made of triangles', { status: 'ready', deep: true, pre: ['IN-B04'] }],
+        ['C07', 'Ein Kern, viele Programme: teilen und sich blockieren', '一个核心，许多程序：分享与卡死', 'One core, many programs: sharing and blocking', { status: 'ready', deep: true }],
+        ['C08', 'Der Cache: Warum die Reihenfolge zählt', '缓存：为什么顺序很重要', 'The cache: why the order matters', { status: 'ready', deep: true, pre: ['IR-C03'] }],
+        ['C09', 'Gruppen finden ohne Lehrer', '没有老师，自己找出分组', 'Finding groups without a teacher', { status: 'ready', deep: true, pre: ['IR-C02'] }],
+        ['C10', 'Bildfilter: neun Zahlen werden eine', '图像滤镜：九个数变成一个', 'Picture filters: nine numbers become one', { status: 'ready', deep: true, pre: ['IN-B04'] }],
+        ['C11', 'Wie ein Computer Wörter versteht und Sätze schreibt', '计算机怎样理解词语、写出句子', 'How a computer understands words and writes sentences', { status: 'ready', deep: true, pre: ['IR-C02'] }]
       ]
     }
   ]
