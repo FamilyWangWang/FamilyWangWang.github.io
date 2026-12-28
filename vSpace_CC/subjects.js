@@ -94,6 +94,24 @@ window.VSPACE = {
       teaser: { de: 'Zellen, Körper und Natur an beweglichen Modellen – {n} Versuche',
                 zh: '用会动的模型认识细胞、人体和自然——{n} 个实验',
                 en: 'Cells, body and nature on moving models – {n} experiments' }
+    },
+    {
+      id: 'geografie', dir: 'geografie', status: 'ready',
+      name: { de: 'Geografie', zh: '地理', en: 'Geography' },
+      lab: { de: 'Geo-Labor', zh: '地理实验室', en: 'Geography Lab' },
+      hero: {
+        eyebrow: { de: 'Geografie · Klasse 7–10 · Pilot', zh: '地理 · 7–10 年级 · 试点', en: 'Geography · Years 7–10 · Pilot' },
+        a: { de: 'Die Erde', zh: '把地球', en: 'Cut the Earth' },
+        b: { de: 'zum Aufschneiden.', zh: '切开来看。', en: 'open and look.' },
+        lede: { de: 'Platten verschieben, Vulkane aufbauen, Regen im Boden verfolgen – die ersten {n} Versuche in 3D.',
+                zh: '推动板块、堆出火山、跟着雨水钻进土壤——最初的 {n} 个 3D 实验。',
+                en: 'Move plates, build volcanoes, follow rain into the ground – the first {n} experiments in 3D.' }
+      },
+      figure: { img: 'geografie/img/hero.jpg', lesson: 'X-B01',
+                caption: { de: 'Abb. 1 — Eine Platte taucht ab', zh: '图 1 — 板块俯冲', en: 'Fig. 1 — A plate diving down' } },
+      teaser: { de: 'Platten, Vulkane, Karten, Grundwasser, Täler und Wetterfronten – {n} Versuche zum Start',
+                zh: '板块、火山、地形图、地下水、山谷和天气锋面——先从 {n} 个实验开始',
+                en: 'Plates, volcanoes, maps, groundwater, valleys and weather fronts – {n} experiments to start with' }
     }
   ]
 };

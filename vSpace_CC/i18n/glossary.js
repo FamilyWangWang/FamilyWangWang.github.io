@@ -1199,5 +1199,32 @@ window.GLOSSARY = {
   aktionspotenzial: { de: 'Aktionspotenzial', zh: '动作电位', en: 'action potential' },
   schwelle:        { de: 'Schwelle', zh: '阈值', en: 'threshold' },
   botenstoff:      { de: 'Botenstoff', zh: '递质', en: 'messenger' },
-  rezeptor:        { de: 'Rezeptor', zh: '受体', en: 'receptor' }
+  rezeptor:        { de: 'Rezeptor', zh: '受体', en: 'receptor' },
+
+  // geography
+  plattentektonik: { de: 'Plattentektonik', zh: '板块构造', en: 'plate tectonics' },
+  erdmantel: { de: 'Erdmantel', zh: '地幔', en: 'mantle' },
+  subduktion: { de: 'Subduktion', zh: '俯冲', en: 'subduction' },
+  tiefseerinne: { de: 'Tiefseerinne', zh: '海沟', en: 'deep-sea trench' },
+  faltengebirge: { de: 'Faltengebirge', zh: '褶皱山脉', en: 'fold mountains' },
+  verwerfung: { de: 'Verwerfung', zh: '断层', en: 'fault' },
+  ozeanruecken: { de: 'Mittelozeanischer Rücken', zh: '大洋中脊', en: 'mid-ocean ridge' },
+  magma: { de: 'Magma', zh: '岩浆', en: 'magma' },
+  lava: { de: 'Lava', zh: '熔岩', en: 'lava' },
+  magmakammer: { de: 'Magmakammer', zh: '岩浆房', en: 'magma chamber' },
+  schildvulkan: { de: 'Schildvulkan', zh: '盾状火山', en: 'shield volcano' },
+  schichtvulkan: { de: 'Schichtvulkan', zh: '层状火山', en: 'stratovolcano' },
+  gefaelle: { de: 'Gefälle', zh: '坡度', en: 'gradient' },
+  wasserkreislauf: { de: 'Wasserkreislauf', zh: '水循环', en: 'water cycle' },
+  grundwasser: { de: 'Grundwasser', zh: '地下水', en: 'groundwater' },
+  grundwasserspiegel: { de: 'Grundwasserspiegel', zh: '地下水位', en: 'water table' },
+  niederschlag_wetter: { de: 'Niederschlag', zh: '降水', en: 'precipitation' },
+  erosion: { de: 'Erosion', zh: '侵蚀', en: 'erosion' },
+  kerbtal: { de: 'Kerbtal', zh: 'V 形谷', en: 'V-shaped valley' },
+  trogtal: { de: 'Trogtal', zh: 'U 形谷', en: 'U-shaped valley' },
+  moraene: { de: 'Moräne', zh: '冰碛', en: 'moraine' },
+  findling: { de: 'Findling', zh: '漂砾', en: 'erratic boulder' },
+  luftmasse: { de: 'Luftmasse', zh: '气团', en: 'air mass' },
+  warmfront: { de: 'Warmfront', zh: '暖锋', en: 'warm front' },
+  kaltfront: { de: 'Kaltfront', zh: '冷锋', en: 'cold front' }
 };

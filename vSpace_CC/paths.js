@@ -53,6 +53,10 @@ window.VSPACE_PATHS = {
       ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
       ['Pflanzen', '植物', 'Plants', 'J-B01'],
       ['Insekten, Fische, Vögel', '昆虫、鱼、鸟', 'Insects, fish, birds', 'J-B03 J-B04 J-B05']
+    ],
+    geografie: [
+      ['Karten lesen', '读地图', 'Reading maps', 'D-B01'],
+      ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02']
     ]
   },
   8: {
@@ -79,6 +83,9 @@ window.VSPACE_PATHS = {
       ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02'],
       ['Verdauung', '消化', 'Digestion', 'Y-B04'],
       ['Das Blatt', '叶子', 'The leaf', 'J-B02']
+    ],
+    geografie: [
+      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03']
     ]
   },
   9: {
@@ -115,6 +122,9 @@ window.VSPACE_PATHS = {
       ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C06'],
       ['Pflanzen und Licht', '植物与光', 'Plants and light', 'J-C04'],
       ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01']
+    ],
+    geografie: [
+      ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01']
     ]
   },
   10: {
