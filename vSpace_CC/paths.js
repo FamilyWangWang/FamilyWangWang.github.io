@@ -62,13 +62,16 @@ window.VSPACE_PATHS = {
     ],
     informatik: [
       ['Nullen und Einsen', '0 和 1', 'Zeros and ones', 'IN-B01 IN-B08 IR-B02']
+    ],
+    technik: [
+      ['Schloss und Schlüssel', '锁与钥匙', 'Lock and key', 'TM-B01']
     ]
   },
   8: {
     physik: [
       ['Strom, Spannung, Widerstand', '电流、电压与电阻', 'Current, voltage, resistance', 'E-B04 E-B05 E-B06 E-B10', 'E-B14 E-B13 E-B15 E-B12 E-B09'],
       ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08'],
-      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07', 'M-B15 M-B13 M-B11 M-B12'],
+      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B15 M-B13 M-B11'],
       ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
       ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04', 'W-B05']
     ],
@@ -100,6 +103,9 @@ window.VSPACE_PATHS = {
     ],
     informatik: [
       ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IR-B01 IR-B03 IR-B04']
+    ],
+    technik: [
+      ['Brücken und Drucker', '桥与打印机', 'Bridges and printers', 'TB-B01 TM-B02']
     ]
   },
   9: {
@@ -153,6 +159,9 @@ window.VSPACE_PATHS = {
     informatik: [
       ['Codes und Geheimschriften', '编码与密码', 'Codes and secret writing', 'IN-B05 IN-C01 IN-C04 IN-C07'],
       ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01 IR-C03 IR-C04 IR-C07 IR-C08']
+    ],
+    technik: [
+      ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TM-C01']
     ]
   },
   10: {
@@ -184,6 +193,9 @@ window.VSPACE_PATHS = {
     ],
     informatik: [
       ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IN-C08 IN-C09 IN-C10 IN-C11 IR-C02 IR-C05 IR-C06 IR-C09 IR-C10 IR-C11']
+    ],
+    technik: [
+      ['Uhren und Dampf', '钟表与蒸汽', 'Clocks and steam', 'TM-C02 TM-C03']
     ]
   },
   11: {

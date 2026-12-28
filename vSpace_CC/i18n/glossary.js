@@ -1334,5 +1334,19 @@ window.GLOSSARY = {
   verklemmung: { de: 'Verklemmung', zh: '死锁', en: 'deadlock' },
   cache_info: { de: 'Cache', zh: '缓存', en: 'cache' },
   faltung: { de: 'Faltung', zh: '卷积', en: 'convolution' },
-  sprachmodell: { de: 'Sprachmodell', zh: '语言模型', en: 'language model' }
+  sprachmodell: { de: 'Sprachmodell', zh: '语言模型', en: 'language model' },
+  fachwerk: { de: 'Fachwerk', zh: '桁架', en: 'truss' },
+  zugkraft: { de: 'Zug', zh: '拉力', en: 'pull' },
+  druckkraft: { de: 'Druckkraft', zh: '压力', en: 'compressive force' },
+  stuetzlinie: { de: 'Stützlinie', zh: '压力线', en: 'line of thrust' },
+  widerlager: { de: 'Widerlager', zh: '拱座', en: 'abutment' },
+  stiftschloss: { de: 'Stiftschloss', zh: '弹子锁', en: 'pin tumbler lock' },
+  schliessanlage: { de: 'Schließanlage', zh: '总钥匙系统', en: 'master key system' },
+  schichtdicke: { de: 'Schichtdicke', zh: '层厚', en: 'layer height' },
+  ueberhang: { de: 'Überhang', zh: '悬垂', en: 'overhang' },
+  differential_getriebe: { de: 'Differential', zh: '差速器', en: 'differential' },
+  hemmung_uhr: { de: 'Hemmung', zh: '擒纵机构', en: 'escapement' },
+  dampfmaschine: { de: 'Dampfmaschine', zh: '蒸汽机', en: 'steam engine' },
+  totpunkt: { de: 'Totpunkt', zh: '死点', en: 'dead centre' },
+  schwungrad: { de: 'Schwungrad', zh: '飞轮', en: 'flywheel' }
 };

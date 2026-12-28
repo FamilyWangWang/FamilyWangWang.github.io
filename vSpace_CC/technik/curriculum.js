@@ -1,0 +1,36 @@
+/* Technik – Lehrplan / 技术课程表 / engineering curriculum.
+
+   Topics where you have to look inside a thing to understand it: bridges, arches, locks, gearboxes, clocks, engines.
+   Already elsewhere: gears and gear shifting M-B12, pulleys M-B06, hydraulics M-C10, four-stroke engine W-C11, water wheel M-C15,
+   wind turbine E-C10, the four-bar linkage as a figure (maths G-B).
+   Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
+   Two-letter prefixes: TB (Bauwerke) / TM (Maschinen). */
+(window.CURRICULA = window.CURRICULA || {}).technik = {
+  fields: [
+    {
+      id: 'bauwerke', prefix: 'TB', dir: 'bauwerke', color: '#a8572c', icon: 'bridge',
+      name: { de: 'Bauwerke', zh: '建筑结构', en: 'Structures' },
+      desc: { de: 'Brücken belasten, Kräfte in Stäben sichtbar machen und Bögen aus losen Steinen bauen, die sich selbst halten.',
+              zh: '给桥加载重物，让杆里的力显现出来，用散石块搭起能自己站住的拱。',
+              en: 'Load bridges, make the forces in bars visible and build arches from loose stones that hold themselves up.' },
+      lessons: [
+        ['B01', 'Die Fachwerkbrücke: Warum Dreiecke?', '桁架桥：为什么用三角形？', 'The truss bridge: why triangles?', { status: 'ready', deep: true, pre: ['M-B01'] }],
+        ['C01', 'Der Bogen: Steine, die sich selbst halten', '石拱：自己站住的石块', 'The arch: stones that hold themselves up', { status: 'ready', deep: true }]
+      ]
+    },
+    {
+      id: 'maschinen', prefix: 'TM', dir: 'maschinen', color: '#4a5f7a', icon: 'gear',
+      name: { de: 'Maschinen', zh: '机器', en: 'Machines' },
+      desc: { de: 'In Schlösser, Getriebe, Uhren und Dampfmaschinen hineinschauen und einem 3D-Drucker bei der Arbeit zusehen.',
+              zh: '看看锁、差速器、摆钟和蒸汽机的内部，观察 3D 打印机怎样工作。',
+              en: 'Look inside locks, gearboxes, clocks and steam engines and watch a 3D printer at work.' },
+      lessons: [
+        ['B01', 'Das Türschloss: Was der Schlüssel verrät', '门锁：钥匙的秘密', 'The door lock: what the key gives away', { status: 'ready', deep: true }],
+        ['B02', '3D-Druck: Schicht auf Schicht', '3D 打印：一层又一层', '3D printing: layer upon layer', { status: 'ready', deep: true }],
+        ['C01', 'Das Differential: zwei Räder, zwei Geschwindigkeiten', '差速器：两只轮子，两种速度', 'The differential: two wheels, two speeds', { status: 'ready', deep: true, pre: ['M-B12'] }],
+        ['C02', 'Die Pendeluhr: Zeit in kleinen Portionen', '摆钟：把时间分成小份', 'The pendulum clock: time in small portions', { status: 'ready', deep: true, pre: ['M-B12', 'S-C02'] }],
+        ['C03', 'Die Dampfmaschine: vom Hin und Her zur Drehung', '蒸汽机：从往复到旋转', 'The steam engine: from to and fro to turning', { status: 'ready', deep: true }]
+      ]
+    }
+  ]
+};

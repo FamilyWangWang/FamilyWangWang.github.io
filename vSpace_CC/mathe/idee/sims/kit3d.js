@@ -113,7 +113,7 @@ function kit3d(bench, dyn) {
     box: (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(Math.max(w, 1e-4), Math.max(h, 1e-4), Math.max(d, 1e-4)), m, x, y, z),
     ball: (r, m, x, y, z) => add(new THREE.SphereGeometry(r, 20, 14), m, x, y, z),
     cyl: (r, h, m, x, y, z, seg = 24) => add(new THREE.CylinderGeometry(r, r, Math.max(h, 1e-4), seg), m, x, y, z),
-    rod(a, b, r, m) { const d = b.clone().sub(a), L = d.length(); if (L < 1e-4) return null; const o = add(new THREE.CylinderGeometry(r, r, L, 10), m, 0, 0, 0); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return o; },
+    rod(a, b, r, m) { const d = b.clone().sub(a), L = d.length(); if (L < 1e-4) return null; const o = add(new THREE.CylinderGeometry(r, r, L, r > 0.05 ? 32 : 10), m, 0, 0, 0); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return o; },
     arrow(a, b, r, m) { const d = b.clone().sub(a), L = d.length(); if (L < r * 6) return k.rod(a, b, r, m); const n = d.clone().normalize(), e = b.clone().addScaledVector(n, -r * 5); k.rod(a, e, r, m); const c = add(new THREE.ConeGeometry(r * 2.6, r * 5, 14), m, 0, 0, 0); c.position.copy(e).addScaledVector(n, r * 2.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), n); return c; },
     tube(pts, r, m) { if (pts.length < 2) return null; return add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.min(500, pts.length * 2), r, 8, false), m, 0, 0, 0); },
     /** body between two curves lo(x) and hi(x), P(x, y) → scene x/y, extruded from z0 to z1 */

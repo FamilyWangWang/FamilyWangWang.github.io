@@ -130,6 +130,24 @@ window.VSPACE = {
       teaser: { de: 'Binärzahlen, Sortieren, Verschlüsseln, Internet, Logikgatter und KI – {n} Versuche',
                 zh: '二进制、排序、加密、互联网、逻辑门和人工智能——{n} 个实验',
                 en: 'Binary numbers, sorting, encryption, the internet, logic gates and AI – {n} experiments' }
+    },
+    {
+      id: 'technik', dir: 'technik', status: 'ready',
+      name: { de: 'Technik', zh: '技术', en: 'Engineering' },
+      lab: { de: 'Technik-Labor', zh: '技术实验室', en: 'Engineering Lab' },
+      hero: {
+        eyebrow: { de: 'Technik · Klasse 7–10', zh: '技术 · 7–10 年级', en: 'Engineering · Years 7–10' },
+        a: { de: 'Hineinschauen,', zh: '往里看，', en: 'Look inside' },
+        b: { de: 'wie es funktioniert.', zh: '看它怎样工作。', en: 'and see how it works.' },
+        lede: { de: 'Brücken belasten, ein Schloss öffnen, eine Uhr zum Ticken bringen – {n} Versuche in 3D mit Dingen, die Menschen gebaut haben.',
+                zh: '给桥加重物，打开一把锁，让钟走起来——{n} 个 3D 实验，全是人类造出来的东西。',
+                en: 'Load bridges, open a lock, make a clock tick – {n} experiments in 3D with things that people have built.' }
+      },
+      figure: { img: 'technik/img/hero.jpg', lesson: 'TM-C01',
+                caption: { de: 'Abb. 1 — Ein Differential, offen gelegt', zh: '图 1 — 打开来看的差速器', en: 'Fig. 1 — A differential laid open' } },
+      teaser: { de: 'Fachwerk, Bogen, Türschloss, 3D-Druck, Differential, Pendeluhr und Dampfmaschine – {n} Versuche',
+                zh: '桁架、石拱、门锁、3D 打印、差速器、摆钟和蒸汽机——{n} 个实验',
+                en: 'Truss, arch, door lock, 3D printing, differential, pendulum clock and steam engine – {n} experiments' }
     }
   ]
 };
