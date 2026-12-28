@@ -1399,5 +1399,11 @@ window.GLOSSARY = {
   repressor: { de: 'Repressor', zh: '阻遏蛋白', en: 'repressor' },
   promotor: { de: 'Promotor', zh: '启动子', en: 'promoter' },
   operator_gen: { de: 'Operator', zh: '操纵序列', en: 'operator (gene)' },
-  b_zelle: { de: 'B-Zelle', zh: 'B 细胞', en: 'B cell' }
+  b_zelle: { de: 'B-Zelle', zh: 'B 细胞', en: 'B cell' },
+  myelin: { de: 'Myelinhülle', zh: '髓鞘', en: 'myelin sheath' },
+  schnuerring: { de: 'Schnürring', zh: '郎飞结', en: 'node of Ranvier' },
+  genfluss: { de: 'Genfluss', zh: '基因流', en: 'gene flow' },
+  gelelektrophorese: { de: 'Gelelektrophorese', zh: '凝胶电泳', en: 'gel electrophoresis' },
+  molekulare_uhr: { de: 'molekulare Uhr', zh: '分子钟', en: 'molecular clock' },
+  australopithecus: { de: 'Australopithecus', zh: '南方古猿', en: 'Australopithecus' }
 };

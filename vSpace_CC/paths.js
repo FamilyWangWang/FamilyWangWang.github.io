@@ -249,9 +249,9 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Gene kopieren und steuern', '复制与调控基因', 'Copying and controlling genes', 'L-D07 L-D08'],
-      ['Gentechnik', '基因技术', 'Genetic engineering', 'L-D01 L-D03'],
+      ['Gentechnik', '基因技术', 'Genetic engineering', 'L-D01 L-D09 L-D03'],
       ['Immunabwehr', '免疫防御', 'Immune defence', 'Y-D03'],
-      ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D02']
+      ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D04 Y-D02']
     ]
   },
   13: {
@@ -280,7 +280,7 @@ window.VSPACE_PATHS = {
       ['Komplexverbindungen', '配位化合物', 'Coordination compounds', 'B-D04', 'B-D05 B-D07 B-D06']
     ],
     biologie: [
-      ['Evolution', '进化', 'Evolution', 'L-D04']
+      ['Evolution', '进化', 'Evolution', 'L-D04 J-D03 J-D02 J-D01']
     ]
   }
 };

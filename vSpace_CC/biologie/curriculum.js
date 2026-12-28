@@ -30,7 +30,8 @@
         ['D05', 'Lichtreaktion: Strom aus dem Blatt', '光反应：叶子里的电流', 'Light reactions: a current in the leaf', { status: 'ready', deep: true, pre: ['J-B02', 'L-D02'] }],
         ['D06', 'Die Atmungskette: Wozu wir atmen', '呼吸链：我们为什么呼吸', 'The respiratory chain: why we breathe', { status: 'ready', deep: true, pre: ['L-D02'] }],
         ['D07', 'DNA kopieren: die Replikation', '复制 DNA：半保留复制', 'Copying DNA: replication', { status: 'ready', deep: true, pre: ['L-C02'] }],
-        ['D08', 'Gene an- und abschalten', '基因的开与关', 'Switching genes on and off', { status: 'ready', deep: true, pre: ['L-C05'] }]
+        ['D08', 'Gene an- und abschalten', '基因的开与关', 'Switching genes on and off', { status: 'ready', deep: true, pre: ['L-C05'] }],
+        ['D09', 'Der genetische Fingerabdruck', '基因指纹', 'The genetic fingerprint', { status: 'ready', deep: true, pre: ['L-D01'] }]
       ]
     },
     {
@@ -62,7 +63,8 @@
         ['C12', 'Blutgefäße: Arterien, Kapillaren, Venen', '血管：动脉、毛细血管、静脉', 'Blood vessels: arteries, capillaries, veins', { status: 'ready', deep: true, pre: ['Y-B02'] }],
         ['D01', 'Das Aktionspotenzial: Strom in Nerven', '动作电位：神经里的电信号', 'The action potential: electricity in nerves', { status: 'ready', deep: true, pre: ['Y-C02'] }],
         ['D02', 'Die Synapse: Curare, Botox und Nervengift', '突触：箭毒、肉毒毒素与神经毒剂', 'The synapse: curare, botox and nerve agents', { status: 'ready', deep: true, pre: ['Y-D01'] }],
-        ['D03', 'Antikörper: Millionen Schlüssel aus wenigen Teilen', '抗体：少数零件拼出百万把钥匙', 'Antibodies: millions of keys from a few parts', { status: 'ready', deep: true, pre: ['Y-C03', 'L-C05'] }]
+        ['D03', 'Antikörper: Millionen Schlüssel aus wenigen Teilen', '抗体：少数零件拼出百万把钥匙', 'Antibodies: millions of keys from a few parts', { status: 'ready', deep: true, pre: ['Y-C03', 'L-C05'] }],
+        ['D04', 'Myelin: Wie Nerven schnell werden', '髓鞘：神经怎样变快', 'Myelin: how nerves become fast', { status: 'ready', deep: true, pre: ['Y-D01'] }]
       ]
     },
     {
@@ -93,7 +95,10 @@
         ['C05', 'Arm, Huf, Flosse, Flügel: ein Bauplan', '手臂、马蹄、鳍与翅膀：同一张蓝图', 'Arm, hoof, flipper, wing: one building plan', { status: 'ready', deep: true, pre: ['J-C02'] }],
         ['C06', 'Der See im Jahreslauf: Atmen und Umkippen', '湖泊的一年：呼吸与“翻塘”', 'A lake through the year: breathing and dying', { status: 'ready', deep: true, pre: ['J-C01'] }],
         ['C07', 'Korallenriff: eine Wohngemeinschaft in Gefahr', '珊瑚礁：陷入危险的共同体', 'Coral reef: a partnership in danger', { status: 'ready', deep: true, pre: ['J-C01'] }],
-        ['C08', 'Wie kommt das Wasser in den Wipfel?', '水怎样到达树梢？', 'How does water get to the treetop?', { status: 'ready', deep: true, pre: ['J-B02'] }]
+        ['C08', 'Wie kommt das Wasser in den Wipfel?', '水怎样到达树梢？', 'How does water get to the treetop?', { status: 'ready', deep: true, pre: ['J-B02'] }],
+        ['D01', 'Der Weg zum Menschen: erst die Füße, dann der Kopf', '走向人类：先有脚，后有脑', 'The way to humans: first the feet, then the head', { status: 'ready', deep: true, pre: ['J-C05'] }],
+        ['D02', 'Verwandt? Die DNA verrät es', '是亲戚吗？DNA 告诉你', 'Related? The DNA tells', { status: 'ready', deep: true, pre: ['L-C02', 'J-C05'] }],
+        ['D03', 'Aus eins mach zwei: Wie Arten entstehen', '一分为二：物种怎样形成', 'One becomes two: how species arise', { status: 'ready', deep: true, pre: ['J-C02'] }]
       ]
     }
   ]

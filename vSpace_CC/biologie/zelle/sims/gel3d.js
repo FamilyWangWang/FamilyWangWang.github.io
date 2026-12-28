@@ -1,0 +1,39 @@
+/* Genetic fingerprint – lesson L-D09, built on mathe/idee/sims/kit3d.js (ES module).
+   distance after 60 min: 4 · (3.9 − lg(length in base pairs)) cm, proportional to the time; the gel is 8 cm long
+   teil 'gel':   t minutes 0…60; ladder 100, 200, 400, 800, 1600 and an unknown piece of 280                 seen 't:<t>'
+   teil 'spur':  three places with two copies each (numbers of repeats); n = places tested, w = person A, B, C    seen 'v:<w><n>'
+   teil 'vater': mother, child and one of three men                                                              seen 'm:<v>'
+   Registers window.Sims.gel3d(init). */
+import { THREE, T, L3, V, COL, nz, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+export const weg = (bp, t = 60) => Math.max(0, 4 * (3.9 - Math.log10(bp)) * t / 60), LEITER = [100, 200, 400, 800, 1600], X0 = 280;
+export const SPUR = [[7, 9], [12, 15], [28, 30]], LEUTE = { A: [[7, 9], [12, 14], [28, 30]], B: [[7, 9], [12, 15], [28, 30]], C: [[6, 8], [13, 15], [29, 31]] };
+export const MUTTER = [[7, 10], [13, 16], [29, 31]], KIND = [[7, 9], [13, 14], [28, 31]], MANN = { 1: [[9, 10], [12, 13], [28, 30]], 2: [[8, 9], [14, 15], [28, 32]], 3: [[7, 9], [13, 16], [30, 32]] }, VOM = [9, 14, 28];
+const ORT = [[5, 10], [12, 16], [28, 32]], yy = (o, z) => { const [a, b] = ORT[o]; return 0.9 + (2 - o) * 2.4 + (b - z) / (b - a) * 1.5; }; // position in cm (stretched so that single repeats can be seen); longer pieces stay nearer the start
+export const gleich = (a, b, n) => a.slice(0, n).reduce((q, x, i) => q + x.filter(z => b[i].includes(z)).length, 0);
+const is = x => s => s.teil === x, W = s => LEUTE[s.w], bahnen = s => (s.teil === 'spur' ? [[L3('Spur', '痕迹', 'trace'), SPUR, 0x35d07a], [fill(L3('Person {w}', '{w} 号', 'person {w}'), { w: s.w }), W(s), 0x5ab4ff]] : [[L3('Mutter', '母亲', 'mother'), MUTTER, 0xff8ab0], [L3('Kind', '孩子', 'child'), KIND, 0x35d07a], [fill(L3('Mann {v}', '男士 {v}', 'man {v}'), { v: s.v }), MANN[s.v], 0x5ab4ff]]);
+const hx = c => '#' + c.toString(16).padStart(6, '0');
+const modell = {
+  cam: [V(0.0, 1.25, 1.55), V(0, 0.1, 0)], schem: L3('Gel von oben', '从上方看凝胶', 'Gel from above'),
+  init: { teil: 'gel', t: 0, n: 1, w: 'A', v: 1 },
+  ctl: {
+    t: { t: 'sl', min: 0, max: 60, step: 5, label: L3('Laufzeit in Minuten', '电泳时间（分钟）', 'Running time in minutes'), vis: is('gel') },
+    n: { t: 'seg', label: L3('Untersuchte Stellen der DNA', '检测的 DNA 位点数', 'DNA places tested'), opts: [[1, '1'], [2, '2'], [3, '3']], vis: is('spur') }, w: { t: 'seg', label: L3('Person', '人员', 'Person'), opts: ['A', 'B', 'C'].map(x => [x, x]), vis: is('spur') },
+    v: { t: 'seg', label: L3('Mann', '男士', 'Man'), opts: [[1, '1'], [2, '2'], [3, '3']], vis: is('vater') }
+  },
+  see: s => (s.hide ? [] : s.teil === 'gel' ? ['t:' + s.t] : s.teil === 'spur' ? ['v:' + s.w + s.n] : ['m:' + s.v]),
+  ro: s => (s.teil === 'gel' ? fill(L3('100 Basenpaare: {a} cm, 1600 Basenpaare: {b} cm, unbekanntes Stück: {c} cm', '100 个碱基对：{a} cm，1600 个：{b} cm，未知片段：{c} cm', '100 base pairs: {a} cm, 1600 base pairs: {b} cm, unknown piece: {c} cm'), { a: nz(weg(100, s.t), 1), b: nz(weg(1600, s.t), 1), c: nz(weg(X0, s.t), 1) }) : s.teil === 'spur' ? fill(L3('{g} von {n} Streifen der Spur stimmen mit {w} überein.', '痕迹的 {n} 条带中有 {g} 条与 {w} 一致。', '{g} of the {n} bands of the trace agree with {w}.'), { g: gleich(SPUR, W(s), s.n), n: 2 * s.n, w: s.w }) : fill(L3('Von den 3 Streifen, die nicht von der Mutter stammen, hat Mann {v} {g}.', '孩子有 3 条带不是来自母亲，其中 {v} 号男士有 {g} 条。', 'Of the 3 bands that do not come from the mother, man {v} has {g}.'), { v: s.v, g: VOM.filter((z, i) => MANN[s.v][i].includes(z)).length })),
+  draw(s, g) {
+    if (s.teil === 'gel') { const X = c => 40 + c * 34; g.tx(170, 12, T(L3('Weg im Gel in cm', '在凝胶中走过的距离（cm）', 'Distance in the gel in cm')), 9.2, 'middle', 'var(--text)', 700); for (let c = 0; c <= 8; c++) { g.line(X(c), 24, X(c), 142, 'stroke:var(--line);stroke-width:.7'); g.tx(X(c), 153, c, 8.6); } g.tx(34, 58, T(L3('Maß', '标尺', 'ladder')), 8.8, 'end'); g.tx(34, 108, '?', 12, 'end', COL.gold, 700); g.rect(36, 32, 5, 40, 'fill:var(--muted)'); g.rect(36, 86, 5, 40, 'fill:var(--muted)'); const t = s.hide ? 0 : s.t; LEITER.forEach((b, i) => { const x = X(weg(b, t)); g.rect(x - 2.2, 34, 4.4, 36, 'fill:' + COL.blue); if (t >= 25) g.tx(x, 82, b, 8.6, 'middle', COL.blue, 700); void i; }); g.rect(X(weg(X0, t)) - 2.2, 88, 4.4, 36, 'fill:' + COL.gold); g.tx(40, 172, '−', 15, 'middle', COL.blue, 700); g.tx(312, 172, '+', 15, 'middle', COL.red, 700); return; }
+    const B = bahnen(s), n = s.teil === 'spur' ? s.n : 3, w = s.teil === 'spur' ? 100 : 76, x0 = 62, Y = c => 22 + c * 17.6; g.tx(170, 12, T(L3('Zahlen: So oft wiederholt sich das DNA-Muster.', '数字：DNA 小段重复的次数', 'Numbers: how often the DNA pattern repeats')), 8.8, 'middle', 'var(--text)', 700); for (let o = 0; o < 3; o++) { if (o < n) g.tx(52, Y(yy(o, (ORT[o][0] + ORT[o][1]) / 2)) + 3, T(L3('Stelle', '位点', 'place')) + ' ' + (o + 1), 8.8, 'end'); } B.forEach(([name, D, c], q) => { const x = x0 + q * (w + 16); g.rect(x, 18, w, 142, 'fill:#26304a;opacity:.92'); g.tx(x + w / 2, 173, typeof name === 'string' ? name : T(name), 9.2, 'middle', 'var(--text)', 700); const zu = s.hide && q === B.length - 1; if (zu) return g.tx(x + w / 2, 95, '?', 18, 'middle', '#ffffff', 700); D.slice(0, n).forEach((p, o) => p.forEach(z => { const kindV = s.teil === 'vater' && ((q === 1 && VOM[o] === z) || (q === 2 && VOM[o] === z)), C = s.teil === 'vater' ? (kindV ? '#ffd24a' : hx(c)) : hx(c); g.rect(x + 8, Y(yy(o, z)) - 2, w - 30, 4, 'fill:' + C); g.tx(x + w - 11, Y(yy(o, z)) + 3, z, 8.6, 'middle', '#ffffff', 600); })); });
+  },
+  build(s, k) {
+    const L = 1.5, x0 = -0.72, Xc = c => x0 + c * 0.18; k.box(2.0, 0.03, 0.98, 0x4a5058, 0, 0.0, 0); k.box(1.9, 0.12, 0.02, k.glass(0xbfe0ee, 0.3), 0, 0.075, 0.45); k.box(1.9, 0.12, 0.02, k.glass(0xbfe0ee, 0.3), 0, 0.075, -0.45); [-0.94, 0.94].forEach(x => k.box(0.02, 0.12, 0.9, k.glass(0xbfe0ee, 0.3), x, 0.075, 0)); k.box(L + 0.12, 0.036, 0.76, k.mat(0x2b3a5c, { roughness: 0.3 }), 0.03, 0.036, 0);
+    [[-0.89, 0x2f6fae, '−'], [0.89, 0xc44832, '+']].forEach(([x, c, t]) => { k.rod(V(x, 0.08, -0.42), V(x, 0.08, 0.42), 0.007, k.mat(0xd8dde2, { metalness: 0.7, roughness: 0.3 })); k.tube([V(x, 0.08, -0.42), V(x, 0.2, -0.46), V(x * 1.02, 0.3, -0.48)], 0.012, k.mat(c)); k.label(V(x, 0.3, -0.46), t); });
+    const band = (c, z, b, col) => { const m = k.mat(col, { emissive: col, emissiveIntensity: 0.55 }); return k.box(0.026, 0.03, b, m, Xc(c), 0.043, z); }, slot = z => k.box(0.02, 0.05, 0.2, 0x0e1420, x0 - 0.005, 0.034, z);
+    if (s.teil === 'gel') { const t = s.hide ? 0 : s.t, zs = [-0.18, 0.18]; zs.forEach(slot); LEITER.forEach(b => { band(weg(b, t), zs[0], 0.2, 0x35a0ff); if (t >= 25) k.label(V(Xc(weg(b, t)), 0.08, zs[0] - 0.12), String(b)); }); band(weg(X0, t), zs[1], 0.2, 0xffb52e); if (t >= 25) k.label(V(Xc(weg(X0, t)), 0.08, zs[1] + 0.12), '?'); else k.label(V(x0, 0.12, 0.18), 'DNA'); return null; }
+    const B = bahnen(s), n = s.teil === 'spur' ? s.n : 3, Z = B.length === 2 ? [-0.18, 0.18] : [-0.25, 0, 0.25]; B.forEach(([name, D, c], q) => { slot(Z[q]); k.label(V(x0 - 0.03, 0.1, Z[q]), typeof name === 'string' ? name : T(name)); if (s.hide && q === B.length - 1) return; D.slice(0, n).forEach((p, o) => p.forEach(z => band(yy(o, z), Z[q], 0.2, s.teil === 'vater' && q > 0 && VOM[o] === z ? 0xffd24a : c))); });
+    if (!s.hide) for (let o = 0; o < n; o++) { if (s.teil === 'spur') SPUR[o].forEach(z => { if (W(s)[o].includes(z)) k.rod(V(Xc(yy(o, z)), 0.075, -0.18), V(Xc(yy(o, z)), 0.075, 0.18), 0.004, k.mat(0xffffff)); }); else if (MANN[s.v][o].includes(VOM[o])) k.rod(V(Xc(yy(o, VOM[o])), 0.075, 0), V(Xc(yy(o, VOM[o])), 0.075, 0.25), 0.005, k.mat(0xffd24a)); } return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.gel3d = makeSim({ modell });
