@@ -105,7 +105,7 @@ window.VSPACE_PATHS = {
       ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IR-B01 IR-B03 IR-B04']
     ],
     technik: [
-      ['Brücken und Drucker', '桥与打印机', 'Bridges and printers', 'TB-B01 TM-B02']
+      ['Brücken, Drucker, Lager', '桥、打印机与轴承', 'Bridges, printers, bearings', 'TB-B01 TB-B02 TM-B02 TM-B03 TM-B04']
     ]
   },
   9: {
@@ -161,7 +161,7 @@ window.VSPACE_PATHS = {
       ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01 IR-C03 IR-C04 IR-C07 IR-C08']
     ],
     technik: [
-      ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TM-C01']
+      ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TB-C02 TM-C01 TM-C04']
     ]
   },
   10: {
@@ -195,7 +195,7 @@ window.VSPACE_PATHS = {
       ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IN-C08 IN-C09 IN-C10 IN-C11 IR-C02 IR-C05 IR-C06 IR-C09 IR-C10 IR-C11']
     ],
     technik: [
-      ['Uhren und Dampf', '钟表与蒸汽', 'Clocks and steam', 'TM-C02 TM-C03']
+      ['Uhren, Dampf und Schwingung', '钟表、蒸汽与振动', 'Clocks, steam and vibration', 'TM-C02 TM-C03 TB-C03 TM-C05']
     ]
   },
   11: {

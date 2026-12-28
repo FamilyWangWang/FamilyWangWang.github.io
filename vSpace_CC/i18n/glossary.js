@@ -1348,5 +1348,17 @@ window.GLOSSARY = {
   hemmung_uhr: { de: 'Hemmung', zh: '擒纵机构', en: 'escapement' },
   dampfmaschine: { de: 'Dampfmaschine', zh: '蒸汽机', en: 'steam engine' },
   totpunkt: { de: 'Totpunkt', zh: '死点', en: 'dead centre' },
-  schwungrad: { de: 'Schwungrad', zh: '飞轮', en: 'flywheel' }
+  schwungrad: { de: 'Schwungrad', zh: '飞轮', en: 'flywheel' },
+  durchbiegung: { de: 'Durchbiegung', zh: '下弯量', en: 'bending' },
+  traegerprofil: { de: 'Profil', zh: '型材截面', en: 'section' },
+  haengebruecke: { de: 'Hängebrücke', zh: '悬索桥', en: 'suspension bridge' },
+  durchhang: { de: 'Durchhang', zh: '垂度', en: 'sag' },
+  eigenperiode: { de: 'Eigenperiode', zh: '固有周期', en: 'natural period' },
+  schwingungstilger: { de: 'Schwingungstilger', zh: '调谐质量阻尼器', en: 'tuned mass damper' },
+  kugellager: { de: 'Kugellager', zh: '滚珠轴承', en: 'ball bearing' },
+  rollreibung: { de: 'Rollreibung', zh: '滚动摩擦', en: 'rolling friction' },
+  ganghoehe: { de: 'Ganghöhe', zh: '螺距', en: 'pitch' },
+  selbsthemmung: { de: 'Selbsthemmung', zh: '自锁', en: 'self-locking' },
+  planetengetriebe: { de: 'Planetengetriebe', zh: '行星齿轮机构', en: 'planetary gear' },
+  gegendrehmoment: { de: 'Gegendrehmoment', zh: '反扭矩', en: 'reaction torque' }
 };

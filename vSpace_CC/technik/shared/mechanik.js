@@ -91,3 +91,43 @@ export const kolben = g => { const w = g * Math.PI / 180, { r, l } = DAMPF; retu
 export const moment = g => { const w = g * Math.PI / 180, { r, l } = DAMPF; return 100 * Math.abs(Math.sin(w) * (1 + r * Math.cos(w) / Math.sqrt(l * l - (r * Math.sin(w)) ** 2))); };
 export const druckbei = (x, e) => x <= e ? DAMPF.p : DAMPF.p * e / x;      // x, e = share of the stroke
 export const arbeit = e => 100 * e * (1 + Math.log(1 / e));                // % of the work with steam all the way
+
+/* ---------- beam (TB-B02): two supports, load F (N) in the middle, span L (m); I in m⁴, E in Pa → deflection in m ---------- */
+export const durchbiegung = (F, L, E, I) => F * L ** 3 / (48 * E * I);
+/** board 18 cm × 3 cm, spruce; lage 'flach' | 'hoch' → { b, h, I } in m */
+export const brett = lage => { const [b, h] = lage === 'flach' ? [0.18, 0.03] : [0.03, 0.18]; return { b, h, I: b * h ** 3 / 12 }; };
+export const HOLZ = 11e9, STAHL = 210e9;
+/** four steel sections with the same area of 30 cm² → I in m⁴ */
+export const PROFIL = { voll: 75e-8, rohr: Math.PI / 64 * (12 ** 4 - 10.28 ** 4) * 1e-8, I: (2 * (9 * 9.55 ** 2 + 10 * 0.9 ** 3 / 12) + 0.66 * 18.2 ** 3 / 12) * 1e-8, H: (2 * 0.9 * 10 ** 3 / 12 + 18.2 * 0.66 ** 3 / 12) * 1e-8 };
+
+/* ---------- suspension bridge (TB-C02): span 200 m, deck 10 000 kN evenly spread, sag f (m) → forces in kN ---------- */
+export const seilkraft = (f, L = 200, G = 10000) => { const H = G * L / (8 * f); return { H, T: Math.hypot(H, G / 2) }; };
+
+/* ---------- earthquake (TB-C03): movement of the roof compared with the ground, sinusoidal shaking with period Tb (s) ---------- */
+export const verstaerkung = (T0, Tb, D = 0.05) => { const r = T0 / Tb, q = 2 * D * r; return Math.sqrt((1 + q * q) / ((1 - r * r) ** 2 + q * q)); };
+/** the same with a tuned mass damper (mass ratio mu) on the roof */
+export function mitPendel(T0, Tb, D = 0.05, mu = 0.05) {
+  const w = T0 / Tb, f = 1 / (1 + mu), z = Math.sqrt(3 * mu / (8 * (1 + mu))), S = [1, 2 * D * w], Q = [mu * f * f, 2 * z * f * mu * w];
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div = (a, b) => { const n = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / n, (a[1] * b[0] - a[0] * b[1]) / n]; };
+  const R = div(mul(Q, Q), [Q[0] - w * w * mu, Q[1]]), N = [S[0] - w * w + Q[0] - R[0], S[1] + Q[1] - R[1]], x = div(S, N); return Math.hypot(...x);
+}
+/** ten-storey house (1 s) with schutz 'ohne' | 'lager' (rubber bearings: 3 s, damping 15 %) | 'pendel' */
+export const haus = (schutz, Tb = 1) => (schutz === 'lager' ? verstaerkung(3, Tb, 0.15) : schutz === 'pendel' ? mitPendel(1, Tb) : verstaerkung(1, Tb));
+
+/* ---------- rolling (TM-B03): crate of 100 kg, g = 10 ---------- */
+export const ZIEHEN = { gleiten: 400, rollen: 20, kugeln: 2 };
+/** speed of the balls' cage for an inner ring with radius ri turning n times, outer ring ro fixed */
+export const kaefig = (n, ri, ro) => n * ri / (ri + ro);
+
+/* ---------- screw (TM-B04): mean radius 10 mm, load 5000 N, lever 20 cm, friction 0.15; pitch p in mm ---------- */
+const RHO = Math.atan(0.15), PHI = p => Math.atan(p / (2 * Math.PI * 10));
+export const schraube = p => ({ winkel: PHI(p) * 180 / Math.PI, ideal: 5000 * p / 1000 / (2 * Math.PI * 0.2), echt: 5000 * 0.01 * Math.tan(PHI(p) + RHO) / 0.2, haelt: PHI(p) < RHO });
+
+/* ---------- planetary gear (TM-C04): sun 24, planets 18, ring 60 teeth; a = turns of the driving part → turns of { sonne, ring, traeger, planet } ---------- */
+export function planeten(fest, a) {
+  const S = 24, P = 18, R = 60, q = fest === 'ring' ? { sonne: a, ring: 0, traeger: a * S / (S + R) } : fest === 'traeger' ? { sonne: a, ring: -a * S / R, traeger: 0 } : fest === 'sonne' ? { sonne: 0, ring: a, traeger: a * R / (S + R) } : { sonne: a, ring: a, traeger: a };
+  q.planet = q.traeger - (q.sonne - q.traeger) * S / P; return q;
+}
+
+/* ---------- quadcopter (TM-C05): 1 kg, hovers at 6000 turns per minute; lift grows with the square of the speed ---------- */
+export const auftrieb = n => 9.81 * (n / 6000) ** 2;

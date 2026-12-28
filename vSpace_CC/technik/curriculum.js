@@ -15,7 +15,10 @@
               en: 'Load bridges, make the forces in bars visible and build arches from loose stones that hold themselves up.' },
       lessons: [
         ['B01', 'Die Fachwerkbrücke: Warum Dreiecke?', '桁架桥：为什么用三角形？', 'The truss bridge: why triangles?', { status: 'ready', deep: true, pre: ['M-B01'] }],
-        ['C01', 'Der Bogen: Steine, die sich selbst halten', '石拱：自己站住的石块', 'The arch: stones that hold themselves up', { status: 'ready', deep: true }]
+        ['B02', 'Der Balken: Warum sind Träger wie ein I geformt?', '梁：钢梁为什么像字母 I？', 'The beam: why are girders shaped like an I?', { status: 'ready', deep: true, pre: ['TB-B01'] }],
+        ['C01', 'Der Bogen: Steine, die sich selbst halten', '石拱：自己站住的石块', 'The arch: stones that hold themselves up', { status: 'ready', deep: true }],
+        ['C02', 'Die Hängebrücke: alles hängt am Seil', '悬索桥：全靠一根缆', 'The suspension bridge: everything hangs on a cable', { status: 'ready', deep: true, pre: ['TB-C01'] }],
+        ['C03', 'Hochhaus im Erdbeben', '地震中的高楼', 'High-rise in an earthquake', { status: 'ready', deep: true }]
       ]
     },
     {
@@ -27,9 +30,13 @@
       lessons: [
         ['B01', 'Das Türschloss: Was der Schlüssel verrät', '门锁：钥匙的秘密', 'The door lock: what the key gives away', { status: 'ready', deep: true }],
         ['B02', '3D-Druck: Schicht auf Schicht', '3D 打印：一层又一层', '3D printing: layer upon layer', { status: 'ready', deep: true }],
+        ['B03', 'Das Kugellager: rollen statt reiben', '滚珠轴承：用滚动代替摩擦', 'The ball bearing: rolling instead of rubbing', { status: 'ready', deep: true }],
+        ['B04', 'Die Schraube: eine aufgewickelte Rampe', '螺旋：卷起来的斜坡', 'The screw: a ramp wound up', { status: 'ready', deep: true }],
         ['C01', 'Das Differential: zwei Räder, zwei Geschwindigkeiten', '差速器：两只轮子，两种速度', 'The differential: two wheels, two speeds', { status: 'ready', deep: true, pre: ['M-B12'] }],
         ['C02', 'Die Pendeluhr: Zeit in kleinen Portionen', '摆钟：把时间分成小份', 'The pendulum clock: time in small portions', { status: 'ready', deep: true, pre: ['M-B12', 'S-C02'] }],
-        ['C03', 'Die Dampfmaschine: vom Hin und Her zur Drehung', '蒸汽机：从往复到旋转', 'The steam engine: from to and fro to turning', { status: 'ready', deep: true }]
+        ['C03', 'Die Dampfmaschine: vom Hin und Her zur Drehung', '蒸汽机：从往复到旋转', 'The steam engine: from to and fro to turning', { status: 'ready', deep: true }],
+        ['C04', 'Das Planetengetriebe: ein Satz Räder, viele Gänge', '行星齿轮：一组齿轮，多个挡位', 'The planetary gear: one set of wheels, many gears', { status: 'ready', deep: true, pre: ['TM-C01'] }],
+        ['C05', 'Der Quadrokopter: fliegen mit vier Rotoren', '四旋翼无人机：用四个旋翼飞行', 'The quadcopter: flying with four rotors', { status: 'ready', deep: true }]
       ]
     }
   ]
