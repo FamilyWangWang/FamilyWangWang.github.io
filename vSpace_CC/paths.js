@@ -88,7 +88,8 @@ window.VSPACE_PATHS = {
     geografie: [
       ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04'],
       ['Flüsse und Hochwasser', '河流与洪水', 'Rivers and floods', 'D-B05 D-B06'],
-      ['Küste, Wind und Eis', '海岸、风与冰', 'Coast, wind and ice', 'D-B07 D-B10', 'D-B08']
+      ['Küste, Wind und Eis', '海岸、风与冰', 'Coast, wind and ice', 'D-B07 D-B10', 'D-B08'],
+      ['Mensch und Land', '人与土地', 'People and land', 'GM-B01 GM-B02']
     ]
   },
   9: {
@@ -131,6 +132,7 @@ window.VSPACE_PATHS = {
       ['Winde der Tropen', '热带的风', 'Winds of the tropics', 'D-C03 D-C04', 'D-C05'],
       ['Klimadiagramme', '气候图', 'Climate diagrams', 'D-C08'],
       ['Meer, Eis und Klima', '海洋、冰与气候', 'Sea, ice and climate', 'D-C02 D-C07', 'D-C06'],
+      ['Wasser, Stadt und Bevölkerung', '水、城市与人口', 'Water, cities and population', 'GM-C01 GM-C02 GM-C03', 'GM-C04'],
       ['Gebirge und Inselketten', '山脉与岛链', 'Mountains and island chains', 'X-C03 X-C01'],
       ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
     ]

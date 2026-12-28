@@ -4,7 +4,7 @@
    Already elsewhere: earthquake waves S-D11/S-D12, Coriolis force in the weather W-D11, foehn W-D10, humidity and clouds W-D09,
    greenhouse effect W-C15, seasons U-C01, tides U-D05, contour lines of functions A-D06, ocean acidification R-D16.
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes X (Erde) / D (Landschaft) must not clash with other subjects; all 26 letters are used now. */
+   Lesson-id prefixes X (Erde) / D (Landschaft) must not clash with other subjects; all 26 letters are used, so the third field has two: GM (Mensch). */
 (window.CURRICULA = window.CURRICULA || {}).geografie = {
   fields: [
     {
@@ -48,6 +48,21 @@
         ['C06', 'El Niño: wenn der Pazifik kippt', '厄尔尼诺：当太平洋失去平衡', 'El Niño: when the Pacific tips over', { status: 'ready', deep: true, pre: ['D-C02', 'D-C03'] }],
         ['C07', 'Eisschmelze: Wann steigt das Meer?', '冰融化：海面什么时候会上升？', 'Melting ice: when does the sea rise?', { status: 'ready', deep: true, pre: ['D-B10'] }],
         ['C08', 'Klimadiagramme lesen: Wo bin ich?', '读气候图：我在哪里？', 'Reading climate diagrams: where am I?', { status: 'ready', deep: true, pre: ['D-C03'] }]
+      ]
+    },
+    {
+      id: 'mensch', prefix: 'GM', dir: 'mensch', color: '#6f7d2f', icon: 'leaf',
+      name: { de: 'Mensch und Raum', zh: '人与空间', en: 'People and places' },
+      desc: { de: 'Land aus dem Meer gewinnen, Täler stauen, Städte kühlen und sehen, was Menschen mit Boden, Wasser und Klima machen.',
+              zh: '向大海要土地、在山谷里蓄水、给城市降温，看人类怎样改变土壤、水和气候。',
+              en: 'Win land from the sea, dam valleys, cool cities and see what people do to soil, water and climate.' },
+      lessons: [
+        ['B01', 'Polder: Land unter dem Meeresspiegel', '圩田：海平面以下的土地', 'Polder: land below sea level', { status: 'ready', deep: true }],
+        ['B02', 'Bodenerosion: Was hält die Erde am Hang?', '水土流失：什么能把土留在坡上？', 'Soil erosion: what keeps the soil on the slope?', { status: 'ready', deep: true }],
+        ['C01', 'Stausee: Strom aus dem Tal', '水库：来自山谷的电', 'Reservoir: electricity from the valley', { status: 'ready', deep: true, pre: ['D-B06'] }],
+        ['C02', 'Wärmeinsel Stadt: heiße Nächte', '城市热岛：炎热的夜晚', 'The city as a heat island: hot nights', { status: 'ready', deep: true }],
+        ['C03', 'Bevölkerungspyramiden: junge und alte Länder', '人口金字塔：年轻与年老的国家', 'Population pyramids: young and old countries', { status: 'ready', deep: true }],
+        ['C04', 'Aralsee: Wie ein See verschwindet', '咸海：一个湖怎样消失', 'The Aral Sea: how a lake disappears', { status: 'ready', deep: true }]
       ]
     }
   ]

@@ -1277,5 +1277,13 @@ window.GLOSSARY = {
   eisschild: { de: 'Eisschild', zh: '冰盖', en: 'ice sheet' },
   klimadiagramm: { de: 'Klimadiagramm', zh: '气候图', en: 'climate diagram' },
   arid: { de: 'arid', zh: '干旱', en: 'arid' },
-  humid: { de: 'humid', zh: '湿润', en: 'humid' }
+  humid: { de: 'humid', zh: '湿润', en: 'humid' },
+  polder: { de: 'Polder', zh: '圩田', en: 'polder' },
+  deich: { de: 'Deich', zh: '堤坝', en: 'dyke' },
+  bodenerosion: { de: 'Bodenerosion', zh: '水土流失', en: 'soil erosion' },
+  terrasse: { de: 'Terrasse', zh: '梯田', en: 'terrace' },
+  stausee: { de: 'Stausee', zh: '水库', en: 'reservoir' },
+  waermeinsel: { de: 'städtische Wärmeinsel', zh: '城市热岛', en: 'urban heat island' },
+  bevoelkerungspyramide: { de: 'Bevölkerungspyramide', zh: '人口金字塔', en: 'population pyramid' },
+  aralsee: { de: 'Aralsee', zh: '咸海', en: 'Aral Sea' }
 };

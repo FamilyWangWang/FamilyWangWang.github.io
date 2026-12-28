@@ -109,9 +109,9 @@ window.VSPACE = {
       },
       figure: { img: 'geografie/img/hero.jpg', lesson: 'X-B01',
                 caption: { de: 'Abb. 1 — Eine Platte taucht ab', zh: '图 1 — 板块俯冲', en: 'Fig. 1 — A plate diving down' } },
-      teaser: { de: 'Platten, Vulkane, Gesteine, Karten, Höhlen, Täler, Wetter und Meer – {n} Versuche',
-                zh: '板块、火山、岩石、地形图、溶洞、山谷、天气和海洋——{n} 个实验',
-                en: 'Plates, volcanoes, rocks, maps, caves, valleys, weather and the sea – {n} experiments' }
+      teaser: { de: 'Platten, Vulkane, Karten, Flüsse, Küsten, Wetter, Klima, Städte und Stauseen – {n} Versuche',
+                zh: '板块、火山、地形图、河流、海岸、天气、气候、城市和水库——{n} 个实验',
+                en: 'Plates, volcanoes, maps, rivers, coasts, weather, climate, cities and reservoirs – {n} experiments' }
     }
   ]
 };
