@@ -92,9 +92,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'baum', schritt: 4, locked: ['schritt'] },
       text: {
-        de: 'Das ist der **Huffman-Code** von 1952. Er steckt bis heute in ZIP-Dateien, in JPEG-Bildern und in MP3-Musik.\n\nHier geht nichts verloren, man nennt das **verlustfrei**. Fotos und Musik drückt man zusätzlich **verlustbehaftet** zusammen: Einzelheiten, die Auge und Ohr kaum merken, lässt man weg. Deshalb wird ein Foto viel kleiner als ein Text.',
+        de: 'Das ist der **Huffman-Code** von 1952. Er steckt bis heute in ZIP-Dateien, in JPEG-Bildern und in MP3-Musik.\n\nHier geht nichts verloren, man nennt das **verlustfrei**. Fotos und Musik drückt man zusätzlich **verlustbehaftet** zusammen: Einzelheiten, die Auge und Ohr kaum merken, lässt man weg. Deshalb lassen sich Fotos viel stärker zusammendrücken als Texte.',
         zh: '这就是 1952 年的**哈夫曼编码**。直到今天，ZIP 文件、JPEG 图片和 MP3 音乐里都用着它。\n\n这里什么都没有丢，叫做**无损压缩**。照片和音乐还会再做**有损压缩**：眼睛和耳朵几乎察觉不到的细节就去掉。所以照片能比文字压缩得更厉害。',
-        en: 'This is the **Huffman code** of 1952. It is still used today in ZIP files, in JPEG pictures and in MP3 music.\n\nNothing is lost here; this is called **lossless**. Photos and music are additionally compressed in a **lossy** way: details that eye and ear hardly notice are left out. That is why a photo can be made smaller by much more than a text.'
+        en: 'This is the **Huffman code** of 1952. It is still used today in ZIP files, in JPEG pictures and in MP3 music.\n\nNothing is lost here; this is called **lossless**. Photos and music are additionally compressed in a **lossy** way: details that eye and ear hardly notice are left out. That is why photos can be compressed much more strongly than texts.'
       }
     },
     {

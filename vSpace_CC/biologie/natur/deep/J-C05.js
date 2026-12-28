@@ -44,7 +44,7 @@ Lab.deep({
   ],
   life: {
     de: '**Schau bei einem Hund oder einer Katze nach.** Sie laufen auf den Zehen. Taste vorsichtig am Vorderbein entlang: Ellbogen am Bauch, Handgelenk auf halber Höhe, dann die Pfote. Die kleine Kralle innen ist der Daumen.\n\n**Hähnchenflügel vom Grill:** Ein Knochen im oberen Stück, zwei im mittleren, kleine verwachsene in der Spitze. Derselbe Plan liegt auf deinem Teller.\n\n**Medizin.** Weil der Bauplan gleich ist, lassen sich Erkenntnisse aus der Tiermedizin oft auf Menschen übertragen und umgekehrt.\n\n**Reste ohne Aufgabe.** Wale haben noch winzige Beckenknochen tief im Körper. Hinterbeine haben sie seit über 30 Millionen Jahren nicht mehr.',
-    zh: '**看看狗或猫。** 它们用脚趾走路。沿着前腿轻轻摸：肘部在肚子旁边，手腕在半高处，然后是爪子。内侧的小爪就是拇指。\n\n**烤鸡翅：** 上段有一根骨头，中段有两根，翅尖是长在一起的小骨头。同样的结构就在你的盘子里。\n\n**医学。** 因为结构相同，兽医学的知识常常能用于人，反过来也一样。\n\n**没用处的残留。** 鲸的身体深处还有很小的骨盆骨，但它们失去后腿已有 超过 30 000 000 年。',
+    zh: '**看看狗或猫。** 它们用脚趾走路。沿着前腿轻轻摸：肘部在肚子旁边，手腕在半高处，然后是爪子。内侧的小爪就是拇指。\n\n**烤鸡翅：** 上段有一根骨头，中段有两根，翅尖是长在一起的小骨头。同样的结构就在你的盘子里。\n\n**医学。** 因为结构相同，兽医学的知识常常能用于人，反过来也一样。\n\n**没用处的残留。** 鲸的身体深处还有很小的骨盆骨，但它们失去后腿已有三千多万年。',
     en: '**Look at a dog or a cat.** They walk on their toes. Feel carefully along the front leg: elbow at the belly, wrist halfway up, then the paw. The small claw on the inside is the thumb.\n\n**Chicken wings from the grill:** one bone in the upper piece, two in the middle one, small fused ones in the tip. The same plan is on your plate.\n\n**Medicine.** Because the plan is the same, findings from animal medicine can often be applied to people and the other way round.\n\n**Remains without a task.** Whales still have tiny pelvic bones deep in the body. They have had no hind legs for more than 30 million years.'
   },
   quiz: [

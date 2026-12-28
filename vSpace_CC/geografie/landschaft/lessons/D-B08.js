@@ -43,9 +43,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'wind', v: 9, locked: ['v'] },
       text: {
-        de: 'So wandert eine Düne: Der Wind treibt Körner den flachen Hang im Luv hinauf. Hinter dem Kamm ist es windstill, dort fallen sie herunter. Wird der Hang im Lee steiler als etwa **33°**, rutscht der Sand ab.\n\nVorn wird also Sand weggenommen und hinten angelegt. Jedes Korn macht nur kleine Schritte, aber die ganze Düne rückt vor.',
-        zh: '沙丘是这样移动的：风把沙粒沿平缓的迎风坡吹上去。翻过沙脊，那里没有风，沙粒就落下来。背风坡一旦超过约 **33°**，沙子就会滑下去。\n\n也就是说，前面的沙被取走，加到后面。每粒沙只走一小步，整座沙丘却在前进。',
-        en: 'This is how a dune moves: the wind drives grains up the gentle windward slope. Behind the crest there is no wind, and they fall down there. If the lee slope becomes steeper than about **33°**, the sand slides down.\n\nSo sand is taken away at the front and added at the back. Each grain takes only small steps, but the whole dune advances.'
+        de: 'So wandert eine Düne: Der Wind treibt Körner den flachen Hang im Luv hinauf. Hinter dem Kamm ist es windstill, dort fallen sie herunter. Wird der Hang im Lee steiler als etwa **33°**, rutscht der Sand ab.\n\nIm Luv wird also Sand weggenommen und im Lee angelegt. Jedes Korn macht nur kleine Schritte, aber die ganze Düne rückt vor.',
+        zh: '沙丘是这样移动的：风把沙粒沿平缓的迎风坡吹上去。翻过沙脊，那里没有风，沙粒就落下来。背风坡一旦超过约 **33°**，沙子就会滑下去。\n\n也就是说，沙从迎风坡被取走，堆到背风坡。每粒沙只走一小步，整座沙丘却在前进。',
+        en: 'This is how a dune moves: the wind drives grains up the gentle windward slope. Behind the crest there is no wind, and they fall down there. If the lee slope becomes steeper than about **33°**, the sand slides down.\n\nSo sand is taken away on the windward side and added on the lee side. Each grain takes only small steps, but the whole dune advances.'
       }
     },
     {

@@ -84,9 +84,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'regel', schritt: 11 },
       text: {
-        de: 'Ein Netz ohne Ringe heißt **Baum**, und das billigste ist der **minimale Spannbaum**. Gefunden hat man das Verfahren schon 1926, für Stromleitungen in Mähren.\n\nBillig hat aber einen Preis: Reißt im Baum **ein** Kabel, zerfällt das Netz in zwei Teile. Im Ring gibt es dann noch den Weg andersherum. Wichtige Netze bekommen deshalb ein paar Kabel mehr.',
-        zh: '没有环的网络叫做**树**，最便宜的叫**最小生成树**。早在 1926 年，就有人为摩拉维亚的输电线路找到了这种方法。\n\n便宜也有代价：树里只要断**一根**，网络就分成两半。而在环里，还能从另一边绕过去。所以重要的网络会多铺几根。',
-        en: 'A network without rings is called a **tree**, and the cheapest one is the **minimum spanning tree**. The method was found as early as 1926, for power lines in Moravia.\n\nBut cheapness has a price: if **one** cable breaks in the tree, the network falls into two parts. In a ring there is still the way round the other side. That is why important networks get a few more cables.'
+        de: 'Ein Netz ohne Ringe heißt **Baum**, und das billigste ist der **minimale Spannbaum**. Ein erstes Verfahren dafür fand man schon 1926, für Stromleitungen in Mähren.\n\nBillig hat aber einen Preis: Reißt im Baum **ein** Kabel, zerfällt das Netz in zwei Teile. Im Ring gibt es dann noch den Weg andersherum. Wichtige Netze bekommen deshalb ein paar Kabel mehr.',
+        zh: '没有环的网络叫做**树**，最便宜的叫**最小生成树**。早在 1926 年，就有人为摩拉维亚的输电线路找到了第一种求法。\n\n便宜也有代价：树里只要断**一根**，网络就分成两半。而在环里，还能从另一边绕过去。所以重要的网络会多铺几根。',
+        en: 'A network without rings is called a **tree**, and the cheapest one is the **minimum spanning tree**. A first method for it was found as early as 1926, for power lines in Moravia.\n\nBut cheapness has a price: if **one** cable breaks in the tree, the network falls into two parts. In a ring there is still the way round the other side. That is why important networks get a few more cables.'
       }
     },
     {

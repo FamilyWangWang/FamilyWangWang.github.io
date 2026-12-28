@@ -38,7 +38,7 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('h:uud') && s.seen.includes('h:udd'),
       done: {
-        de: 'Proton uud: 2/3 + 2/3 − 1/3 = +1. Neutron udd: 2/3 − 1/3 − 1/3 = 0. Das Neutron ist also nicht „ungeladen gefüllt“, seine Ladungen heben sich nur auf.',
+        de: 'Proton uud: 2/3 + 2/3 − 1/3 = +1. Neutron udd: 2/3 − 1/3 − 1/3 = 0. Auch im Neutron stecken also Ladungen, sie heben sich nur gegenseitig auf.',
         zh: '质子 uud：2/3 + 2/3 − 1/3 = +1。中子 udd：2/3 − 1/3 − 1/3 = 0。所以中子内部并不是没有电荷，只是互相抵消了。',
         en: 'Proton uud: 2/3 + 2/3 − 1/3 = +1. Neutron udd: 2/3 − 1/3 − 1/3 = 0. So the neutron does contain charges, they only cancel out.'
       }

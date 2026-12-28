@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { b: 0.8, x: 0, reset: true, locked: ['b'] },
       text: {
-        de: 'Eine Taucherin schwimmt nach unten. In diesem klaren Wasser bleiben auf jedem Meter 80 % des Lichts übrig, das oben ankam. Nach x Metern sind es\n\n<span class="formula">I(x) = 100 · 0,8ˣ Prozent</span>\n\nDas ist eine [[exponentialfunktion]]: Die Variable steht im Exponenten. Schieb die Taucherin auf 3 m und 6 m.',
-        zh: '一位潜水员向下游。在这片清水里，每下潜一米，光只剩上面的 80 %。下潜 x 米后，光强是\n\n<span class="formula">I(x) = 100 · 0.8ˣ（百分数）</span>\n\n这是[[exponentialfunktion]]：变量在指数上。把潜水员移到 3 m 和 6 m。',
-        en: 'A diver swims downwards. In this clear water 80 % of the light that arrives from above is left after every metre. After x metres it is\n\n<span class="formula">I(x) = 100 · 0.8ˣ per cent</span>\n\nThis is an [[exponentialfunktion]]: the variable is in the exponent. Move the diver to 3 m and 6 m.'
+        de: 'Eine Taucherin schwimmt nach unten. In diesem klaren Wasser bleiben auf jedem Meter 80 % des Lichts übrig, das am Anfang dieses Meters noch da war. Nach x Metern sind es\n\n<span class="formula">I(x) = 100 · 0,8ˣ Prozent</span>\n\nDas ist eine [[exponentialfunktion]]: Die Variable steht im Exponenten. Schieb die Taucherin auf 3 m und 6 m.',
+        zh: '一位潜水员向下游。在这片清水里，每下潜一米，光只剩这一米开始时的 80 %。下潜 x 米后，光强是\n\n<span class="formula">I(x) = 100 · 0.8ˣ（百分数）</span>\n\n这是[[exponentialfunktion]]：变量在指数上。把潜水员移到 3 m 和 6 m。',
+        en: 'A diver swims downwards. In this clear water every metre lets through 80 % of the light that was still there at its start. After x metres it is\n\n<span class="formula">I(x) = 100 · 0.8ˣ per cent</span>\n\nThis is an [[exponentialfunktion]]: the variable is in the exponent. Move the diver to 3 m and 6 m.'
       }
     },
     {

@@ -47,7 +47,7 @@ Lab.lesson({
       type: 'task',
       sim: { teil: 'geld', reset: true },
       text: {
-        de: 'Probiere es: Bezahle so, dass du **50 Cent zurück** bekommst.',
+        de: 'Probiere es: Bezahle so, dass du **50 Cent zurückbekommst**.',
         zh: '试一试：付钱时让机器**找回 50 分**。',
         en: 'Try it: pay in such a way that you get **50 cents back**.'
       },
