@@ -1300,5 +1300,13 @@ window.GLOSSARY = {
   symbiose: { de: 'Symbiose', zh: '共生', en: 'symbiosis' },
   sprungschicht: { de: 'Sprungschicht', zh: '温跃层', en: 'thermocline' },
   resistenz: { de: 'Resistenz', zh: '耐药性', en: 'resistance' },
-  virus: { de: 'Virus', zh: '病毒', en: 'virus' }
+  virus: { de: 'Virus', zh: '病毒', en: 'virus' },
+  bit: { de: 'Bit', zh: '比特', en: 'bit' },
+  byte: { de: 'Byte', zh: '字节', en: 'byte' },
+  algorithmus: { de: 'Algorithmus', zh: '算法', en: 'algorithm' },
+  schluessel: { de: 'Schlüssel', zh: '密钥', en: 'key' },
+  router: { de: 'Router', zh: '路由器', en: 'router' },
+  gatter: { de: 'Gatter', zh: '逻辑门', en: 'gate' },
+  uebertrag: { de: 'Übertrag', zh: '进位', en: 'carry' },
+  neuron_ki: { de: 'Neuron', zh: '神经元', en: 'neuron' }
 };

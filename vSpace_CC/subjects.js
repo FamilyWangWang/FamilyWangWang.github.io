@@ -112,6 +112,24 @@ window.VSPACE = {
       teaser: { de: 'Platten, Vulkane, Karten, Flüsse, Küsten, Wetter, Klima, Städte und Stauseen – {n} Versuche',
                 zh: '板块、火山、地形图、河流、海岸、天气、气候、城市和水库——{n} 个实验',
                 en: 'Plates, volcanoes, maps, rivers, coasts, weather, climate, cities and reservoirs – {n} experiments' }
+    },
+    {
+      id: 'informatik', dir: 'informatik', status: 'ready',
+      name: { de: 'Informatik', zh: '信息学', en: 'Computing' },
+      lab: { de: 'Informatik-Labor', zh: '信息学实验室', en: 'Computing Lab' },
+      hero: {
+        eyebrow: { de: 'Informatik · Klasse 7–10', zh: '信息学 · 7–10 年级', en: 'Computing · Years 7–10' },
+        a: { de: 'Sehen,', zh: '看清楚', en: 'See how' },
+        b: { de: 'wie Computer rechnen.', zh: '计算机怎样计算。', en: 'computers compute.' },
+        lede: { de: 'Mit Lampen zählen, Nachrichten knacken, ein kleines Netz trainieren – {n} Versuche in 3D, ganz ohne Programmieren.',
+                zh: '用灯数数、破解密文、训练一个小网络——{n} 个 3D 实验，完全不用编程。',
+                en: 'Count with lamps, crack messages, train a small network – {n} experiments in 3D, without any programming.' }
+      },
+      figure: { img: 'informatik/img/hero.jpg', lesson: 'IR-C02',
+                caption: { de: 'Abb. 1 — Ein Netz hat gelernt', zh: '图 1 — 学会了的网络', en: 'Fig. 1 — A network that has learned' } },
+      teaser: { de: 'Binärzahlen, Sortieren, Verschlüsseln, Internet, Logikgatter und KI – {n} Versuche',
+                zh: '二进制、排序、加密、互联网、逻辑门和人工智能——{n} 个实验',
+                en: 'Binary numbers, sorting, encryption, the internet, logic gates and AI – {n} experiments' }
     }
   ]
 };

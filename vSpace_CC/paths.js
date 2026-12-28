@@ -59,6 +59,9 @@ window.VSPACE_PATHS = {
       ['Karten und Höhen', '地图与海拔', 'Maps and altitude', 'D-B01 D-B09'],
       ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02'],
       ['Gesteine und Krater', '岩石与陨石坑', 'Rocks and craters', 'X-B03', 'X-B04']
+    ],
+    informatik: [
+      ['Nullen und Einsen', '0 和 1', 'Zeros and ones', 'IN-B01']
     ]
   },
   8: {
@@ -94,6 +97,9 @@ window.VSPACE_PATHS = {
       ['Mensch und Land', '人与土地', 'People and land', 'GM-B01 GM-B02'],
       ['Hänge in Bewegung', '会滑动的山坡', 'Slopes on the move', 'D-B11 D-B12'],
       ['Schiffe und Städte', '船与城市', 'Ships and cities', 'GM-B03 GM-B04']
+    ],
+    informatik: [
+      ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IR-B01']
     ]
   },
   9: {
@@ -143,6 +149,10 @@ window.VSPACE_PATHS = {
       ['Energie aus dem Boden', '来自地下的能源', 'Energy from the ground', 'X-C04 GM-C05'],
       ['Gebirge und Inselketten', '山脉与岛链', 'Mountains and island chains', 'X-C03 X-C01'],
       ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
+    ],
+    informatik: [
+      ['Geheimschriften', '密码', 'Secret writing', 'IN-C01'],
+      ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01']
     ]
   },
   10: {
@@ -171,6 +181,9 @@ window.VSPACE_PATHS = {
       ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02 L-C05'],
       ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04'],
       ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05']
+    ],
+    informatik: [
+      ['Künstliche Intelligenz', '人工智能', 'Artificial intelligence', 'IR-C02']
     ]
   },
   11: {
