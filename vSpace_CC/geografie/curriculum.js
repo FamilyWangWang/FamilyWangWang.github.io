@@ -20,7 +20,8 @@
         ['B04', 'Einschlagkrater: das Nördlinger Ries', '陨石坑：诺德林格里斯', 'Impact craters: the Nördlinger Ries', { status: 'ready', deep: true }],
         ['C01', 'Hotspot: wie Hawaii entsteht und versinkt', '热点：夏威夷怎样诞生又下沉', 'Hotspot: how Hawaii rises and sinks', { status: 'ready', deep: true, pre: ['X-B01', 'X-B02'] }],
         ['C02', 'Gesteinsschichten lesen: Was war zuerst da?', '读懂岩层：谁先谁后？', 'Reading rock layers: what came first?', { status: 'ready', deep: true, pre: ['X-B03'] }],
-        ['C03', 'Falten, Brüche und die Wurzeln der Berge', '褶皱、断层与山根', 'Folds, faults and the roots of mountains', { status: 'ready', deep: true, pre: ['X-B01'] }]
+        ['C03', 'Falten, Brüche und die Wurzeln der Berge', '褶皱、断层与山根', 'Folds, faults and the roots of mountains', { status: 'ready', deep: true, pre: ['X-B01'] }],
+        ['C04', 'Erdwärme: Heizung aus der Tiefe', '地热：来自深处的暖气', 'Geothermal energy: heating from the deep', { status: 'ready', deep: true, pre: ['X-B01'] }]
       ]
     },
     {
@@ -40,6 +41,8 @@
         ['B08', 'Wanderdünen: wie der Wind Sand bewegt', '流动沙丘：风怎样搬运沙子', 'Wandering dunes: how the wind moves sand', { status: 'ready', deep: true, pre: ['D-B03'] }],
         ['B09', 'Höhenstufen: vom Wald bis zum ewigen Eis', '垂直带：从森林到永久冰雪', 'Altitude zones: from forest to permanent ice', { status: 'ready', deep: true, pre: ['D-B01'] }],
         ['B10', 'Gletscher: Warum sie wachsen und schrumpfen', '冰川：为什么会前进和后退', 'Glaciers: why they advance and retreat', { status: 'ready', deep: true, pre: ['D-B09'] }],
+        ['B11', 'Hangrutschung: Wann rutscht ein Berg?', '滑坡：山坡什么时候会滑下来？', 'Landslide: when does a hillside slide?', { status: 'ready', deep: true, pre: ['D-B02'] }],
+        ['B12', 'Lawinen: wenn der Schnee abreißt', '雪崩：当积雪断裂', 'Avalanches: when the snow breaks away', { status: 'ready', deep: true, pre: ['D-B11'] }],
         ['C01', 'Warmfront und Kaltfront: Warum es regnet', '暖锋与冷锋：为什么下雨', 'Warm front and cold front: why it rains', { status: 'ready', deep: true, pre: ['D-B02'] }],
         ['C02', 'Meeresströmungen: Wind, Wärme und Salz', '洋流：风、热量与盐', 'Ocean currents: wind, heat and salt', { status: 'ready', deep: true }],
         ['C03', 'Passat und Regengürtel der Tropen', '信风与热带雨带', 'Trade winds and the tropical rain belt', { status: 'ready', deep: true }],
@@ -47,7 +50,9 @@
         ['C05', 'Hurrikan: Sturm aus warmem Wasser', '飓风：来自温暖海水的风暴', 'Hurricane: a storm made by warm water', { status: 'ready', deep: true }],
         ['C06', 'El Niño: wenn der Pazifik kippt', '厄尔尼诺：当太平洋失去平衡', 'El Niño: when the Pacific tips over', { status: 'ready', deep: true, pre: ['D-C02', 'D-C03'] }],
         ['C07', 'Eisschmelze: Wann steigt das Meer?', '冰融化：海面什么时候会上升？', 'Melting ice: when does the sea rise?', { status: 'ready', deep: true, pre: ['D-B10'] }],
-        ['C08', 'Klimadiagramme lesen: Wo bin ich?', '读气候图：我在哪里？', 'Reading climate diagrams: where am I?', { status: 'ready', deep: true, pre: ['D-C03'] }]
+        ['C08', 'Klimadiagramme lesen: Wo bin ich?', '读气候图：我在哪里？', 'Reading climate diagrams: where am I?', { status: 'ready', deep: true, pre: ['D-C03'] }],
+        ['C09', 'Permafrost: Boden aus Eis', '永久冻土：冰做的大地', 'Permafrost: ground made of ice', { status: 'ready', deep: true, pre: ['D-B10'] }],
+        ['C10', 'Gewitter und Hagel: ein Turm aus Luft', '雷雨与冰雹：空气堆成的高塔', 'Thunderstorms and hail: a tower of air', { status: 'ready', deep: true, pre: ['D-C01'] }]
       ]
     },
     {
@@ -59,10 +64,13 @@
       lessons: [
         ['B01', 'Polder: Land unter dem Meeresspiegel', '圩田：海平面以下的土地', 'Polder: land below sea level', { status: 'ready', deep: true }],
         ['B02', 'Bodenerosion: Was hält die Erde am Hang?', '水土流失：什么能把土留在坡上？', 'Soil erosion: what keeps the soil on the slope?', { status: 'ready', deep: true }],
+        ['B03', 'Schleuse: ein Aufzug für Schiffe', '船闸：船的电梯', 'Canal lock: a lift for ships', { status: 'ready', deep: true }],
+        ['B04', 'Wie eine Stadt wächst', '城市怎样长大', 'How a city grows', { status: 'ready', deep: true }],
         ['C01', 'Stausee: Strom aus dem Tal', '水库：来自山谷的电', 'Reservoir: electricity from the valley', { status: 'ready', deep: true, pre: ['D-B06'] }],
         ['C02', 'Wärmeinsel Stadt: heiße Nächte', '城市热岛：炎热的夜晚', 'The city as a heat island: hot nights', { status: 'ready', deep: true }],
         ['C03', 'Bevölkerungspyramiden: junge und alte Länder', '人口金字塔：年轻与年老的国家', 'Population pyramids: young and old countries', { status: 'ready', deep: true }],
-        ['C04', 'Aralsee: Wie ein See verschwindet', '咸海：一个湖怎样消失', 'The Aral Sea: how a lake disappears', { status: 'ready', deep: true }]
+        ['C04', 'Aralsee: Wie ein See verschwindet', '咸海：一个湖怎样消失', 'The Aral Sea: how a lake disappears', { status: 'ready', deep: true }],
+        ['C05', 'Tagebau: eine Grube wandert durchs Land', '露天矿：会移动的大坑', 'Open-cast mining: a pit moves across the land', { status: 'ready', deep: true, pre: ['D-B02'] }]
       ]
     }
   ]

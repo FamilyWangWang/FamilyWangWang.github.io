@@ -1285,5 +1285,7 @@ window.GLOSSARY = {
   stausee: { de: 'Stausee', zh: '水库', en: 'reservoir' },
   waermeinsel: { de: 'städtische Wärmeinsel', zh: '城市热岛', en: 'urban heat island' },
   bevoelkerungspyramide: { de: 'Bevölkerungspyramide', zh: '人口金字塔', en: 'population pyramid' },
-  aralsee: { de: 'Aralsee', zh: '咸海', en: 'Aral Sea' }
+  aralsee: { de: 'Aralsee', zh: '咸海', en: 'Aral Sea' },
+  permafrost: { de: 'Permafrost', zh: '永久冻土', en: 'permafrost' },
+  schleuse: { de: 'Schleuse', zh: '船闸', en: 'lock' }
 };
