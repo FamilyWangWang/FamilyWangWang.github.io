@@ -1287,5 +1287,13 @@ window.GLOSSARY = {
   bevoelkerungspyramide: { de: 'Bevölkerungspyramide', zh: '人口金字塔', en: 'population pyramid' },
   aralsee: { de: 'Aralsee', zh: '咸海', en: 'Aral Sea' },
   permafrost: { de: 'Permafrost', zh: '永久冻土', en: 'permafrost' },
-  schleuse: { de: 'Schleuse', zh: '船闸', en: 'lock' }
+  schleuse: { de: 'Schleuse', zh: '船闸', en: 'lock' },
+  zapfen: { de: 'Zapfen', zh: '视锥细胞', en: 'cones' },
+  pupille: { de: 'Pupille', zh: '瞳孔', en: 'pupil' },
+  sarkomer: { de: 'Sarkomer', zh: '肌节', en: 'sarcomere' },
+  hormon: { de: 'Hormon', zh: '激素', en: 'hormone' },
+  gebaermutter: { de: 'Gebärmutter', zh: '子宫', en: 'womb' },
+  plazenta: { de: 'Plazenta', zh: '胎盘', en: 'placenta' },
+  fibrin: { de: 'Fibrin', zh: '纤维蛋白', en: 'fibrin' },
+  dinosaurier: { de: 'Dinosaurier', zh: '恐龙', en: 'dinosaur' }
 };
