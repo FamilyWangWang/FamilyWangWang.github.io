@@ -223,7 +223,7 @@ window.VSPACE_PATHS = {
       ['Trennen und Analysieren', '分离与分析', 'Separating and analysing', 'T-D01', 'T-D02 T-D03 T-D04 T-D05 T-D06 T-D07 T-D08 T-D09']
     ],
     biologie: [
-      ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02']
+      ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02 L-D06 L-D05']
     ]
   },
   12: {
@@ -248,7 +248,9 @@ window.VSPACE_PATHS = {
       ['Isomerie und Stereochemie', '同分异构与立体化学', 'Isomerism and stereochemistry', 'C-D19', 'C-D24 C-D25 C-D26 C-D27']
     ],
     biologie: [
+      ['Gene kopieren und steuern', '复制与调控基因', 'Copying and controlling genes', 'L-D07 L-D08'],
       ['Gentechnik', '基因技术', 'Genetic engineering', 'L-D01 L-D03'],
+      ['Immunabwehr', '免疫防御', 'Immune defence', 'Y-D03'],
       ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D02']
     ]
   },

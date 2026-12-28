@@ -1390,5 +1390,14 @@ window.GLOSSARY = {
   spinnenseide: { de: 'Spinnenseide', zh: '蛛丝', en: 'spider silk' },
   winterschlaf: { de: 'Winterschlaf', zh: '冬眠', en: 'hibernation' },
   winterruhe: { de: 'Winterruhe', zh: '冬休', en: 'winter rest' },
-  winterstarre: { de: 'Winterstarre', zh: '冬僵', en: 'winter torpor' }
+  winterstarre: { de: 'Winterstarre', zh: '冬僵', en: 'winter torpor' },
+  enzym: { de: 'Enzym', zh: '酶', en: 'enzyme' },
+  thylakoid: { de: 'Thylakoid', zh: '类囊体', en: 'thylakoid' },
+  photosystem: { de: 'Photosystem', zh: '光系统', en: 'photosystem' },
+  atmungskette: { de: 'Atmungskette', zh: '呼吸链', en: 'respiratory chain' },
+  replikation: { de: 'Replikation', zh: 'DNA 复制', en: 'DNA replication' },
+  repressor: { de: 'Repressor', zh: '阻遏蛋白', en: 'repressor' },
+  promotor: { de: 'Promotor', zh: '启动子', en: 'promoter' },
+  operator_gen: { de: 'Operator', zh: '操纵序列', en: 'operator (gene)' },
+  b_zelle: { de: 'B-Zelle', zh: 'B 细胞', en: 'B cell' }
 };

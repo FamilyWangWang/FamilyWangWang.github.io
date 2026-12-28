@@ -26,7 +26,11 @@
         ['D01', 'PCR: Aus einem DNA-Stück werden Milliarden', 'PCR：一段 DNA 变成几十亿段', 'PCR: one piece of DNA becomes billions', { status: 'ready', deep: true, pre: ['L-C02'] }],
         ['D02', 'ATP-Synthase: der Motor in jeder Zelle', 'ATP 合酶：每个细胞里的马达', 'ATP synthase: the motor in every cell', { status: 'ready', deep: true, pre: ['L-C01'] }],
         ['D03', 'CRISPR: die Genschere', 'CRISPR：基因剪刀', 'CRISPR: the gene scissors', { status: 'ready', deep: true, pre: ['L-C05'] }],
-        ['D04', 'Gendrift: Evolution durch Zufall', '遗传漂变：偶然造成的进化', 'Genetic drift: evolution by chance', { status: 'ready', deep: true, pre: ['L-C06', 'J-C02'] }]
+        ['D04', 'Gendrift: Evolution durch Zufall', '遗传漂变：偶然造成的进化', 'Genetic drift: evolution by chance', { status: 'ready', deep: true, pre: ['L-C06', 'J-C02'] }],
+        ['D05', 'Lichtreaktion: Strom aus dem Blatt', '光反应：叶子里的电流', 'Light reactions: a current in the leaf', { status: 'ready', deep: true, pre: ['J-B02', 'L-D02'] }],
+        ['D06', 'Die Atmungskette: Wozu wir atmen', '呼吸链：我们为什么呼吸', 'The respiratory chain: why we breathe', { status: 'ready', deep: true, pre: ['L-D02'] }],
+        ['D07', 'DNA kopieren: die Replikation', '复制 DNA：半保留复制', 'Copying DNA: replication', { status: 'ready', deep: true, pre: ['L-C02'] }],
+        ['D08', 'Gene an- und abschalten', '基因的开与关', 'Switching genes on and off', { status: 'ready', deep: true, pre: ['L-C05'] }]
       ]
     },
     {
@@ -57,7 +61,8 @@
         ['C11', 'Das Gehirn: Wer macht was?', '大脑：谁负责什么？', 'The brain: who does what?', { status: 'ready', deep: true, pre: ['Y-C02'] }],
         ['C12', 'Blutgefäße: Arterien, Kapillaren, Venen', '血管：动脉、毛细血管、静脉', 'Blood vessels: arteries, capillaries, veins', { status: 'ready', deep: true, pre: ['Y-B02'] }],
         ['D01', 'Das Aktionspotenzial: Strom in Nerven', '动作电位：神经里的电信号', 'The action potential: electricity in nerves', { status: 'ready', deep: true, pre: ['Y-C02'] }],
-        ['D02', 'Die Synapse: Curare, Botox und Nervengift', '突触：箭毒、肉毒毒素与神经毒剂', 'The synapse: curare, botox and nerve agents', { status: 'ready', deep: true, pre: ['Y-D01'] }]
+        ['D02', 'Die Synapse: Curare, Botox und Nervengift', '突触：箭毒、肉毒毒素与神经毒剂', 'The synapse: curare, botox and nerve agents', { status: 'ready', deep: true, pre: ['Y-D01'] }],
+        ['D03', 'Antikörper: Millionen Schlüssel aus wenigen Teilen', '抗体：少数零件拼出百万把钥匙', 'Antibodies: millions of keys from a few parts', { status: 'ready', deep: true, pre: ['Y-C03', 'L-C05'] }]
       ]
     },
     {

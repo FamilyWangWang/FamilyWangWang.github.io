@@ -1,0 +1,45 @@
+/* Respiratory chain – lesson L-D06, built on mathe/idee/sims/kit3d.js and bio.js (ES module).
+   teil 'pump':  fuel 'n' NADH or 'f' FADH2, t 0…4: 1 complex I (or II) · 2 complex III · 3 complex IV, water · 4 protons flow back, ATP
+                 protons per electron pair NADH 4, 8, 10 · FADH2 0, 4, 6; four protons per ATP → 2.5 and 1.5                 seen 'p:<fuel>:<t>'
+   teil 'stoer': z = ok | blau (cyanide blocks complex IV) | leck (uncoupler) | dicht (oligomycin blocks the synthase)
+                 model: oxygen use 100, 0, 250, 20; of it energy in ATP 40, 0, 4, 0, the rest is heat                       seen 's:<z>'
+   Registers window.Sims.kette3d(init). */
+import { THREE, T, L3, V, COL, nz, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import { membran, eiweiss, kugeln, zuf } from './bio.js';
+export const PR = { n: [0, 4, 8, 10, 10], f: [0, 0, 4, 6, 6] }, ST = { ok: [100, 40], blau: [0, 0], leck: [250, 4], dicht: [20, 0] }; const pu = s => s.teil === 'pump', Y = 0.42, X = { 1: -0.66, 2: -0.38, 3: -0.1, 4: 0.24, at: 0.64 }, NM = { ok: L3('ungestört', '正常', 'undisturbed'), blau: L3('Blausäure', '氰化物', 'cyanide'), leck: L3('Entkoppler', '解偶联剂', 'uncoupler'), dicht: L3('ATP-Synthase verstopft', 'ATP 合酶被堵', 'ATP synthase plugged') };
+const modell = {
+  cam: [V(0.35, 1.0, 1.75), V(0.02, 0.42, 0)], schem: L3('Bilanz', '收支', 'Balance'),
+  init: { teil: 'pump', stoff: 'n', t: 0, z: 'ok' },
+  ctl: {
+    stoff: { t: 'seg', label: L3('Elektronen kommen von', '电子来自', 'Electrons come from'), opts: [['n', 'NADH'], ['f', 'FADH₂']], vis: pu, on: s => { s.t = 0; } },
+    t: { t: 'sl', min: 0, max: 4, step: 1, label: L3('Schritt', '步骤', 'Step'), vis: pu },
+    z: { t: 'seg', many: true, label: L3('Störung', '干扰', 'Disturbance'), opts: Object.keys(NM).map(k => [k, NM[k]]), vis: s => !pu(s) }
+  },
+  see: s => (s.hide ? [] : pu(s) ? [`p:${s.stoff}:${s.t}`] : ['s:' + s.z]),
+  ro: s => (pu(s) ? (s.t === 0 ? T(L3('Zwei Elektronen warten auf ihren Weg.', '两个电子等着上路。', 'Two electrons are waiting for their journey.')) : s.t === 4 ? fill(L3('{p} Protonen strömen zurück: {a} ATP', '{p} 个质子流回：{a} 个 ATP', '{p} protons flow back: {a} ATP'), { p: PR[s.stoff][4], a: nz(PR[s.stoff][4] / 4, 1) }) : fill(L3('Bisher gepumpt: {p} Protonen', '已泵出：{p} 个质子', 'pumped so far: {p} protons'), { p: PR[s.stoff][s.t] }) + (s.t === 3 ? ' · ' + T(L3('Sauerstoff wird zu Wasser', '氧气变成水', 'oxygen becomes water')) : '')) : fill(L3('Sauerstoffverbrauch {o} · davon Energie im ATP {a}, Wärme {w}', '耗氧 {o} · 其中 ATP 的能量 {a}，热 {w}', 'oxygen use {o} · of it energy in ATP {a}, heat {w}'), { o: ST[s.z][0], a: ST[s.z][1], w: ST[s.z][0] - ST[s.z][1] })),
+  draw(s, g) {
+    if (pu(s)) { g.tx(170, 13, T(L3('Gepumpte Protonen je Elektronenpaar', '每对电子泵出的质子', 'Protons pumped per electron pair')), 9.5, 'middle', 'var(--text)', 700); ['n', 'f'].forEach((f, j) => { const x0 = 40 + j * 156, on = t => !s.hide && ((f === s.stoff && t <= s.t) || s.seen.includes(`p:${f}:${t}`)); g.line(x0, 146, x0 + 130, 146, 'stroke:var(--text);stroke-width:1'); [1, 2, 3].forEach((t, i) => { const h = PR[f][t] * 11; if (on(t)) { g.rect(x0 + 6 + i * 42, 146 - h, 34, h, `fill:${f === 'n' ? COL.red : COL.violet};opacity:${f === s.stoff ? 1 : 0.55}`); g.tx(x0 + 23 + i * 42, 141 - h, PR[f][t], 10, 'middle', 'var(--text)', 700); } else g.tx(x0 + 23 + i * 42, 138, '?', 11); g.tx(x0 + 23 + i * 42, 157, i === 0 ? (f === 'n' ? 'I' : 'II') : ['', 'III', 'IV'][i], 9); }); g.tx(x0 + 65, 172, f === 'n' ? 'NADH' : 'FADH₂', 10, 'middle', 'var(--text)', 700); }); return; }
+    g.tx(170, 13, T(L3('Verbrauchter Sauerstoff und was aus der Energie wird', '消耗的氧气与能量的去向', 'Oxygen used and what becomes of the energy')), 9.3, 'middle', 'var(--text)', 700); Object.keys(NM).forEach((k, i) => { const y = 26 + i * 34, on = !(s.hide && k !== 'ok' && k !== 'blau') && s.seen.includes('s:' + k) || (k === s.z && !s.hide); g.tx(8, y + 9, T(NM[k]), 8.6, 'start', k === s.z ? 'var(--text)' : 'var(--muted)', 700); if (on) { g.rect(8, y + 13, ST[k][1] * 1.2, 12, 'fill:' + COL.gold); g.rect(8 + ST[k][1] * 1.2, y + 13, (ST[k][0] - ST[k][1]) * 1.2, 12, 'fill:' + COL.red + ';opacity:.75'); g.tx(13 + ST[k][0] * 1.2, y + 23, ST[k][0], 9.5, 'start', 'var(--text)', 700); } else g.tx(12, y + 23, '?', 10, 'start'); }); g.rect(70, 166, 9, 9, 'fill:' + COL.gold); g.tx(83, 174, T(L3('Energie im ATP', 'ATP 中的能量', 'energy in ATP')), 9, 'start'); g.rect(200, 166, 9, 9, `fill:${COL.red};opacity:.75`); g.tx(213, 174, T(L3('Wärme', '热', 'heat')), 9, 'start');
+  },
+  build(s, k) {
+    const h = s.hide, z = s.z, stoer = !pu(s) && !h; k.box(1.96, 0.02, 0.8, 0x6b4a3a, 0, 0.01, 0); membran(k, { y: Y, d: 0.46, z0: -0.18, loch: [[X[1], 0, 0.105], [X[2], 0, 0.075], [X[3], 0, 0.095], [X[4], 0, 0.095], [X.at, 0, 0.075]] });
+    const dim = i => pu(s) && !h && ((s.stoff === 'n' && i === 2) || (s.stoff === 'f' && i === 1)), P = (i, r, hh, c, y = Y) => eiweiss(k, { x: X[i], y, r, h: hh, m: dim(i) ? k.glass(c, 0.4) : k.mat(c, { roughness: 0.65 }) }); P(1, 0.095, 0.3, 0x3f7fb8, Y - 0.03); P(2, 0.07, 0.17, 0x7a4fa3, Y - 0.05); P(3, 0.085, 0.28, 0x2e8a6e); P(4, 0.085, 0.28, z === 'blau' && stoer ? 0x555b60 : 0xb8862b);
+    eiweiss(k, { x: X.at, y: Y, r: 0.06, h: 0.2, c: 0x6a5aa8, n: 16 }); k.rod(V(X.at, Y - 0.08, 0), V(X.at, Y - 0.22, 0), 0.016, k.mat(0x6a5aa8)); const kopf = eiweiss(k, { x: X.at, y: Y - 0.26, r: 0.095, h: 0.17, c: 0x8a7ac8, n: 24 });
+    ['1', '2', '3', '4'].forEach(i => k.label(V(X[i], Y + (i === '2' ? 0.1 : 0.16), 0), ['I', 'II', 'III', 'IV'][i - 1])); k.label(V(X.at, Y + 0.13, 0), 'ATP-Synthase');
+    // protons above the membrane
+    const np = h ? 6 : pu(s) ? 5 + (s.t === 4 ? 0 : PR[s.stoff][s.t]) : { ok: 22, blau: 4, leck: 8, dicht: 34 }[z], L = []; for (let i = 0; i < np; i++) L.push([-0.75 + 1.5 * zuf(i + 3), Y + 0.2 + 0.2 * zuf(i + 60), (zuf(i + 90) - 0.5) * 0.45]); kugeln(k, 0.018, k.mat(0xd2392b), L); k.label(V(-0.15, Y + 0.47, -0.1), T(L3('Zwischenraum: Protonen H⁺', '膜间隙：质子 H⁺', 'gap between the membranes: protons H⁺'))); k.label(V(-0.35, 0.05, 0.36), T(L3('Innenraum des Mitochondriums', '线粒体内部', 'inside of the mitochondrion')));
+    // fuel, oxygen, water, ATP
+    if (pu(s) && s.t < 1 || h && pu(s)) { const x = X[s.stoff === 'n' ? 1 : 2]; eiweiss(k, { x, y: 0.13, z: 0.18, r: 0.034, h: 0.09, c: s.stoff === 'n' ? 0xc44832 : 0x7a4fa3, n: 10 }); } const o2 = (x, y) => { k.ball(0.028, 0xe0503a, x, y, 0.2); k.ball(0.028, 0xe0503a, x + 0.045, y, 0.2); }, wa = (x, y) => { k.ball(0.028, 0xe0503a, x, y, 0.2); k.ball(0.017, 0xf2f2f2, x + 0.028, y - 0.018, 0.2); k.ball(0.017, 0xf2f2f2, x - 0.028, y - 0.018, 0.2); };
+    if (pu(s) && !h && s.t >= 3) { wa(X[4], 0.16); k.label(V(X[4], 0.18, 0.2), 'H₂O'); } else { o2(X[4] - 0.02, 0.16); k.label(V(X[4], 0.18, 0.2), 'O₂'); }
+    const na = h ? 0 : pu(s) ? (s.t === 4 ? (s.stoff === 'n' ? 2.5 : 1.5) : 0) : { ok: 4, blau: 0, leck: 0.5, dicht: 0 }[z]; for (let i = 0; i < na; i++) { const halb = na - i < 1; k.ball(halb ? 0.024 : 0.034, k.mat(0xe8c12e, { emissive: 0x6b5200 }), X.at - 0.14 + i * 0.09, 0.06, 0.3); } if (na >= 1) k.label(V(X.at - 0.04, 0.08, 0.3), pu(s) ? nz(na, 1) + ' ATP' : 'ATP');
+    if (stoer && z === 'blau') { k.box(0.13, 0.05, 0.1, 0x20262c, X[4], Y - 0.17, 0.1); k.label(V(X[4] + 0.1, Y - 0.18, 0.14), 'CN⁻'); } if (stoer && z === 'dicht') k.box(0.11, 0.05, 0.11, 0x20262c, X.at, Y + 0.115, 0); if (stoer && z === 'leck') [[0.43, 0.12], [-0.5, 0.18], [0.07, 0.2]].forEach(([x, zz]) => k.arrow(V(x, Y + 0.2, zz), V(x, Y - 0.2, zz), 0.011, k.mat(0xff7a2a, { emissive: 0xd04a00, emissiveIntensity: 0.6 })));
+    const e = [0, 1].map(() => k.ball(0.025, k.mat(0x2f6fff, { emissive: 0x1a4dff, emissiveIntensity: 0.9 }), 0, -5, 0)), pr = [0, 1, 2].map(() => k.ball(0.018, 0xd2392b, 0, -5, 0)); return { e, pr, kopf };
+  },
+  frame(s, dt, r) {
+    const D = Math.min(dt, 0.05), v = s.hide ? 0 : pu(s) ? (s.t === 4 ? 1 : 0) : { ok: 1, blau: 0, leck: 0.12, dicht: 0 }[s.z]; r.kopf.rotation.y += D * 2.4 * v; r.u = ((r.u || 0) + D * 0.6 * v) % 1; r.pr.forEach((o, i) => { const u = (r.u + i / 3) % 1; o.visible = v > 0; o.position.set(X.at + 0.085, Y + 0.18 - 0.36 * u, 0.03); });
+    const W = pu(s) ? [[X[s.stoff === 'n' ? 1 : 2], 0.2], [X[s.stoff === 'n' ? 1 : 2], Y - 0.05], [X[3], Y], [X[4], Y - 0.05], [X[4], Y - 0.05]] : null; if (W) { const z = W[s.hide ? 0 : s.t]; if (r.x === undefined) { const a = W[Math.max(0, s.t - 1)]; r.x = s.hide ? z[0] : a[0]; r.y = s.hide ? z[1] : a[1]; } r.x += (z[0] - r.x) * D * 3; r.y += (z[1] - r.y) * D * 3; r.e.forEach((o, i) => { o.visible = s.hide || s.t < 4; o.position.set(r.x + (i - 0.5) * 0.045, r.y, 0.16); }); return; }
+    const w = s.hide ? 0 : { ok: 1, blau: 0, leck: 2.5, dicht: 0.2 }[s.z]; r.w = ((r.w || 0) + D * 0.4 * w) % 1; r.e.forEach((o, i) => { const q = (r.w + i / 2) % 1, x = s.z === 'blau' && !s.hide ? [X[1], X[3]][i] : X[1] + (X[4] - X[1]) * q; o.visible = !s.hide; o.position.set(x, Y - 0.02, 0.16); });
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.kette3d = makeSim({ modell });
