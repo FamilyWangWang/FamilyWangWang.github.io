@@ -1295,5 +1295,10 @@ window.GLOSSARY = {
   gebaermutter: { de: 'Gebärmutter', zh: '子宫', en: 'womb' },
   plazenta: { de: 'Plazenta', zh: '胎盘', en: 'placenta' },
   fibrin: { de: 'Fibrin', zh: '纤维蛋白', en: 'fibrin' },
-  dinosaurier: { de: 'Dinosaurier', zh: '恐龙', en: 'dinosaur' }
+  dinosaurier: { de: 'Dinosaurier', zh: '恐龙', en: 'dinosaur' },
+  fossil: { de: 'Fossil', zh: '化石', en: 'fossil' },
+  symbiose: { de: 'Symbiose', zh: '共生', en: 'symbiosis' },
+  sprungschicht: { de: 'Sprungschicht', zh: '温跃层', en: 'thermocline' },
+  resistenz: { de: 'Resistenz', zh: '耐药性', en: 'resistance' },
+  virus: { de: 'Virus', zh: '病毒', en: 'virus' }
 };

@@ -21,6 +21,8 @@
         ['C04', 'Meiose: Warum Geschwister verschieden sind', '减数分裂：兄弟姐妹为什么不一样', 'Meiosis: why brothers and sisters differ', { status: 'ready', deep: true, pre: ['L-C03'] }],
         ['C05', 'Vom Gen zum Protein', '从基因到蛋白质', 'From gene to protein', { status: 'ready', deep: true, pre: ['L-C02'] }],
         ['C06', 'Mendels Erbsen: Regeln der Vererbung', '孟德尔的豌豆：遗传的规律', 'Mendel’s peas: rules of heredity', { status: 'ready', deep: true, pre: ['L-C04'] }],
+        ['C07', 'Bakterien und Antibiotika-Resistenz', '细菌与抗生素耐药性', 'Bacteria and antibiotic resistance', { status: 'ready', deep: true, pre: ['L-B02'] }],
+        ['C08', 'Viren: Piraten in der Zelle', '病毒：细胞里的海盗', 'Viruses: pirates in the cell', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['D01', 'PCR: Aus einem DNA-Stück werden Milliarden', 'PCR：一段 DNA 变成几十亿段', 'PCR: one piece of DNA becomes billions', { status: 'ready', deep: true, pre: ['L-C02'] }],
         ['D02', 'ATP-Synthase: der Motor in jeder Zelle', 'ATP 合酶：每个细胞里的马达', 'ATP synthase: the motor in every cell', { status: 'ready', deep: true, pre: ['L-C01'] }],
         ['D03', 'CRISPR: die Genschere', 'CRISPR：基因剪刀', 'CRISPR: the gene scissors', { status: 'ready', deep: true, pre: ['L-C05'] }],
@@ -69,11 +71,16 @@
         ['B04', 'Fische: atmen und schweben im Wasser', '鱼：在水中呼吸和悬浮', 'Fish: breathing and floating in water', { status: 'ready', deep: true }],
         ['B05', 'Vögel: die Feder und das Ei', '鸟：羽毛和蛋', 'Birds: the feather and the egg', { status: 'ready', deep: true }],
         ['B06', 'Dinosaurier: Größe und Spuren', '恐龙：体形与足迹', 'Dinosaurs: size and tracks', { status: 'ready', deep: true }],
+        ['B07', 'Fossilien: Leben aus Stein', '化石：石头里的生命', 'Fossils: life in stone', { status: 'ready', deep: true }],
+        ['B08', 'Der Wald: ein Haus mit vier Stockwerken', '森林：一座四层的房子', 'The forest: a house with four storeys', { status: 'ready', deep: true }],
+        ['B09', 'Der Tanz der Honigbiene', '蜜蜂的舞蹈', 'The dance of the honeybee', { status: 'ready', deep: true, pre: ['J-B03'] }],
         ['C01', 'Energiepyramide: Warum gibt es so wenige Störche?', '能量金字塔：鹳为什么这么少？', 'The energy pyramid: why are there so few storks?', { status: 'ready', deep: true, pre: ['J-B02'] }],
         ['C02', 'Natürliche Auslese: der Birkenspanner', '自然选择：桦尺蛾', 'Natural selection: the peppered moth', { status: 'ready', deep: true }],
         ['C03', 'Epidemie: Wie eine Krankheit sich ausbreitet', '流行病：疾病怎样传播', 'Epidemic: how a disease spreads', { status: 'ready', deep: true, pre: ['Y-C03'] }],
         ['C04', 'Warum Pflanzen zum Licht wachsen', '植物为什么向光生长', 'Why plants grow towards light', { status: 'ready', deep: true, pre: ['J-B02'] }],
-        ['C05', 'Arm, Huf, Flosse, Flügel: ein Bauplan', '手臂、马蹄、鳍与翅膀：同一张蓝图', 'Arm, hoof, flipper, wing: one building plan', { status: 'ready', deep: true, pre: ['J-C02'] }]
+        ['C05', 'Arm, Huf, Flosse, Flügel: ein Bauplan', '手臂、马蹄、鳍与翅膀：同一张蓝图', 'Arm, hoof, flipper, wing: one building plan', { status: 'ready', deep: true, pre: ['J-C02'] }],
+        ['C06', 'Der See im Jahreslauf: Atmen und Umkippen', '湖泊的一年：呼吸与“翻塘”', 'A lake through the year: breathing and dying', { status: 'ready', deep: true, pre: ['J-C01'] }],
+        ['C07', 'Korallenriff: eine Wohngemeinschaft in Gefahr', '珊瑚礁：陷入危险的共同体', 'Coral reef: a partnership in danger', { status: 'ready', deep: true, pre: ['J-C01'] }]
       ]
     }
   ]

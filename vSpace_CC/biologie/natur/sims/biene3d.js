@@ -1,0 +1,40 @@
+/* Waggle dance of the honeybee – lesson J-B09, built on mathe/idee/sims/kit3d.js (ES module).
+   key teil: 'tanz'; winkel −90…90° step 30 (angle of the waggle run to the vertical = angle between sun and food), km 1…3 (1 s of waggling ≈ 1 km)
+   ziel: true shows the lime tree, 60° to the right of the first sun position, 2 km away; spaeter: two hours later the sun stands 30° farther to the right      seen 't:<winkel>:<km>:<0|1>'
+   Registers window.Sims.biene3d(init). */
+import { THREE, T, L3, V, COL, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const rad = a => a * Math.PI / 180; let uhr = 0;
+export const sonne = sp => (sp ? 30 : 0), LINDE = [60, 2], trifft = (a, km, sp) => a + sonne(sp) === LINDE[0] && km === LINDE[1];
+const HX = 0.47, KM = 0.135, karte = (a, d) => V(HX + d * KM * Math.sin(rad(a)), 0.05, 0.08 - d * KM * Math.cos(rad(a)));
+function biene(k, G0, s = 1) { const G = new THREE.Group(), add = (g, m, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; G.add(o); return o; }, S = r => new THREE.SphereGeometry(r, 16, 12); for (let i = 0; i < 5; i++) add(S(0.024 - 0.0028 * Math.abs(i - 1.5)), k.mat(i % 2 ? 0x2b2118 : 0xe0a020), 0, -0.012 - i * 0.013, 0, 1, 0.55, 0.9); add(S(0.021), k.mat(0x8a6428, { roughness: 1 }), 0, 0.016, 0); add(S(0.014), k.mat(0x2b2118), 0, 0.044, 0); [-1, 1].forEach(q => { const f = add(S(0.03), k.glass(0xe4f1f7, 0.55), q * 0.026, -0.012, 0.012, 0.45, 1.05, 0.08); f.rotation.z = q * 0.5; const an = add(new THREE.CylinderGeometry(0.0015, 0.0015, 0.02, 5), k.mat(0x2b2118), q * 0.007, 0.063, 0); an.rotation.z = -q * 0.4; }); G.scale.setScalar(s); (G0 || k.dyn).add(G); return G; }
+const modell = {
+  cam: [V(0.1, 1.05, 1.95), V(0, 0.38, 0)], schem: L3('Übersicht', '概览', 'Overview'),
+  init: { teil: 'tanz', winkel: 0, km: 1, ziel: false, spaeter: false },
+  ctl: {
+    winkel: { t: 'sl', min: -90, max: 90, step: 30, fmt: v => (v === 0 ? T(L3('senkrecht nach oben', '竖直向上', 'straight up')) : fill(v > 0 ? L3('{w}° nach rechts', '向右 {w}°', '{w}° to the right') : L3('{w}° nach links', '向左 {w}°', '{w}° to the left'), { w: Math.abs(v) })), label: L3('Richtung des Tanzes', '舞蹈方向', 'Direction of the dance') },
+    km: { t: 'sl', min: 1, max: 3, step: 1, fmt: v => fill(L3('{v} s Schwänzeln', '摇摆 {v} 秒', '{v} s of waggling'), { v }), label: L3('Dauer', '时长', 'Duration') },
+    spaeter: { t: 'tog', label: L3('zwei Stunden später', '两小时后', 'two hours later') }
+  },
+  see: s => (s.hide ? [] : [`t:${s.winkel}:${s.km}:${s.spaeter ? 1 : 0}`]),
+  ro: s => { const w = s.winkel, r = w === 0 ? T(L3('genau zur Sonne', '正对太阳', 'straight towards the sun')) : fill(w > 0 ? L3('{w}° rechts von der Sonne', '太阳右侧 {w}°', '{w}° to the right of the sun') : L3('{w}° links von der Sonne', '太阳左侧 {w}°', '{w}° to the left of the sun'), { w: Math.abs(w) }); return fill(L3('Fliegt {r}, etwa {k} km.', '飞向{r}，大约 {k} km。', 'Fly {r}, about {k} km.'), { r, k: s.km }) + (s.ziel ? ' ' + T(trifft(w, s.km, s.spaeter) ? L3('Linde gefunden!', '找到椴树了！', 'Lime tree found!') : L3('Dort ist keine Linde.', '那里没有椴树。', 'There is no lime tree there.')) : ''); },
+  draw(s, g) {
+    const cx = 170, cy = 128, R = 34, so = sonne(s.spaeter), P = (a, d) => [cx + d * R * Math.sin(rad(a)), cy - d * R * Math.cos(rad(a))]; g.tx(170, 14, T(L3('Karte von oben', '俯视地图', 'Map from above')), 9.5, 'middle', 'var(--text)', 700); [1, 2, 3].forEach(d => { const Q = []; for (let a = -120; a <= 120; a += 5) Q.push(P(a, d)); g.path(Q, 'stroke:var(--line);stroke-width:1'); g.tx(P(-105, d)[0], P(-105, d)[1] + 3, d + ' km', 7.5); }); const S = P(so, 3.25); g.line(cx, cy, ...P(so, 3.0), `stroke:${COL.gold};stroke-dasharray:4 3`); g.dot(...S, COL.gold, 7); g.dot(cx, cy, 'var(--text)', 4); g.tx(cx, cy + 16, T(L3('Bienenstock', '蜂箱', 'hive')), 9); if (s.ziel) { const l = P(...LINDE); g.dot(...l, COL.green, 6); g.tx(l[0] + 10, l[1] + 3, T(L3('Linde', '椴树', 'lime tree')), 9, 'start'); } if (s.hide) return; const E = P(s.winkel + so, s.km); g.line(cx, cy, ...E, `stroke:${COL.red};stroke-width:2.5`); g.dot(...E, COL.red, 3.5);
+  },
+  build(s, k) {
+    const CX = -0.45, CY = 0.47, wa = k.mat(0xd9a441, { roughness: 0.75 }), zu = k.mat(0xb87f2a, { roughness: 0.8 }), r = 0.041, dx = r * Math.sqrt(3), dy = r * 1.5; k.box(0.78, 0.045, 0.05, 0x9a6d3c, CX, 0.87, 0); k.box(0.78, 0.045, 0.05, 0x9a6d3c, CX, 0.06, 0); [-1, 1].forEach(q => k.box(0.045, 0.85, 0.05, 0x9a6d3c, CX + q * 0.39, 0.465, 0));
+    const ge = new THREE.CylinderGeometry(r, r, 0.03, 6, 1, true), bo = new THREE.CylinderGeometry(r * 0.99, r * 0.99, 0.006, 6); for (let j = 0; j < 12; j++) for (let i = 0; i < 10; i++) { const x = CX - 0.34 + i * dx + (j % 2) * dx / 2, y = 0.125 + j * dy; if (x > CX + 0.35) continue; const a = k.add(ge.clone(), k.mat(0xe5b552, { side: THREE.DoubleSide, roughness: 0.7 }), x, y, 0.0); a.rotation.x = Math.PI / 2; const b = k.add(bo.clone(), (i * 7 + j * 5) % 4 ? wa : zu, x, y, (i * 7 + j * 5) % 4 ? -0.012 : 0.012); b.rotation.x = Math.PI / 2; }
+    const zf = 0.045, h = s.hide, a = rad(s.winkel), L = 0.09 + 0.055 * s.km, dir = V(Math.sin(a), Math.cos(a), 0), A = V(CX, CY, zf).addScaledVector(dir, -L / 2), B = V(CX, CY, zf).addScaledVector(dir, L / 2); [-0.18, 0.15, 0.2, -0.22].forEach((x, i) => { const b = biene(k, null, 1); b.position.set(CX + x, CY + [0.17, 0.15, -0.16, -0.12][i], zf); b.rotation.z = Math.atan2(x, -[0.17, 0.15, -0.16, -0.12][i]) ; });
+    k.rod(V(CX, CY - 0.27, zf + 0.004), V(CX, CY + 0.3, zf + 0.004), 0.002, 0xfff3c0); k.label(V(CX, 0.87, 0.03), T(L3('oben = Richtung Sonne', '上方 = 太阳方向', 'up = direction of the sun')));
+    const T0 = biene(k, null, 1.35); if (h) { T0.position.set(CX, CY, zf); T0.rotation.z = -a; } else k.arrow(A.clone().add(V(0, 0, 0.012)), B.clone().add(V(0, 0, 0.012)), 0.005, 0xc0392b);
+    k.box(0.95, 0.045, 0.98, k.mat(0xa9c67f, { roughness: 1 }), HX, 0.0225, -0.05); const so = sonne(s.spaeter), sp = karte(so, 3.3); k.box(0.07, 0.07, 0.07, 0xc98f4a, HX, 0.085, 0.08); const da = k.add(new THREE.ConeGeometry(0.062, 0.04, 4), k.mat(0x8a4a30), HX, 0.14, 0.08); da.rotation.y = Math.PI / 4; k.label(V(HX, 0.15, 0.1), T(L3('Bienenstock', '蜂箱', 'hive'))); k.ball(0.045, k.mat(0xffd23f, { emissive: 0xf2a900, emissiveIntensity: 0.6 }), sp.x, 0.5, sp.z - 0.05); k.label(V(sp.x, 0.55, sp.z - 0.05), T(L3('Sonne', '太阳', 'sun'))); k.rod(karte(so, 0.4), karte(so, 3.2), 0.0035, 0xe0a820);
+    if (s.ziel) { const l = karte(...LINDE); k.cyl(0.012, 0.1, 0x6b4a2c, l.x, 0.09, l.z); k.ball(0.06, 0x6fa548, l.x, 0.18, l.z); k.label(V(l.x, 0.24, l.z), T(L3('Linde', '椴树', 'lime tree'))); } for (let i = 0; i < 16; i++) { const q = Math.sin(i * 91.7) * 0.5 + 0.5, p = Math.sin(i * 37.3) * 0.5 + 0.5, b = k.ball(0.012, [0xe86a92, 0xffffff, 0xf2c02e][i % 3], HX - 0.44 + 0.88 * q, 0.052, -0.5 + 0.9 * p); b.scale.y = 0.5; }
+    if (h) return null; const zi = karte(s.winkel + so, s.km), Fl = biene(k, null, 0.75); k.arrow(karte(s.winkel + so, 0.45), zi, 0.007, 0xc0392b); return { T0, A, B, Fl, zi, a, so, km: s.km };
+  },
+  frame(s, dt, o) {
+    uhr += Math.min(dt, 0.1); if (!o.T0) return; const t1 = o.km * 0.8, t2 = 1.1, P = 2 * (t1 + t2); let t = uhr % P; const seite = t > P / 2 ? -1 : 1; t %= P / 2; const D = o.B.clone().sub(o.A), n = V(D.y, -D.x, 0).normalize();
+    if (t < t1) { const u = t / t1; o.T0.position.copy(o.A).addScaledVector(D, u).addScaledVector(n, 0.007 * Math.sin(uhr * 42)); o.T0.rotation.z = -o.a + 0.22 * Math.sin(uhr * 42); } else { const u = (t - t1) / t2, w = Math.PI * u; o.T0.position.copy(o.B).addScaledVector(D, -(1 - Math.cos(w)) / 2).addScaledVector(n, seite * 0.11 * Math.sin(w)); o.T0.rotation.z = -o.a - seite * (Math.PI * (0.15 + 0.7 * u) + (u > 0.85 ? (u - 0.85) * 1.0 : 0)); }
+    const v = (uhr * 0.22) % 1, f = Math.min(1, v * 1.25), p = karte(s.winkel + o.so, 0.2 + (o.km - 0.2) * f); o.Fl.position.set(p.x, 0.12 + 0.08 * Math.sin(Math.PI * f), p.z); o.Fl.rotation.set(-Math.PI / 2, 0, -rad(s.winkel + o.so));
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.biene3d = makeSim({ modell });

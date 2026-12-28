@@ -52,8 +52,8 @@ window.VSPACE_PATHS = {
       ['Zellen', '细胞', 'Cells', 'L-B01 L-B02'],
       ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
       ['Pflanzen', '植物', 'Plants', 'J-B01'],
-      ['Insekten, Fische, Vögel', '昆虫、鱼、鸟', 'Insects, fish, birds', 'J-B03 J-B04 J-B05'],
-      ['Dinosaurier', '恐龙', 'Dinosaurs', 'J-B06']
+      ['Insekten, Fische, Vögel', '昆虫、鱼、鸟', 'Insects, fish, birds', 'J-B03 J-B04 J-B05 J-B09'],
+      ['Dinosaurier und Fossilien', '恐龙与化石', 'Dinosaurs and fossils', 'J-B06 J-B07']
     ],
     geografie: [
       ['Karten und Höhen', '地图与海拔', 'Maps and altitude', 'D-B01 D-B09'],
@@ -85,7 +85,7 @@ window.VSPACE_PATHS = {
       ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02'],
       ['Verdauung', '消化', 'Digestion', 'Y-B04'],
       ['Haut und Auge', '皮肤与眼睛', 'Skin and eye', 'Y-B07 Y-B08'],
-      ['Das Blatt', '叶子', 'The leaf', 'J-B02']
+      ['Blatt und Wald', '叶子与森林', 'Leaf and forest', 'J-B02 J-B08']
     ],
     geografie: [
       ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04'],
@@ -126,12 +126,13 @@ window.VSPACE_PATHS = {
       ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
       ['Blut', '血液', 'Blood', 'Y-C01 Y-C10'],
       ['Immunsystem und Epidemien', '免疫系统与流行病', 'Immune system and epidemics', 'Y-C03 J-C03'],
+      ['Bakterien und Viren', '细菌与病毒', 'Bacteria and viruses', 'L-C07 L-C08'],
       ['Niere und Hormone', '肾脏与激素', 'Kidney and hormones', 'Y-C04 Y-C05 Y-C08'],
       ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C06'],
       ['Muskeln', '肌肉', 'Muscles', 'Y-C07'],
       ['Schwangerschaft', '怀孕', 'Pregnancy', 'Y-C09'],
       ['Pflanzen und Licht', '植物与光', 'Plants and light', 'J-C04'],
-      ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01']
+      ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01 J-C06 J-C07']
     ],
     geografie: [
       ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01 D-C10'],
