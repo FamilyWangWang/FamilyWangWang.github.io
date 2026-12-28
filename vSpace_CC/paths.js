@@ -128,7 +128,9 @@ window.VSPACE_PATHS = {
     ],
     geografie: [
       ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01'],
-      ['Meer: Strömungen', '海洋：洋流', 'Sea: currents', 'D-C02'],
+      ['Winde der Tropen', '热带的风', 'Winds of the tropics', 'D-C03 D-C04', 'D-C05'],
+      ['Klimadiagramme', '气候图', 'Climate diagrams', 'D-C08'],
+      ['Meer, Eis und Klima', '海洋、冰与气候', 'Sea, ice and climate', 'D-C02 D-C07', 'D-C06'],
       ['Gebirge und Inselketten', '山脉与岛链', 'Mountains and island chains', 'X-C03 X-C01'],
       ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
     ]

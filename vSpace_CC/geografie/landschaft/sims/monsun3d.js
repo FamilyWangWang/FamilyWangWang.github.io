@@ -1,0 +1,43 @@
+/* Monsoon – lesson D-C04, built on mathe/idee/sims/kit3d.js (ES module).
+   key teil: 'jahr' (India from the south, wind between sea and land, 12 months) | 'stau' (moist air crosses a mountain range)
+   jahr: monat 1…12; LAND_T, MEER_T in °C, REGEN in mm (rounded after Mumbai); wind from the sea June–September, from the land November–March    seen 'm:<monat>'
+   stau: hoehe 0…2000 m step 500; rain in front 1000 + 1.5·h, behind 1000 − 0.3·h mm per season (model values)     seen 'h:<hoehe>'
+   Registers window.Sims.monsun3d(init). */
+import { THREE, T, L3, V, COL, nz, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import { relief, wuerfel } from '../../shared/relief.js';
+import { mon, kurz } from './passat3d.js';
+export const LAND_T = [18, 20, 25, 30, 34, 34, 32, 31, 30, 27, 22, 19], MEER_T = [26, 26, 27, 28, 30, 29, 28, 27, 28, 28, 27, 26], REGEN = [0, 0, 0, 0, 20, 520, 840, 560, 330, 80, 10, 0];
+export const wind = m => (m >= 6 && m <= 9 ? 1 : m >= 11 || m <= 3 ? -1 : 0), vorn = h => 1000 + 1.5 * h, hinten = h => 1000 - 0.3 * h;
+const w = x => s => s.teil === x; let uhr = 0;
+const modell = {
+  cam: [V(0.35, 1.3, 1.85), V(0, 0.28, 0)], schem: L3('Übersicht', '概览', 'Overview'),
+  init: { teil: 'jahr', monat: 1, hoehe: 0 },
+  ctl: {
+    monat: { t: 'sl', min: 1, max: 12, step: 1, fmt: mon, label: L3('Monat', '月份', 'Month'), vis: w('jahr') },
+    hoehe: { t: 'sl', min: 0, max: 2000, step: 500, fmt: v => sg(v) + ' m', label: L3('Höhe des Gebirges', '山脉高度', 'Height of the mountains'), vis: w('stau') }
+  },
+  see: s => (s.hide ? [] : s.teil === 'jahr' ? ['m:' + s.monat] : ['h:' + s.hoehe]),
+  ro: s => { if (s.teil === 'stau') return fill(L3('Regen vorn: {a} mm · Regen hinten: {b} mm', '迎风面雨量：{a} mm · 背风面雨量：{b} mm', 'rain in front: {a} mm · rain behind: {b} mm'), { a: sg(vorn(s.hoehe)), b: sg(hinten(s.hoehe)) });
+    const i = s.monat - 1, d = wind(s.monat); return fill(L3('{m}: Land {l} °C, Meer {w} °C · {d} · {r} mm Regen', '{m}：陆地 {l} °C，海洋 {w} °C · {d} · 雨 {r} mm', '{m}: land {l} °C, sea {w} °C · {d} · {r} mm of rain'), { m: mon(s.monat), l: LAND_T[i], w: MEER_T[i], r: REGEN[i], d: T(d > 0 ? L3('Wind vom Meer', '风从海上来', 'wind from the sea') : d < 0 ? L3('Wind vom Land', '风从陆地来', 'wind from the land') : L3('wechselnder Wind', '风向不定', 'changing wind')) }); },
+  draw(s, g) {
+    if (s.teil === 'stau') { const A = g.axes({ x0: -250, x1: 2250, y0: 0, y1: 4200, xs: [], ys: [0, 1000, 2000, 3000, 4000], xl: '', l: 40, t: 28, b: 146 }); g.tx(180, 14, T(L3('Regen in mm · blau: vorn, gelb: hinten', '降水（mm） · 蓝：迎风面，黄：背风面', 'Rain in mm · blue: in front, yellow: behind')), 9.5, 'middle', 'var(--text)', 700); [0, 500, 1000, 1500, 2000].forEach(h => { g.tx(A.X(h), 158, sg(h) + ' m', 8.5, 'middle', 'var(--text)', h === s.hoehe ? 700 : 500); if (!s.hide && s.seen.includes('h:' + h)) [vorn(h), hinten(h)].forEach((v, i) => g.rect(A.X(h) - 15 + i * 15, A.Y(v), 14, 146 - A.Y(v), 'fill:' + [COL.blue, COL.gold][i])); else g.tx(A.X(h), 140, '?', 12); }); return; }
+    const A = g.axes({ x0: 0.5, x1: 12.5, y0: 0, y1: 900, xs: [], ys: [0, 300, 600, 900], xl: '', l: 36, r: 312, t: 28, b: 146 }), Y = t => 146 - (t - 14) * 5.2; g.tx(174, 14, T(L3('Säulen: Regen in mm · rot: Land, blau: Meer in °C', '柱：雨（mm） · 红：陆地，蓝：海洋（°C）', 'Bars: rain in mm · red: land, blue: sea in °C')), 9, 'middle', 'var(--text)', 700); [15, 20, 25, 30, 35].forEach(t => g.tx(316, Y(t) + 3, t + '°', 8, 'start')); for (let m = 1; m <= 12; m++) { const k = !s.hide && s.seen.includes('m:' + m), y = A.Y(REGEN[m - 1]); g.tx(A.X(m), 158, kurz(m), 8.5, 'middle', 'var(--text)', m === s.monat ? 700 : 500); if (k) { g.rect(A.X(m) - 8, y, 16, 146 - y, 'fill:' + COL.grey); g.dot(A.X(m), Y(LAND_T[m - 1]), COL.red, 3.4); g.dot(A.X(m), Y(MEER_T[m - 1]), COL.blue, 3.4); } }
+  },
+  build(s, k) {
+    const m = (c, o = {}) => k.mat(c, Object.assign({ roughness: 0.88 }, o)), tropf = n => { const q = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.035, 5), m(0x2f6fae), n); q.frustumCulled = false; k.dyn.add(q); return q; }, luft = (n, c = 0xffffff) => { const q = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 8, 6), m(c), n); q.frustumCulled = false; k.dyn.add(q); return q; };
+    if (s.teil === 'stau') {
+      const h = (s.hide ? 1000 : s.hoehe) / 2000 * 0.5, H = (x, z) => 0.12 + (x < -0.45 ? -0.05 * Math.min(1, (-0.45 - x) / 0.06) : 0) + h * Math.exp(-(((x - 0.05) / (x < 0.05 ? 0.17 : 0.2)) ** 2)) * (1 + 0.1 * Math.sin(z * 14 + x * 6)), nass = !s.hide && s.hoehe > 0; relief(k, { x0: -0.85, x1: 0.85, z0: -0.4, z1: 0.4, nx: 150, nz: 60, H, y0: 0.02, side: 0x9a7b58, color: (x, z, y) => (x < -0.45 ? 0xd9c690 : x < 0.07 ? (nass ? 0x3f8a48 : 0x8fb05a) : nass ? 0xcdb870 : 0x8fb05a) }); k.box(0.4, 0.09, 0.798, k.glass(0x2f78bd, 0.7), -0.65, 0.065, 0);
+      k.arrow(V(-0.82, 0.62, 0.3), V(-0.52, 0.62, 0.3), 0.012, 0x3f7fb5); k.label(V(-0.67, 0.65, 0.3), T(L3('feuchter Wind', '湿润的风', 'moist wind'))); if (s.hide) return null; const n = 6 + Math.round(s.hoehe / 90); for (let i = 0; i < n; i++) { const x = -0.38 + 0.42 * wuerfel(i), o = k.ball(0.05 + 0.03 * wuerfel(i + 5), m(s.hoehe > 900 ? 0xc3ccd6 : 0xf0f4f8), x, 0.36 + h * 0.75 * (x + 0.5) + 0.06 * wuerfel(i + 9), (wuerfel(i + 15) - 0.5) * 0.66); o.castShadow = false; }
+      k.label(V(-0.3, H(-0.3, 0.4) + 0.02, 0.4), T(L3('Luv', '迎风坡', 'windward'))); k.label(V(0.5, H(0.5, 0.4) + 0.02, 0.4), T(L3('Lee', '背风坡', 'lee'))); return { dr: tropf(20 + Math.round(s.hoehe / 14)), nl: 6 + Math.round(4 * hinten(s.hoehe) / 1000), im: luft(40), h, H, stau: true };
+    }
+    const i = s.monat - 1, d = s.hide ? 0 : wind(s.monat), r = s.hide ? 0 : REGEN[i], indien = (x, z) => { const t = Math.max(0, Math.min(1, (0.46 - z) / 0.62)), a = -0.02 - 0.34 * t ** 0.75, b = 0.0 + 0.4 * t ** 0.85; return Math.min(x - a, b - x, 0.46 - z) + (z < -0.14 ? 0.3 : 0); }, H = (x, z) => { const q = indien(x, z), l = Math.max(-1, Math.min(1, q / 0.03)); return 0.1 + 0.03 * l + (z < -0.36 ? 0.34 * Math.min(1, (-0.36 - z) / 0.16) * (0.7 + 0.3 * Math.sin(x * 23) * Math.sin(z * 31 + x * 9)) : 0) + (q > 0.01 ? 0.05 * Math.exp(-(((q - 0.05) / 0.03) ** 2)) * (x < 0.02 && z > -0.15 ? 1 : 0) : 0); }, gr = r > 200 ? 0x4f9a48 : r > 20 ? 0x86a852 : s.monat > 9 ? 0x9db05a : 0xd0b872;
+    relief(k, { x0: -0.85, x1: 0.85, z0: -0.6, z1: 0.6, nx: 190, nz: 140, H, y0: 0.02, side: 0x9a7b58, color: (x, z, y) => (y > 0.34 ? 0xf4f7fa : y > 0.2 && z < -0.36 ? 0x9a8f80 : indien(x, z) > 0 ? (s.hide ? 0xb9b27a : gr) : 0xc9b98a) }); k.box(1.698, 0.1, 1.198, k.glass(0x2f78bd, 0.72), 0, 0.06, 0); k.label(V(0.02, 0.15, -0.05), T(L3('Indien', '印度', 'India'))); k.label(V(-0.35, 0.44, -0.55), T(L3('Himalaja', '喜马拉雅山', 'Himalayas'))); k.label(V(-0.62, 0.13, 0.4), T(L3('Meer', '海洋', 'sea'))); const mu = V(-0.3, 0.14, 0.02); k.ball(0.016, 0xc0392b, mu.x, mu.y + 0.02, mu.z); k.label(V(mu.x, mu.y + 0.02, mu.z), T(L3('Mumbai', '孟买', 'Mumbai')));
+    if (d) [[-0.62, 0.42], [-0.3, 0.52], [-0.66, 0.1]].forEach(([x, z]) => { const a = V(x, 0.26, z), e = V(x + 0.24, 0.26, z - 0.2); d > 0 ? k.arrow(a, e, 0.011, 0x2f6fae) : k.arrow(e, a, 0.011, 0xc99a2e); }); if (r > 5) for (let j = 0; j < Math.min(34, 6 + r / 20); j++) { const o = k.ball(0.045 + 0.03 * wuerfel(j), m(r > 300 ? 0xaeb8c4 : 0xe8edf2), -0.36 + 0.7 * wuerfel(j + 4), 0.44 + 0.05 * wuerfel(j + 8), -0.3 + 0.55 * wuerfel(j + 12)); o.castShadow = false; } return { dr: r > 5 ? tropf(Math.min(150, 10 + Math.round(r / 5))) : null, im: d ? luft(50, d > 0 ? 0xffffff : 0xf0d9a0) : null, d };
+  },
+  frame(s, dt, r) {
+    uhr += Math.min(dt, 0.1); const O = new THREE.Object3D(), W = wuerfel; if (r.im) { for (let i = 0; i < r.im.count; i++) { const u = (uhr * 0.12 + W(i)) % 1; if (r.stau) { const x = -0.84 + 1.68 * u, z = (W(i + 30) - 0.5) * 0.7; O.position.set(x, Math.max(r.H(x, z) + 0.05, 0.2) + 0.1 * W(i + 60), z); } else { const v = r.d > 0 ? u : 1 - u; O.position.set(-0.84 + 0.9 * v + 0.6 * (W(i + 30) - 0.3), 0.22 + 0.06 * W(i + 60), 0.58 - 0.8 * v); if (Math.abs(O.position.x) > 0.84) O.position.x = Math.sign(O.position.x) * 0.84; } O.updateMatrix(); r.im.setMatrixAt(i, O.matrix); } r.im.instanceMatrix.needsUpdate = true; }
+    if (r.dr) { for (let i = 0; i < r.dr.count; i++) { const f = (uhr * 0.9 + W(i + 3)) % 1; if (r.stau) { const hin = i < r.nl, x = hin ? 0.2 + 0.6 * W(i) : -0.4 + 0.42 * W(i), z = (W(i + 40) - 0.5) * 0.74, a = r.H(x, z), o = hin ? a + 0.25 : 0.38 + r.h * 0.75 * (x + 0.5); O.position.set(x, o + (a - o) * f, z); } else O.position.set(-0.36 + 0.72 * W(i), 0.44 - 0.28 * f, -0.3 + 0.55 * W(i + 40)); O.updateMatrix(); r.dr.setMatrixAt(i, O.matrix); } r.dr.instanceMatrix.needsUpdate = true; }
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.monsun3d = makeSim({ modell });

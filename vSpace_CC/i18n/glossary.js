@@ -1267,5 +1267,15 @@ window.GLOSSARY = {
   hoehenstufe: { de: 'Höhenstufe', zh: '垂直带', en: 'altitude zone' },
   baumgrenze: { de: 'Baumgrenze', zh: '林线', en: 'tree line' },
   gletscher: { de: 'Gletscher', zh: '冰川', en: 'glacier' },
-  gleichgewichtslinie: { de: 'Gleichgewichtslinie', zh: '平衡线', en: 'equilibrium line' }
+  gleichgewichtslinie: { de: 'Gleichgewichtslinie', zh: '平衡线', en: 'equilibrium line' },
+  monsun: { de: 'Monsun', zh: '季风', en: 'monsoon' },
+  steigungsregen: { de: 'Steigungsregen', zh: '地形雨', en: 'orographic rain' },
+  wirbelsturm: { de: 'tropischer Wirbelsturm', zh: '热带气旋', en: 'tropical cyclone' },
+  elnino: { de: 'El Niño', zh: '厄尔尼诺', en: 'El Niño' },
+  lanina: { de: 'La Niña', zh: '拉尼娜', en: 'La Niña' },
+  meereis: { de: 'Meereis', zh: '海冰', en: 'sea ice' },
+  eisschild: { de: 'Eisschild', zh: '冰盖', en: 'ice sheet' },
+  klimadiagramm: { de: 'Klimadiagramm', zh: '气候图', en: 'climate diagram' },
+  arid: { de: 'arid', zh: '干旱', en: 'arid' },
+  humid: { de: 'humid', zh: '湿润', en: 'humid' }
 };

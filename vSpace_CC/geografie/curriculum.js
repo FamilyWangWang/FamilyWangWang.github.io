@@ -41,7 +41,13 @@
         ['B09', 'Höhenstufen: vom Wald bis zum ewigen Eis', '垂直带：从森林到永久冰雪', 'Altitude zones: from forest to permanent ice', { status: 'ready', deep: true, pre: ['D-B01'] }],
         ['B10', 'Gletscher: Warum sie wachsen und schrumpfen', '冰川：为什么会前进和后退', 'Glaciers: why they advance and retreat', { status: 'ready', deep: true, pre: ['D-B09'] }],
         ['C01', 'Warmfront und Kaltfront: Warum es regnet', '暖锋与冷锋：为什么下雨', 'Warm front and cold front: why it rains', { status: 'ready', deep: true, pre: ['D-B02'] }],
-        ['C02', 'Meeresströmungen: Wind, Wärme und Salz', '洋流：风、热量与盐', 'Ocean currents: wind, heat and salt', { status: 'ready', deep: true }]
+        ['C02', 'Meeresströmungen: Wind, Wärme und Salz', '洋流：风、热量与盐', 'Ocean currents: wind, heat and salt', { status: 'ready', deep: true }],
+        ['C03', 'Passat und Regengürtel der Tropen', '信风与热带雨带', 'Trade winds and the tropical rain belt', { status: 'ready', deep: true }],
+        ['C04', 'Monsun: der Wind, der den Regen bringt', '季风：带来雨水的风', 'Monsoon: the wind that brings the rain', { status: 'ready', deep: true, pre: ['D-C03'] }],
+        ['C05', 'Hurrikan: Sturm aus warmem Wasser', '飓风：来自温暖海水的风暴', 'Hurricane: a storm made by warm water', { status: 'ready', deep: true }],
+        ['C06', 'El Niño: wenn der Pazifik kippt', '厄尔尼诺：当太平洋失去平衡', 'El Niño: when the Pacific tips over', { status: 'ready', deep: true, pre: ['D-C02', 'D-C03'] }],
+        ['C07', 'Eisschmelze: Wann steigt das Meer?', '冰融化：海面什么时候会上升？', 'Melting ice: when does the sea rise?', { status: 'ready', deep: true, pre: ['D-B10'] }],
+        ['C08', 'Klimadiagramme lesen: Wo bin ich?', '读气候图：我在哪里？', 'Reading climate diagrams: where am I?', { status: 'ready', deep: true, pre: ['D-C03'] }]
       ]
     }
   ]

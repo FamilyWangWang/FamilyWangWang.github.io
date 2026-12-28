@@ -1,0 +1,42 @@
+/* El Niño – lesson D-C06, built on mathe/idee/sims/kit3d.js (ES module).
+   key teil: 'pazifik' (section Indonesia … Peru, trade wind pushes warm water) | 'folgen' (globe: what changes elsewhere)
+   pazifik: passat 0 | 25 | 50 | 75 | 100 | 125 % ; warm layer west 90 + 0.6·p, east 90 − 0.6·p m; sea level west − east 0.4·p/100 m;
+            surface off Peru 28 − 0.06·p °C; rain centre moves east when the wind is weak        seen 'p:<passat>'
+   folgen:  ort in ORT                                                       seen 'f:<ort>'
+   Registers window.Sims.nino3d(init). */
+import { THREE, T, L3, V, COL, nz, sg, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import { block, wuerfel } from '../../shared/relief.js';
+import { karte, kugel, ort3 } from '../../shared/welt.js';
+export const west = p => 90 + 0.6 * p, ost = p => 90 - 0.6 * p, peru = p => 28 - 0.06 * p, spiegel = p => 0.4 * p;
+export const ORT = { peru: [-6, -80, 1, L3('Nordperu', '秘鲁北部', 'northern Peru'), L3('Regenfluten in der Wüste, kaum Fisch', '沙漠里下暴雨、发洪水，鱼很少', 'floods in the desert, hardly any fish')], indonesien: [-2, 113, -1, L3('Indonesien', '印度尼西亚', 'Indonesia'), L3('Dürre und Waldbrände', '干旱和森林火灾', 'drought and forest fires')], australien: [-24, 147, -1, L3('Ostaustralien', '澳大利亚东部', 'eastern Australia'), L3('wenig Regen, schlechte Ernten', '雨少，收成差', 'little rain, poor harvests')], kenia: [0, 39, 1, L3('Ostafrika', '东非', 'East Africa'), L3('oft mehr Regen als sonst', '雨水常常比平时多', 'often more rain than usual')] };
+const w = x => s => s.teil === x; let uhr = 0; const XW = -0.66, XO = 0.66, regenX = p => -0.5 + 0.55 * (1 - Math.min(1, p / 100));
+const modell = {
+  cam: [V(0.1, 1.3, 2.35), V(0, 0.52, 0)], schem: L3('Übersicht', '概览', 'Overview'),
+  init: { teil: 'pazifik', passat: 100, ort: 'peru' },
+  ctl: {
+    passat: { t: 'sl', min: 0, max: 125, step: 25, fmt: v => v + ' %' + (v === 100 ? T(L3(' (normal)', '（正常）', ' (normal)')) : ''), label: L3('Stärke des Passats', '信风强度', 'Strength of the trade wind'), vis: w('pazifik') },
+    ort: { t: 'seg', many: true, label: L3('Region', '地区', 'Region'), opts: Object.keys(ORT).map(x => [x, ORT[x][3]]), vis: w('folgen') }
+  },
+  see: s => (s.hide ? [] : s.teil === 'pazifik' ? ['p:' + s.passat] : ['f:' + s.ort]),
+  ro: s => (s.teil === 'pazifik' ? fill(L3('Warmes Wasser: im Westen {a} m, vor Peru {b} m dick · Meer vor Peru {t} °C', '暖水层：西部厚 {a} m，秘鲁近海厚 {b} m · 秘鲁近海水温 {t} °C', 'warm water: {a} m thick in the west, {b} m off Peru · sea off Peru {t} °C'), { a: nz(west(s.passat), 0), b: nz(ost(s.passat), 0), t: nz(peru(s.passat), 1) }) : T(ORT[s.ort][3]) + ': ' + T(ORT[s.ort][4])),
+  draw(s, g) {
+    if (s.teil === 'folgen') { g.tx(170, 14, T(L3('El Niño: blau = nasser, gelb = trockener als sonst', '厄尔尼诺：蓝 = 比平时湿，黄 = 比平时干', 'El Niño: blue = wetter, yellow = drier than usual')), 9.5, 'middle', 'var(--text)', 700); Object.keys(ORT).forEach((o, i) => { const k = !s.hide && s.seen.includes('f:' + o), y = 34 + i * 33; g.rect(20, y, 300, 26, k ? `fill:${ORT[o][2] > 0 ? COL.blue : COL.gold};opacity:.3` : 'fill:none;stroke:var(--line)'); g.tx(28, y + 16, T(ORT[o][3]), 9.5, 'start', 'var(--text)', 700); g.tx(312, y + 16, k ? T(ORT[o][4]) : '?', 8.5, 'end', 'var(--text)', 500); }); return; }
+    const A = g.axes({ x0: -8, x1: 133, y0: 19, y1: 29, xs: [], ys: [20, 22, 24, 26, 28], xl: '', l: 36, t: 28, b: 146 }); g.tx(180, 14, T(L3('Meer vor Peru in °C', '秘鲁近海水温（°C）', 'Sea off Peru in °C')), 9.5, 'middle', 'var(--text)', 700); [0, 25, 50, 75, 100, 125].forEach(p => { g.tx(A.X(p), 158, p + ' %', 8.5, 'middle', 'var(--text)', p === s.passat ? 700 : 500); if (!s.hide && s.seen.includes('p:' + p)) A.dot(p, peru(p), p === s.passat ? COL.red : COL.blue, p === s.passat ? 5 : 3); }); g.tx(326, 173, T(L3('Stärke des Passats', '信风强度', 'strength of the trade wind')), 9, 'end');
+  },
+  build(s, k) {
+    const m = (c, o = {}) => k.mat(c, Object.assign({ roughness: 0.88 }, o)), W = wuerfel;
+    if (s.teil === 'folgen') {
+      const Y = 0.62, R = 0.58, L0 = { peru: -100, indonesien: 130, australien: 150, kenia: 50 }[s.ort], tex = karte((g, X, Yy) => { const e = g.createLinearGradient(X(-180), 0, X(-80), 0); e.addColorStop(0, 'rgba(214,92,46,.75)'); e.addColorStop(1, 'rgba(214,60,30,.85)'); g.fillStyle = e; g.beginPath(); g.moveTo(X(-180), Yy(7)); g.lineTo(X(-85), Yy(9)); g.lineTo(X(-81), Yy(-3)); g.lineTo(X(-84), Yy(-9)); g.lineTo(X(-180), Yy(-5)); g.closePath(); g.fill(); if (!s.hide) Object.values(ORT).forEach(([la, lo, v]) => { g.fillStyle = v > 0 ? 'rgba(30,84,176,.75)' : 'rgba(224,168,40,.85)'; g.beginPath(); g.ellipse(X(lo), Yy(la), 28, 24, 0, 0, 7); g.fill(); }); }); kugel(k, R, L0, tex, Y); const [la, lo, , n] = ORT[s.ort], p = ort3(R + 0.01, la, lo, L0, Y); k.ball(0.018, 0xc0392b, p.x, p.y, p.z); k.label(p, T(n)); k.cyl(0.02, 0.06, 0x7a5a3a, 0, 0.03, 0); k.cyl(0.24, 0.02, 0x7a5a3a, 0, 0.01, 0); return null;
+    }
+    const p = s.hide ? 100 : s.passat, Z = 0.3, y0 = 0.62, D = 0.0021, hub = x => 0.02 * (p / 100) * (-x / XO), oben = x => y0 + hub(x), th = x => oben(x) - D * ((west(p) + ost(p)) / 2 + (ost(p) - west(p)) / 2 * (x / XO));
+    block(k, x => (s.hide ? y0 - 0.19 : th(x)), () => 0.04, XW, XO, -Z, Z, m(0x255e9c, { roughness: 0.4 })); if (!s.hide) { block(k, oben, th, XW, XO, -Z, Z, m(0xd9793a, { roughness: 0.4 })); const o = k.box(0.16, 0.004, 2 * Z, m(new THREE.Color(0xd9793a).lerp(new THREE.Color(0x3f8ac4), Math.min(1, p / 110))), XO - 0.08, oben(XO - 0.08) + 0.004, 0); o.castShadow = false; } else block(k, () => y0, () => y0 - 0.19, XW, XO, -Z, Z, m(0x5a86a8, { roughness: 0.4 }));
+    [[-1, 0x3f8a48], [1, 0xd0b06a]].forEach(([d, c]) => { const x = d * 0.77; k.box(0.22, 0.64, 2 * Z, m(0x9a7b58), x, 0.32, 0); k.box(0.22, 0.04, 2 * Z, m(c), x, 0.66, 0); }); for (let i = 0; i < 9; i++) { const q = k.add(new THREE.ConeGeometry(0.05, 0.12 + 0.09 * W(i), 8), m(0x8d7a68), 0.79 + 0.05 * W(i + 3), 0.74, -0.27 + 0.54 * i / 8); q.castShadow = true; } for (let i = 0; i < 14; i++) { const x = -0.86 + 0.16 * W(i), z = (W(i + 20) - 0.5) * 0.54; k.cyl(0.004, 0.04, 0x6b4a2c, x, 0.7, z); k.ball(0.022, m(0x2f7a3c), x, 0.73, z); }
+    k.label(V(-0.77, 0.76, 0.2), T(L3('Indonesien', '印度尼西亚', 'Indonesia'))); k.label(V(0.77, 0.84, 0.2), T(L3('Peru', '秘鲁', 'Peru'))); if (s.hide) return null; if (p) for (const z of [-0.18, 0.12]) k.arrow(V(0.16 + 0.0022 * p, 0.8, z), V(0.12 - 0.0022 * p, 0.8, z), 0.006 + 0.00006 * p, 0x3f7fb5); if (p) k.label(V(0.14, 0.83, 0.12), T(L3('Passat', '信风', 'trade wind')));
+    k.label(V(-0.3, (oben(-0.3) + th(-0.3)) / 2, Z), T(L3('warm', '暖', 'warm'))); k.label(V(0.05, 0.2, Z), T(L3('kaltes Tiefenwasser', '寒冷的深层水', 'cold deep water'))); if (p >= 50) k.arrow(V(XO - 0.07, 0.26, Z + 0.01), V(XO - 0.07, 0.28 + 0.0024 * p, Z + 0.01), 0.009, 0xbfe0f5);
+    const rx = regenX(p); for (let i = 0; i < 18; i++) { const o = k.ball(0.045 + 0.03 * W(i), m(0xdfe6ee), rx + 0.3 * (W(i + 4) - 0.5), 0.98 + 0.1 * W(i + 8), (W(i + 12) - 0.5) * 0.44); o.castShadow = false; } if (p <= 25) for (let i = 0; i < 8; i++) { const o = k.ball(0.04 + 0.02 * W(i), m(0xdfe6ee), 0.68 + 0.16 * (W(i + 4) - 0.5), 0.98 + 0.05 * W(i + 8), (W(i + 12) - 0.5) * 0.44); o.castShadow = false; }
+    const nf = Math.round(26 * Math.min(1, p / 100)), fi = nf ? new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 8, 6), m(0xdfe8ee), nf) : null, dr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.035, 5), m(0x2f6fae), p <= 25 ? 90 : 60); [fi, dr].forEach(q => { if (q) { q.frustumCulled = false; k.dyn.add(q); } }); return { fi, dr, rx, p, Z };
+  },
+  frame(s, dt, r) { if (!r.dr) return; uhr += Math.min(dt, 0.1); const O = new THREE.Object3D(), W = wuerfel; for (let i = 0; i < r.dr.count; i++) { const kue = i >= 60; O.position.set(kue ? 0.68 + 0.16 * (W(i) - 0.5) : r.rx + 0.32 * (W(i) - 0.5), 0.96 - 0.28 * ((uhr * 0.9 + W(i + 3)) % 1), (W(i + 40) - 0.5) * 0.44); O.updateMatrix(); r.dr.setMatrixAt(i, O.matrix); } r.dr.instanceMatrix.needsUpdate = true; if (r.fi) { for (let i = 0; i < r.fi.count; i++) { const a = uhr * (0.4 + 0.3 * W(i)) + 6.28 * W(i + 5); O.position.set(0.53 + 0.08 * Math.cos(a) + 0.03 * (W(i + 9) - 0.5), 0.5 + 0.07 * (W(i + 13) - 0.5), r.Z + 0.014); O.rotation.z = 0; O.scale.set(1.8, 0.8, 0.5); O.updateMatrix(); r.fi.setMatrixAt(i, O.matrix); } r.fi.instanceMatrix.needsUpdate = true; } }
+};
+window.Sims = window.Sims || {};
+window.Sims.nino3d = makeSim({ modell });
