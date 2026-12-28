@@ -15,7 +15,12 @@
       lessons: [
         ['B01', 'Binärzahlen: zählen mit Nullen und Einsen', '二进制：用 0 和 1 数数', 'Binary numbers: counting with zeros and ones', { status: 'ready', deep: true }],
         ['B02', 'Sortieren: Wer braucht weniger Vergleiche?', '排序：谁比较的次数更少？', 'Sorting: who needs fewer comparisons?', { status: 'ready', deep: true }],
-        ['C01', 'Verschlüsseln: von Caesar bis heute', '加密：从恺撒到今天', 'Encryption: from Caesar to today', { status: 'ready', deep: true }]
+        ['B03', 'Suchen: immer die Hälfte weg', '查找：每次去掉一半', 'Searching: half gone every time', { status: 'ready', deep: true, pre: ['IN-B02'] }],
+        ['B04', 'Pixel und Farben: Bilder aus Zahlen', '像素与颜色：用数字组成的图像', 'Pixels and colours: pictures made of numbers', { status: 'ready', deep: true, pre: ['IN-B01'] }],
+        ['B05', 'Fehler finden: der Trick mit der Prüfkarte', '找出错误：校验牌的把戏', 'Finding errors: the check card trick', { status: 'ready', deep: true, pre: ['IN-B01'] }],
+        ['C01', 'Verschlüsseln: von Caesar bis heute', '加密：从恺撒到今天', 'Encryption: from Caesar to today', { status: 'ready', deep: true }],
+        ['C02', 'Die Türme von Hanoi: Rekursion', '汉诺塔：递归', 'The Towers of Hanoi: recursion', { status: 'ready', deep: true }],
+        ['C03', 'Der schnellste Weg: wie ein Navi rechnet', '最快的路：导航怎样计算', 'The fastest way: how a satnav calculates', { status: 'ready', deep: true, pre: ['IR-B01'] }]
       ]
     },
     {
@@ -26,8 +31,10 @@
               en: 'Send packets through the internet, build an adder from gates and watch a small neural network learn.' },
       lessons: [
         ['B01', 'Das Internet: Pakete suchen ihren Weg', '互联网：数据包自己找路', 'The internet: packets find their way', { status: 'ready', deep: true }],
+        ['B02', 'Einen Roboter programmieren', '给机器人编程', 'Programming a robot', { status: 'ready', deep: true }],
         ['C01', 'Logikgatter: wie ein Computer addiert', '逻辑门：计算机怎样做加法', 'Logic gates: how a computer adds', { status: 'ready', deep: true, pre: ['IN-B01', 'E-B02'] }],
-        ['C02', 'Künstliche Intelligenz: ein Netz lernt', '人工智能：一个网络在学习', 'Artificial intelligence: a network learns', { status: 'ready', deep: true }]
+        ['C02', 'Künstliche Intelligenz: ein Netz lernt', '人工智能：一个网络在学习', 'Artificial intelligence: a network learns', { status: 'ready', deep: true }],
+        ['C03', 'Speicher: wie sich ein Computer ein Bit merkt', '存储器：计算机怎样记住一个比特', 'Memory: how a computer remembers a bit', { status: 'ready', deep: true, pre: ['IR-C01'] }]
       ]
     }
   ]

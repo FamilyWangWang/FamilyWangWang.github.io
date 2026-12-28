@@ -1308,5 +1308,12 @@ window.GLOSSARY = {
   router: { de: 'Router', zh: '路由器', en: 'router' },
   gatter: { de: 'Gatter', zh: '逻辑门', en: 'gate' },
   uebertrag: { de: 'Übertrag', zh: '进位', en: 'carry' },
-  neuron_ki: { de: 'Neuron', zh: '神经元', en: 'neuron' }
+  neuron_ki: { de: 'Neuron', zh: '神经元', en: 'neuron' },
+  binaersuche: { de: 'binäre Suche', zh: '二分查找', en: 'binary search' },
+  pixel: { de: 'Pixel', zh: '像素', en: 'pixel' },
+  pruefbit: { de: 'Prüfbit', zh: '校验位', en: 'check bit' },
+  rekursion: { de: 'Rekursion', zh: '递归', en: 'recursion' },
+  graph_netz: { de: 'Graph', zh: '图', en: 'graph' },
+  schleife: { de: 'Schleife', zh: '循环', en: 'loop' },
+  flipflop: { de: 'Flipflop', zh: '触发器', en: 'flip-flop' }
 };
