@@ -1226,5 +1226,8 @@ window.GLOSSARY = {
   findling: { de: 'Findling', zh: '漂砾', en: 'erratic boulder' },
   luftmasse: { de: 'Luftmasse', zh: '气团', en: 'air mass' },
   warmfront: { de: 'Warmfront', zh: '暖锋', en: 'warm front' },
-  kaltfront: { de: 'Kaltfront', zh: '冷锋', en: 'cold front' }
+  kaltfront: { de: 'Kaltfront', zh: '冷锋', en: 'cold front' },
+  meeresstroemung: { de: 'Meeresströmung', zh: '洋流', en: 'ocean current' },
+  golfstrom: { de: 'Golfstrom', zh: '湾流', en: 'Gulf Stream' },
+  tiefenwasser: { de: 'Tiefenwasser', zh: '深层水', en: 'deep water' }
 };

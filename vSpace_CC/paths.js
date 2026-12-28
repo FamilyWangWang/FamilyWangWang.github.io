@@ -124,7 +124,8 @@ window.VSPACE_PATHS = {
       ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01']
     ],
     geografie: [
-      ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01']
+      ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01'],
+      ['Meer: Strömungen', '海洋：洋流', 'Sea: currents', 'D-C02']
     ]
   },
   10: {
