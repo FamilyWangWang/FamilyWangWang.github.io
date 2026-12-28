@@ -1405,5 +1405,11 @@ window.GLOSSARY = {
   genfluss: { de: 'Genfluss', zh: '基因流', en: 'gene flow' },
   gelelektrophorese: { de: 'Gelelektrophorese', zh: '凝胶电泳', en: 'gel electrophoresis' },
   molekulare_uhr: { de: 'molekulare Uhr', zh: '分子钟', en: 'molecular clock' },
-  australopithecus: { de: 'Australopithecus', zh: '南方古猿', en: 'Australopithecus' }
+  australopithecus: { de: 'Australopithecus', zh: '南方古猿', en: 'Australopithecus' },
+  calvinzyklus: { de: 'Calvin-Zyklus', zh: '卡尔文循环', en: 'Calvin cycle' },
+  rubisco: { de: 'Rubisco', zh: 'Rubisco（固碳酶）', en: 'Rubisco' },
+  zellzyklus: { de: 'Zellzyklus', zh: '细胞周期', en: 'cell cycle' },
+  rhodopsin: { de: 'Rhodopsin', zh: '视紫红质', en: 'rhodopsin' },
+  staebchen: { de: 'Stäbchen', zh: '视杆细胞', en: 'rod cell' },
+  nitrat_boden: { de: 'Nitrat', zh: '硝酸盐', en: 'nitrate' }
 };
