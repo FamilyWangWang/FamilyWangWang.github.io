@@ -1360,5 +1360,16 @@ window.GLOSSARY = {
   ganghoehe: { de: 'Ganghöhe', zh: '螺距', en: 'pitch' },
   selbsthemmung: { de: 'Selbsthemmung', zh: '自锁', en: 'self-locking' },
   planetengetriebe: { de: 'Planetengetriebe', zh: '行星齿轮机构', en: 'planetary gear' },
-  gegendrehmoment: { de: 'Gegendrehmoment', zh: '反扭矩', en: 'reaction torque' }
+  gegendrehmoment: { de: 'Gegendrehmoment', zh: '反扭矩', en: 'reaction torque' },
+  gegengewicht: { de: 'Gegengewicht', zh: '平衡重', en: 'counterweight' },
+  lastmoment: { de: 'Lastmoment', zh: '起重力矩', en: 'load moment' },
+  stahlbeton: { de: 'Stahlbeton', zh: '钢筋混凝土', en: 'reinforced concrete' },
+  spannbeton: { de: 'Spannbeton', zh: '预应力混凝土', en: 'prestressed concrete' },
+  steppstich: { de: 'Steppstich', zh: '锁式线迹', en: 'lockstitch' },
+  treibscheibe: { de: 'Treibscheibe', zh: '曳引轮', en: 'traction sheave' },
+  fangvorrichtung: { de: 'Fangvorrichtung', zh: '安全钳', en: 'safety gear' },
+  verdichter: { de: 'Verdichter', zh: '压气机', en: 'compressor' },
+  turbine: { de: 'Turbine', zh: '涡轮', en: 'turbine' },
+  nutzlast: { de: 'Nutzlast', zh: '有效载荷', en: 'payload' },
+  umlaufbahn: { de: 'Umlaufbahn', zh: '轨道', en: 'orbit' }
 };

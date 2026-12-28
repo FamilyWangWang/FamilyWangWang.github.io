@@ -131,3 +131,42 @@ export function planeten(fest, a) {
 
 /* ---------- quadcopter (TM-C05): 1 kg, hovers at 6000 turns per minute; lift grows with the square of the speed ---------- */
 export const auftrieb = n => 9.81 * (n / 6000) ** 2;
+
+/* ---------- tower crane (TB-B03): jib 50 m with a dead moment of 100 t·m, counterweight 15 m behind the mast, base 4 m × 4 m ---------- */
+export const KRAN = { grenze: 100, ausleger: 100, gegen: 15, basis: 2, eigen: 45 };
+/** moment of the load (t·m) and whether the limiter allows it */
+export const lastmoment = (t, r) => ({ M: t * r, ok: t * r <= KRAN.grenze + 1e-9 });
+/** crane with counterweight G (t); voll: 4 t at 25 m → { M (t·m, + = forwards), halt (t·m the base can take), kippt: 0 | 1 | −1 } */
+export const kran = (G, voll) => { const M = KRAN.ausleger + (voll ? KRAN.grenze : 0) - KRAN.gegen * G, halt = KRAN.basis * (KRAN.eigen + G + (voll ? 4 : 0)); return { M, halt, kippt: Math.abs(M) > halt ? Math.sign(M) : 0 }; };
+
+/* ---------- reinforced concrete beam (TB-C04): span 4 m, 20 cm × 30 cm, three bars of 12 mm; own weight left out ---------- */
+export const BETON = { L: 4, b: 0.2, h: 0.3, zug: 3, druck: 30, As: 3 * Math.PI * 0.006 ** 2, fy: 500, d: 0.26, P: 300, e: 0.05 };
+const WB = BETON.b * BETON.h ** 2 / 6, AB = BETON.b * BETON.h;
+/** stress at the lower edge in N/mm² (+ = pull) for a load F in kN as long as nothing has cracked */
+export const randzug = (F, art) => F * BETON.L / 4 / WB / 1000 - (art === 'gespannt' ? BETON.P / AB / 1000 + BETON.P * BETON.e / WB / 1000 : 0);
+export const risslast = art => (BETON.zug + (art === 'gespannt' ? BETON.P / AB / 1000 + BETON.P * BETON.e / WB / 1000 : 0)) * WB * 1000 * 4 / BETON.L;
+/** load in kN at which the beam fails */
+export const bruchlast = art => (art === 'ohne' || art === 'oben' ? risslast('ohne') : art === 'unten' ? BETON.As * BETON.fy * 1000 * 0.9 * BETON.d * 4 / BETON.L : 82);
+
+/* ---------- lift (TM-B06): cabin 1000 kg, up to 10 persons of 80 kg, counterweight 1400 kg ---------- */
+export const AUFZUG = { kabine: 1000, person: 80, gegen: 1400 };
+/** force of the motor in N to move the cabin upwards evenly (negative: it has to brake) */
+export const motorkraft = (n, mit) => (AUFZUG.kabine + AUFZUG.person * n - (mit ? AUFZUG.gegen : 0)) * 10;
+/** all ropes cut while the cabin goes down with 1 m/s: way in m; mit = safety gear triggers at 1.5 m/s and brakes with 6 m/s² */
+export const fall = (mit, h = 20) => { const a = (1.5 ** 2 - 1) / (2 * 9.81), b = 1.5 ** 2 / 12; return mit ? { frei: a, brems: b, weg: a + b, v: 0 } : { frei: h, brems: 0, weg: h, v: Math.sqrt(1 + 2 * 9.81 * h) }; };
+
+/* ---------- jet engine (TM-C06) ---------- */
+/** stations: in front, behind the fan, behind the compressor, behind the combustion chamber, behind the turbine, nozzle: [bar, °C] */
+export const STATION = [[1, 15], [1.6, 60], [30, 570], [29, 1500], [3, 800], [1, 550]];
+/** thrust F (kN) from m kg of air per second, at rest → speed of the jet in m/s and power in the jet in MW */
+export const strahl = (m, F = 120) => { const v = F * 1000 / m; return { v, P: F * v / 2 / 1000 }; };
+
+/* ---------- rocket stages (TM-C07): 100 t at launch, jet 3.3 km/s, empty stage = 10 % of a full one ---------- */
+export const RAKETE = { M: 100, w: 3.3, leer: 0.1, orbit: 9.4 };
+/** n equal steps with payload m (t) → { v (km/s in the end), st: [{ voll, treib, leer }], dv per stage } */
+export function rakete(n, m) {
+  const { M, w, leer } = RAKETE, q = m > 0 ? (m / M) ** (1 / n) : 0, st = []; let oben = M, v = 0;
+  if (!m) return { v: n === 1 ? w * Math.log(1 / leer) : null, st: [{ voll: M, treib: M * (1 - leer), leer: M * leer }], dv: w * Math.log(1 / leer) };
+  for (let i = 0; i < n; i++) { const rest = oben * q, voll = oben - rest, l = voll * leer; v += w * Math.log(oben / (rest + l)); st.push({ voll, treib: voll - l, leer: l }); oben = rest; }
+  return { v, st, dv: v / n };
+}
