@@ -1382,5 +1382,13 @@ window.GLOSSARY = {
   holzgefaess: { de: 'Gefäß (im Holz)', zh: '导管', en: 'vessel (in wood)' },
   myzel: { de: 'Myzel', zh: '菌丝体', en: 'mycelium' },
   mykorrhiza: { de: 'Mykorrhiza', zh: '菌根', en: 'mycorrhiza' },
-  spore: { de: 'Spore', zh: '孢子', en: 'spore' }
+  spore: { de: 'Spore', zh: '孢子', en: 'spore' },
+  oekologische_nische: { de: 'ökologische Nische', zh: '生态位', en: 'ecological niche' },
+  zugvogel: { de: 'Zugvogel', zh: '候鸟', en: 'migratory bird' },
+  keimling: { de: 'Keimling', zh: '胚', en: 'embryo (plant)' },
+  keimblatt: { de: 'Keimblatt', zh: '子叶', en: 'seed leaf' },
+  spinnenseide: { de: 'Spinnenseide', zh: '蛛丝', en: 'spider silk' },
+  winterschlaf: { de: 'Winterschlaf', zh: '冬眠', en: 'hibernation' },
+  winterruhe: { de: 'Winterruhe', zh: '冬休', en: 'winter rest' },
+  winterstarre: { de: 'Winterstarre', zh: '冬僵', en: 'winter torpor' }
 };

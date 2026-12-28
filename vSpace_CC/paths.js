@@ -51,8 +51,9 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Zellen', '细胞', 'Cells', 'L-B01 L-B02'],
       ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
-      ['Pflanzen', '植物', 'Plants', 'J-B01'],
-      ['Insekten, Fische, Vögel', '昆虫、鱼、鸟', 'Insects, fish, birds', 'J-B03 J-B04 J-B05 J-B09'],
+      ['Pflanzen', '植物', 'Plants', 'J-B12 J-B01'],
+      ['Insekten, Spinnen, Fische, Vögel', '昆虫、蜘蛛、鱼、鸟', 'Insects, spiders, fish, birds', 'J-B03 J-B13 J-B04 J-B05 J-B09'],
+      ['Leben im Watt und im Winter', '滩涂与冬天里的生命', 'Life in the tidal flats and in winter', 'J-B11 J-B14'],
       ['Dinosaurier und Fossilien', '恐龙与化石', 'Dinosaurs and fossils', 'J-B06 J-B07']
     ],
     geografie: [
