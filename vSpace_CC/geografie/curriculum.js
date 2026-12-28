@@ -26,14 +26,20 @@
     {
       id: 'landschaft', prefix: 'D', dir: 'landschaft', color: '#2b7a8c', icon: 'drop',
       name: { de: 'Wasser, Wetter, Landschaft', zh: '水、天气与地貌', en: 'Water, weather, landscape' },
-      desc: { de: 'Berge auf Karten lesen, Regen bis ins Grundwasser verfolgen, Täler formen, Wetterfronten und Meeresströmungen folgen.',
-              zh: '在地图上读懂山形，跟着雨水进入地下水，塑造山谷，追踪冷暖锋和洋流。',
-              en: 'Read mountains on maps, follow rain into the groundwater, shape valleys, and track weather fronts and ocean currents.' },
+      desc: { de: 'Karten lesen, Regen bis ins Grundwasser verfolgen, sehen, wie Flüsse, Meer, Wind und Eis das Land formen, und dem Wetter folgen.',
+              zh: '读地图，跟着雨水进入地下水，看河流、大海、风和冰怎样塑造大地，并追踪天气。',
+              en: 'Read maps, follow rain into the groundwater, see how rivers, sea, wind and ice shape the land, and track the weather.' },
       lessons: [
         ['B01', 'Die Landkarte und ihre Höhenlinien', '地形图和它的等高线', 'The map and its contour lines', { status: 'ready', deep: true }],
         ['B02', 'Der Weg des Wassers: Regen, Boden, Grundwasser', '水的旅程：雨水、土壤与地下水', 'The path of water: rain, soil, groundwater', { status: 'ready', deep: true }],
         ['B03', 'Fluss oder Gletscher: Wer hat das Tal geformt?', '河流还是冰川：山谷是谁塑造的？', 'River or glacier: who shaped the valley?', { status: 'ready', deep: true, pre: ['D-B01'] }],
         ['B04', 'Tropfsteinhöhlen: wie Wasser Berge aushöhlt', '溶洞：水怎样掏空大山', 'Dripstone caves: how water hollows out mountains', { status: 'ready', deep: true, pre: ['D-B02'] }],
+        ['B05', 'Mäander: wie ein Fluss Schleifen zieht', '曲流：河流怎样画出弯道', 'Meanders: how a river draws loops', { status: 'ready', deep: true, pre: ['D-B03'] }],
+        ['B06', 'Hochwasser: Was schützt die Stadt?', '洪水：什么能保护城市？', 'Floods: what protects the town?', { status: 'ready', deep: true, pre: ['D-B05'] }],
+        ['B07', 'Kliff und Strand: wie das Meer die Küste umbaut', '海崖与沙滩：大海怎样改造海岸', 'Cliff and beach: how the sea reshapes the coast', { status: 'ready', deep: true, pre: ['D-B03'] }],
+        ['B08', 'Wanderdünen: wie der Wind Sand bewegt', '流动沙丘：风怎样搬运沙子', 'Wandering dunes: how the wind moves sand', { status: 'ready', deep: true, pre: ['D-B03'] }],
+        ['B09', 'Höhenstufen: vom Wald bis zum ewigen Eis', '垂直带：从森林到永久冰雪', 'Altitude zones: from forest to permanent ice', { status: 'ready', deep: true, pre: ['D-B01'] }],
+        ['B10', 'Gletscher: Warum sie wachsen und schrumpfen', '冰川：为什么会前进和后退', 'Glaciers: why they advance and retreat', { status: 'ready', deep: true, pre: ['D-B09'] }],
         ['C01', 'Warmfront und Kaltfront: Warum es regnet', '暖锋与冷锋：为什么下雨', 'Warm front and cold front: why it rains', { status: 'ready', deep: true, pre: ['D-B02'] }],
         ['C02', 'Meeresströmungen: Wind, Wärme und Salz', '洋流：风、热量与盐', 'Ocean currents: wind, heat and salt', { status: 'ready', deep: true }]
       ]

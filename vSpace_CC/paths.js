@@ -55,7 +55,7 @@ window.VSPACE_PATHS = {
       ['Insekten, Fische, Vögel', '昆虫、鱼、鸟', 'Insects, fish, birds', 'J-B03 J-B04 J-B05']
     ],
     geografie: [
-      ['Karten lesen', '读地图', 'Reading maps', 'D-B01'],
+      ['Karten und Höhen', '地图与海拔', 'Maps and altitude', 'D-B01 D-B09'],
       ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02'],
       ['Gesteine und Krater', '岩石与陨石坑', 'Rocks and craters', 'X-B03', 'X-B04']
     ]
@@ -86,7 +86,9 @@ window.VSPACE_PATHS = {
       ['Das Blatt', '叶子', 'The leaf', 'J-B02']
     ],
     geografie: [
-      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04']
+      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04'],
+      ['Flüsse und Hochwasser', '河流与洪水', 'Rivers and floods', 'D-B05 D-B06'],
+      ['Küste, Wind und Eis', '海岸、风与冰', 'Coast, wind and ice', 'D-B07 D-B10', 'D-B08']
     ]
   },
   9: {
