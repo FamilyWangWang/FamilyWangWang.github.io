@@ -56,7 +56,8 @@ window.VSPACE_PATHS = {
     ],
     geografie: [
       ['Karten lesen', '读地图', 'Reading maps', 'D-B01'],
-      ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02']
+      ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02'],
+      ['Gesteine und Krater', '岩石与陨石坑', 'Rocks and craters', 'X-B03', 'X-B04']
     ]
   },
   8: {
@@ -85,7 +86,7 @@ window.VSPACE_PATHS = {
       ['Das Blatt', '叶子', 'The leaf', 'J-B02']
     ],
     geografie: [
-      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03']
+      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04']
     ]
   },
   9: {
@@ -125,7 +126,9 @@ window.VSPACE_PATHS = {
     ],
     geografie: [
       ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01'],
-      ['Meer: Strömungen', '海洋：洋流', 'Sea: currents', 'D-C02']
+      ['Meer: Strömungen', '海洋：洋流', 'Sea: currents', 'D-C02'],
+      ['Gebirge und Inselketten', '山脉与岛链', 'Mountains and island chains', 'X-C03 X-C01'],
+      ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
     ]
   },
   10: {

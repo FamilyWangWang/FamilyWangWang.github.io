@@ -100,18 +100,18 @@ window.VSPACE = {
       name: { de: 'Geografie', zh: '地理', en: 'Geography' },
       lab: { de: 'Geo-Labor', zh: '地理实验室', en: 'Geography Lab' },
       hero: {
-        eyebrow: { de: 'Geografie · Klasse 7–10 · Pilot', zh: '地理 · 7–10 年级 · 试点', en: 'Geography · Years 7–10 · Pilot' },
+        eyebrow: { de: 'Geografie · Klasse 7–10', zh: '地理 · 7–10 年级', en: 'Geography · Years 7–10' },
         a: { de: 'Die Erde', zh: '把地球', en: 'Cut the Earth' },
         b: { de: 'zum Aufschneiden.', zh: '切开来看。', en: 'open and look.' },
-        lede: { de: 'Platten verschieben, Vulkane aufbauen, Regen im Boden verfolgen – die ersten {n} Versuche in 3D.',
-                zh: '推动板块、堆出火山、跟着雨水钻进土壤——最初的 {n} 个 3D 实验。',
-                en: 'Move plates, build volcanoes, follow rain into the ground – the first {n} experiments in 3D.' }
+        lede: { de: 'Platten verschieben, Vulkane aufbauen, Regen im Boden verfolgen – {n} Versuche in 3D.',
+                zh: '推动板块、堆出火山、跟着雨水钻进土壤——{n} 个 3D 实验。',
+                en: 'Move plates, build volcanoes, follow rain into the ground – {n} experiments in 3D.' }
       },
       figure: { img: 'geografie/img/hero.jpg', lesson: 'X-B01',
                 caption: { de: 'Abb. 1 — Eine Platte taucht ab', zh: '图 1 — 板块俯冲', en: 'Fig. 1 — A plate diving down' } },
-      teaser: { de: 'Platten, Vulkane, Karten, Grundwasser, Täler und Wetterfronten – {n} Versuche zum Start',
-                zh: '板块、火山、地形图、地下水、山谷和天气锋面——先从 {n} 个实验开始',
-                en: 'Plates, volcanoes, maps, groundwater, valleys and weather fronts – {n} experiments to start with' }
+      teaser: { de: 'Platten, Vulkane, Gesteine, Karten, Höhlen, Täler, Wetter und Meer – {n} Versuche',
+                zh: '板块、火山、岩石、地形图、溶洞、山谷、天气和海洋——{n} 个实验',
+                en: 'Plates, volcanoes, rocks, maps, caves, valleys, weather and the sea – {n} experiments' }
     }
   ]
 };

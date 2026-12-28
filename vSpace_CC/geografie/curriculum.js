@@ -10,12 +10,17 @@
     {
       id: 'erde', prefix: 'X', dir: 'erde', color: '#a8492c', icon: 'flame',
       name: { de: 'Die unruhige Erde', zh: '不安静的地球', en: 'The restless Earth' },
-      desc: { de: 'Platten verschieben, bis Gebirge entstehen, und Vulkane Schicht für Schicht aufbauen.',
-              zh: '推动板块，直到山脉隆起；再一层一层堆出火山。',
-              en: 'Move plates until mountains form and build volcanoes layer by layer.' },
+      desc: { de: 'Platten verschieben, Vulkane aufbauen, Gesteine verwandeln und in Felsschichten die Geschichte der Erde lesen.',
+              zh: '推动板块、堆出火山、让岩石变身，并从岩层里读出地球的历史。',
+              en: 'Move plates, build volcanoes, transform rocks and read the history of the Earth in its layers.' },
       lessons: [
         ['B01', 'Platten in Bewegung: Gebirge, Gräben, Erdbeben', '移动的板块：山脉、裂谷与地震', 'Plates on the move: mountains, rifts, earthquakes', { status: 'ready', deep: true }],
-        ['B02', 'Vulkane: sanft oder explosiv?', '火山：温和还是爆炸？', 'Volcanoes: gentle or explosive?', { status: 'ready', deep: true, pre: ['X-B01'] }]
+        ['B02', 'Vulkane: sanft oder explosiv?', '火山：温和还是爆炸？', 'Volcanoes: gentle or explosive?', { status: 'ready', deep: true, pre: ['X-B01'] }],
+        ['B03', 'Gesteine: der Kreislauf der Steine', '岩石：石头的循环', 'Rocks: the cycle of stones', { status: 'ready', deep: true, pre: ['X-B02'] }],
+        ['B04', 'Einschlagkrater: das Nördlinger Ries', '陨石坑：诺德林格里斯', 'Impact craters: the Nördlinger Ries', { status: 'ready', deep: true }],
+        ['C01', 'Hotspot: wie Hawaii entsteht und versinkt', '热点：夏威夷怎样诞生又下沉', 'Hotspot: how Hawaii rises and sinks', { status: 'ready', deep: true, pre: ['X-B01', 'X-B02'] }],
+        ['C02', 'Gesteinsschichten lesen: Was war zuerst da?', '读懂岩层：谁先谁后？', 'Reading rock layers: what came first?', { status: 'ready', deep: true, pre: ['X-B03'] }],
+        ['C03', 'Falten, Brüche und die Wurzeln der Berge', '褶皱、断层与山根', 'Folds, faults and the roots of mountains', { status: 'ready', deep: true, pre: ['X-B01'] }]
       ]
     },
     {
@@ -28,6 +33,7 @@
         ['B01', 'Die Landkarte und ihre Höhenlinien', '地形图和它的等高线', 'The map and its contour lines', { status: 'ready', deep: true }],
         ['B02', 'Der Weg des Wassers: Regen, Boden, Grundwasser', '水的旅程：雨水、土壤与地下水', 'The path of water: rain, soil, groundwater', { status: 'ready', deep: true }],
         ['B03', 'Fluss oder Gletscher: Wer hat das Tal geformt?', '河流还是冰川：山谷是谁塑造的？', 'River or glacier: who shaped the valley?', { status: 'ready', deep: true, pre: ['D-B01'] }],
+        ['B04', 'Tropfsteinhöhlen: wie Wasser Berge aushöhlt', '溶洞：水怎样掏空大山', 'Dripstone caves: how water hollows out mountains', { status: 'ready', deep: true, pre: ['D-B02'] }],
         ['C01', 'Warmfront und Kaltfront: Warum es regnet', '暖锋与冷锋：为什么下雨', 'Warm front and cold front: why it rains', { status: 'ready', deep: true, pre: ['D-B02'] }],
         ['C02', 'Meeresströmungen: Wind, Wärme und Salz', '洋流：风、热量与盐', 'Ocean currents: wind, heat and salt', { status: 'ready', deep: true }]
       ]
