@@ -18,12 +18,19 @@
         ['B03', 'Suchen: immer die Hälfte weg', '查找：每次去掉一半', 'Searching: half gone every time', { status: 'ready', deep: true, pre: ['IN-B02'] }],
         ['B04', 'Pixel und Farben: Bilder aus Zahlen', '像素与颜色：用数字组成的图像', 'Pixels and colours: pictures made of numbers', { status: 'ready', deep: true, pre: ['IN-B01'] }],
         ['B05', 'Fehler finden: der Trick mit der Prüfkarte', '找出错误：校验牌的把戏', 'Finding errors: the check card trick', { status: 'ready', deep: true, pre: ['IN-B01'] }],
+        ['B06', 'Musik aus Zahlen: Töne messen', '数字组成的音乐：测量声音', 'Music made of numbers: measuring sounds', { status: 'ready', deep: true, pre: ['IN-B01'] }],
+        ['B07', 'Minuszahlen aus Nullen und Einsen', '用 0 和 1 表示负数', 'Negative numbers from zeros and ones', { status: 'ready', deep: true, pre: ['IN-B01'] }],
+        ['B08', 'Landkarten färben: Wie viele Farben reichen?', '给地图上色：几种颜色够用？', 'Colouring maps: how many colours are enough?', { status: 'ready', deep: true }],
         ['C01', 'Verschlüsseln: von Caesar bis heute', '加密：从恺撒到今天', 'Encryption: from Caesar to today', { status: 'ready', deep: true }],
         ['C02', 'Die Türme von Hanoi: Rekursion', '汉诺塔：递归', 'The Towers of Hanoi: recursion', { status: 'ready', deep: true }],
         ['C03', 'Der schnellste Weg: wie ein Navi rechnet', '最快的路：导航怎样计算', 'The fastest way: how a satnav calculates', { status: 'ready', deep: true, pre: ['IR-B01'] }],
         ['C04', 'Kompression: Buchstaben mit kurzen Namen', '压缩：给字母起短名字', 'Compression: letters with short names', { status: 'ready', deep: true, pre: ['IN-B01'] }],
         ['C05', 'Raus aus dem Labyrinth: zwei Suchen', '走出迷宫：两种搜索', 'Out of the maze: two searches', { status: 'ready', deep: true }],
-        ['C06', 'Das Spiel des Lebens: zwei Regeln, eine Welt', '生命游戏：两条规则，一个世界', 'The Game of Life: two rules, one world', { status: 'ready', deep: true }]
+        ['C06', 'Das Spiel des Lebens: zwei Regeln, eine Welt', '生命游戏：两条规则，一个世界', 'The Game of Life: two rules, one world', { status: 'ready', deep: true }],
+        ['C07', 'Digitale Fingerabdrücke und Blockketten', '数字指纹与区块链', 'Digital fingerprints and block chains', { status: 'ready', deep: true, pre: ['IN-C01'] }],
+        ['C08', 'Suchbäume: Ordnung, die mitwächst', '搜索树：会生长的秩序', 'Search trees: order that grows', { status: 'ready', deep: true, pre: ['IN-B03', 'IN-C02'] }],
+        ['C09', 'Der volle Rucksack: gierig oder schlau?', '装满背包：贪心还是聪明？', 'The full rucksack: greedy or clever?', { status: 'ready', deep: true }],
+        ['C10', 'Die kürzeste Rundreise: zu viele Möglichkeiten', '最短环游：可能性太多', 'The shortest round trip: too many possibilities', { status: 'ready', deep: true, pre: ['IN-C03'] }]
       ]
     },
     {

@@ -68,3 +68,50 @@ const ZUFALL = seed => () => { seed = (seed * 1664525 + 1013904223) % 4294967296
 export function lerne(versuche, seed = 3, kaese = KAESE, Q = {}) { Q = JSON.parse(JSON.stringify(Q)); const q = k => (Q[k] = Q[k] || [0, 0, 0, 0]), r = ZUFALL(seed), len = []; for (let v = 0; v < versuche; v++) { let [x, y] = LSTART, n = 0; const eps = Math.max(0, 0.5 - v / 100); while (n < 200) { const k = x + ',' + y, a = r() < eps ? Math.floor(r() * 4) : (w => { const m = Math.max(...w), c = [0, 1, 2, 3].filter(i => w[i] === m); return c[Math.floor(r() * c.length)]; })(q(k)); let nx = x + DX[a], ny = y + DY[a]; if (nx < 0 || nx >= FB || ny < 0 || ny >= FH) { nx = x; ny = y; } const z = nx + ',' + ny, ziel = z === kaese, tot = FALLEN.includes(z), lohn = ziel ? 10 : tot ? -10 : -0.1; q(k)[a] += 0.5 * (lohn + (ziel || tot ? 0 : 0.9 * Math.max(...q(z))) - q(k)[a]); n++; x = nx; y = ny; if (ziel || tot) { len.push(ziel ? n : -n); break; } } if (len.length <= v) len.push(0); } return { Q, len }; }
 /** the way the learned table takes, without trying anything out (at most 12 steps) */
 export function gelernterWeg(Q, kaese = KAESE) { let [x, y] = LSTART; const w = [[x, y]]; for (let i = 0; i < 12; i++) { const v = Q[x + ',' + y]; if (!v || Math.max(...v) === Math.min(...v)) break; const a = v.indexOf(Math.max(...v)), nx = x + DX[a], ny = y + DY[a]; if (nx < 0 || nx >= FB || ny < 0 || ny >= FH) break; x = nx; y = ny; w.push([x, y]); if (x + ',' + y === kaese || FALLEN.includes(x + ',' + y)) break; } return w; }
+
+/* ---- sampling: a tone of 800 Hz; the slowest tone through all samples taken fs times per second ---- */
+export const TON = 800;
+export const gehoert = fs => { const k = Math.round(TON / fs); return fs === 2 * TON ? 0 : TON - k * fs; };       // signed; 0 = silence
+export const stufe = (y, b) => { const n = 2 ** b - 1; return Math.round((y + 1) / 2 * n) / n * 2 - 1; };           // y −1…1 on 2^b levels
+
+/* ---- four-bit numbers with a sign: pattern 0…15 → −8…7 ---- */
+export const mitVz = z => (z > 7 ? z - 16 : z);
+
+/* ---- colouring: neighbours as pairs; first free colour in the given order ---- */
+export const KARTEN = { sechs: { n: 7, k: [0, 1, 2, 3, 4, 5].flatMap(i => [[i, (i + 1) % 6], [i, 6]]) }, fuenf: { n: 6, k: [0, 1, 2, 3, 4].flatMap(i => [[i, (i + 1) % 5], [i, 5]]) }, reihe: { n: 4, k: [[0, 1], [1, 2], [2, 3]] } };
+export const konflikte = (K, f) => K.k.filter(([a, b]) => f[a] >= 0 && f[a] === f[b]);
+export function gierigFarben(K, folge) { const f = Array(K.n).fill(-1); folge.forEach(i => { const v = K.k.filter(p => p.includes(i)).map(([a, b]) => f[a === i ? b : a]); let c = 0; while (v.includes(c)) c++; f[i] = c; }); return f; }
+/** smallest number of colours, by trying everything */
+export function minFarben(K) { for (let m = 1; ; m++) { const f = Array(K.n).fill(-1), los = i => { if (i === K.n) return true; for (let c = 0; c < m; c++) { f[i] = c; if (!konflikte(K, f).length && los(i + 1)) return true; } f[i] = -1; return false; }; if (los(0)) return m; } }
+
+/* ---- fingerprint of 16 bits (a toy) and a chain of blocks ---- */
+export function abdruck(t) { let h = 0x811c9dc5; for (let r = 0; r < 2; r++) for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; h ^= h >>> 13; } h = Math.imul(h ^ (h >>> 15), 0x85ebca6b) >>> 0; return ((h >>> 16) ^ h) & 0xffff; }
+export const hex4 = x => x.toString(16).toUpperCase().padStart(4, '0');
+/** t = texts; alt = stored fingerprints of the previous block; returns own fingerprint of every block and whether the link to it is intact */
+export const kette = (t, alt) => { const e = t.map((x, i) => abdruck(x + '|' + hex4(alt[i]))); return e.map((x, i) => ({ alt: alt[i], eigen: x, ok: i === 0 || alt[i] === e[i - 1] })); };
+export const verkette = t => { const a = [0]; t.forEach((x, i) => a.push(abdruck(x + '|' + hex4(a[i])))); return a.slice(0, t.length); };
+
+/* ---- search tree ---- */
+export const MISCH = [4, 2, 6, 1, 3, 5, 7], SORT = [1, 2, 3, 4, 5, 6, 7];
+/** nodes { v, d (level from 1), l, r, p } in the order of insertion */
+export function suchbaum(L) { const N = []; L.forEach(v => { const k = { v, d: 1, l: null, r: null, p: null }; let q = N[0]; while (q) { const s = v < q.v ? 'l' : 'r'; k.d = q.d + 1; if (!q[s]) { q[s] = k; k.p = q; q = null; } else q = q[s]; } N.push(k); }); return N; }
+export const suchweg = (N, v) => { const w = []; let q = N[0]; while (q) { w.push(q.v); q = v === q.v ? null : v < q.v ? q.l : q.r; } return w; };
+export const lesen = q => (q ? [...lesen(q.l), q.v, ...lesen(q.r)] : []);
+
+/* ---- knapsack: 10 kg; [kg, euros] ---- */
+export const DINGE = [[6, 30], [5, 24], [5, 23], [3, 9]], MAXKG = 10;
+export const pack = m => DINGE.reduce((a, [g, w], i) => ((m >> i) & 1 ? [a[0] + g, a[1] + w] : a), [0, 0]);
+export function packGierig() { let m = 0; DINGE.map(([g, w], i) => [w / g, i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (pack(m | 1 << i)[0] <= MAXKG) m |= 1 << i; }); return m; }
+export const packBest = () => [...Array(2 ** DINGE.length).keys()].filter(m => pack(m)[0] <= MAXKG).sort((a, b) => pack(b)[1] - pack(a)[1])[0];
+
+/* ---- round trip through seven towns (units of 10 km) ---- */
+export const ORTE = [[0, 0], [2, 3], [5, 4], [8, 3], [9, 0], [6, 1], [3, 1]];
+export const strecke = r => r.reduce((s, a, i) => { const p = ORTE[a], q = ORTE[r[(i + 1) % r.length]]; return s + Math.hypot(p[0] - q[0], p[1] - q[1]); }, 0);
+export function naechster() { const r = [0], o = new Set([1, 2, 3, 4, 5, 6]); while (o.size) { const p = ORTE[r.at(-1)], n = [...o].sort((a, b) => Math.hypot(ORTE[a][0] - p[0], ORTE[a][1] - p[1]) - Math.hypot(ORTE[b][0] - p[0], ORTE[b][1] - p[1]))[0]; r.push(n); o.delete(n); } return r; }
+export function rundBest() { let b = null, l = 1e9; const los = (r, o) => { if (!o.length) { const s = strecke(r); if (s < l - 1e-9) { l = s; b = r; } return; } o.forEach(x => los([...r, x], o.filter(y => y !== x))); }; los([0], [1, 2, 3, 4, 5, 6]); return b; }
+const krz = (a, b, c, d) => { const o = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return o(a, b, c) * o(a, b, d) < -1e-9 && o(c, d, a) * o(c, d, b) < -1e-9; };
+/** pairs of legs i < j that cross */
+export function kreuzungen(r) { const n = r.length, o = []; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) if (!(i === 0 && j === n - 1) && krz(ORTE[r[i]], ORTE[r[i + 1]], ORTE[r[j]], ORTE[r[(j + 1) % n]])) o.push([i, j]); return o; }
+/** untangle the first crossing: turn the part in between round */
+export const entwirre = r => { const k = kreuzungen(r)[0]; if (!k) return r; const [i, j] = k; return [...r.slice(0, i + 1), ...r.slice(i + 1, j + 1).reverse(), ...r.slice(j + 1)]; };
+export const reisen = n => { let f = 1; for (let i = 2; i < n; i++) f *= i; return f / 2; };                       // (n − 1)! / 2

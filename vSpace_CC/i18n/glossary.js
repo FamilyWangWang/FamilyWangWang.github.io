@@ -1322,5 +1322,10 @@ window.GLOSSARY = {
   automat_info: { de: 'endlicher Automat', zh: '有限自动机', en: 'finite automaton' },
   prozessor: { de: 'Prozessor', zh: '处理器', en: 'processor' },
   bestaerkendes_lernen: { de: 'bestärkendes Lernen', zh: '强化学习', en: 'reinforcement learning' },
-  tiefenpuffer: { de: 'Tiefenpuffer', zh: '深度缓冲', en: 'depth buffer' }
+  tiefenpuffer: { de: 'Tiefenpuffer', zh: '深度缓冲', en: 'depth buffer' },
+  abtastrate: { de: 'Abtastrate', zh: '采样率', en: 'sampling rate' },
+  zweierkomplement: { de: 'Zweierkomplement', zh: '补码', en: 'two’s complement' },
+  hashwert: { de: 'Hashwert', zh: '哈希值', en: 'hash value' },
+  suchbaum: { de: 'Suchbaum', zh: '搜索树', en: 'search tree' },
+  gieriges_verfahren: { de: 'gieriges Verfahren', zh: '贪心算法', en: 'greedy method' }
 };
