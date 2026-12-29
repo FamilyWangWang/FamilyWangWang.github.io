@@ -143,6 +143,8 @@
     calcP:   { de: 'Aufgaben zum Ausrechnen mit immer neuen Zahlen und Tipps Schritt für Schritt.', zh: '要自己算出答案的题，每次数字都不同，还有一步一步的提示。', en: 'Tasks to work out, with new numbers every time and hints step by step.' },
     home:    { de: 'Versuche für zu Hause', zh: '家庭实验', en: 'Experiments at home' },
     homeP:   { de: 'Pendel, Rampe, Reaktionszeit: selbst messen und mit der Formel vergleichen.', zh: '摆、坡道、反应时间：自己动手测量，再和公式比一比。', en: 'Pendulum, ramp, reaction time: measure it yourself and compare with the formula.' },
+    comp:    { de: 'Wettbewerb: das Training', zh: '竞赛准备', en: 'Competition training' },
+    compP:   { de: 'Sechs Etappen, echte Versuche und drei Probetests mit Uhr, für die JuniorScienceOlympiade.', zh: '六个阶段、动手实验和三套限时测验，为国际初中科学奥林匹克做准备。', en: 'Six stages, real experiments and three timed papers, for the Junior Science Olympiad.' },
     report:  { de: 'Wochenbericht', zh: '学习周报', en: 'Weekly report' },
     reportP: { de: 'Was hast du diese Woche geschafft? Zum Ansehen, Drucken und Weitergeben.', zh: '这一周完成了什么？可以看、打印，也可以发给家长。', en: 'What did you get done this week? To look at, print and pass on.' },
     due1:    { de: 'Heute fällig: 1 Frage', zh: '今天该复习：1 题', en: 'Due today: 1 question' }
@@ -165,6 +167,7 @@
       card('a', { href: 'ueben.html' }, TOOLS.calc, T(TOOLS.calcP)),
       card('a', { href: 'werkstatt.html' }, TOOLS.work, T(TOOLS.workP)),
       card('a', { href: 'zuhause.html' }, TOOLS.home, T(TOOLS.homeP)),
+      card('a', { href: 'wettbewerb.html' }, TOOLS.comp, T(TOOLS.compP)),
       card('a', { href: 'bericht.html' }, TOOLS.report, T(TOOLS.reportP)));
   }
 
