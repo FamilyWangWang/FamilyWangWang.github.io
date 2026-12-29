@@ -1,0 +1,25 @@
+/* Waterweed: counting bubbles – lesson J-C11, built on mathe/idee/sims/kit3d.js (ES module).
+   keys r distance of the lamp 10 | 14 | 20 | 28 | 40 cm, lampe on/off, w water 'koch' (boiled, hardly any CO₂) | 'leit' (tap) | 'co2' (with baking soda)
+   seen '<w>:<r>' lamp on · 'dunkel:<w>'. Light I = 100·(10/r)² %, bubbles per minute = Pm·I/(I + 30), Pm 4 / 30 / 60. Model values. */
+import { T, L3, V, COL, THREE, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import { tisch, GLAS } from '../../../shared/labor3.js';
+const PM = { koch: 4, leit: 30, co2: 60 }, NAME = { koch: L3('abgekocht', '煮沸过的水', 'boiled'), leit: L3('Leitungswasser', '自来水', 'tap water'), co2: L3('mit Natron', '加小苏打', 'with baking soda') }, RR = [10, 14, 20, 28, 40], licht = r => Math.round(10000 / r / r), rate = (w, r) => Math.round(PM[w] * licht(r) / (licht(r) + 30)), R = s => (s.lampe ? rate(s.w, s.r) : 0);
+const modell = {
+  cam: [V(0.55, 0.75, 1.85), V(0.12, 0.34, 0)], schem: s => (s.achse === 'I' ? L3('Bläschen gegen Lichtstärke', '气泡数与光照强度', 'Bubbles against light intensity') : L3('Bläschen gegen Abstand der Lampe', '气泡数与灯的距离', 'Bubbles against distance of the lamp')),
+  init: { r: 20, lampe: true, w: 'leit', achse: 'r' },
+  ctl: { r: { t: 'seg', label: L3('Abstand der Lampe', '灯的距离', 'Distance of the lamp'), opts: RR.map(r => [r, r + ' cm']) }, lampe: { t: 'tog', label: L3('Lampe an', '开灯', 'Lamp on') }, w: { t: 'seg', many: true, label: L3('Wasser', '水', 'Water'), opts: Object.keys(NAME).map(x => [x, NAME[x]]) }, achse: { t: 'seg', label: L3('Waagerecht auftragen', '横轴', 'Plot horizontally'), opts: [['r', L3('Abstand', '距离', 'distance')], ['I', L3('Lichtstärke', '光照强度', 'light intensity')]] } },
+  see: s => (s.hide ? [] : [s.lampe ? s.w + ':' + s.r : 'dunkel:' + s.w, 'achse:' + s.achse]),
+  ro: s => fill(L3('{n} Bläschen pro Minute · Licht {i} %', '每分钟 {n} 个气泡 · 光照 {i} %', '{n} bubbles per minute · light {i} %'), { n: R(s), i: s.lampe ? licht(s.r) : 0 }),
+  draw(s, g) { const I = s.achse === 'I', a = g.axes({ x0: 0, x1: I ? 108 : 44, y0: 0, y1: 52, xs: I ? [0, 25, 50, 75, 100] : [0, 10, 20, 30, 40], ys: [0, 10, 20, 30, 40, 50], xl: I ? T(L3('Licht in %', '光照 %', 'light in %')) : T(L3('Abstand in cm', '距离 cm', 'distance in cm')), yl: T(L3('Bläschen/min', '气泡/分', 'bubbles/min')) }); if (s.hide) return; const C = { koch: COL.grey, leit: COL.blue, co2: COL.green }; Object.keys(PM).forEach(w => { const p = RR.filter(r => s.seen.includes(w + ':' + r)).map(r => [I ? licht(r) : r, rate(w, r)]).sort((x, y) => x[0] - y[0]); if (p.length > 1) g.path(p.map(([x, y]) => [a.X(x), a.Y(y)]), 'stroke:' + C[w] + ';stroke-width:1.5'); p.forEach(([x, y]) => a.dot(x, y, C[w], 3.5)); }); if (s.lampe) a.dot(I ? licht(s.r) : s.r, R(s), COL.red, 4.5); },
+  build(s, k) {
+    tisch(k, 2.0, 0.95); const Rb = 0.17, Hb = 0.62, x0 = -0.3; const wm = k.glass(0x9fd0e2, 0.35); wm.side = THREE.FrontSide; k.cyl(Rb - 0.006, 0.54, wm, x0, 0.285, 0, 40).renderOrder = 2; k.cyl(Rb, 0.012, k.glass(GLAS, 0.5), x0, 0.012, 0, 40); k.add(new THREE.CylinderGeometry(Rb, Rb, Hb, 40, 1, true), k.glass(GLAS, 0.25), x0, Hb / 2 + 0.01, 0).renderOrder = 5;
+    k.tube([V(x0 - 0.02, 0.44, 0), V(x0 + 0.02, 0.3, 0.02), V(x0 - 0.01, 0.16, 0), V(x0 + 0.01, 0.05, 0)], 0.009, 0x5f9a3f); for (let q = 0; q < 11; q++) for (let j = 0; j < 4; j++) { const y = 0.08 + q * 0.034, a = j * Math.PI / 2 + q * 0.7, b = k.ball(0.04, 0x3f8f34, x0 + Math.cos(a) * 0.045, y, Math.sin(a) * 0.045); b.scale.set(1, 0.16, 0.34); b.rotation.set(0, -a, 0.35); }
+    const xl = x0 + Rb + s.r * 0.021; k.box(1.05, 0.006, 0.05, 0xf3e6b8, x0 + Rb + 0.5, 0.008, 0.3); for (let i = 0; i <= 5; i++) { k.box(0.004, 0.008, 0.05, 0x26303a, x0 + Rb + i * 0.21, 0.011, 0.3); if (i % 2 === 0) k.label(V(x0 + Rb + i * 0.21, 0.01, 0.4), i * 10 + ' cm'); }
+    k.cyl(0.09, 0.03, 0x33414a, xl + 0.09, 0.016, 0, 32); k.rod(V(xl + 0.09, 0.02, 0), V(xl + 0.09, 0.36, 0), 0.014, 0x59626a); const sch = k.add(new THREE.ConeGeometry(0.1, 0.16, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x33414a, side: THREE.DoubleSide }), xl + 0.06, 0.38, 0); sch.rotation.z = -Math.PI / 2 + Math.PI; const bi = k.ball(0.05, s.lampe ? new THREE.MeshBasicMaterial({ color: 0xfff0a8 }) : 0x9aa3a8, xl + 0.01, 0.38, 0); bi.castShadow = false;
+    if (s.lampe) { const L = xl - 0.03 - (x0 + Rb), kg = k.add(new THREE.CylinderGeometry(0.16, 0.07, Math.max(0.05, L), 24, 1, true), k.glass(0xffe37a, 0.16), x0 + Rb + L / 2, 0.36, 0, false); kg.rotation.z = Math.PI / 2; kg.renderOrder = 6; } k.label(V(x0, 0.7, 0), T(NAME[s.w]));
+    const bl = []; for (let i = 0; i < 8; i++) bl.push([k.ball(0.011, k.glass(0xffffff, 0.95), 0, 0, 0), i]); bl.forEach(([b]) => { b.renderOrder = 4; }); return { bl, t: 0, x0 };
+  },
+  frame(s, dt, f) { f.t += Math.min(dt, 0.05); const r = s.hide ? 0 : R(s) / 60, L = 1.1; f.bl.forEach(([b, i]) => { const per = 8 / Math.max(r, 0.001), q = (f.t + i * per / 8) % per; b.visible = r > 0 && q < L; b.position.set(f.x0 - 0.02 + Math.sin(q * 9 + i) * 0.008, 0.45 + q / L * 0.1, 0); }); }
+};
+window.Sims = window.Sims || {};
+window.Sims.wasserpest3d = makeSim({ modell });

@@ -53,7 +53,7 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Zellen', '细胞', 'Cells', 'L-B01 L-B02 L-B03'],
       ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
-      ['Pflanzen', '植物', 'Plants', 'J-B12 J-B01 J-B18'],
+      ['Pflanzen', '植物', 'Plants', 'J-B12 J-B01 J-B18 J-B19'],
       ['Insekten, Spinnen, Fische, Vögel', '昆虫、蜘蛛、鱼、鸟', 'Insects, spiders, fish, birds', 'J-B03 J-B13 J-B04 J-B05 J-B09 J-B17'],
       ['Leben im Watt und im Winter', '滩涂与冬天里的生命', 'Life in the tidal flats and in winter', 'J-B11 J-B14'],
       ['Dinosaurier und Fossilien', '恐龙与化石', 'Dinosaurs and fossils', 'J-B06 J-B07']
@@ -145,12 +145,12 @@ window.VSPACE_PATHS = {
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],
       ['Moleküle', '分子', 'Molecules', 'B-C02 B-C03 B-C04'],
-      ['Stoffmenge und Mol', '物质的量与摩尔', 'Amount of substance and mole', 'R-C01 R-C04 R-C05', 'R-C06 R-C07 R-C12 R-C08 R-C09 R-C10 R-C11 R-C13'],
+      ['Stoffmenge und Mol', '物质的量与摩尔', 'Amount of substance and mole', 'R-C01 R-C04 R-C05', 'R-C06 R-C07 R-C12 R-C08 R-C09 R-C10 R-C11 R-C13 T-C11'],
       ['Redoxreaktionen', '氧化还原反应', 'Redox reactions', 'Z-C05 Z-C01 Z-C09 Z-C02', 'Z-C08 Z-C07'],
-      ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03 T-C10']
+      ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03 T-C10 T-C12']
     ],
     biologie: [
-      ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01 L-C09'],
+      ['Stofftransport und Enzyme', '细胞的物质运输与酶', 'Transport in cells and enzymes', 'L-C01 L-C09 L-C10', 'L-C12 L-C11'],
       ['Blut', '血液', 'Blood', 'Y-C01 Y-C12 Y-C10'],
       ['Immunsystem und Epidemien', '免疫系统与流行病', 'Immune system and epidemics', 'Y-C03 J-C03 Y-C14 Y-C13 J-C10'],
       ['Bakterien und Viren', '细菌与病毒', 'Bacteria and viruses', 'L-C07 L-C08'],
@@ -158,7 +158,7 @@ window.VSPACE_PATHS = {
       ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C11 Y-C06'],
       ['Muskeln und Knochen', '肌肉与骨骼', 'Muscles and bone', 'Y-C07 Y-C15'],
       ['Schwangerschaft', '怀孕', 'Pregnancy', 'Y-C09'],
-      ['Pflanzen: Licht und Wasser', '植物：光与水', 'Plants: light and water', 'J-C04 J-C08'],
+      ['Pflanzen: Licht und Wasser', '植物：光与水', 'Plants: light and water', 'J-C04 J-C08 J-C11'],
       ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01 J-C06 J-C07', 'J-C09']
     ],
     geografie: [
@@ -199,7 +199,7 @@ window.VSPACE_PATHS = {
       ['Koordinaten im Raum', '空间坐标', 'Coordinates in space', 'V-C01']
     ],
     chemie: [
-      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03', 'H-C05 H-C04 H-C06'],
+      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03 H-C07', 'H-C05 H-C04 H-C06 T-B12'],
       ['Batterien und Elektrolyse', '电池与电解', 'Batteries and electrolysis', 'Z-C03 Z-C04', 'Z-C06'],
       ['Schnelle und langsame Reaktionen', '快反应与慢反应', 'Fast and slow reactions', 'R-C02 R-C03', 'T-C09'],
       ['Organische Chemie: der Einstieg', '有机化学入门', 'Organic chemistry: first steps', 'B-C05 C-C01 C-C02 C-C03 C-C04 C-C06 C-C09', 'C-C08 C-C07 C-C10']
