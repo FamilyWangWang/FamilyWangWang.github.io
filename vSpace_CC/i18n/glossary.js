@@ -1420,5 +1420,11 @@ window.GLOSSARY = {
   hamming_abstand: { de: 'Hamming-Abstand', zh: '汉明距离', en: 'Hamming distance' },
   fehlerflaeche: { de: 'Fehlerfläche', zh: '误差曲面', en: 'error surface' },
   lernrate: { de: 'Lernrate', zh: '学习率', en: 'learning rate' },
-  qubit: { de: 'Qubit', zh: '量子比特', en: 'qubit' }
+  qubit: { de: 'Qubit', zh: '量子比特', en: 'qubit' },
+  roentgenstrahlung: { de: 'Röntgenstrahlung', zh: 'X 射线', en: 'X-rays' },
+  aufmerksamkeit_ki: { de: 'Aufmerksamkeit (KI)', zh: '注意力机制', en: 'attention (AI)' },
+  raytracing: { de: 'Raytracing', zh: '光线追踪', en: 'ray tracing' },
+  octree: { de: 'Octree', zh: '八叉树', en: 'octree' },
+  computertomograf: { de: 'Computertomograf', zh: '计算机断层扫描仪', en: 'CT scanner' },
+  stuetzvektor: { de: 'Stützvektor', zh: '支持向量', en: 'support vector' }
 };

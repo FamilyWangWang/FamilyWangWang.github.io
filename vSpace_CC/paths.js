@@ -226,7 +226,8 @@ window.VSPACE_PATHS = {
       ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02 L-D06 L-D05 L-D10']
     ],
     informatik: [
-      ['Grenzen und Codes', '极限与编码', 'Limits and codes', 'IN-D01 IN-D03']
+      ['Grenzen und Codes', '极限与编码', 'Limits and codes', 'IN-D01 IN-D03 IN-D04'],
+      ['Computergrafik', '计算机图形学', 'Computer graphics', 'IR-D04']
     ]
   },
   12: {
@@ -257,7 +258,8 @@ window.VSPACE_PATHS = {
       ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D04 Y-D02 Y-D05']
     ],
     informatik: [
-      ['Schlüssel und lernende Maschinen', '密钥与会学习的机器', 'Keys and learning machines', 'IN-D02 IR-D01']
+      ['Schlüssel und lernende Maschinen', '密钥与会学习的机器', 'Keys and learning machines', 'IN-D02 IR-D01 IR-D05 IR-D03'],
+      ['Bilder aus Messwerten', '从测量值到图像', 'Pictures from measurements', 'IN-D05']
     ]
   },
   13: {

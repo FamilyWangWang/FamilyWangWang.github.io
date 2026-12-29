@@ -34,7 +34,9 @@
         ['C11', 'Das billigste Netz: Kabel für sieben Dörfer', '最便宜的网络：给七个村庄铺电缆', 'The cheapest network: cables for seven villages', { status: 'ready', deep: true, pre: ['IN-C09'] }],
         ['D01', 'Die Turingmaschine: der einfachste Computer', '图灵机：最简单的计算机', 'The Turing machine: the simplest computer', { status: 'ready', deep: true, pre: ['IR-B03'] }],
         ['D02', 'Ein Geheimnis vor aller Ohren vereinbaren', '当着所有人约定一个秘密', 'Agreeing on a secret in front of everybody', { status: 'ready', deep: true, pre: ['IN-C01'] }],
-        ['D03', 'Der Würfel, der Fehler repariert', '会修复错误的立方体', 'The cube that repairs errors', { status: 'ready', deep: true, pre: ['IN-B05'] }]
+        ['D03', 'Der Würfel, der Fehler repariert', '会修复错误的立方体', 'The cube that repairs errors', { status: 'ready', deep: true, pre: ['IN-B05'] }],
+        ['D04', 'Der Octree: Kästen in Kästen', '八叉树：盒子里的盒子', 'The octree: boxes in boxes', { status: 'ready', deep: true, pre: ['IN-C08'] }],
+        ['D05', 'Ein Bild aus Schatten: der Computertomograf', '用影子拼出图像：计算机断层扫描', 'A picture from shadows: the CT scanner', { status: 'ready', deep: true, pre: ['IR-C10'] }]
       ]
     },
     {
@@ -60,7 +62,10 @@
         ['C10', 'Bildfilter: neun Zahlen werden eine', '图像滤镜：九个数变成一个', 'Picture filters: nine numbers become one', { status: 'ready', deep: true, pre: ['IN-B04'] }],
         ['C11', 'Wie ein Computer Wörter versteht und Sätze schreibt', '计算机怎样理解词语、写出句子', 'How a computer understands words and writes sentences', { status: 'ready', deep: true, pre: ['IR-C02'] }],
         ['D01', 'Bergab lernen: der Gradientenabstieg', '下山式学习：梯度下降', 'Learning downhill: gradient descent', { status: 'ready', deep: true, pre: ['IR-C02'] }],
-        ['D02', 'Qubits: Rechnen mit Pfeilen', '量子比特：用箭头计算', 'Qubits: calculating with arrows', { status: 'ready', deep: true, pre: ['IR-C01'] }]
+        ['D02', 'Qubits: Rechnen mit Pfeilen', '量子比特：用箭头计算', 'Qubits: calculating with arrows', { status: 'ready', deep: true, pre: ['IR-C01'] }],
+        ['D03', 'Aufmerksamkeit: worauf achtet eine Sprach-KI?', '注意力：语言人工智能在注意什么？', 'Attention: what does a language AI look at?', { status: 'ready', deep: true, pre: ['IR-C11'] }],
+        ['D04', 'Raytracing: Bilder aus Lichtstrahlen', '光线追踪：用光线画图', 'Ray tracing: pictures made of light rays', { status: 'ready', deep: true, pre: ['IR-C06'] }],
+        ['D05', 'Eine Dimension mehr: trennen durch Anheben', '多一个维度：抬高就能分开', 'One more dimension: separating by lifting', { status: 'ready', deep: true, pre: ['IR-C02'] }]
       ]
     }
   ]
