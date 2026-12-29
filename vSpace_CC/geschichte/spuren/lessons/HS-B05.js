@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'bild', was: 'rund', locked: ['was'] },
       text: {
-        de: '1999 gruben zwei Raubgräber auf dem **Mittelberg** bei Nebra in Sachsen-Anhalt eine Bronzescheibe mit Goldblech aus und verkauften sie. 2002 stellte die Polizei sie sicher. Heute liegt sie im Museum in **Halle**.\n\nDie meisten Fachleute datieren sie auf etwa **1800 bis 1600 v. Chr.** Damit ist sie eine der ältesten bekannten Darstellungen des Himmels mit erkennbaren Himmelskörpern. Was genau zeigt sie?',
-        zh: '1999 年，两名盗掘者在德国萨克森-安哈尔特州内布拉附近的**米特尔山**上，挖出一块镶着金片的青铜圆盘，把它卖掉了。2002 年，警方将它追回。今天它陈列在**哈雷**的博物馆里。\n\n多数专家认为它制作于约**公元前 1800～前 1600 年**，是已知最古老的、能认出天体的天空图像之一。它画的究竟是什么？',
-        en: 'In 1999 two looters dug up a bronze disc with sheet gold on the **Mittelberg** near Nebra in Saxony-Anhalt, Germany, and sold it. In 2002 the police secured it. Today it is in the museum in **Halle**.\n\nMost experts date it to about **1800 to 1600 BC**. This makes it one of the oldest known pictures of the sky with recognisable celestial bodies. What exactly does it show?'
+        de: '1999 gruben zwei Raubgräber auf dem **Mittelberg** bei Nebra in Sachsen-Anhalt eine Bronzescheibe mit Goldblech aus und verkauften sie. 2002 stellte die Polizei sie in Basel in der Schweiz sicher. Heute liegt sie im Museum in **Halle**.\n\nDie meisten Fachleute datieren sie auf etwa **1800 bis 1600 v. Chr.** Damit ist sie eine der ältesten bekannten Darstellungen des Himmels mit erkennbaren Himmelskörpern. Was genau zeigt sie?',
+        zh: '1999 年，两名盗掘者在德国萨克森-安哈尔特州内布拉附近的**米特尔山**上，挖出一块镶着金片的青铜圆盘，把它卖掉了。2002 年，警方在瑞士巴塞尔将它追回。今天它陈列在**哈雷**的博物馆里。\n\n多数专家认为它制作于约**公元前 1800～前 1600 年**，是已知最古老的、能认出天体的天空图像之一。它画的究竟是什么？',
+        en: 'In 1999 two looters dug up a bronze disc with sheet gold on the **Mittelberg** near Nebra in Saxony-Anhalt, Germany, and sold it. In 2002 the police secured it in Basel in Switzerland. Today it is in the museum in **Halle**.\n\nMost experts date it to about **1800 to 1600 BC**. This makes it one of the oldest known pictures of the sky with recognisable celestial bodies. What exactly does it show?'
       }
     },
     {
@@ -60,9 +60,9 @@ Lab.lesson({
       text: { de: 'Vergleiche **alle vier** Orte.', zh: '比较**四个**地点。', en: 'Compare **all four** places.' },
       goal: s => ['30', '40', '51', '60'].every(x => s.seen.includes('w:' + x)),
       done: {
-        de: '56°, 64°, 81°, 108°. Je weiter nördlich, desto weiter wandert der Sonnenuntergang. Der Winkel von 82° passt nur zu einem schmalen Streifen, in dem auch der Fundort liegt. Das spricht dafür, dass die Bögen **dort in der Gegend** entstanden. Der kleine Unterschied zwischen 81° und 82° kommt daher, dass die Luft das Sonnenlicht ein wenig biegt und die alten Handwerker nicht auf ein Grad genau maßen.',
-        zh: '56°、64°、81°、108°。越往北，日落点移动得越远。82° 只符合一条狭窄的纬度带，出土地点正在其中。这说明，这些弧很可能是**在当地**做的。81° 与 82° 的小差别，是因为空气会让阳光略微弯曲，而且古代工匠也不会精确到一度。',
-        en: '56°, 64°, 81°, 108°. The further north, the further the sunset wanders. The angle of 82° fits only a narrow strip in which the place of discovery lies too. This suggests that the arcs were made **in that region**. The small difference between 81° and 82° arises because the air bends the sunlight a little and the old craftspeople did not measure to within one degree.'
+        de: '56°, 64°, 81°, 108°. Je weiter nördlich, desto weiter wandert der Sonnenuntergang. Der Winkel von 82° passt nur zu einem schmalen Streifen, in dem auch der Fundort liegt. Einige Fachleute schließen daraus, dass die Bögen den Lauf der Sonne **in dieser Gegend** zeigen. Andere bezweifeln das: Ein passender Winkel allein ist noch kein Beweis, er kann auch Zufall sein.',
+        zh: '56°、64°、81°、108°。越往北，日落点移动得越远。82° 只符合一条狭窄的纬度带，出土地点正在其中。一些专家由此推断，这些弧表示的是太阳**在这一带**的运行。另一些专家表示怀疑：仅仅角度吻合还不算证明，也可能是巧合。',
+        en: '56°, 64°, 81°, 108°. The further north, the further the sunset wanders. The angle of 82° fits only a narrow strip in which the place of discovery lies too. Some experts conclude that the arcs show the course of the Sun **in this region**. Others doubt it: a matching angle alone is not yet a proof, it can also be chance.'
       }
     },
     {
