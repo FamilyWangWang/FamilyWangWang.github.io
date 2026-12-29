@@ -51,10 +51,10 @@ window.VSPACE_PATHS = {
       ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13']
     ],
     biologie: [
-      ['Zellen', '细胞', 'Cells', 'L-B01 L-B02'],
+      ['Zellen', '细胞', 'Cells', 'L-B01 L-B02 L-B03'],
       ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
       ['Pflanzen', '植物', 'Plants', 'J-B12 J-B01'],
-      ['Insekten, Spinnen, Fische, Vögel', '昆虫、蜘蛛、鱼、鸟', 'Insects, spiders, fish, birds', 'J-B03 J-B13 J-B04 J-B05 J-B09'],
+      ['Insekten, Spinnen, Fische, Vögel', '昆虫、蜘蛛、鱼、鸟', 'Insects, spiders, fish, birds', 'J-B03 J-B13 J-B04 J-B05 J-B09 J-B17'],
       ['Leben im Watt und im Winter', '滩涂与冬天里的生命', 'Life in the tidal flats and in winter', 'J-B11 J-B14'],
       ['Dinosaurier und Fossilien', '恐龙与化石', 'Dinosaurs and fossils', 'J-B06 J-B07']
     ],
@@ -96,7 +96,7 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Atmung und Herz', '呼吸与心脏', 'Breathing and the heart', 'Y-B01 Y-B02'],
-      ['Verdauung', '消化', 'Digestion', 'Y-B09 Y-B04'],
+      ['Verdauung', '消化', 'Digestion', 'Y-B09 Y-B04 Y-B10'],
       ['Haut und Auge', '皮肤与眼睛', 'Skin and eye', 'Y-B07 Y-B08'],
       ['Blatt, Wald und Pilze', '叶子、森林与蘑菇', 'Leaf, forest and mushrooms', 'J-B02 J-B08 J-B10'],
       ['Frösche und Ameisen', '青蛙与蚂蚁', 'Frogs and ants', 'J-B15 J-B16']
@@ -128,10 +128,10 @@ window.VSPACE_PATHS = {
       ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C28 M-C04', 'M-C19 M-C17 M-C12 M-C21 M-C14'],
       ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C13 M-C15'],
       ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27'],
-      ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05'],
+      ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05 O-C06 O-C07'],
       ['Jahreszeiten und Sternhimmel', '四季与星空', 'Seasons and the night sky', 'U-C01 U-C02', 'U-C03 U-C05 U-C04'],
       ['Sterne und Milchstraße', '恒星与银河', 'Stars and the Milky Way', 'U-C08 U-C07', 'U-C06 U-C09'],
-      ['Messungen auswerten', '分析测量结果', 'Evaluating measurements', 'EX-C01 EX-C02']
+      ['Messungen auswerten', '分析测量结果', 'Evaluating measurements', 'EX-C01 EX-C02', 'M-C29']
     ],
     mathe: [
       ['Potenzen und Wurzeln', '幂与根号', 'Powers and roots', 'I-C10 I-C01', 'I-C12 I-C11'],
@@ -145,9 +145,9 @@ window.VSPACE_PATHS = {
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],
       ['Moleküle', '分子', 'Molecules', 'B-C02 B-C03 B-C04'],
-      ['Stoffmenge und Mol', '物质的量与摩尔', 'Amount of substance and mole', 'R-C01 R-C04 R-C05', 'R-C06 R-C07 R-C12 R-C08 R-C09 R-C10 R-C11'],
+      ['Stoffmenge und Mol', '物质的量与摩尔', 'Amount of substance and mole', 'R-C01 R-C04 R-C05', 'R-C06 R-C07 R-C12 R-C08 R-C09 R-C10 R-C11 R-C13'],
       ['Redoxreaktionen', '氧化还原反应', 'Redox reactions', 'Z-C05 Z-C01 Z-C09 Z-C02', 'Z-C08 Z-C07'],
-      ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03']
+      ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03 T-C10']
     ],
     biologie: [
       ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
@@ -199,7 +199,7 @@ window.VSPACE_PATHS = {
       ['Koordinaten im Raum', '空间坐标', 'Coordinates in space', 'V-C01']
     ],
     chemie: [
-      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03', 'H-C05 H-C04'],
+      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03', 'H-C05 H-C04 H-C06'],
       ['Batterien und Elektrolyse', '电池与电解', 'Batteries and electrolysis', 'Z-C03 Z-C04', 'Z-C06'],
       ['Schnelle und langsame Reaktionen', '快反应与慢反应', 'Fast and slow reactions', 'R-C02 R-C03', 'T-C09'],
       ['Organische Chemie: der Einstieg', '有机化学入门', 'Organic chemistry: first steps', 'B-C05 C-C01 C-C02 C-C03 C-C04 C-C06 C-C09', 'C-C08 C-C07 C-C10']

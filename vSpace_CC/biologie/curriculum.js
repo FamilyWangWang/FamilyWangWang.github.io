@@ -15,6 +15,7 @@
       lessons: [
         ['B01', 'Die Zelle: Tier und Pflanze', '细胞：动物与植物', 'The cell: animal and plant', { status: 'ready', deep: true }],
         ['B02', 'Einzeller: ein ganzes Leben in einer Zelle', '单细胞生物：一个细胞就是一条生命', 'Single-celled organisms: a whole life in one cell', { status: 'ready', deep: true, pre: ['L-B01'] }],
+        ['B03', 'Mikroskopieren: scharf stellen, finden, messen', '使用显微镜：调焦、寻找、测量', 'Using a microscope: focusing, finding, measuring', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['C01', 'Osmose: Zwiebelzellen im Salzwasser', '渗透作用：盐水中的洋葱细胞', 'Osmosis: onion cells in salt water', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['C02', 'DNA: der Bauplan in der Doppelhelix', 'DNA：双螺旋里的蓝图', 'DNA: the blueprint in the double helix', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['C03', 'Mitose: Aus einer Zelle werden zwei', '有丝分裂：一个细胞变成两个', 'Mitosis: one cell becomes two', { status: 'ready', deep: true, pre: ['L-C02'] }],
@@ -52,6 +53,7 @@
         ['B07', 'Die Haut: Schutz, Fühler und Klimaanlage', '皮肤：保护层、感受器和空调', 'The skin: shield, sensor and air conditioning', { status: 'ready', deep: true }],
         ['B08', 'Das Auge: Pupille und blinder Fleck', '眼睛：瞳孔与盲点', 'The eye: pupil and blind spot', { status: 'ready', deep: true }],
         ['B09', 'Schlucken und Magen: eine Kreuzung mit Klappe', '吞咽与胃：带盖子的路口', 'Swallowing and stomach: a crossing with a lid', { status: 'ready', deep: true }],
+        ['B10', 'Was steckt im Essen? Vier Nachweise', '食物里有什么？四种检验方法', 'What is in our food? Four tests', { status: 'ready', deep: true }],
         ['C01', 'Blutgruppen: Wer darf wem spenden?', '血型：谁能给谁输血？', 'Blood groups: who can donate to whom?', { status: 'ready', deep: true, pre: ['Y-B02'] }],
         ['C02', 'Reflexe: schneller als das Denken', '反射：比思考还快', 'Reflexes: faster than thinking', { status: 'ready', deep: true }],
         ['C03', 'Impfen: Wie der Körper sich erinnert', '接种疫苗：身体怎样记住病毒', 'Vaccination: how the body remembers', { status: 'ready', deep: true, pre: ['Y-C01'] }],
@@ -97,6 +99,7 @@
         ['B14', 'Winterschlaf: Der Igel spart Energie', '冬眠：刺猬怎样节省能量', 'Hibernation: the hedgehog saves energy', { status: 'ready', deep: true }],
         ['B15', 'Vom Ei zum Frosch', '从卵到青蛙', 'From egg to frog', { status: 'ready', deep: true }],
         ['B16', 'Die Ameisenstraße: ein Weg ohne Chef', '蚂蚁之路：没有指挥的路线', 'The ant trail: a route without a boss', { status: 'ready', deep: true }],
+        ['B17', 'Wer ist das? Tiere bestimmen mit einem Schlüssel', '这是谁？用检索表鉴定动物', 'Who is this? Identifying animals with a key', { status: 'ready', deep: true }],
         ['C01', 'Energiepyramide: Warum gibt es so wenige Störche?', '能量金字塔：鹳为什么这么少？', 'The energy pyramid: why are there so few storks?', { status: 'ready', deep: true, pre: ['J-B02'] }],
         ['C02', 'Natürliche Auslese: der Birkenspanner', '自然选择：桦尺蛾', 'Natural selection: the peppered moth', { status: 'ready', deep: true }],
         ['C03', 'Epidemie: Wie eine Krankheit sich ausbreitet', '流行病：疾病怎样传播', 'Epidemic: how a disease spreads', { status: 'ready', deep: true, pre: ['Y-C03'] }],
