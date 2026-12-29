@@ -18,6 +18,7 @@
         ['B02', 'Der Balken: Warum sind Träger wie ein I geformt?', '梁：钢梁为什么像字母 I？', 'The beam: why are girders shaped like an I?', { status: 'ready', deep: true, pre: ['TB-B01'] }],
         ['B03', 'Der Turmkran: Warum kippt er nicht um?', '塔吊：为什么不会倒？', 'The tower crane: why does it not tip over?', { status: 'ready', deep: true, pre: ['M-B01'] }],
         ['B04', 'Die Tunnelbohrmaschine: ein Wurm, der sein Rohr mitbaut', '盾构机：边走边造管道的虫子', 'The tunnel boring machine: a worm that builds its own tube', { status: 'ready', deep: true }],
+        ['B05', 'Die Papierbrücke: Ein Blatt trägt mehr, wenn du es faltest', '纸桥：折一折，一张纸就能承重', 'The paper bridge: a sheet carries more when folded', { status: 'ready', deep: true, pre: ['TB-B02'] }],
         ['C01', 'Der Bogen: Steine, die sich selbst halten', '石拱：自己站住的石块', 'The arch: stones that hold themselves up', { status: 'ready', deep: true }],
         ['C02', 'Die Hängebrücke: alles hängt am Seil', '悬索桥：全靠一根缆', 'The suspension bridge: everything hangs on a cable', { status: 'ready', deep: true, pre: ['TB-C01'] }],
         ['C03', 'Hochhaus im Erdbeben', '地震中的高楼', 'High-rise in an earthquake', { status: 'ready', deep: true }],

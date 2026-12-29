@@ -33,7 +33,7 @@ window.VSPACE_PATHS = {
     physik: [
       ['Schatten, Spiegel, Brechung', '影子、镜子与折射', 'Shadows, mirrors, refraction', 'O-B01 O-B02 O-B03 O-B04 O-B05', 'O-B09 O-B13 O-B11 O-B12 O-B10'],
       ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08'],
-      ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04'],
+      ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04 S-B05'],
       ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07', 'E-B11'],
       ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03'],
       ['Raumfahrt, Kometen, Sonne', '航天、彗星与太阳', 'Space flight, comets, Sun', 'U-B06 U-B07 U-B08 U-B09'],
@@ -47,13 +47,13 @@ window.VSPACE_PATHS = {
       ['Daten und Wahrscheinlichkeit', '数据与概率', 'Data and probability', 'P-B07 P-B01 P-B02', 'P-B08']
     ],
     chemie: [
-      ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02', 'T-B04 T-B09 T-B07 T-B05 T-B08'],
-      ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13']
+      ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02 T-B10', 'T-B04 T-B09 T-B07 T-B05 T-B08 T-B11'],
+      ['Luft und Verbrennung', '空气与燃烧', 'Air and combustion', 'T-B03 R-B01 R-B12 R-B04 R-B13', 'R-B14']
     ],
     biologie: [
       ['Zellen', '细胞', 'Cells', 'L-B01 L-B02 L-B03'],
       ['Knochen, Gelenke, Zähne', '骨骼、关节与牙齿', 'Bones, joints, teeth', 'Y-B03 Y-B05 Y-B06'],
-      ['Pflanzen', '植物', 'Plants', 'J-B12 J-B01'],
+      ['Pflanzen', '植物', 'Plants', 'J-B12 J-B01 J-B18'],
       ['Insekten, Spinnen, Fische, Vögel', '昆虫、蜘蛛、鱼、鸟', 'Insects, spiders, fish, birds', 'J-B03 J-B13 J-B04 J-B05 J-B09 J-B17'],
       ['Leben im Watt und im Winter', '滩涂与冬天里的生命', 'Life in the tidal flats and in winter', 'J-B11 J-B14'],
       ['Dinosaurier und Fossilien', '恐龙与化石', 'Dinosaurs and fossils', 'J-B06 J-B07']
@@ -79,7 +79,7 @@ window.VSPACE_PATHS = {
       ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08'],
       ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B15 M-B13 M-B11'],
       ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
-      ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04', 'W-B05'],
+      ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04 W-B06', 'W-B05 M-B17'],
       ['Messfehler und Diagramme', '测量误差与图表', 'Errors and diagrams', 'EX-B03 EX-B04']
     ],
     mathe: [
@@ -113,7 +113,7 @@ window.VSPACE_PATHS = {
       ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IR-B01 IR-B03 IR-B04']
     ],
     technik: [
-      ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06'],
+      ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06 TB-B05'],
       ['Bagger, Segel, Tunnel', '挖掘机、帆船与隧道', 'Excavator, sail, tunnel', 'TM-B07 TM-B08 TB-B04'],
       ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03']
     ],
@@ -150,7 +150,7 @@ window.VSPACE_PATHS = {
       ['Stoffe nachweisen', '检验物质', 'Identifying substances', 'T-C04 T-C01', 'T-C05 T-C06 T-C07 T-C08 T-C03 T-C10']
     ],
     biologie: [
-      ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01'],
+      ['Stofftransport in der Zelle', '细胞的物质运输', 'Transport in cells', 'L-C01 L-C09'],
       ['Blut', '血液', 'Blood', 'Y-C01 Y-C12 Y-C10'],
       ['Immunsystem und Epidemien', '免疫系统与流行病', 'Immune system and epidemics', 'Y-C03 J-C03 Y-C14 Y-C13 J-C10'],
       ['Bakterien und Viren', '细菌与病毒', 'Bacteria and viruses', 'L-C07 L-C08'],
