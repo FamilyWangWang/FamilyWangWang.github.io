@@ -67,6 +67,9 @@ window.VSPACE_PATHS = {
     ],
     technik: [
       ['Schloss und Schlüssel', '锁与钥匙', 'Lock and key', 'TM-B01']
+    ],
+    geschichte: [
+      ['Pyramide, Burg und Buchdruck', '金字塔、城堡与印刷', 'Pyramid, castle and printing', 'HA-B03 HA-B01 HT-B01']
     ]
   },
   8: {
@@ -111,6 +114,9 @@ window.VSPACE_PATHS = {
       ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06'],
       ['Bagger, Segel, Tunnel', '挖掘机、帆船与隧道', 'Excavator, sail, tunnel', 'TM-B07 TM-B08 TB-B04'],
       ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03']
+    ],
+    geschichte: [
+      ['Rom und Griechenland', '罗马与希腊', 'Rome and Greece', 'HA-B02 HA-B04 HT-B02']
     ]
   },
   9: {

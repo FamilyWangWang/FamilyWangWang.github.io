@@ -148,6 +148,24 @@ window.VSPACE = {
       teaser: { de: 'Fachwerk, Bogen, Türschloss, 3D-Druck, Differential, Pendeluhr und Dampfmaschine – {n} Versuche',
                 zh: '桁架、石拱、门锁、3D 打印、差速器、摆钟和蒸汽机——{n} 个实验',
                 en: 'Truss, arch, door lock, 3D printing, differential, pendulum clock and steam engine – {n} experiments' }
+    },
+    {
+      id: 'geschichte', dir: 'geschichte', status: 'ready',
+      name: { de: 'Geschichte', zh: '历史', en: 'History' },
+      lab: { de: 'Geschichts-Labor', zh: '历史实验室', en: 'History Lab' },
+      hero: {
+        eyebrow: { de: 'Geschichte · Klasse 7–10', zh: '历史 · 7–10 年级', en: 'History · Years 7–10' },
+        a: { de: 'Nachbauen,', zh: '重建一遍，', en: 'Rebuild it' },
+        b: { de: 'wie sie es machten.', zh: '看他们怎样做到。', en: 'and see how they did it.' },
+        lede: { de: 'Eine Burg verteidigen, Wasser über ein Tal führen, ein Wort aus Blei setzen – {n} Versuche in 3D mit Fragen, die man nachrechnen kann.',
+                zh: '守一座城堡，把水引过山谷，用铅字排一个词——{n} 个 3D 实验，全是可以算出来的历史问题。',
+                en: 'Defend a castle, lead water across a valley, set a word in lead – {n} experiments in 3D with questions that can be worked out.' }
+      },
+      figure: { img: 'geschichte/img/hero.jpg', lesson: 'HA-B02',
+                caption: { de: 'Abb. 1 — Ein Aquädukt über dem Tal', zh: '图 1 — 跨过山谷的水道桥', en: 'Fig. 1 — An aqueduct across the valley' } },
+      teaser: { de: 'Burg, Aquädukt, Pyramide, Limes, Buchdruck und Triere – {n} Versuche',
+                zh: '城堡、罗马水道、金字塔、界墙、活字印刷和三列桨战船——{n} 个实验',
+                en: 'Castle, aqueduct, pyramid, Limes, printing and trireme – {n} experiments' }
     }
   ]
 };
