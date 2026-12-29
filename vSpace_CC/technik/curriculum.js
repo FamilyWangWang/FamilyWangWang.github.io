@@ -44,6 +44,22 @@
         ['C06', 'Das Strahltriebwerk: saugen, pressen, brennen, blasen', '喷气发动机：吸气、压缩、燃烧、喷出', 'The jet engine: suck, squeeze, burn, blow', { status: 'ready', deep: true, pre: ['TM-C03'] }],
         ['C07', 'Raketenstufen: Ballast abwerfen', '多级火箭：扔掉包袱', 'Rocket stages: dropping dead weight', { status: 'ready', deep: true }]
       ]
+    },
+    {
+      id: 'geraete', prefix: 'TG', dir: 'geraete', color: '#2f7a72', icon: 'chip',
+      name: { de: 'Geräte im Alltag', zh: '身边的设备', en: 'Everyday devices' },
+      desc: { de: 'Dem Touchscreen, dem Spülkasten, der Satellitennavigation und dem Induktionsfeld auf die Schliche kommen.',
+              zh: '弄清触摸屏、马桶水箱、卫星导航和电磁炉的秘密。',
+              en: 'Find out the secrets of the touchscreen, the cistern, satellite navigation and the induction hob.' },
+      lessons: [
+        ['B01', 'Der Touchscreen: Wie merkt das Glas deinen Finger?', '触摸屏：玻璃怎么知道手指在哪里？', 'The touchscreen: how does the glass notice your finger?', { status: 'ready', deep: true }],
+        ['B02', 'Der Staubsauger ohne Beutel: Staub aus der Kurve werfen', '无袋吸尘器：把灰尘甩出去', 'The bagless vacuum cleaner: throwing dust out of the bend', { status: 'ready', deep: true }],
+        ['B03', 'Der Spülkasten: ein Regler ganz ohne Strom', '抽水马桶水箱：不用电的调节器', 'The toilet cistern: a controller without any electricity', { status: 'ready', deep: true }],
+        ['C01', 'Der LCD-Bildschirm: Licht an- und ausdrehen', '液晶屏：把光“拧”开和“拧”关', 'The LCD screen: twisting light on and off', { status: 'ready', deep: true }],
+        ['C02', 'Satellitennavigation: Wo bin ich?', '卫星导航：我在哪里？', 'Satellite navigation: where am I?', { status: 'ready', deep: true }],
+        ['C03', 'Kopfhörer gegen Lärm: Schall löscht Schall', '降噪耳机：用声音消灭声音', 'Noise-cancelling headphones: sound wipes out sound', { status: 'ready', deep: true }],
+        ['C04', 'Das Induktionsfeld: Der Topf heizt sich selbst', '电磁炉：锅自己发热', 'The induction hob: the pot heats itself', { status: 'ready', deep: true }]
+      ]
     }
   ]
 };

@@ -1,6 +1,6 @@
 /* Mathematik – small kit for sims with several modes (ES module).
    makeSim(modes, defaults) → init => sim object for the lesson player. A lesson uses exactly one mode (init.mode).
-   A mode is { cam: [position, target], schem: {de,zh,en}, ctl: { key: spec }, flags?: ['hideX'], see(st) → ['…'],
+   A mode is { cam: [position, target], schem: {de,zh,en} | st → {de,zh,en}, ctl: { key: spec }, flags?: ['hideX'], see(st) → ['…'],
                ro(st) → string, draw(st, g), build(st, k) → refs?, act?: { key(st, update) },
                frame?(st, dt, refs, svg) }   frame runs on every rendered frame and moves objects of the last build
                                               (and elements of the 2D view); it must not change the state
@@ -143,6 +143,6 @@ export function makeSim(modes, defaults = {}) {
         k.begin(); refs = mode.build(st, k) || null; k.end();
       } };
     };
-    return wrap3d(makeFlat(mode, defaults, init), createView, () => mode.schem, L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'));
+    return wrap3d(makeFlat(mode, defaults, init), createView, st => (typeof mode.schem === 'function' ? mode.schem(st) : mode.schem), L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'));
   };
 }

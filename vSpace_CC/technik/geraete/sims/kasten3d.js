@@ -1,0 +1,32 @@
+/* Toilet cistern – lesson TG-B03, built on mathe/idee/sims/kit3d.js (ES module).
+   keys teil 'fuell' (t 0…120 s after the flush; soll 5…8 litres = height of the float; leck leaking seal) | 'bogen' (rohr 'gerade' | 'bogen')
+   seen 'v:<soll>' full (t ≥ 110) · 'h' valve open all the way at t ≤ 40 · 'l' leak at t ≥ 110 · 'r:<rohr>'      numbers from technik/shared/geraete.js
+   Registers window.Sims.kasten3d(init). */
+import { T, L3, V, COL, fill, nz, makeSim, THREE } from '../../../mathe/idee/sims/kit3d.js';
+import { gruppe, hinein, pfeil } from '../../shared/teile.js';
+import * as G from '../../shared/geraete.js';
+const w = x => s => s.teil === x, uhr = { t: 0 }, vol = s => G.stand(s.t, s.soll, s.leck), auf = s => G.ventil(vol(s), s.soll), pr = x => `${nz(Math.round(x * 100), 0)} %`;
+const modell = {
+  cam: [V(0.35, 0.75, 1.75), V(0, 0.42, 0)], schem: s => (s.teil === 'fuell' ? L3('Wasser im Kasten', '水箱里的水', 'Water in the cistern') : L3('Rohr zum Kanal', '通向下水道的管子', 'Pipe to the sewer')),
+  init: { teil: 'fuell', t: 0, soll: 6, leck: false, rohr: 'gerade' },
+  ctl: { t: { t: 'sl', min: 0, max: 120, step: 5, fmt: v => `${v} s`, label: L3('Zeit nach dem Spülen', '冲水后的时间', 'Time after flushing'), vis: w('fuell') }, soll: { t: 'sl', min: 5, max: 8, step: 1, fmt: v => `${v} L`, label: L3('Schwimmer eingestellt auf', '浮球设定在', 'Float set to'), vis: w('fuell') }, leck: { t: 'tog', label: L3('Dichtung undicht', '密封圈漏水', 'Leaking seal'), vis: w('fuell') }, rohr: { t: 'seg', label: L3('Abflussrohr', '排水管', 'Drain pipe'), opts: [['gerade', L3('gerade', '直的', 'straight')], ['bogen', L3('mit Bogen', '带弯头', 'with a bend')]], vis: w('bogen') } },
+  see: s => (s.hide ? [] : s.teil === 'bogen' ? ['r:' + s.rohr] : [...(s.t >= 110 && !s.leck ? ['v:' + s.soll] : []), ...(s.t >= 20 && s.t <= 40 ? ['h'] : []), ...(s.t >= 110 && s.leck ? ['l'] : [])]),
+  ro(s) { if (s.teil === 'bogen') return s.rohr === 'bogen' ? T(L3('Im Bogen bleibt Wasser stehen. Der Geruch kommt nicht durch.', '弯头里总留着水，臭气过不来。', 'Water stays in the bend. The smell does not get through.')) : T(L3('Der Geruch aus dem Kanal steigt ungehindert auf.', '下水道的臭气毫无阻挡地升上来。', 'The smell from the sewer rises freely.')); return fill(L3('Wasser: {v} L · Ventil offen: {a}', '水量：{v} L · 阀门开度：{a}', 'Water: {v} L · valve open: {a}'), { v: nz(vol(s), 1), a: pr(auf(s)) }); },
+  draw(s, g) {
+    if (s.teil === 'fuell') { const a = g.axes({ x0: 0, x1: 120, y0: 0, y1: 8, xs: [0, 30, 60, 90, 120], ys: [0, 2, 4, 6, 8], xl: 's', yl: 'L' }); a.seg(0, s.soll, 120, s.soll, `stroke:${COL.gold};stroke-width:1.4;stroke-dasharray:5 3`); if (s.hide) { g.tx(200, 90, '?', 24, 'middle', COL.red, 700); return; } a.fn(t => G.stand(t, s.soll, s.leck), COL.blue, 2.4, 0, s.t); a.dot(s.t, vol(s), COL.red, 4); return; }
+    const b = s.rohr === 'bogen', st = 'stroke:var(--text);stroke-width:18;stroke-linejoin:round', P = b ? [[90, 20], [90, 100], [120, 128], [150, 100], [150, 62], [180, 40], [210, 62], [210, 172]] : [[150, 20], [150, 172]]; g.path(P, st); g.path(P, 'stroke:var(--bg);stroke-width:13;stroke-linejoin:round'); if (b) g.path([[90, 70], [90, 100], [120, 128], [150, 100], [150, 70]], `stroke:${COL.blue};stroke-width:13;stroke-linejoin:round`); g.tx(b ? 232 : 172, 150, T(L3('Kanal', '下水道', 'sewer')), 10, 'start', 'var(--muted)', 700);
+  },
+  build(s, k) {
+    if (s.teil === 'bogen') {
+      const b = s.rohr === 'bogen', R = 0.075, P = b ? [[-0.3, 0.86], [-0.3, 0.45], [-0.28, 0.32], [-0.18, 0.24], [-0.08, 0.32], [-0.06, 0.45], [-0.03, 0.6], [0.06, 0.66], [0.15, 0.6], [0.18, 0.45], [0.18, 0.1]] : [[0, 0.86], [0, 0.6], [0, 0.35], [0, 0.1]], C = new THREE.CatmullRomCurve3(P.map(([x, y]) => V(x, y, 0))); k.box(1.1, 0.02, 0.6, 0x8b9198, 0, 0.01, 0); k.box(0.62, 0.09, 0.4, 0x4d4438, b ? 0.18 : 0, 0.065, 0); k.add(new THREE.TubeGeometry(C, 90, R, 24, false), k.glass(0xdfe8ee, 0.3), 0, 0, 0, false); if (b) { const W = new THREE.CatmullRomCurve3([[-0.3, 0.55], [-0.3, 0.45], [-0.28, 0.32], [-0.18, 0.24], [-0.08, 0.32], [-0.06, 0.45], [-0.04, 0.55]].map(([x, y]) => V(x, y, 0))); k.add(new THREE.TubeGeometry(W, 50, R * 0.9, 20, false), k.mat(0x3f8fd0, { transparent: true, opacity: 0.7 }), 0, 0, 0, false); }
+      const g = s.hide ? [] : [...Array(16)].map((_, i) => ({ o: k.ball(0.014, k.mat(0x7f9a3a, { transparent: true, opacity: 0.85 }), 0, 0, 0), p: i / 16 })); k.label(V(b ? 0.32 : 0.16, 0.14, 0.2), T(L3('Kanal', '下水道', 'sewer'))); if (s.hide) k.label(V(0, 0.98, 0), '?'); return { C, g, b };
+    }
+    const v = vol(s), H = x => 0.12 + x * 0.075, a = auf(s), y = H(v), n = L => k.box(...L); k.box(1.1, 0.02, 0.6, 0x8b9198, 0, 0.01, 0); [[0.74, 0.02, 0.3, 0xe9eef1, 0, 0.11, 0], [0.02, 0.72, 0.3, 0xe9eef1, -0.37, 0.46, 0], [0.02, 0.72, 0.3, 0xe9eef1, 0.37, 0.46, 0], [0.74, 0.72, 0.01, 0xe9eef1, 0, 0.46, -0.15]].forEach(n); k.box(0.72, 0.72, 0.006, k.glass(0xcfe4ee, 0.16), 0, 0.46, 0.15); if (v > 0.02 && !s.hide) k.box(0.715, v * 0.075, 0.285, k.mat(0x3f8fd0, { transparent: true, opacity: 0.5 }), 0, H(v / 2), 0);
+    k.cyl(0.03, 0.12, 0x3f464d, 0.05, 0.16, 0); k.rod(V(0.05, 0.2, 0), V(0.05, 0.86, 0), 0.006, 0x6d757d); k.cyl(0.055, 0.02, 0xc0c8ce, 0.05, 0.87, 0); if (s.leck) k.box(0.05, 0.012, 0.05, 0xd23b2a, 0.05, 0.125, 0.0);
+    const yh = H(s.soll) + 0.06, dreh = V(-0.3, yh + 0.05, 0.02), yf = H(s.soll - 1) + 0.02 + (s.hide ? 0 : Math.max(0, y - H(s.soll - 1))), f = V(0.24, Math.min(yf, yh + 0.02), 0.02); k.rod(dreh, f, 0.007, 0xb8862b); k.ball(0.055, 0xd0722a, f.x, f.y, f.z); k.box(0.06, 0.05, 0.06, 0x3f464d, -0.31, yh + 0.07, 0.02); k.rod(V(-0.5, yh + 0.08, 0.02), V(-0.33, yh + 0.08, 0.02), 0.014, 0x9aa3aa);
+    if (!s.hide && a > 0.01) k.rod(V(-0.3, yh + 0.04, 0.05), V(-0.3, y, 0.05), 0.003 + 0.011 * a, k.mat(0x3f8fd0, { transparent: true, opacity: 0.75 })); if (s.leck && !s.hide) k.rod(V(0.05, 0.1, 0.03), V(0.05, 0.02, 0.03), 0.005, 0x3f8fd0); k.label(V(0.42, H(s.soll), 0.1), `${s.soll} L`); k.box(0.05, 0.004, 0.3, 0xe0a020, 0.4, H(s.soll), 0); if (s.hide) k.label(V(0, 0.95, 0), '?'); return null;
+  },
+  frame(s, dt, r) { if (s.teil !== 'bogen') return; uhr.t += Math.min(dt, 0.05); r.g.forEach((q, i) => { let u = (uhr.t * 0.16 + q.p) % 1; if (r.b) { u = u * 0.34; q.o.position.copy(r.C.getPointAt(1 - u)); } else q.o.position.copy(r.C.getPointAt(1 - u)); q.o.position.x += 0.035 * Math.sin(i * 2.4 + uhr.t * 2); q.o.position.z = 0.035 * Math.cos(i * 1.7 + uhr.t); }); }
+};
+window.Sims = window.Sims || {};
+window.Sims.kasten3d = makeSim({ modell });

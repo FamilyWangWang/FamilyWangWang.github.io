@@ -106,7 +106,8 @@ window.VSPACE_PATHS = {
       ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IR-B01 IR-B03 IR-B04']
     ],
     technik: [
-      ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06']
+      ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06'],
+      ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03']
     ]
   },
   9: {
@@ -162,7 +163,8 @@ window.VSPACE_PATHS = {
       ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01 IR-C03 IR-C04 IR-C07 IR-C08']
     ],
     technik: [
-      ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TB-C02 TB-C04 TM-C01 TM-C04']
+      ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TB-C02 TB-C04 TM-C01 TM-C04'],
+      ['Herd und Kopfhörer', '电磁炉与耳机', 'Hob and headphones', 'TG-C03 TG-C04']
     ]
   },
   10: {
@@ -196,7 +198,8 @@ window.VSPACE_PATHS = {
       ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IN-C08 IN-C09 IN-C10 IN-C11 IR-C02 IR-C05 IR-C06 IR-C09 IR-C10 IR-C11']
     ],
     technik: [
-      ['Uhren, Triebwerke, Raketen', '钟表、发动机与火箭', 'Clocks, engines, rockets', 'TM-C02 TM-C03 TB-C03 TM-C05 TM-C06 TM-C07']
+      ['Uhren, Triebwerke, Raketen', '钟表、发动机与火箭', 'Clocks, engines, rockets', 'TM-C02 TM-C03 TB-C03 TM-C05 TM-C06 TM-C07'],
+      ['Bildschirm und Navigation', '屏幕与导航', 'Screen and navigation', 'TG-C01 TG-C02']
     ]
   },
   11: {
