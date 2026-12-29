@@ -70,7 +70,8 @@ window.VSPACE_PATHS = {
       ['Schloss und Schlüssel', '锁与钥匙', 'Lock and key', 'TM-B01']
     ],
     geschichte: [
-      ['Pyramide, Burg und Buchdruck', '金字塔、城堡与印刷', 'Pyramid, castle and printing', 'HA-B03 HA-B01 HT-B01']
+      ['Pyramide, Burg und Buchdruck', '金字塔、城堡与印刷', 'Pyramid, castle and printing', 'HA-B03 HA-B01 HT-B01'],
+      ['Spuren lesen', '读懂遗迹', 'Reading traces', 'HS-B01 HS-B02']
     ]
   },
   8: {
@@ -118,7 +119,9 @@ window.VSPACE_PATHS = {
       ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03']
     ],
     geschichte: [
-      ['Rom und Griechenland', '罗马与希腊', 'Rome and Greece', 'HA-B02 HA-B04 HT-B02']
+      ['Rom und Griechenland', '罗马与希腊', 'Rome and Greece', 'HA-B02 HA-B04 HT-B02 HA-B05'],
+      ['Kran und Kogge', '起重机与柯克船', 'Crane and cog', 'HA-B06 HT-B03'],
+      ['Technik im alten China', '中国古代技术', 'Technology in ancient China', 'HT-B04']
     ]
   },
   9: {

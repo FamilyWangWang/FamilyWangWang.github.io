@@ -62,3 +62,55 @@ export const TRI = { ruderer: 170, abstand: 0.89, m: 45, vmax: 4.6 };
 export const rumpf = k => TRI.ruderer / 2 / k * TRI.abstand;
 export const tempo = n => TRI.vmax * Math.cbrt(n / TRI.ruderer);      // m/s
 export const stoss = (v, grad) => 0.5 * TRI.m * (v * Math.sin(grad * RAD)) ** 2;   // kJ, the part across the enemy's side
+
+// ---------- excavation ----------
+/* layers from the top: thickness in m; coins of the Roman layer in the order they are found (year of minting) */
+export const GRAB = { dicke: [0.3, 0.35, 0.3, 0.4, 0.35], muenzen: [98, 141, 117] };
+export const tiefe = n => GRAB.dicke.slice(0, n).reduce((a, b) => a + b, 0);
+/** the layer was closed in the year of its youngest coin or later */
+export const fruehestens = n => Math.max(...GRAB.muenzen.slice(0, n));
+
+// ---------- tree rings ----------
+/* Model tree felled in 2020 (ring width in mm) and a model master curve; the sample ends in 1378 like the timber of the Bremen cog. */
+export const BAUM = { ende: 2020, mm: [3.6, 4.1, 1.6, 2.9, 3.4, 3.1, 4.2, 3.7, 3.3, 3.9, 3.0, 3.8, 3.5, 4.0, 2.4, 3.2, 3.6, 1.3, 1.8, 2.2] };
+const zufall = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+export const kurve = jahr => 1 + 1.4 * zufall(jahr) + 0.3 * Math.sin(jahr / 9);
+export const PROBE = { n: 40, ende: 1378 };
+/** ring width of the sample, i = 0 oldest … 39 youngest: same weather, but another tree in another place */
+export const probe = i => 0.75 * kurve(PROBE.ende - PROBE.n + 1 + i) + 0.35 * zufall(i + 5000) - 0.004 * i;
+/** share of years in which both curves go up or both go down (in %), sample shifted so that its last ring lies in the year ende */
+export function gleich(ende) { let k = 0; for (let i = 1; i < PROBE.n; i++) { const j = ende - PROBE.n + 1 + i; if ((kurve(j) - kurve(j - 1)) * (probe(i) - probe(i - 1)) > 0) k++; } return k / (PROBE.n - 1) * 100; }
+/* what is left of the beam: last ring kept, sapwood rings left; oaks have about 10 to 30 sapwood rings */
+export const RAND = { rinde: { last: 1378, splint: 25 }, splint: { last: 1365, splint: 12 }, kern: { last: 1340, splint: 0 } };
+export const faellung = r => (r === 'rinde' ? [1378, 1378] : r === 'splint' ? [1365, 1365 + 30 - 12] : [1340 + 10, null]);
+
+// ---------- hypocaust ----------
+export const HYPO = { kalt: 12, heiss: 35, tau: 50, raum: 22, kwK: 0.2, holz: 4, eta: 1 / 3 };
+/** floor surface in °C after h hours of fire, d = thickness of the floor in m */
+export const anheizen = (d, h) => HYPO.heiss - (HYPO.heiss - HYPO.kalt) * Math.exp(-h / (HYPO.tau * d));
+export const auskuehlen = (d, h) => HYPO.kalt + (HYPO.heiss - HYPO.kalt) * Math.exp(-h / (HYPO.tau * d));
+/** kg of beech wood per day for one room at the outside temperature a */
+export const holzTag = a => (HYPO.raum - a) * HYPO.kwK * 24 / (HYPO.holz * HYPO.eta);
+
+// ---------- treadwheel crane ----------
+/* one person of 70 kg, drum radius 0.2 m, no friction; walking means standing about 30° up the wheel all the time */
+export const KRAN = { m: 70, r: 0.2, grad: 30, v: 0.5 };
+export const haltLast = (R, grad, n = 1) => n * KRAN.m * R * Math.sin(grad * RAD) / KRAN.r;
+export const laufweg = (R, h) => h * R / KRAN.r;
+export const laufzeit = (R, h) => laufweg(R, h) / KRAN.v / 60;          // minutes
+
+// ---------- cog ----------
+/* model close to the Bremen cog of 1380: 23.3 m long, 7.6 m wide, about 80 t of cargo */
+export const KOGGE = { l: 23.3, b: 7.6, leer: 1.25, proT: 0.01, bord: 3.1, rand: 1, mann: 10 };
+export const tiefgang = t => KOGGE.leer + KOGGE.proT * t;
+export const freibord = t => KOGGE.bord - tiefgang(t);
+/** heel in degrees with 80 t: cargo in the hold or on deck, light or strong wind */
+export const neigung = (ort, wind) => Math.asin((wind === 'stark' ? 0.15 : 0.05) / (ort === 'unten' ? 0.9 : 0.3)) / RAD;
+export const bordwinkel = () => Math.atan(freibord(80) / (KOGGE.b / 2)) / RAD;
+
+// ---------- south-pointing chariot ----------
+export const WAGEN = { spur: 2 };
+export const wegAussen = (R, grad) => (R + WAGEN.spur / 2) * grad * RAD;
+export const wegInnen = (R, grad) => (R - WAGEN.spur / 2) * grad * RAD;
+/** error of the figure in degrees after s metres straight on if one wheel is larger by p per cent */
+export const drift = (s, p) => s * p / 100 / WAGEN.spur / RAD;

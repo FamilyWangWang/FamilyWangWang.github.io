@@ -11,3 +11,7 @@ export function stumpf(k, a, b, h, m, x = 0, y = 0, z = 0) { const g = new THREE
 /** wedge rising along +x from x0 (height 0) to x1 (height h) */
 export function keil(k, x0, x1, h, z0, z1, m) { const sh = new THREE.Shape(); sh.moveTo(x0, 0); sh.lineTo(x1, 0); sh.lineTo(x1, h); sh.closePath(); return k.add(new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false }), m, 0, 0, z0); }
 export { V, THREE };
+/** group the given meshes so that they can be turned and moved together */
+export function gruppe(k, ...o) { const G = new THREE.Group(); o.flat().forEach(x => x && G.add(x)); k.dyn.add(G); return G; }
+/** spoked wheel in the x-y plane around the origin, axis along z */
+export function speichenrad(k, r, b, m, n = 8, nabe = 0.12) { const o = [], ring = k.add(new THREE.TorusGeometry(r - b * 0.35, b * 0.42, 10, 48), m, 0, 0, 0); o.push(ring); for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; o.push(k.rod(V(0, 0, 0), V((r - b * 0.4) * Math.cos(a), (r - b * 0.4) * Math.sin(a), 0), b * 0.2, m)); } const h = k.cyl(r * nabe, b * 1.5, m, 0, 0, 0, 16); h.rotation.x = Math.PI / 2; o.push(h); return gruppe(k, o); }
