@@ -208,3 +208,48 @@ export const SUSONG = { schoepfer: 36, s: 24 };
 export const uhrzeit = n => n * SUSONG.s;                                                 // seconds
 export const tempoPegel = p => Math.sqrt(p / 100);                                       // speed of the clock for a water level of p per cent
 export const vorsprung = tage => tage * 360 / 365.2422;                                  // degrees the stars are ahead of the Sun
+
+// ---------- Stonehenge ----------
+/* model values: friction numbers, one person pulls or pushes with 400 N, 1 t weighs 10 kN */
+export const HENGE = { stein: { blau: 3, sarsen: 25 }, mu: { gras: 0.5, holz: 0.25, fett: 0.15 }, mensch: 400, sturz: 7, kurz: 0.25 };
+export const reibZug = (t, mu) => t * 10000 * mu;                                        // N
+export const helfer = n => Math.ceil(n / HENGE.mensch - 1e-9);
+export const kippkraft = w => HENGE.stein.sarsen * 10000 / 2 * Math.cos(w * RAD);        // N, pull at the top at right angles to the stone, stone tilted by w degrees
+export const hebelkraft = arm => HENGE.sturz * 10000 / 2 * HENGE.kurz / arm;             // N, for one end of the lintel
+
+// ---------- Dujiangyan ----------
+/* model: two channels side by side, the inner bed lies 2 m deeper, the outer one is wider; h = depth in the outer channel */
+export const innenTeil = h => { const a = 0.366 * (h + 2) ** (5 / 3), b = h ** (5 / 3); return a / (a + b); };
+export const SAND = { aussen: 20, gerade: 50, innen: 80 };                                // per cent of the sand that gets into the intake
+/** inflow q (m³/s): level H above the bed at the weir, flow through the narrow gate, over the weir (crest 2.15 m) */
+export const engstelle = (q, wehr) => { let lo = 0, hi = 40; const tor = H => 34 * (H + 3) ** 1.5, ueb = H => (wehr && H > 2.15 ? 408 * (H - 2.15) ** 1.5 : 0); for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (tor(m) + ueb(m) < q) lo = m; else hi = m; } return { H: lo, tor: q < tor(0) ? q : tor(lo), ueb: ueb(lo) }; };
+
+// ---------- tunnel of Eupalinos ----------
+export const SAMOS = { l: 1036, ost: 960, nord: 390, breite: 1.8, haken: 30, stationen: 64 };
+export const samosWinkel = Math.atan(SAMOS.nord / SAMOS.ost) / RAD;                       // 22.1 degrees
+export const vorbei = e => SAMOS.l * Math.tan(e * RAD);                                   // m, both teams off by e degrees to opposite sides, half the length each
+export const hoehenFehler = (mm, art) => (art === 'immer' ? SAMOS.stationen : Math.sqrt(SAMOS.stationen)) * mm;   // mm
+
+// ---------- dragon kiln ----------
+/* 40 m long, mean gas temperature 1000 °C, air outside 20 °C */
+export const ofenHoehe = a => 40 * Math.sin(a * RAD);
+export const ofenZug = a => 1.2 * 9.81 * ofenHoehe(a) * (1 - 293 / 1273);                 // Pa
+export const ofenUrteil = a => (ofenZug(a) < 50 ? 0 : ofenZug(a) > 110 ? 2 : 1);
+/** model temperature in section i (1…10) while section n is being stoked */
+export const ofenT = (i, n) => Math.round((i === n ? 1280 : i < n ? Math.max(300, 1280 - 120 * (n - i)) : 20 + 1260 * Math.exp(-(i - n) / 3)) / 10) * 10;
+
+// ---------- sun compass ----------
+export const sonnenBreite = 61;
+/** sun at latitude 61° at the hour h (local solar time), declination d: azimuth from north and altitude in degrees */
+export const sonneAn = (h, d, b = sonnenBreite) => { const H = (h - 12) * 15 * RAD, f = b * RAD, e = d * RAD, s = Math.sin(f) * Math.sin(e) + Math.cos(f) * Math.cos(e) * Math.cos(H), x = -Math.cos(e) * Math.sin(H), y = Math.cos(f) * Math.sin(e) - Math.sin(f) * Math.cos(e) * Math.cos(H); return { az: (Math.atan2(x, y) / RAD + 360) % 360, h: Math.asin(s) / RAD }; };
+/** tip of the shadow of a pin of length 1: [east, north] */
+export const schatten = (h, d, b) => { const { az, h: a } = sonneAn(h, d, b), r = 1 / Math.tan(a * RAD); return [-r * Math.sin(az * RAD), -r * Math.cos(az * RAD)]; };
+export const deklTage = n => 23.44 * Math.sin(2 * Math.PI * n / 365.25);                  // n days after the March equinox
+/** error in degrees if a disc with the line of the equinox is used n days later, at 9 o'clock (positive: the marked north points too far east) */
+export const kompassFehler = n => { const [x, y] = schatten(9, deklTage(n)), r = Math.hypot(x, y), c = Math.tan(sonnenBreite * RAD), a = Math.atan2(x, y); if (r < c) return NaN; return (a + Math.acos(c / r)) / RAD; };
+
+// ---------- sky disc of Nebra ----------
+export const NEBRA = { breite: 51.3, winkel: 82, monat: 29.53, jahr: 365.24 };
+export const sonnenWinkel = b => 2 * Math.asin(Math.sin(23.9 * RAD) / Math.cos(b * RAD)) / RAD;   // degrees between the sunsets of midwinter and midsummer, tilt 23.9 degrees around 1700 BC
+/** days by which 12-month years have fallen behind after n years; with leap months as soon as a whole month is missing */
+export const mondRest = (n, schalt) => { const r = n * (NEBRA.jahr - 12 * NEBRA.monat); return schalt ? r - NEBRA.monat * Math.floor(r / NEBRA.monat) : r; };
