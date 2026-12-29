@@ -34,9 +34,9 @@ Lab.lesson({
       },
       goal: s => ['f:10:10', 'f:30:10', 'f:50:10'].every(x => s.seen.includes(x)),
       done: {
-        de: '32, 23 und 20 °C. Der dicke Boden braucht fünfmal so lange wie der dünne, denn fünfmal so viel Stein muss warm werden. Warum bauten die Römer ihre Böden dann oft 20 cm dick und noch dicker?',
-        zh: '32、23 和 20 °C。厚地板需要的时间是薄地板的五倍，因为要加热的石料是五倍。那罗马人为什么常把地板做到 20 cm 甚至更厚呢？',
-        en: '32, 23 and 20 °C. The thick floor takes five times as long as the thin one, since five times as much stone has to warm up. Why then did the Romans often make their floors 20 cm thick and even thicker?'
+        de: '32, 23 und 20 °C. Der dicke Boden braucht fünfmal so lange wie der dünne, denn fünfmal so viel Stein muss warm werden. Warum bauten die Römer manche Böden dann 20 cm dick, zum Beispiel auf der Saalburg?',
+        zh: '32、23 和 20 °C。厚地板需要的时间是薄地板的五倍，因为要加热的石料是五倍。那罗马人为什么把有些地板做到 20 cm 厚呢，比如在萨尔堡？',
+        en: '32, 23 and 20 °C. The thick floor takes five times as long as the thin one, since five times as much stone has to warm up. Why then did the Romans make some floors 20 cm thick, for example at the Saalburg?'
       }
     },
     {

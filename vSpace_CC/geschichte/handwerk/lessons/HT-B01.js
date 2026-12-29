@@ -68,9 +68,9 @@ Lab.lesson({
       },
       goal: s => s.seen.includes('k:2500'),
       done: {
-        de: '435-mal e, aber nur ein einziges x. Gutenberg brauchte also von manchen Lettern riesige Mengen. Seine eigentliche Erfindung war eine **Gießform**, mit der man schnell Tausende genau gleich hohe Lettern herstellen konnte.',
-        zh: '435 个 e，却只有一个 x。所以有些铅字古腾堡需要极多。他真正的发明是一种**铸字模**，能很快铸出成千上万个高度完全一样的铅字。',
-        en: '435 times e but just a single x. So Gutenberg needed huge numbers of some types. His real invention was a **casting mould** with which thousands of types of exactly equal height could be made quickly.'
+        de: '435-mal e, aber nur ein einziges x. Gutenberg brauchte also von manchen Lettern riesige Mengen. Berühmt wurde er für das schnelle **Gießen** von Tausenden gleich hoher Lettern. Meist nimmt man an, dass er dafür eine verstellbare Gießform baute. Erhalten ist sie nicht.',
+        zh: '435 个 e，却只有一个 x。所以有些铅字古腾堡需要极多。让他出名的，是能很快**铸出**成千上万个高度一样的铅字。一般认为，他为此造了一种可调的铸字模，但实物没有保存下来。',
+        en: '435 times e but just a single x. So Gutenberg needed huge numbers of some types. He became famous for quickly **casting** thousands of types of equal height. It is mostly assumed that he built an adjustable mould for this. It has not survived.'
       }
     },
     {

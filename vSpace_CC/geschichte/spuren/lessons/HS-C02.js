@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'stunde', h: 0, hide: true, locked: ['h'] },
       text: {
-        de: 'Wie weit **nördlich** ein Schiff ist, verrät die Höhe der Mittagssonne. Aber wie weit **westlich**? Dafür hatten Seeleute lange kein gutes Mittel. 1707 liefen vier englische Kriegsschiffe auf Felsen, weil sie sich verschätzt hatten. Weit über tausend Menschen ertranken.\n\n1714 setzte das britische Parlament einen Preis aus: **20 000 Pfund** für ein Verfahren, das auf ein halbes Grad genau ist.',
-        zh: '船在多**北**的地方，正午太阳的高度就能告诉我们。可是在多**西**的地方呢？水手们很久都没有好办法。1707 年，四艘英国军舰因为估错位置触礁，一千多人淹死。\n\n1714 年，英国议会悬赏 **20 000 英镑**，征求精确到半度的方法。',
-        en: 'How far **north** a ship is can be told from the height of the noon Sun. But how far **west**? For a long time sailors had no good means for this. In 1707 four English warships ran onto rocks because they had misjudged their position. Well over a thousand people drowned.\n\nIn 1714 the British parliament offered a prize: **20,000 pounds** for a method exact to half a degree.'
+        de: 'Wie weit **nördlich** ein Schiff ist, verrät die Höhe der Mittagssonne. Aber wie weit **westlich**? Dafür hatten Seeleute lange kein gutes Mittel. 1707 liefen vier englische Kriegsschiffe bei Sturm auf Felsen. Weit über tausend Menschen ertranken. Man hatte den eigenen Ort falsch bestimmt, vielleicht sogar eher die Breite als die Länge.\n\n1714 setzte das britische Parlament einen Preis aus: **20 000 Pfund** für ein Verfahren, das auf ein halbes Grad genau ist.',
+        zh: '船在多**北**的地方，正午太阳的高度就能告诉我们。可是在多**西**的地方呢？水手们很久都没有好办法。1707 年，四艘英国军舰在风暴中触礁，一千多人淹死。他们弄错了自己的位置，错的也许更多是纬度，而不是经度。\n\n1714 年，英国议会悬赏 **20 000 英镑**，征求精确到半度的方法。',
+        en: 'How far **north** a ship is can be told from the height of the noon Sun. But how far **west**? For a long time sailors had no good means for this. In 1707 four English warships ran onto rocks in a storm. Well over a thousand people drowned. They had misjudged their position, perhaps even the latitude more than the longitude.\n\nIn 1714 the British parliament offered a prize: **20,000 pounds** for a method exact to half a degree.'
       }
     },
     {

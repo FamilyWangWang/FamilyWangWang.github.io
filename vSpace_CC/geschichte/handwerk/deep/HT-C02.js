@@ -2,9 +2,9 @@
 Lab.deep({
   id: 'HT-C02',
   lead: {
-    de: 'Mit dem Telegrafen löste sich die Nachricht zum ersten Mal vom Boten. Das Problem war nicht der Code, sondern der Draht: Er wird mit jedem Kilometer schlechter.',
-    zh: '有了电报，消息第一次离开了信使。难的不是编码，而是导线：每多一千米，情况就更糟一点。',
-    en: 'With the telegraph the message parted from the messenger for the first time. The problem was not the code but the wire: with every kilometre it gets worse.'
+    de: 'Mit dem elektrischen Telegrafen reiste eine Nachricht ohne Boten, auch bei Nacht und Nebel. Das Problem war nicht der Code, sondern der Draht: Er wird mit jedem Kilometer schlechter.',
+    zh: '有了电报，消息不用信使也能传递，黑夜和大雾也挡不住。难的不是编码，而是导线：每多一千米，情况就更糟一点。',
+    en: 'With the electric telegraph a message travelled without a messenger, even at night and in fog. The problem was not the code but the wire: with every kilometre it gets worse.'
   },
   seen: {
     de: 'Der Strom am Ende der Leitung im Modell (Batterie 40 V, Spule 200 Ω, Draht 10 Ω je km):\n\n<table><tr><th>Länge</th><th>Strom</th><th>Magnet (braucht 20 mA)</th></tr><tr><td>100 km</td><td>33,3 mA</td><td>zieht an</td></tr><tr><td>180 km</td><td>20 mA</td><td>zieht gerade noch an</td></tr><tr><td>200 km</td><td>18,2 mA</td><td>bleibt still</td></tr><tr><td>600 km</td><td>6,5 mA</td><td>bleibt still</td></tr></table>\n\nMit 3 Relais wird aus 600 km eine Kette von 4 Abschnitten zu je 150 km. In jedem fließen 23,5 mA.',

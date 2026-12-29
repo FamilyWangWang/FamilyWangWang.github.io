@@ -66,9 +66,9 @@ Lab.deep({
     {
       claim: { de: '„Mechanische Uhren kommen nur aus Europa.“', zh: '“机械钟只起源于欧洲。”', en: '"Mechanical clocks come only from Europe."' },
       fix: {
-        de: 'Hemmungen gab es in China Jahrhunderte früher. Ob das eine vom anderen wusste, ist nicht belegt.',
-        zh: '中国的擒纵装置早了几百年。两者之间有没有联系，没有证据。',
-        en: 'Escapements existed in China centuries earlier. Whether one knew of the other is not proven.'
+        de: 'Sperrwerke, die ein Rad schrittweise freigeben, gab es in China Jahrhunderte früher. Den Takt gab dort das Wasser, darum zählen manche sie noch nicht als rein mechanische Hemmung. Eine Verbindung nach Europa ist nicht belegt.',
+        zh: '让轮子一步步前进的装置，中国早了几百年。不过节拍是由水决定的，所以有人认为它还不算纯机械的擒纵装置。它与欧洲的钟有没有联系，没有证据。',
+        en: 'Mechanisms that release a wheel step by step existed in China centuries earlier. There the water set the beat, so some do not yet count them as purely mechanical escapements. A link to Europe is not proven.'
       }
     }
   ],

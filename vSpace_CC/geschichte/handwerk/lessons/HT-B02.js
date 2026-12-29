@@ -95,9 +95,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'tempo', ru: 170 },
       text: {
-        de: 'Kein einziges Wrack einer Triere ist erhalten. Woher weiß man dann so viel? Aus Bildern, aus Texten und aus den **Schiffshäusern** im Hafen von Athen, deren Maße man noch messen kann.\n\n1987 baute man die **Olympias** nach und ruderte sie mit Freiwilligen. Sie erreichte im Sprint etwa 9 Knoten, das sind gut 4,6 m/s. Die Ruderer in Athen waren übrigens meist freie Bürger, die Lohn bekamen.',
-        zh: '没有一艘三列桨战船的残骸保存下来。那怎么知道这么多？靠图画、文字，还有雅典港口的**船坞**遗迹，它们的尺寸今天还能量。\n\n1987 年人们复原了一艘“**奥林匹亚斯号**”，由志愿者划桨。冲刺时达到约 9 节，即 4.6 m/s 多一点。顺便说，雅典的桨手大多是领工资的自由公民。',
-        en: 'Not a single wreck of a trireme has survived. How then do people know so much? From pictures, from texts and from the **ship sheds** in the harbour of Athens, whose dimensions can still be measured.\n\nIn 1987 the **Olympias** was built as a replica and rowed by volunteers. In a sprint it reached about 9 knots, that is a good 4.6 m/s. By the way, the rowers in Athens were mostly free citizens who received wages.'
+        de: 'Kein einziges Wrack einer Triere ist erhalten. Woher weiß man dann so viel? Aus Bildern, aus Texten und aus den **Schiffshäusern** im Hafen von Athen, deren Maße man noch messen kann.\n\n1987 baute man die **Olympias** nach und ruderte sie mit Freiwilligen. Sie erreichte im Sprint etwa 9 Knoten, das sind gut 4,6 m/s. Die Ruderer in Athen waren übrigens meist freie Männer, die Lohn bekamen: Bürger, Zugezogene und Fremde.',
+        zh: '没有一艘三列桨战船的残骸保存下来。那怎么知道这么多？靠图画、文字，还有雅典港口的**船坞**遗迹，它们的尺寸今天还能量。\n\n1987 年人们复原了一艘“**奥林匹亚斯号**”，由志愿者划桨。冲刺时达到约 9 节，即 4.6 m/s 多一点。顺便说，雅典的桨手大多是领工资的自由人：有公民，有外来居民，也有外乡人。',
+        en: 'Not a single wreck of a trireme has survived. How then do people know so much? From pictures, from texts and from the **ship sheds** in the harbour of Athens, whose dimensions can still be measured.\n\nIn 1987 the **Olympias** was built as a replica and rowed by volunteers. In a sprint it reached about 9 knots, that is a good 4.6 m/s. By the way, the rowers in Athens were mostly free men who received wages: citizens, resident foreigners and strangers.'
       }
     },
     {

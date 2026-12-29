@@ -8,9 +8,9 @@ Lab.lesson({
       type: 'explain',
       sim: { teil: 'gefaelle', i: '25', reset: true, locked: ['i'] },
       text: {
-        de: 'Um das Jahr 60 bauten die Römer eine Wasserleitung zur Stadt **Nîmes** im Süden Frankreichs. Sie ist 50 km lang und hat keine Pumpe.\n\nDas Wasser läuft in einer gemauerten Rinne, nur weil sie ein wenig **bergab** führt. Der größte Teil liegt unter der Erde.',
-        zh: '公元 60 年前后，罗马人给法国南部的**尼姆**城修了一条水道。它长 50 km，没有一台水泵。\n\n水在砌成的渠道里流动，只因为渠道一直稍稍**向下**倾斜。大部分渠道埋在地下。',
-        en: 'Around the year 60 the Romans built a water supply for the town of **Nîmes** in the south of France. It is 50 km long and has no pump.\n\nThe water runs in a walled channel only because this leads slightly **downhill**. Most of it lies below the ground.'
+        de: 'Um die Mitte des 1. Jahrhunderts bauten die Römer eine Wasserleitung zur Stadt **Nîmes** im Süden Frankreichs. Sie ist 50 km lang und hat keine Pumpe.\n\nDas Wasser läuft in einer gemauerten Rinne, nur weil sie ein wenig **bergab** führt. Der größte Teil liegt unter der Erde.',
+        zh: '公元 1 世纪中叶，罗马人给法国南部的**尼姆**城修了一条水道。它长 50 km，没有一台水泵。\n\n水在砌成的渠道里流动，只因为渠道一直稍稍**向下**倾斜。大部分渠道埋在地下。',
+        en: 'Around the middle of the 1st century AD the Romans built a water supply for the town of **Nîmes** in the south of France. It is 50 km long and has no pump.\n\nThe water runs in a walled channel only because this leads slightly **downhill**. Most of it lies below the ground.'
       }
     },
     {
