@@ -190,8 +190,8 @@
       Store.set('progress', p);
     },
     isDone(id) { return !!Progress.get(id).done; },
-    /** Forget finished lessons and the state of the mixed review. */
-    reset() { Store.set('progress', {}); Store.set('review', {}); }
+    /** Forget finished lessons, the state of the mixed review and the workshop results. */
+    reset() { ['progress', 'review', 'challenges', 'challengeDraft'].forEach(k => Store.set(k, {})); }
   };
 
   // ---------- curriculum (all subjects) ----------

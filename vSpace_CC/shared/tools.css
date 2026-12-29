@@ -30,7 +30,7 @@
 .find-chip:hover { border-color: var(--ink); }
 
 /* ---------- home: tools ---------- */
-.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 28px 0 0; }
+.tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 28px 0 0; }
 .tool { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
   color: var(--text); text-decoration: none; font: inherit; cursor: pointer; transition: border-color .15s; }
 .tool:hover { border-color: var(--ink); }
@@ -98,7 +98,8 @@
 .after-lesson a:hover { border-color: var(--ink); }
 .after-lesson span { font-size: 13px; color: var(--muted); }
 
-@media (max-width: 860px) { .tools { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+@media (max-width: 1100px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tools { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 @media (max-width: 600px) {
   .find { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .find-meta, .find-lead { padding-left: 0; }
@@ -109,3 +110,50 @@
   .review-card { margin: 16px 0; padding: 18px 16px; }
   .review-q { font-size: 18px; }
 }
+
+/* ---------- workshop (werkstatt.html) ---------- */
+#seite[hidden] { display: none; }
+.work-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 48px; }
+.work-card { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
+.work-card:hover { border-color: var(--ink); border-top-color: var(--c); }
+.work-card strong { font: 700 20px/1.2 var(--display); }
+.work-text { flex: 1; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.work-coins { display: flex; gap: 6px; margin-top: 4px; }
+.coin { flex: none; display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed var(--muted); vertical-align: -4px; }
+.coin.is-bronze { background: #b8743c; border: 1.5px solid #8a5226; }
+.coin.is-silber { background: #c3c9ce; border: 1.5px solid #8a9299; }
+.coin.is-gold { background: #e9bb3c; border: 1.5px solid #a87f14; }
+.coin.is-big { width: 34px; height: 34px; }
+.work-levels { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.work-levels button { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; color: var(--muted); padding: 9px 12px; font: 500 15px var(--font); text-align: left; cursor: pointer; }
+.work-levels button + button { border-top: 1px solid var(--line); }
+.work-levels button[aria-pressed="true"] { color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--field, var(--accent)); }
+.work-levels button:hover { color: var(--text); }
+.work-task { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 500; }
+.work-rules summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+.work-rules ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.45; display: grid; gap: 6px; }
+.work-rules p { font-size: 15px; line-height: 1.5; margin: 8px 0 0; }
+.work-goals { border-collapse: collapse; font-size: 14.5px; }
+.work-goals td, .work-goals th { padding: 4px 10px 4px 0; text-align: left; font-weight: 500; color: var(--muted); }
+.work-goals .is-mine td, .work-goals .is-mine th { color: var(--text); font-weight: 700; }
+.work-ready, .work-best, .work-more { margin: 0; font-size: 14.5px; color: var(--muted); }
+.work-win { display: flex; gap: 14px; align-items: flex-start; }
+.work-win p { margin: 4px 0 0; }
+.work-tips { display: grid; gap: 8px; justify-items: start; }
+.work-tips p { margin: 0; font-size: 15px; line-height: 1.45; }
+.work-more { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.page-work .stage-foot.is-wide .schematic svg { max-height: 330px; }
+.page-work #stage .stage-foot .schematic svg { max-height: 330px; }
+
+/* ---------- progress backup (shared/backup.js) ---------- */
+.backup { width: min(560px, calc(100vw - 24px)); padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--text); }
+.backup::backdrop { background: rgba(10, 18, 15, .5); }
+.backup h2 { margin: 0 0 8px; font-size: 24px; }
+.backup h3 { margin: 20px 0 4px; font-size: 17px; }
+.backup p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.backup .backup-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.backup .backup-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
+.backup input[type="file"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.backup label.btn { cursor: pointer; }
+.backup label.btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-foot { flex-wrap: wrap; gap: 10px 24px; }

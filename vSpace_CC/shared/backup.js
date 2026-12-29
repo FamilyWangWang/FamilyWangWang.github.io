@@ -1,0 +1,54 @@
+/* vSpace – save the learning progress to a file and load it again (another device, new browser). Loaded after path.js.
+   File: { app: 'vspace-cc', v: 1, date, data: { progress, review, challenges, challengeDraft, pathGrade } }.
+   Loading never loses anything: merge(cur, add) keeps the better entry of both sides. */
+(function () {
+  'use strict';
+  const { I18N, Store, Curriculum, el } = window.CC, T = I18N.t, L = (de, zh, en) => ({ de, zh, en });
+  const S = {
+    open: L('Fortschritt sichern oder übertragen', '备份或转移学习进度', 'Save or transfer progress'),
+    title: L('Fortschritt sichern', '备份学习进度', 'Save your progress'),
+    lede: L('Dein Fortschritt liegt nur in diesem Browser. Mit einer Datei kannst du ihn sichern und auf einem anderen Gerät weiterlernen. Es wird nichts ins Internet geschickt.', '你的学习进度只保存在这个浏览器里。存成文件就有了备份，也能换一台设备接着学。不会上传到网上。', 'Your progress is stored in this browser only. With a file you can back it up and carry on learning on another device. Nothing is sent to the internet.'),
+    save: L('Sichern', '备份', 'Save'), now: L('Hier gespeichert: {s}.', '目前保存着：{s}。', 'Stored here: {s}.'),
+    sum: L('erledigte Lektionen: {a} · geübte Fragen: {b} · gelöste Werkstatt-Aufgaben: {c}', '学完的课：{a} 节 · 练过的题：{b} 道 · 完成的挑战：{c} 个', 'finished lessons: {a} · practised questions: {b} · workshop challenges solved: {c}'),
+    file: L('Datei speichern', '保存文件', 'Save file'), share: L('Teilen …', '分享……', 'Share …'),
+    load: L('Laden', '载入', 'Load'), loadP: L('Wähle eine gesicherte Datei. Sie wird mit dem Fortschritt hier zusammengeführt, es geht nichts verloren.', '选择以前保存的文件。它会和这里的进度合并，不会丢失任何内容。', 'Choose a saved file. It is merged with the progress here, nothing gets lost.'),
+    pick: L('Datei wählen', '选择文件', 'Choose file'), done: L('Geladen. Jetzt gespeichert: {s}.', '载入成功。现在保存着：{s}。', 'Loaded. Now stored: {s}.'),
+    bad: L('Das ist keine Sicherungsdatei von vSpace. Es wurde nichts verändert.', '这不是 vSpace 的备份文件，没有做任何改动。', 'This is not a vSpace backup file. Nothing was changed.'), close: L('Schließen', '关闭', 'Close')
+  };
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x), int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  const known = id => { const x = Curriculum.find(id); return !!(x && x.lesson.status === 'ready'); };
+  /** keep only what this site could have written itself */
+  function clean(d) {
+    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {} };
+    if (obj(d.progress)) for (const id in d.progress) { const p = d.progress[id]; if (!known(id) || !obj(p)) continue; const q = {}; if (int(p.step, 0, 60)) q.step = p.step; if (int(p.max, 0, 60)) q.max = p.max; if (p.done === true) q.done = true; if (p.deepSeen === true) q.deepSeen = true; if (typeof p.doneAt === 'number' || (typeof p.doneAt === 'string' && p.doneAt.length < 40)) q.doneAt = p.doneAt; o.progress[id] = q; }
+    if (obj(d.review)) for (const k in d.review) { const r = d.review[k]; if (/^[A-Z]{1,2}-[A-D]\d\d\.[qd]\d+$/.test(k) && known(k.split('.')[0]) && Array.isArray(r) && r.length === 4 && int(r[0], 0, 5) && int(r[1], 0, 1e5) && int(r[2], 0, 1e6) && int(r[3], 0, 1e6)) o.review[k] = r; }
+    const flat = x => obj(x) && Object.values(x).every(v => ['string', 'number', 'boolean'].includes(typeof v) || (obj(v) && Object.entries(v).every(([k, w]) => /^[ORU]\d-[ORU]\d$/.test(k) && int(w, 1, 3))) || (Array.isArray(v) && v.every(w => typeof w === 'number')));
+    if (obj(d.challenges)) for (const k in d.challenges) { const c = d.challenges[k]; if (/^[a-z]+\.\d$/.test(k) && obj(c) && typeof c.w === 'number' && c.w > 0 && flat(c.d)) o.challenges[k] = { w: c.w, d: c.d }; }
+    if (obj(d.challengeDraft)) for (const k in d.challengeDraft) if (/^[a-z]+\.\d$/.test(k) && flat(d.challengeDraft[k])) o.challengeDraft[k] = d.challengeDraft[k];
+    if (int(d.pathGrade, 5, 13)) o.pathGrade = d.pathGrade; return o;
+  }
+  /** both sides joined: finished stays finished, the further step, the question practised more often, the better design */
+  function merge(a, b) {
+    const o = JSON.parse(JSON.stringify(a));
+    for (const id in b.progress) { const p = o.progress[id] || {}, q = b.progress[id]; o.progress[id] = Object.assign({}, p, (q.max || 0) > (p.max || 0) ? { step: q.step || 0, max: q.max } : {}, p.done || q.done ? { done: true } : {}, p.deepSeen || q.deepSeen ? { deepSeen: true } : {}, !p.doneAt && q.doneAt ? { doneAt: q.doneAt } : {}); }
+    for (const k in b.review) if (!o.review[k] || b.review[k][2] > o.review[k][2]) o.review[k] = b.review[k];
+    for (const k in b.challenges) if (!o.challenges[k] || b.challenges[k].w < o.challenges[k].w) o.challenges[k] = b.challenges[k];
+    o.challengeDraft = Object.assign({}, b.challengeDraft, o.challengeDraft); if (o.pathGrade == null && b.pathGrade) o.pathGrade = b.pathGrade; return o;
+  }
+  const read = () => { const o = { pathGrade: Store.get('pathGrade', null) }; ['progress', 'review', 'challenges', 'challengeDraft'].forEach(k => { o[k] = Store.get(k, {}); }); return o; };
+  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); });
+  const summary = o => T(S.sum).replace('{a}', Object.values(o.progress).filter(p => p.done).length).replace('{b}', Object.keys(o.review).length).replace('{c}', Object.keys(o.challenges).length);
+  const pack = () => JSON.stringify({ app: 'vspace-cc', v: 1, date: new Date().toISOString().slice(0, 10), data: read() });
+  /** text of a file → summary, or null if it is not a backup */
+  function unpack(text) { let f; try { f = JSON.parse(text); } catch (e) { return null; } if (!obj(f) || f.app !== 'vspace-cc' || !obj(f.data)) return null; const o = merge(read(), clean(f.data)); write(o); return summary(o); }
+  function dialog(changed) {
+    const name = `vSpace-${new Date().toISOString().slice(0, 10)}.json`, d = el('dialog', { class: 'backup', 'aria-label': T(S.title) }), msg = el('div', { role: 'status' }), datei = () => new File([pack()], name, { type: 'application/json' });
+    const now = el('p', { text: T(S.now).replace('{s}', summary(read())) }), save = el('button', { type: 'button', class: 'btn btn-primary', text: T(S.file), onclick: () => { const u = URL.createObjectURL(datei()), a = el('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); } });
+    let teilen = null; try { if (navigator.canShare && navigator.canShare({ files: [datei()] })) teilen = el('button', { type: 'button', class: 'btn', text: T(S.share), onclick: () => navigator.share({ files: [datei()], title: 'vSpace' }).catch(() => {}) }); } catch (e) { /* no sharing here */ }
+    const input = el('input', { type: 'file', accept: '.json,application/json', onchange: async () => { const f = input.files[0]; if (!f) return; const s = f.size < 5e6 ? unpack(await f.text()) : null; msg.innerHTML = ''; msg.append(el('div', { class: 'feedback ' + (s ? 'is-ok' : 'is-bad'), text: s ? T(S.done).replace('{s}', s) : T(S.bad) })); input.value = ''; if (s) { now.textContent = T(S.now).replace('{s}', s); if (changed) changed(); } } });
+    d.append(el('h2', { text: T(S.title) }), el('p', { text: T(S.lede) }), el('h3', { text: T(S.save) }), now, el('div', { class: 'backup-row' }, save, teilen), el('h3', { text: T(S.load) }), el('p', { text: T(S.loadP) }), el('div', { class: 'backup-row' }, el('label', { class: 'btn' }, input, T(S.pick))), msg, el('div', { class: 'backup-foot' }, el('button', { type: 'button', class: 'btn', text: T(S.close), onclick: () => d.close() })));
+    d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal();
+  }
+  function mountButton(b, changed) { const t = () => { b.textContent = T(S.open); }; t(); I18N.onChange(t); b.addEventListener('click', () => dialog(changed)); return b; }
+  window.CC.Backup = { mountButton, dialog, pack, unpack, merge, clean };
+})();

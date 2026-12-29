@@ -135,9 +135,11 @@
     review:  { de: 'Gemischt wiederholen', zh: '混合复习', en: 'Mixed review' },
     reviewP: { de: 'Kurze Fragerunden aus verschiedenen Lektionen. Was du verwechselst, kommt früher wieder.', zh: '从不同的课里抽题，做一小轮。答错的题会更早再出现。', en: 'Short rounds of questions from different lessons. What you get wrong comes back sooner.' },
     due:     { de: 'Heute fällig: {n} Fragen', zh: '今天该复习：{n} 题', en: 'Due today: {n} questions' },
+    work:    { de: 'Werkstatt', zh: '挑战工坊', en: 'Workshop' },
+    workP:   { de: 'Brücke, Rakete, Kugelbahn: selbst entwerfen, testen und verbessern. Mit Medaillen.', zh: '桥、火箭、滚球轨道：自己设计、测试、改进，还能拿奖牌。', en: 'Bridge, rocket, marble run: design, test and improve them yourself. With medals.' },
     due1:    { de: 'Heute fällig: 1 Frage', zh: '今天该复习：1 题', en: 'Due today: 1 question' }
   };
-  /** Search, learning path and review: the same three cards for every subject. */
+  /** Search, learning path, review and workshop: the same four cards for every subject. */
   function renderTools() {
     const box = document.getElementById('tools');
     box.innerHTML = '';
@@ -150,7 +152,8 @@
       card('button', { type: 'button', onclick: () => CC.Search.open() }, TOOLS.search, T(TOOLS.searchP).replace('{n}', total)),
       card('a', { href: 'path.html' }, TOOLS.path,
         next ? T(TOOLS.pathN).replace('{g}', Path.grade()).replace('{t}', T(Curriculum.find(next).lesson.title)) : T(TOOLS.pathP), !!next),
-      card('a', { href: 'review.html' }, TOOLS.review, due ? T(due === 1 ? TOOLS.due1 : TOOLS.due).replace('{n}', due) : T(TOOLS.reviewP), !!due));
+      card('a', { href: 'review.html' }, TOOLS.review, due ? T(due === 1 ? TOOLS.due1 : TOOLS.due).replace('{n}', due) : T(TOOLS.reviewP), !!due),
+      card('a', { href: 'werkstatt.html' }, TOOLS.work, T(TOOLS.workP)));
   }
 
   function renderField(f, i, levels, allLevels) {
@@ -244,6 +247,7 @@
     I18N.apply();
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
+    CC.Backup.mountButton(document.getElementById('backup'), render);
     document.getElementById('reset').addEventListener('click', () => {
       if (confirm(U('resetConfirm'))) { Progress.reset(); Store.set('last', null); render(); }
     });

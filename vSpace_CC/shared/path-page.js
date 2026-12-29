@@ -51,7 +51,7 @@
       } else box.append(el('p', { class: 'path-done', text: '★ ' + T(S.allDone) }));
       units.forEach((u, i) => box.append(unit(u, i, nextId)));
     }
-    main.append(box, el('p', { class: 'path-note', text: T(S.note) }), el('p', {}, el('a', { href: 'review.html', text: T(S.review) })));
+    main.append(box, el('p', { class: 'path-note', text: T(S.note) }), el('p', {}, el('a', { href: 'review.html', text: T(S.review) })), el('p', {}, CC.Backup.mountButton(el('button', { type: 'button', class: 'link-btn' }), () => render())));
     if (focus) { const b = main.querySelector(`[data-k="${focus}"]`); if (b) b.focus(); }
   }
 
