@@ -34,7 +34,7 @@ window.VSPACE_PATHS = {
       ['Schatten, Spiegel, Brechung', '影子、镜子与折射', 'Shadows, mirrors, refraction', 'O-B01 O-B02 O-B03 O-B04 O-B05', 'O-B09 O-B13 O-B11 O-B12 O-B10'],
       ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08'],
       ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04 S-B05'],
-      ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07', 'E-B11'],
+      ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07 E-B16', 'E-B11'],
       ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03'],
       ['Raumfahrt, Kometen, Sonne', '航天、彗星与太阳', 'Space flight, comets, Sun', 'U-B06 U-B07 U-B08 U-B09'],
       ['Richtig experimentieren', '正确地做实验', 'Doing experiments properly', 'EX-B01 EX-B02 EX-B05']
@@ -79,7 +79,7 @@ window.VSPACE_PATHS = {
       ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08'],
       ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B15 M-B13 M-B11'],
       ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
-      ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04 W-B06', 'W-B05 M-B17'],
+      ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04 W-B06', 'W-B05 M-B17 W-B07'],
       ['Messfehler und Diagramme', '测量误差与图表', 'Errors and diagrams', 'EX-B03 EX-B04']
     ],
     mathe: [
@@ -124,11 +124,11 @@ window.VSPACE_PATHS = {
   9: {
     physik: [
       ['Leistung und Schaltungen', '电功率与电路', 'Power and circuits', 'E-C01 E-C02', 'E-C14 E-C15 E-C11 E-C12 E-C13 E-C09'],
-      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C24'],
+      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C24 M-B18'],
       ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C28 M-C04', 'M-C19 M-C17 M-C12 M-C21 M-C14'],
       ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C13 M-C15'],
       ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27'],
-      ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05 O-C06 O-C07'],
+      ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05 O-C06 O-C07 O-C08'],
       ['Jahreszeiten und Sternhimmel', '四季与星空', 'Seasons and the night sky', 'U-C01 U-C02', 'U-C03 U-C05 U-C04'],
       ['Sterne und Milchstraße', '恒星与银河', 'Stars and the Milky Way', 'U-C08 U-C07', 'U-C06 U-C09'],
       ['Messungen auswerten', '分析测量结果', 'Evaluating measurements', 'EX-C01 EX-C02', 'M-C29']
@@ -186,7 +186,7 @@ window.VSPACE_PATHS = {
       ['Elektromagnetismus', '电磁学', 'Electromagnetism', 'E-C08 E-C03 E-C04 E-C05 E-C06 E-C07', 'E-C16 E-C17 E-C10'],
       ['Wärme und Energie', '热与能量', 'Heat and energy', 'W-C01 W-C06 W-C05 W-C08', 'W-C12 W-C13 W-C14 W-C10 W-C07 W-C11'],
       ['Wärmetransport', '热的传递', 'Heat transfer', 'W-C02 W-C03 W-C04', 'W-C15 W-C09'],
-      ['Schwingungen und Lärm', '振动与噪声', 'Oscillations and noise', 'S-C01 S-C02 S-C03', 'S-C04 S-C05 S-C06 S-C07'],
+      ['Schwingungen und Lärm', '振动与噪声', 'Oscillations and noise', 'S-C01 S-C02 S-C03', 'S-C04 S-C05 S-C06 S-C07 M-C30'],
       ['Atome und Radioaktivität', '原子与放射性', 'Atoms and radioactivity', 'K-C01 K-C02 K-C03 K-C04', 'K-C05'],
       ['Versuche planen', '设计实验', 'Planning experiments', 'EX-C03']
     ],
@@ -199,15 +199,15 @@ window.VSPACE_PATHS = {
       ['Koordinaten im Raum', '空间坐标', 'Coordinates in space', 'V-C01']
     ],
     chemie: [
-      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03 H-C07', 'H-C05 H-C04 H-C06 T-B12'],
+      ['Säuren und Laugen', '酸与碱', 'Acids and bases', 'H-C01 H-C02 H-C03 H-C07', 'H-C05 H-C04 H-C06 T-B12 T-C13'],
       ['Batterien und Elektrolyse', '电池与电解', 'Batteries and electrolysis', 'Z-C03 Z-C04', 'Z-C06'],
-      ['Schnelle und langsame Reaktionen', '快反应与慢反应', 'Fast and slow reactions', 'R-C02 R-C03', 'T-C09'],
+      ['Schnelle und langsame Reaktionen', '快反应与慢反应', 'Fast and slow reactions', 'R-C02 R-C03 R-C14', 'T-C09'],
       ['Organische Chemie: der Einstieg', '有机化学入门', 'Organic chemistry: first steps', 'B-C05 C-C01 C-C02 C-C03 C-C04 C-C06 C-C09', 'C-C08 C-C07 C-C10']
     ],
     biologie: [
       ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02 L-C05'],
-      ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04'],
-      ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05']
+      ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04 L-C13'],
+      ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05 L-C14']
     ],
     geografie: [
       ['Eiszeit und Böden', '冰期与土壤', 'Ice age and soils', 'D-C11 D-C12']

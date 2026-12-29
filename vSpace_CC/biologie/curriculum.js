@@ -28,6 +28,8 @@
         ['C10', 'Ananas gegen Gelatine: Enzyme bei der Arbeit', '菠萝对明胶：看酶怎样工作', 'Pineapple against gelatine: enzymes at work', { status: 'ready', deep: true, pre: ['L-B01'] }],
         ['C11', 'Was mag Hefe? Gärröhrchen im Vergleich', '酵母爱吃什么？比较发酵管', 'What does yeast like? Comparing fermentation tubes', { status: 'ready', deep: true, pre: ['L-C10'] }],
         ['C12', 'Eine Pumpe zählen: das Pantoffeltierchen unter dem Mikroskop', '数一数水泵：显微镜下的草履虫', 'Counting a pump: Paramecium under the microscope', { status: 'ready', deep: true, pre: ['L-B02', 'L-C01'] }],
+        ['C13', 'Chromosomen sortieren: das Karyogramm', '给染色体排队：核型图', 'Sorting chromosomes: the karyogram', { status: 'ready', deep: true, pre: ['L-C04'] }],
+        ['C14', 'Stammbäume lesen: Wer trägt das Merkmal weiter?', '读家系图：谁把性状传下去？', 'Reading family trees: who passes the trait on?', { status: 'ready', deep: true, pre: ['L-C06'] }],
         ['D01', 'PCR: Aus einem DNA-Stück werden Milliarden', 'PCR：一段 DNA 变成几十亿段', 'PCR: one piece of DNA becomes billions', { status: 'ready', deep: true, pre: ['L-C02'] }],
         ['D02', 'ATP-Synthase: der Motor in jeder Zelle', 'ATP 合酶：每个细胞里的马达', 'ATP synthase: the motor in every cell', { status: 'ready', deep: true, pre: ['L-C01'] }],
         ['D03', 'CRISPR: die Genschere', 'CRISPR：基因剪刀', 'CRISPR: the gene scissors', { status: 'ready', deep: true, pre: ['L-C05'] }],

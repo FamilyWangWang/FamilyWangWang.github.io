@@ -1,0 +1,20 @@
+/* Glow stick and temperature – lesson R-C14, built on mathe/idee/sims/kit3d.js (ES module).
+   keys T1 bath during the first 12 h, T2 bath afterwards (0…40 °C), t 0…24 h step 2. Rate k = 0.15/h at 20 °C, doubles every 10 °C; brightness 100 at 20 °C fresh.
+   seen '<T1>:<T2>:<t>' · 'hell:<T1>' at t = 0 · 'nacht:<T1>:<T2>' at t = 14 or later. */
+import { T, L3, V, COL, THREE, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import { tisch, becher, misch } from '../../../shared/labor3.js';
+const TS = [0, 10, 20, 30, 40], kr = t => 0.15 * 2 ** ((t - 20) / 10), rest = (s, t = s.t) => Math.exp(-kr(s.T1) * Math.min(t, 12) - kr(s.T2) * Math.max(0, t - 12)), bad = (s, t = s.t) => (t <= 12 ? s.T1 : s.T2), hell = (s, t = s.t, T0 = bad(s, t)) => 100 * kr(T0) / 0.15 * rest(s, t), CF = { 0: '#4f8fd0', 10: '#3fa7a0', 20: COL.green, 30: COL.gold, 40: COL.red };
+const modell = {
+  cam: [V(0.2, 0.75, 1.6), V(0, 0.36, 0)], schem: L3('Helligkeit im Lauf der Zeit', '亮度随时间的变化', 'Brightness over time'), init: { T1: 20, T2: 20, t: 0, zwei: false },
+  ctl: { T1: { t: 'seg', many: true, label: L3('Wasserbad', '水浴', 'Water bath'), opts: TS.map(a => [a, a + ' °C']), on: s => { if (!s.zwei) s.T2 = s.T1; } }, T2: { t: 'seg', many: true, label: L3('Ab 12 h im Bad mit', '12 h 后换到', 'From 12 h in a bath of'), opts: TS.map(a => [a, a + ' °C']), vis: s => s.zwei }, t: { t: 'sl', min: 0, max: 24, step: 2, fmt: v => nz(v) + ' h', label: L3('Zeit nach dem Knicken', '折亮以后的时间', 'Time after snapping') } },
+  see: s => (s.hide ? [] : [s.T1 + ':' + s.T2 + ':' + s.t, s.t === 0 && 'hell:' + s.T1, s.t >= 14 && 'nacht:' + s.T1 + ':' + s.T2].filter(Boolean)),
+  ro: s => fill(L3('Helligkeit {h} · Vorrat noch {r} %', '亮度 {h} · 存量还剩 {r} %', 'Brightness {h} · supply left {r} %'), { h: nz(hell(s), hell(s) < 10 ? 1 : 0), r: nz(100 * rest(s), 0) }),
+  draw(s, g) { const a = g.axes({ x0: 0, x1: 25, y0: 0, y1: 420, xs: [0, 6, 12, 18, 24], ys: [0, 100, 200, 300, 400], xl: T(L3('Zeit in h', '时间 h', 'time in h')), yl: T(L3('Helligkeit', '亮度', 'brightness')) }); if (s.hide) return; if (!s.zwei) TS.forEach(x => { if (x !== s.T1 && s.seen.includes('hell:' + x)) { a.fn(t => hell({ T1: x, T2: x }, t), CF[x], 1.3, 0, 24); } }); const z = (u, v) => v > u && a.fn(t => hell(s, t, t < 12 || v <= 12 ? s.T1 : s.T2), CF[u < 12 ? s.T1 : s.T2], 2.6, u, v); z(0, Math.min(12, s.t)); if (s.t > 12) z(12.01, s.t); a.dot(s.t, hell(s), 'var(--text)', 4.5); TS.forEach((x, i) => { if (x === s.T1 || s.seen.includes('hell:' + x)) g.tx(322, 28 + (4 - i) * 14, x + ' °C', 11, 'end', CF[x], 700); }); },
+  build(s, k) {
+    k.box(1.6, 0.03, 0.9, 0x2a3138, 0, -0.011, 0); const B = bad(s), h = s.hide ? 40 : hell(s), q = Math.min(1, Math.pow(h / 400, 0.45)); becher(k, 0, 0, 0, 0.24, 0.5, 0.82, misch(0x9fd0e8, 0xf0b090, B / 40), 0.35); if (B <= 10) for (let i = 0; i < (B ? 4 : 9); i++) { const o = k.box(0.06, 0.05, 0.06, k.glass(0xf2faff, 0.7), Math.cos(i * 2.4) * 0.15, 0.41, Math.sin(i * 2.4) * 0.15); o.rotation.set(i, i * 2, 0); }
+    const c = misch(0x24352a, 0x5dff6e, q), m = new THREE.MeshStandardMaterial({ color: c, emissive: 0x3dff55, emissiveIntensity: q * 1.6, roughness: 0.4 }), st = k.add(new THREE.CapsuleGeometry(0.035, 0.5, 8, 20), m, 0.03, 0.36, 0); st.rotation.z = -0.16; if (q > 0.02) { const g2 = k.add(new THREE.CapsuleGeometry(0.075, 0.54, 8, 20), new THREE.MeshBasicMaterial({ color: 0x52ff6a, transparent: true, opacity: 0.32 * q, depthWrite: false, blending: THREE.AdditiveBlending }), 0.03, 0.36, 0); g2.rotation.z = -0.16; g2.renderOrder = 5; const li = new THREE.PointLight(0x66ff77, q * 1.4, 2.2); li.position.set(0.1, 0.5, 0.25); k.dyn.add(li); }
+    k.rod(V(-0.17, 0.12, 0.05), V(-0.2, 0.72, 0.05), 0.01, k.glass(0xeaf2f5, 0.8)); k.rod(V(-0.17, 0.12, 0.05), V(-0.17 - 0.03 * (0.2 + B * 0.012), 0.12 + 0.6 * (0.2 + B * 0.012), 0.05), 0.005, 0xc0392b); k.label(V(-0.42, 0.5, 0), B + ' °C'); k.label(V(0.4, 0.62, 0), s.t + ' h');
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.knick3d = makeSim({ modell });
