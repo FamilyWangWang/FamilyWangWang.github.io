@@ -137,9 +137,11 @@
     due:     { de: 'Heute fällig: {n} Fragen', zh: '今天该复习：{n} 题', en: 'Due today: {n} questions' },
     work:    { de: 'Werkstatt', zh: '挑战工坊', en: 'Workshop' },
     workP:   { de: 'Brücke, Rakete, Kugelbahn: selbst entwerfen, testen und verbessern. Mit Medaillen.', zh: '桥、火箭、滚球轨道：自己设计、测试、改进，还能拿奖牌。', en: 'Bridge, rocket, marble run: design, test and improve them yourself. With medals.' },
+    tour:    { de: 'Themen-Touren', zh: '主题路线', en: 'Theme tours' },
+    tourP:   { de: 'Was steckt im Handy? Wie kommt man zum Mars? Eine Frage, viele Fächer.', zh: '手机里有什么？怎样飞到火星？一个问题，许多学科。', en: 'What is inside a phone? How do you get to Mars? One question, many subjects.' },
     due1:    { de: 'Heute fällig: 1 Frage', zh: '今天该复习：1 题', en: 'Due today: 1 question' }
   };
-  /** Search, learning path, review and workshop: the same four cards for every subject. */
+  /** Search, learning path, tours, review and workshop: the same five cards for every subject. */
   function renderTools() {
     const box = document.getElementById('tools');
     box.innerHTML = '';
@@ -152,6 +154,7 @@
       card('button', { type: 'button', onclick: () => CC.Search.open() }, TOOLS.search, T(TOOLS.searchP).replace('{n}', total)),
       card('a', { href: 'path.html' }, TOOLS.path,
         next ? T(TOOLS.pathN).replace('{g}', Path.grade()).replace('{t}', T(Curriculum.find(next).lesson.title)) : T(TOOLS.pathP), !!next),
+      card('a', { href: 'touren.html' }, TOOLS.tour, T(TOOLS.tourP)),
       card('a', { href: 'review.html' }, TOOLS.review, due ? T(due === 1 ? TOOLS.due1 : TOOLS.due).replace('{n}', due) : T(TOOLS.reviewP), !!due),
       card('a', { href: 'werkstatt.html' }, TOOLS.work, T(TOOLS.workP)));
   }

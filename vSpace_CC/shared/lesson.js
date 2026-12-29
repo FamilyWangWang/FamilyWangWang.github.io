@@ -22,6 +22,20 @@
   const { I18N, Progress, Curriculum, Path, el, loadScript } = window.CC;
   const T = I18N.t, R = I18N.rich, U = I18N.ui;
 
+  /* A lesson opened from a theme tour (touren.html, address ends in &t=<tour id>) leads on to the next stop of the tour. */
+  const Tour = {
+    id: new URLSearchParams(location.search).get('t'),
+    S: { next: { de: 'Nächste Station der Tour:', zh: '路线的下一站：', en: 'Next stop of the tour:' }, end: { de: 'Letzte Station geschafft. Zurück zur Tour:', zh: '最后一站完成了。回到路线：', en: 'Last stop done. Back to the tour:' } },
+    load() { return this.id ? loadScript('touren.js').catch(() => {}) : Promise.resolve(); },
+    lessonUrl(id) { return Curriculum.lessonUrl(id) + '&t=' + encodeURIComponent(this.id); },
+    at(id) {
+      const tour = (window.VSPACE_TOURS || []).find(x => x.id === this.id);
+      if (!tour) return null;
+      const list = (tour.stops.some(s => s[0] === id) ? tour.stops : tour.later).map(s => s[0]), i = list.indexOf(id);
+      return i < 0 ? null : { tour, i, n: list.length, next: list[i + 1] || null, url: 'touren.html?t=' + tour.id };
+    }
+  };
+
   const Player = {
     start(def) {
       this.def = def;
@@ -57,7 +71,7 @@
       this.dom.back.addEventListener('click', () => this.go(this.i - 1));
       this.dom.next.addEventListener('click', () => {
         if (this.i < this.steps.length - 1) this.go(this.i + 1);
-        else location.href = Curriculum.homeUrl(this.info.subject.id, this.info.field.id);
+        else { const at = Tour.at(this.def.id); location.href = at ? at.url : Curriculum.homeUrl(this.info.subject.id, this.info.field.id); }
       });
 
       const saved = Progress.get(def.id);
@@ -83,7 +97,8 @@
       const crumbs = document.getElementById('lesson-crumbs');
       if (crumbs) {
         crumbs.innerHTML = '';
-        crumbs.append(el('a', { href: Curriculum.homeUrl(field.subject, field.id), text: '← ' + T(field.name) }),
+        const at = Tour.at(this.def.id);
+        crumbs.append(at ? el('a', { href: at.url, text: `← ${T(at.tour.title)} (${at.i + 1}/${at.n})` }) : el('a', { href: Curriculum.homeUrl(field.subject, field.id), text: '← ' + T(field.name) }),
           ` · ${lesson.code} · ${T(level.name)} · ${grades}`);
       }
       this.dom.meta.innerHTML = '';
@@ -277,9 +292,10 @@
       });
       if (Progress.isDone(this.def.id) && rt.answers.every(a => a.correct)) {
         body.append(el('div', { class: 'complete', text: '★ ' + U('lessonDone') }));
-        const nx = Path.after(this.def.id);
+        const nx = Path.after(this.def.id), at = Tour.at(this.def.id);
         body.append(el('div', { class: 'after-lesson' },
-          nx ? el('a', { href: Curriculum.lessonUrl(nx.id) }, el('span', { text: U('pathNext').replace('{g}', nx.grade) }), el('strong', { text: T(Curriculum.find(nx.id).lesson.title) + ' →' })) : null,
+          at ? el('a', { href: at.next ? Tour.lessonUrl(at.next) : at.url }, el('span', { text: T(at.next ? Tour.S.next : Tour.S.end) }), el('strong', { text: T(at.next ? Curriculum.find(at.next).lesson.title : at.tour.title) + ' →' })) : null,
+          nx && !at ? el('a', { href: Curriculum.lessonUrl(nx.id) }, el('span', { text: U('pathNext').replace('{g}', nx.grade) }), el('strong', { text: T(Curriculum.find(nx.id).lesson.title) + ' →' })) : null,
           el('a', { href: 'review.html' }, el('span', { text: U('reviewHint') }), el('strong', { text: U('review') + ' →' }))));
       }
     },
@@ -499,7 +515,7 @@
       CC.mountSubjects(document.getElementById('subjects'), info ? info.subject.id : null);
       if (!info || info.lesson.status !== 'ready') return Lab.fail(U('notFound'));
       Lab._base = info.field.path + '/';
-      loadScript(Lab._base + 'lessons/' + info.lesson.id + '.js').catch(err => Lab.fail(U('loadError'), err));
+      Tour.load().then(() => loadScript(Lab._base + 'lessons/' + info.lesson.id + '.js')).catch(err => Lab.fail(U('loadError'), err));
     }
   };
 })();
