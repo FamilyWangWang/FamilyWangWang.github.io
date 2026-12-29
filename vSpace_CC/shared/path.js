@@ -81,14 +81,14 @@
   };
 
   // ---------- daily log (for the weekly report, bericht.html) ----------
-  /* cc.log = { day: { l: [finished lessons], q: { lesson: [asked, right at once] }, r: { lesson: [ … ] }, u: { task type: [ … ] }, w: [workshop records] } }
+  /* cc.log = { day: { l: [finished lessons], q: { lesson: [asked, right at once] }, r: { lesson: [ … ] }, u: { task type: [ … ] }, w: [workshop records], h: [experiments at home] } }
      q: quiz in the lesson, r: mixed review, u: calculation practice. Only in this browser. Days older than KEEP are dropped. */
   const KEEP = 400;
   const Log = {
     all() { return Store.get('log', {}); },
     add(kind, key, ok) {
       const all = Log.all(), t = CC.today(), d = all[t] = all[t] || {};
-      if (kind === 'l' || kind === 'w') { d[kind] = d[kind] || []; if (!d[kind].includes(key)) d[kind].push(key); }
+      if (kind === 'l' || kind === 'w' || kind === 'h') { d[kind] = d[kind] || []; if (!d[kind].includes(key)) d[kind].push(key); }
       else { const m = d[kind] = d[kind] || {}, r = m[key] = m[key] || [0, 0]; r[0]++; if (ok) r[1]++; }
       Object.keys(all).forEach(k => { if (+k < t - KEEP) delete all[k]; });
       Store.set('log', all);

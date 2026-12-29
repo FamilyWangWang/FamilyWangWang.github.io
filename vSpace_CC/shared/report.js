@@ -15,6 +15,7 @@
     done: L('Abgeschlossene Lektionen', '学完的课', 'Finished lessons'), noDone: L('Diese Woche keine neue Lektion.', '这一周没有学完新课。', 'No new lesson this week.'),
     right: L('Richtig beim ersten Versuch', '第一次就答对', 'Right at the first try'), q: L('Fragen in den Lektionen', '课内小测', 'Questions in the lessons'), r: L('Gemischte Wiederholung', '混合复习', 'Mixed review'), rate: L('{a} von {b} ({p} %)', '{b} 题对 {a} 题（{p} %）', '{a} of {b} ({p} %)'),
     work: L('Neue Bestwerte in der Werkstatt', '挑战工坊的新纪录', 'New records in the workshop'),
+    home: L('Versuche zu Hause', '家庭实验', 'Experiments at home'),
     stuck: L('Hier hakt es noch', '还不太稳的地方', 'Still a bit shaky'), stuckP: L('{a} von {b} sofort richtig', '{b} 题中 {a} 题一次就对', '{a} of {b} right at once'), noStuck: L('Nichts Auffälliges: Bei allen Themen mit mindestens drei Antworten war über die Hälfte sofort richtig.', '没有明显的薄弱点：答过至少三题的主题，都有一半以上一次就对。', 'Nothing striking: in every topic with at least three answers more than half were right at once.'),
     plan: L('Vorschlag für die nächsten Tage', '接下来几天的建议', 'Suggestion for the next days'), pNext: L('Nächste Lektion in {s}: {t}', '{s}的下一课：{t}', 'Next lesson in {s}: {t}'), pCalc: L('Rechnen üben: {t}', '计算练习：{t}', 'Practise calculating: {t}'), pDue: L('Gemischt wiederholen (fällig bis Sonntag: {n})', '混合复习（到星期天该复习：{n} 题）', 'Mixed review (due by Sunday: {n})'),
     file: L('Erstellt am {d} mit vSpace.', '由 vSpace 生成，日期：{d}。', 'Made with vSpace on {d}.')
@@ -26,11 +27,11 @@
 
   /** sums of one week; m: Monday */
   function sum(m) {
-    const all = Log.all(), o = { m, perDay: [], days: 0, l: [], w: [], q: [0, 0], r: [0, 0], u: [0, 0], topic: {}, calc: {} };
+    const all = Log.all(), o = { m, perDay: [], days: 0, l: [], w: [], h: [], q: [0, 0], r: [0, 0], u: [0, 0], topic: {}, calc: {} };
     for (let i = 0; i < 7; i++) {
       const d = all[m + i]; let n = 0; if (d) o.days++;
       ['q', 'r', 'u'].forEach(k => Object.entries((d && d[k]) || {}).forEach(([id, [a, b]]) => { o[k][0] += a; o[k][1] += b; n += a; const z = k === 'u' ? o.calc : o.topic, x = z[id] = z[id] || [0, 0]; x[0] += a; x[1] += b; }));
-      ((d && d.l) || []).forEach(id => { if (lesson(id) && !o.l.includes(id)) o.l.push(id); }); ((d && d.w) || []).forEach(k => { if (!o.w.includes(k)) o.w.push(k); }); o.perDay.push(n);
+      ((d && d.l) || []).forEach(id => { if (lesson(id) && !o.l.includes(id)) o.l.push(id); }); ((d && d.w) || []).forEach(k => { if (!o.w.includes(k)) o.w.push(k); }); ((d && d.h) || []).forEach(k => { if (!o.h.includes(k)) o.h.push(k); }); o.perDay.push(n);
     }
     const weak = z => Object.entries(z).filter(([, [a, b]]) => a >= 3 && b / a <= 0.5).sort((x, y) => x[1][1] / x[1][0] - y[1][1] / y[1][0]);
     o.weakT = weak(o.topic).filter(([id]) => lesson(id)).slice(0, 5); o.weakC = weak(o.calc).filter(([id]) => types().some(t => t.id === id)).slice(0, 4); return o;
@@ -56,6 +57,7 @@
     const rows = [[tr(S.q, l), o.q], [tr(S.r, l), o.r], ...types().filter(t => o.calc[t.id]).map(t => [tr(S.calcN, l) + ': ' + tr(t.title, l), o.calc[t.id]])].filter(z => z[1][0]);
     if (rows.length) s += `<h3>${X(S.right)}</h3><table>${rows.map(([n, z]) => `<tr><td>${esc(n)}</td><td>${quote(z)}</td></tr>`).join('')}</table>`;
     const W = (window.WERKSTATT || []), wk = o.w.map(k => { const [c, i] = k.split('.'), x = W.find(y => y.id === c); return x && x.levels[i] ? `<li>${a(tr(x.name, l) + ' – ' + tr(x.levels[i].name, l), `werkstatt.html?c=${c}&l=${i}`)}</li>` : ''; }).join(''); if (wk) s += `<h3>${X(S.work)}</h3><ul>${wk}</ul>`;
+    const hk = o.h.map(k => { const x = ((window.VSPACE_ZUHAUSE || {}).versuche || []).find(y => y.id === k); return x ? `<li>${a(tr(x.title, l), 'zuhause.html?v=' + k)}</li>` : ''; }).join(''); if (hk) s += `<h3>${X(S.home)}</h3><ul>${hk}</ul>`;
     if (rows.length) s += `<h3>${X(S.stuck)}</h3>` + (o.weakT.length + o.weakC.length ? '<ul>' + o.weakT.map(([id, [n, k]]) => `<li>${a(tr(lesson(id).lesson.title, l), Curriculum.lessonUrl(id))}: ${X(S.stuckP, { a: k, b: n })}</li>`).join('') + o.weakC.map(([id, [n, k]]) => `<li>${a(tr(S.calcN, l) + ': ' + tr(types().find(t => t.id === id).title, l), 'ueben.html?t=' + id)}: ${X(S.stuckP, { a: k, b: n })}</li>`).join('') + '</ul>' : `<p>${X(S.noStuck)}</p>`);
     if (m === monday(CC.today())) { const p = plan(o, l); if (p.length) s += `<h3>${X(S.plan)}</h3><ul>${p.map(([t, h]) => `<li>${a(t, h)}</li>`).join('')}</ul>`; }
     return s;

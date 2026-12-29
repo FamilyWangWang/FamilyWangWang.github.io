@@ -190,8 +190,8 @@
       Store.set('progress', p);
     },
     isDone(id) { return !!Progress.get(id).done; },
-    /** Forget finished lessons, the state of the mixed review, the workshop results, the calculation practice and the daily log. */
-    reset() { ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log'].forEach(k => Store.set(k, {})); }
+    /** Forget finished lessons, the state of the mixed review, the workshop results, the calculation practice, the daily log and the experiments at home. */
+    reset() { ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'versuche'].forEach(k => Store.set(k, {})); }
   };
 
   // ---------- curriculum (all subjects) ----------

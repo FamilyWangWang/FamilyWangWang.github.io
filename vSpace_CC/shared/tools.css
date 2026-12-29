@@ -223,3 +223,41 @@ ul.tour-line { margin-top: 0; }
   .topbar, .rep-nav, .rep-actions, .rep-note, .tool-head .lede { display: none !important; }
   body { background: #fff; } .tool-page { max-width: none; padding: 0; } .tool-head { padding: 0; }
 }
+
+/* ---------- experiments at home (zuhause.html) ---------- */
+.z-sec { margin: 34px 0 0; }
+.z-sec h2 { font-size: 22px; margin: 0 0 10px; }
+.z-sec h3 { font-size: 18px; margin: 18px 0 4px; }
+.z-sec ul:not(.path-list), .z-sec ol { margin: 0; padding-left: 24px; display: grid; gap: 7px; font-size: 16.5px; line-height: 1.5; }
+.z-sec .feedback { margin-top: 12px; }
+.z-res { display: grid; gap: 10px; font-size: 16.5px; line-height: 1.5; }
+.z-res p, .z-res h3 { margin: 0; } .z-res h3 { margin-top: 10px; }
+.z-bild svg { display: block; width: min(100%, 460px); height: auto; margin: 0 0 14px; }
+.z-bild text, .z-chart text { font: 500 13px var(--font); fill: var(--text); }
+.z-f { fill: var(--accent-soft); stroke: var(--text); stroke-width: 1.8; stroke-linejoin: round; }
+.z-b { fill: var(--accent); stroke: var(--text); stroke-width: 1.6; }
+.z-w { fill: color-mix(in srgb, #3f8fc4 35%, transparent); }
+.z-l { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.z-m { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.z-d { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; }
+.z-chart svg { display: block; width: min(100%, 620px); height: auto; }
+.z-chart .u-g { fill: none; stroke: var(--line); } .z-chart .u-a { fill: none; stroke: var(--text); stroke-width: 1.6; } .z-chart .u-l { fill: none; stroke: var(--accent); stroke-width: 3; } .z-chart .u-p { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.z-e { stroke: var(--ink); stroke-width: 2.2; } .z-o { fill: var(--ink); opacity: .75; }
+.z-legend { white-space: normal; }
+.z-table { overflow-x: auto; }
+.z-table table { border-collapse: collapse; width: 100%; }
+.z-table th { font-size: 13.5px; font-weight: 500; color: var(--muted); text-align: left; padding: 6px 8px 6px 0; vertical-align: bottom; }
+.z-table td { padding: 4px 8px 4px 0; border-top: 1px solid var(--line); }
+.z-m1 { font: 500 15px var(--mono); white-space: nowrap; min-width: 4.4em; }
+.z-table input, .z-series input { width: 5.2em; min-height: 40px; padding: 6px 9px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: 500 16px var(--font); }
+.z-table td:first-child input { background: var(--surface); font-weight: 600; }
+.z-table input:focus, .z-series input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.z-table input.is-wrong, .z-series input.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.z-series { display: grid; gap: 16px; }
+.z-series fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.z-series legend { font-weight: 600; padding: 0 0 6px; }
+@media print {
+  .z-eval, .z-les, .tour-back, .z-tab .path-note { display: none; } .z-sec { margin-top: 16px; break-inside: avoid; } .z-table input, .z-series input { background: #fff !important; border-color: #888; }
+  :root, :root[data-skin] { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --line: #999; --ink: #111; }
+}
+@media (max-width: 600px) { .z-table input { width: 4.1em; padding: 6px 6px; } .z-table td, .z-table th { padding-right: 5px; } }

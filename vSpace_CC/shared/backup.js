@@ -1,5 +1,5 @@
 /* vSpace – save the learning progress to a file and load it again (another device, new browser). Loaded after path.js.
-   File: { app: 'vspace-cc', v: 1, date, data: { progress, review, challenges, challengeDraft, practice, log, pathGrade } }.
+   File: { app: 'vspace-cc', v: 1, date, data: { progress, review, challenges, challengeDraft, practice, log, versuche, pathGrade } }.
    Loading never loses anything: merge(cur, add) keeps the better entry of both sides. */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
   const known = id => { const x = Curriculum.find(id); return !!(x && x.lesson.status === 'ready'); };
   /** keep only what this site could have written itself */
   function clean(d) {
-    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {}, practice: {}, log: {} };
+    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {}, practice: {}, log: {}, versuche: {} };
     if (obj(d.progress)) for (const id in d.progress) { const p = d.progress[id]; if (!known(id) || !obj(p)) continue; const q = {}; if (int(p.step, 0, 60)) q.step = p.step; if (int(p.max, 0, 60)) q.max = p.max; if (p.done === true) q.done = true; if (p.deepSeen === true) q.deepSeen = true; if (typeof p.doneAt === 'number' || (typeof p.doneAt === 'string' && p.doneAt.length < 40)) q.doneAt = p.doneAt; o.progress[id] = q; }
     if (obj(d.review)) for (const k in d.review) { const r = d.review[k]; if (/^[A-Z]{1,2}-[A-D]\d\d\.[qd]\d+$/.test(k) && known(k.split('.')[0]) && Array.isArray(r) && r.length === 4 && int(r[0], 0, 5) && int(r[1], 0, 1e5) && int(r[2], 0, 1e6) && int(r[3], 0, 1e6)) o.review[k] = r; }
     const flat = x => obj(x) && Object.values(x).every(v => ['string', 'number', 'boolean'].includes(typeof v) || (obj(v) && Object.entries(v).every(([k, w]) => /^[ORU]\d-[ORU]\d$/.test(k) && int(w, 1, 3))) || (Array.isArray(v) && v.every(w => typeof w === 'number')));
@@ -29,8 +29,12 @@
     if (obj(d.practice)) for (const k in d.practice) { const r = d.practice[k]; if (typ.test(k) && Array.isArray(r) && r.length === 4 && int(r[0], 0, 1e6) && int(r[1], 0, r[0]) && int(r[2], -9, 9) && int(r[3], 1, 3)) o.practice[k] = r; }
     if (obj(d.log)) for (const t in d.log) {
       const x = d.log[t], y = {}; if (!/^\d{5}$/.test(t) || !obj(x)) continue;
-      const list = (a, good) => (Array.isArray(a) ? a.filter(v => typeof v === 'string' && good(v)) : []), l = list(x.l, known), w = list(x.w, v => /^[a-z]+\.\d$/.test(v)), q = map(x.q, known), r = map(x.r, known), u = map(x.u, k => typ.test(k));
-      if (l.length) y.l = l; if (w.length) y.w = w; Object.entries({ q, r, u }).forEach(([k, m]) => { if (Object.keys(m).length) y[k] = m; }); if (Object.keys(y).length) o.log[t] = y;
+      const list = (a, good) => (Array.isArray(a) ? a.filter(v => typeof v === 'string' && good(v)) : []), l = list(x.l, known), w = list(x.w, v => /^[a-z]+\.\d$/.test(v)), h = list(x.h, v => typ.test(v)), q = map(x.q, known), r = map(x.r, known), u = map(x.u, k => typ.test(k));
+      if (l.length) y.l = l; if (w.length) y.w = w; if (h.length) y.h = h; Object.entries({ q, r, u }).forEach(([k, m]) => { if (Object.keys(m).length) y[k] = m; }); if (Object.keys(y).length) o.log[t] = y;
+    }
+    if (obj(d.versuche)) for (const k in d.versuche) {
+      const x = d.versuche[k], y = {}; if (!typ.test(k) || !obj(x)) continue; if (int(x.f, 0, 5)) y.f = x.f; if (x.e === 1) y.e = 1;
+      if (Array.isArray(x.r) && x.r.length < 20 && x.r.every(z => Array.isArray(z) && z.length < 20 && z.every(s => typeof s === 'string' && s.length < 12))) y.r = x.r; if (Object.keys(y).length) o.versuche[k] = y;
     }
     if (int(d.pathGrade, 5, 13)) o.pathGrade = d.pathGrade; return o;
   }
@@ -43,13 +47,15 @@
     o.practice = o.practice || {}; for (const k in b.practice || {}) if (!o.practice[k] || b.practice[k][0] > o.practice[k][0]) o.practice[k] = b.practice[k];
     o.log = o.log || {}; for (const t in b.log || {}) {                 // same day on both sides: the larger count, so loading a file twice changes nothing
       const x = o.log[t] = o.log[t] || {}, y = b.log[t];
-      ['l', 'w'].forEach(k => { if (y[k]) x[k] = [...new Set([...(x[k] || []), ...y[k]])]; });
+      ['l', 'w', 'h'].forEach(k => { if (y[k]) x[k] = [...new Set([...(x[k] || []), ...y[k]])]; });
       ['q', 'r', 'u'].forEach(k => { for (const i in y[k] || {}) { x[k] = x[k] || {}; if (!x[k][i] || y[k][i][0] > x[k][i][0]) x[k][i] = y[k][i]; } });
     }
+    const voll = v => (v && v.r ? v.r.flat().filter(Boolean).length : 0) + (v && v.e ? 1000 : 0); o.versuche = o.versuche || {};   // the table with more values
+    for (const k in b.versuche || {}) if (!o.versuche[k] || voll(b.versuche[k]) > voll(o.versuche[k])) o.versuche[k] = b.versuche[k];
     o.challengeDraft = Object.assign({}, b.challengeDraft, o.challengeDraft); if (o.pathGrade == null && b.pathGrade) o.pathGrade = b.pathGrade; return o;
   }
-  const read = () => { const o = { pathGrade: Store.get('pathGrade', null) }; ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log'].forEach(k => { o[k] = Store.get(k, {}); }); return o; };
-  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); });
+  const read = () => { const o = { pathGrade: Store.get('pathGrade', null) }; ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'versuche'].forEach(k => { o[k] = Store.get(k, {}); }); return o; };
+  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'versuche', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); });
   const summary = o => T(S.sum).replace('{a}', Object.values(o.progress).filter(p => p.done).length).replace('{b}', Object.keys(o.review).length).replace('{c}', Object.keys(o.challenges).length);
   const pack = () => JSON.stringify({ app: 'vspace-cc', v: 1, date: new Date().toISOString().slice(0, 10), data: read() });
   /** text of a file → summary, or null if it is not a backup */
