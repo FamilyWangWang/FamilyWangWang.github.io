@@ -2,7 +2,7 @@
    Everything is added to k.dyn of mathe/idee/sims/kit3d.js and disposed with it. */
 import { THREE, V } from '../../../mathe/idee/sims/kit3d.js';
 export const zuf = i => { const x = Math.sin(i * 37.7 + 1.3) * 9301.7; return x - Math.floor(x); };
-const inst = (k, geo, m, L) => { const o = new THREE.InstancedMesh(geo, m, L.length), D = new THREE.Object3D(); L.forEach(([x, y, z, s = 1], i) => { D.position.set(x, y, z); D.scale.setScalar(s); D.updateMatrix(); o.setMatrixAt(i, D.matrix); }); o.castShadow = o.receiveShadow = true; (k.dyn || k).add(o); return o; };
+export const inst = (k, geo, m, L) => { const o = new THREE.InstancedMesh(geo, m, L.length), D = new THREE.Object3D(); L.forEach(([x, y, z, s = 1], i) => { D.position.set(x, y, z); D.scale.setScalar(s); D.updateMatrix(); o.setMatrixAt(i, D.matrix); }); o.castShadow = o.receiveShadow = true; (k.dyn || k).add(o); return o; };
 export const kugeln = (k, r, m, L) => inst(k, new THREE.SphereGeometry(r, 14, 10), m, L);
 /** two layers of lipids, w × d, middle at height y, thickness h; loch = [[x, z, r], …] stays free */
 export function membran(k, { w = 1.8, d = 0.62, y = 0.42, h = 0.16, loch = [], kopf = 0xcfa35f, z0 = 0 }) {
