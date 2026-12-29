@@ -30,7 +30,7 @@
 .find-chip:hover { border-color: var(--ink); }
 
 /* ---------- home: tools ---------- */
-.tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding: 28px 0 0; }
+.tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 28px 0 0; }
 .tool { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
   color: var(--text); text-decoration: none; font: inherit; cursor: pointer; transition: border-color .15s; }
 .tool:hover { border-color: var(--ink); }
@@ -98,8 +98,7 @@
 .after-lesson a:hover { border-color: var(--ink); }
 .after-lesson span { font-size: 13px; color: var(--muted); }
 
-@media (max-width: 1100px) { .tools { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tool { grid-column: span 2; } .tool:nth-child(n+4) { grid-column: span 3; } }
-@media (max-width: 760px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tool, .tool:nth-child(n+4) { grid-column: auto; } .tool:first-child { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .tools { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 @media (max-width: 600px) {
   .find { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
@@ -181,3 +180,46 @@ ul.tour-line { margin-top: 0; }
 .backup label.btn { cursor: pointer; }
 .backup label.btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .home-foot { flex-wrap: wrap; gap: 10px 24px; }
+
+/* ---------- calculation practice (ueben.html) ---------- */
+.calc-group { margin: 30px 0 0; }
+.calc-group h2 { font-size: 22px; margin: 0 0 4px; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 18px; padding: 12px 4px; border-top: 1px solid var(--line); }
+.calc-row:last-child { border-bottom: 1px solid var(--line); }
+.calc-row > div:first-child { display: grid; gap: 1px; }
+.calc-row strong { font-size: 17px; }
+.calc-row small { font-size: 14px; color: var(--muted); }
+.calc-rate { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
+.calc-levels { display: flex; gap: 6px; }
+.calc-levels button { min-width: 44px; min-height: 40px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: transparent; color: var(--text); font: 500 14px var(--mono); cursor: pointer; }
+.calc-levels button:hover { border-color: var(--ink); }
+.calc-levels button.is-mine { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.calc-svg svg { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; }
+.calc-svg .u-f { fill: var(--accent-soft); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.calc-svg .u-l { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.calc-svg .u-b { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.calc-svg .u-d { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.calc-svg .u-g { fill: none; stroke: var(--line); stroke-width: 1; }
+.calc-svg .u-a { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.calc-svg .u-p { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.calc-svg .u-t { font: 500 12.5px var(--font); fill: var(--text); }
+.calc-svg .u-q { font-weight: 700; font-size: 17px; fill: var(--accent); }
+.calc-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin: 0; }
+.calc-field { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; }
+.calc-field input { width: 7.5em; padding: 10px 12px; border: 1.5px solid var(--muted); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: 600 20px var(--font); }
+.calc-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.calc-field input.is-right { border-color: var(--ok); background: var(--ok-bg); }
+.calc-field input.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.calc-steps { margin: 0; padding-left: 24px; display: grid; gap: 8px; width: 100%; font-size: 16.5px; line-height: 1.5; }
+.calc-steps p, .review-foot .feedback p { margin: 0; }
+.calc-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+@media (max-width: 600px) { .calc-row { grid-template-columns: minmax(0, 1fr) auto; } .calc-row > div:first-child { grid-column: 1 / -1; } }
+
+/* ---------- weekly report (bericht.html; the same rules go into the saved file, see shared/report.js) ---------- */
+.rep-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
+.rep-nav strong { font: 600 18px var(--display); }
+.rep-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 10px; }
+@media print {
+  .topbar, .rep-nav, .rep-actions, .rep-note, .tool-head .lede { display: none !important; }
+  body { background: #fff; } .tool-page { max-width: none; padding: 0; } .tool-head { padding: 0; }
+}

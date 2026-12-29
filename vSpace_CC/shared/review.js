@@ -204,6 +204,7 @@
     r.pick = k;
     if (r.i < r.n) {                          // the repeat at the end of the round does not count
       SRS.answer(q.key, ok);
+      CC.Log.add('r', q.id, ok);
       r.asked = r.i + 1;
       if (ok) r.right++; else { r.wrong.push(q.id); r.list.push(q); }
     }

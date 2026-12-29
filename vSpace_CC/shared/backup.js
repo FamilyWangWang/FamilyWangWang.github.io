@@ -1,5 +1,5 @@
 /* vSpace – save the learning progress to a file and load it again (another device, new browser). Loaded after path.js.
-   File: { app: 'vspace-cc', v: 1, date, data: { progress, review, challenges, challengeDraft, pathGrade } }.
+   File: { app: 'vspace-cc', v: 1, date, data: { progress, review, challenges, challengeDraft, practice, log, pathGrade } }.
    Loading never loses anything: merge(cur, add) keeps the better entry of both sides. */
 (function () {
   'use strict';
@@ -19,12 +19,19 @@
   const known = id => { const x = Curriculum.find(id); return !!(x && x.lesson.status === 'ready'); };
   /** keep only what this site could have written itself */
   function clean(d) {
-    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {} };
+    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {}, practice: {}, log: {} };
     if (obj(d.progress)) for (const id in d.progress) { const p = d.progress[id]; if (!known(id) || !obj(p)) continue; const q = {}; if (int(p.step, 0, 60)) q.step = p.step; if (int(p.max, 0, 60)) q.max = p.max; if (p.done === true) q.done = true; if (p.deepSeen === true) q.deepSeen = true; if (typeof p.doneAt === 'number' || (typeof p.doneAt === 'string' && p.doneAt.length < 40)) q.doneAt = p.doneAt; o.progress[id] = q; }
     if (obj(d.review)) for (const k in d.review) { const r = d.review[k]; if (/^[A-Z]{1,2}-[A-D]\d\d\.[qd]\d+$/.test(k) && known(k.split('.')[0]) && Array.isArray(r) && r.length === 4 && int(r[0], 0, 5) && int(r[1], 0, 1e5) && int(r[2], 0, 1e6) && int(r[3], 0, 1e6)) o.review[k] = r; }
     const flat = x => obj(x) && Object.values(x).every(v => ['string', 'number', 'boolean'].includes(typeof v) || (obj(v) && Object.entries(v).every(([k, w]) => /^[ORU]\d-[ORU]\d$/.test(k) && int(w, 1, 3))) || (Array.isArray(v) && v.every(w => typeof w === 'number')));
     if (obj(d.challenges)) for (const k in d.challenges) { const c = d.challenges[k]; if (/^[a-z]+\.\d$/.test(k) && obj(c) && typeof c.w === 'number' && c.w > 0 && flat(c.d)) o.challenges[k] = { w: c.w, d: c.d }; }
     if (obj(d.challengeDraft)) for (const k in d.challengeDraft) if (/^[a-z]+\.\d$/.test(k) && flat(d.challengeDraft[k])) o.challengeDraft[k] = d.challengeDraft[k];
+    const pair = r => Array.isArray(r) && r.length === 2 && int(r[0], 1, 1e5) && int(r[1], 0, r[0]), typ = /^[a-z]{2,12}$/, map = (m, good) => (obj(m) ? Object.fromEntries(Object.entries(m).filter(([k, r]) => good(k) && pair(r))) : {});
+    if (obj(d.practice)) for (const k in d.practice) { const r = d.practice[k]; if (typ.test(k) && Array.isArray(r) && r.length === 4 && int(r[0], 0, 1e6) && int(r[1], 0, r[0]) && int(r[2], -9, 9) && int(r[3], 1, 3)) o.practice[k] = r; }
+    if (obj(d.log)) for (const t in d.log) {
+      const x = d.log[t], y = {}; if (!/^\d{5}$/.test(t) || !obj(x)) continue;
+      const list = (a, good) => (Array.isArray(a) ? a.filter(v => typeof v === 'string' && good(v)) : []), l = list(x.l, known), w = list(x.w, v => /^[a-z]+\.\d$/.test(v)), q = map(x.q, known), r = map(x.r, known), u = map(x.u, k => typ.test(k));
+      if (l.length) y.l = l; if (w.length) y.w = w; Object.entries({ q, r, u }).forEach(([k, m]) => { if (Object.keys(m).length) y[k] = m; }); if (Object.keys(y).length) o.log[t] = y;
+    }
     if (int(d.pathGrade, 5, 13)) o.pathGrade = d.pathGrade; return o;
   }
   /** both sides joined: finished stays finished, the further step, the question practised more often, the better design */
@@ -33,10 +40,16 @@
     for (const id in b.progress) { const p = o.progress[id] || {}, q = b.progress[id]; o.progress[id] = Object.assign({}, p, (q.max || 0) > (p.max || 0) ? { step: q.step || 0, max: q.max } : {}, p.done || q.done ? { done: true } : {}, p.deepSeen || q.deepSeen ? { deepSeen: true } : {}, !p.doneAt && q.doneAt ? { doneAt: q.doneAt } : {}); }
     for (const k in b.review) if (!o.review[k] || b.review[k][2] > o.review[k][2]) o.review[k] = b.review[k];
     for (const k in b.challenges) if (!o.challenges[k] || b.challenges[k].w < o.challenges[k].w) o.challenges[k] = b.challenges[k];
+    o.practice = o.practice || {}; for (const k in b.practice || {}) if (!o.practice[k] || b.practice[k][0] > o.practice[k][0]) o.practice[k] = b.practice[k];
+    o.log = o.log || {}; for (const t in b.log || {}) {                 // same day on both sides: the larger count, so loading a file twice changes nothing
+      const x = o.log[t] = o.log[t] || {}, y = b.log[t];
+      ['l', 'w'].forEach(k => { if (y[k]) x[k] = [...new Set([...(x[k] || []), ...y[k]])]; });
+      ['q', 'r', 'u'].forEach(k => { for (const i in y[k] || {}) { x[k] = x[k] || {}; if (!x[k][i] || y[k][i][0] > x[k][i][0]) x[k][i] = y[k][i]; } });
+    }
     o.challengeDraft = Object.assign({}, b.challengeDraft, o.challengeDraft); if (o.pathGrade == null && b.pathGrade) o.pathGrade = b.pathGrade; return o;
   }
-  const read = () => { const o = { pathGrade: Store.get('pathGrade', null) }; ['progress', 'review', 'challenges', 'challengeDraft'].forEach(k => { o[k] = Store.get(k, {}); }); return o; };
-  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); });
+  const read = () => { const o = { pathGrade: Store.get('pathGrade', null) }; ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log'].forEach(k => { o[k] = Store.get(k, {}); }); return o; };
+  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); });
   const summary = o => T(S.sum).replace('{a}', Object.values(o.progress).filter(p => p.done).length).replace('{b}', Object.keys(o.review).length).replace('{c}', Object.keys(o.challenges).length);
   const pack = () => JSON.stringify({ app: 'vspace-cc', v: 1, date: new Date().toISOString().slice(0, 10), data: read() });
   /** text of a file → summary, or null if it is not a backup */

@@ -36,7 +36,7 @@
     function wechsel(i) { clearTimeout(timer); timer = 0; lv = i; ergebnis = null; tipp = 0; const d = Store.get('challengeDraft', {})[key()] || JSON.parse(start); sim.apply(Object.assign({ lv, lauf: 0 }, 'aus' in sim.state ? { aus: '', meld: '' } : {}, d)); history.replaceState(null, '', `werkstatt.html?c=${C.id}&l=${lv}`); male(); }
     function testen() {
       ergebnis = null; fertig(false); const r = mod.pruefe(sim.state); sim.apply(Object.assign({ lauf: ++lauf }, 'aus' in sim.state ? { aus: '', meld: '' } : {}));
-      timer = setTimeout(() => { timer = 0; const a = rec(), alt = a[key()]; r.rekord = r.ok && (!alt || r.wert < alt.w); if (r.rekord) { a[key()] = { w: r.wert, d: entwurf() }; Store.set('challenges', a); } ergebnis = r; fertig(true); male(); const f = panel.querySelector('.feedback'); if (f && f.scrollIntoViewIfNeeded) f.scrollIntoViewIfNeeded(false); }, mod.dauer(sim.state) * 1000); male();
+      timer = setTimeout(() => { timer = 0; const a = rec(), alt = a[key()]; r.rekord = r.ok && (!alt || r.wert < alt.w); if (r.rekord) { a[key()] = { w: r.wert, d: entwurf() }; Store.set('challenges', a); CC.Log.add('w', key()); } ergebnis = r; fertig(true); male(); const f = panel.querySelector('.feedback'); if (f && f.scrollIntoViewIfNeeded) f.scrollIntoViewIfNeeded(false); }, mod.dauer(sim.state) * 1000); male();
     }
     function melde(r) {
       const n = I18N.num, z = C.levels[lv];

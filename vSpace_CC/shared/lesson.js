@@ -271,6 +271,7 @@
             html: R(o).replace(/^<p>|<\/p>$/g, ''),
             onclick: () => {
               if (a.correct) return;
+              if (!a.tried.length && CC.Log) CC.Log.add('q', this.def.id, isRight);
               if (!a.tried.includes(k)) a.tried.push(k);
               if (isRight) a.correct = true;
               this.checkQuizDone(step, rt);
@@ -301,7 +302,9 @@
     },
 
     checkQuizDone(step, rt) {
-      if (rt.answers.every(a => a.correct)) Progress.update(this.def.id, Progress.isDone(this.def.id) ? { done: true } : { done: true, doneAt: CC.today() });
+      if (!rt.answers.every(a => a.correct)) return;
+      if (CC.Log && !Progress.isDone(this.def.id)) CC.Log.add('l', this.def.id);
+      Progress.update(this.def.id, Progress.isDone(this.def.id) ? { done: true } : { done: true, doneAt: CC.today() });
     }
   };
 

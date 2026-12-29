@@ -18,7 +18,9 @@
     note:   { de: 'Die Reihenfolge ist ein Vorschlag für das Gymnasium. Je nach Bundesland und Schule kommt manches früher oder später dran.',
               zh: '这个顺序是给德国文理中学的建议。各联邦州和学校的安排不同，有些内容会早一些或晚一些学到。',
               en: 'The order is a suggestion for a German Gymnasium. Depending on the state and school, some topics come earlier or later.' },
-    review: { de: 'Erledigtes gemischt wiederholen →', zh: '混合复习学过的内容 →', en: 'Mixed review of what you have done →' }
+    review: { de: 'Erledigtes gemischt wiederholen →', zh: '混合复习学过的内容 →', en: 'Mixed review of what you have done →' },
+    calc:   { de: 'Rechnen üben →', zh: '计算练习 →', en: 'Calculation practice →' },
+    report: { de: 'Wochenbericht ansehen →', zh: '查看学习周报 →', en: 'See the weekly report →' }
   };
   const main = document.getElementById('main');
   const subs = () => Curriculum.subjects().filter(s => s.status === 'ready');
@@ -51,7 +53,7 @@
       } else box.append(el('p', { class: 'path-done', text: '★ ' + T(S.allDone) }));
       units.forEach((u, i) => box.append(unit(u, i, nextId)));
     }
-    main.append(box, el('p', { class: 'path-note', text: T(S.note) }), el('p', {}, el('a', { href: 'review.html', text: T(S.review) })), el('p', {}, CC.Backup.mountButton(el('button', { type: 'button', class: 'link-btn' }), () => render())));
+    main.append(box, el('p', { class: 'path-note', text: T(S.note) }), el('p', {}, el('a', { href: 'review.html', text: T(S.review) })), el('p', {}, el('a', { href: 'ueben.html', text: T(S.calc) })), el('p', {}, el('a', { href: 'bericht.html', text: T(S.report) })), el('p', {}, CC.Backup.mountButton(el('button', { type: 'button', class: 'link-btn' }), () => render())));
     if (focus) { const b = main.querySelector(`[data-k="${focus}"]`); if (b) b.focus(); }
   }
 
