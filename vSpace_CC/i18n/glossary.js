@@ -1411,5 +1411,14 @@ window.GLOSSARY = {
   zellzyklus: { de: 'Zellzyklus', zh: '细胞周期', en: 'cell cycle' },
   rhodopsin: { de: 'Rhodopsin', zh: '视紫红质', en: 'rhodopsin' },
   staebchen: { de: 'Stäbchen', zh: '视杆细胞', en: 'rod cell' },
-  nitrat_boden: { de: 'Nitrat', zh: '硝酸盐', en: 'nitrate' }
+  nitrat_boden: { de: 'Nitrat', zh: '硝酸盐', en: 'nitrate' },
+  binaer: { de: 'Binärzahl', zh: '二进制数', en: 'binary number' },
+  gradient: { de: 'Gradient', zh: '梯度', en: 'gradient' },
+  turingmaschine: { de: 'Turingmaschine', zh: '图灵机', en: 'Turing machine' },
+  halteproblem: { de: 'Halteproblem', zh: '停机问题', en: 'halting problem' },
+  einwegfunktion: { de: 'Einwegfunktion', zh: '单向函数', en: 'one-way function' },
+  hamming_abstand: { de: 'Hamming-Abstand', zh: '汉明距离', en: 'Hamming distance' },
+  fehlerflaeche: { de: 'Fehlerfläche', zh: '误差曲面', en: 'error surface' },
+  lernrate: { de: 'Lernrate', zh: '学习率', en: 'learning rate' },
+  qubit: { de: 'Qubit', zh: '量子比特', en: 'qubit' }
 };

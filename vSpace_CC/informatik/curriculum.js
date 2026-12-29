@@ -31,7 +31,10 @@
         ['C08', 'Suchbäume: Ordnung, die mitwächst', '搜索树：会生长的秩序', 'Search trees: order that grows', { status: 'ready', deep: true, pre: ['IN-B03', 'IN-C02'] }],
         ['C09', 'Der volle Rucksack: gierig oder schlau?', '装满背包：贪心还是聪明？', 'The full rucksack: greedy or clever?', { status: 'ready', deep: true }],
         ['C10', 'Die kürzeste Rundreise: zu viele Möglichkeiten', '最短环游：可能性太多', 'The shortest round trip: too many possibilities', { status: 'ready', deep: true, pre: ['IN-C03'] }],
-        ['C11', 'Das billigste Netz: Kabel für sieben Dörfer', '最便宜的网络：给七个村庄铺电缆', 'The cheapest network: cables for seven villages', { status: 'ready', deep: true, pre: ['IN-C09'] }]
+        ['C11', 'Das billigste Netz: Kabel für sieben Dörfer', '最便宜的网络：给七个村庄铺电缆', 'The cheapest network: cables for seven villages', { status: 'ready', deep: true, pre: ['IN-C09'] }],
+        ['D01', 'Die Turingmaschine: der einfachste Computer', '图灵机：最简单的计算机', 'The Turing machine: the simplest computer', { status: 'ready', deep: true, pre: ['IR-B03'] }],
+        ['D02', 'Ein Geheimnis vor aller Ohren vereinbaren', '当着所有人约定一个秘密', 'Agreeing on a secret in front of everybody', { status: 'ready', deep: true, pre: ['IN-C01'] }],
+        ['D03', 'Der Würfel, der Fehler repariert', '会修复错误的立方体', 'The cube that repairs errors', { status: 'ready', deep: true, pre: ['IN-B05'] }]
       ]
     },
     {
@@ -55,7 +58,9 @@
         ['C08', 'Der Cache: Warum die Reihenfolge zählt', '缓存：为什么顺序很重要', 'The cache: why the order matters', { status: 'ready', deep: true, pre: ['IR-C03'] }],
         ['C09', 'Gruppen finden ohne Lehrer', '没有老师，自己找出分组', 'Finding groups without a teacher', { status: 'ready', deep: true, pre: ['IR-C02'] }],
         ['C10', 'Bildfilter: neun Zahlen werden eine', '图像滤镜：九个数变成一个', 'Picture filters: nine numbers become one', { status: 'ready', deep: true, pre: ['IN-B04'] }],
-        ['C11', 'Wie ein Computer Wörter versteht und Sätze schreibt', '计算机怎样理解词语、写出句子', 'How a computer understands words and writes sentences', { status: 'ready', deep: true, pre: ['IR-C02'] }]
+        ['C11', 'Wie ein Computer Wörter versteht und Sätze schreibt', '计算机怎样理解词语、写出句子', 'How a computer understands words and writes sentences', { status: 'ready', deep: true, pre: ['IR-C02'] }],
+        ['D01', 'Bergab lernen: der Gradientenabstieg', '下山式学习：梯度下降', 'Learning downhill: gradient descent', { status: 'ready', deep: true, pre: ['IR-C02'] }],
+        ['D02', 'Qubits: Rechnen mit Pfeilen', '量子比特：用箭头计算', 'Qubits: calculating with arrows', { status: 'ready', deep: true, pre: ['IR-C01'] }]
       ]
     }
   ]

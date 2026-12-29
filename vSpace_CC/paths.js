@@ -224,6 +224,9 @@ window.VSPACE_PATHS = {
     ],
     biologie: [
       ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02 L-D06 L-D05 L-D10']
+    ],
+    informatik: [
+      ['Grenzen und Codes', '极限与编码', 'Limits and codes', 'IN-D01 IN-D03']
     ]
   },
   12: {
@@ -252,6 +255,9 @@ window.VSPACE_PATHS = {
       ['Gentechnik', '基因技术', 'Genetic engineering', 'L-D01 L-D09 L-D03'],
       ['Immunabwehr', '免疫防御', 'Immune defence', 'Y-D03'],
       ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D04 Y-D02 Y-D05']
+    ],
+    informatik: [
+      ['Schlüssel und lernende Maschinen', '密钥与会学习的机器', 'Keys and learning machines', 'IN-D02 IR-D01']
     ]
   },
   13: {
@@ -282,6 +288,9 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Evolution', '进化', 'Evolution', 'L-D04 J-D03 J-D02 J-D01'],
       ['Stoffkreisläufe', '物质循环', 'Cycles of matter', 'J-D04']
+    ],
+    informatik: [
+      ['Quantencomputer', '量子计算机', 'Quantum computers', 'IR-D02']
     ]
   }
 };
