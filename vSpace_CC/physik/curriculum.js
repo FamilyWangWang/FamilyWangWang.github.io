@@ -372,6 +372,23 @@
         ['D11', 'Die Rotationskurve: Hinweis auf Dunkle Materie', '旋转曲线：暗物质的线索', 'The rotation curve: a clue to dark matter', { status: 'ready', deep: true, pre: ['M-D05'] }],
         ['D12', 'Die Roche-Grenze: warum Saturn Ringe hat', '洛希极限：土星为什么有光环', 'The Roche limit: why Saturn has rings', { status: 'ready', deep: true, pre: ['U-D05'] }]
       ]
+    },
+    {
+      id: 'methoden', prefix: 'EX', dir: 'methoden', color: '#4a6b7a', icon: 'graph',
+      name: { de: 'Experimentieren', zh: '实验方法', en: 'Doing experiments' },
+      desc: { de: 'Fair vergleichen, Fehler finden, ehrliche Diagramme zeichnen, ein Protokoll schreiben und eigene Versuche planen.',
+              zh: '学会公平比较、找出误差、画诚实的图表、写实验记录，并设计自己的实验。',
+              en: 'Compare fairly, find errors, draw honest diagrams, write a record and plan your own experiments.' },
+      lessons: [
+        ['B01', 'Der faire Versuch: nur eines ändern', '公平的实验：只改变一样', 'The fair test: change only one thing', { status: 'ready', deep: true }],
+        ['B02', 'Der Kontrollversuch: Woran liegt es wirklich?', '对照实验：到底是什么在起作用？', 'The control experiment: what is really the cause?', { status: 'ready', deep: true, pre: ['EX-B01'] }],
+        ['B05', 'Das Protokoll: So kann es jeder wiederholen', '实验记录：让别人也能重复', 'The record: so that anyone can repeat it', { status: 'ready', deep: true, pre: ['EX-B01'] }],
+        ['B03', 'Genau oder nur gleichmäßig? Fehler finden und korrigieren', '准确还是只是稳定？找出误差并修正', 'Accurate or only steady? Finding and correcting errors', { status: 'ready', deep: true, pre: ['M-B16'] }],
+        ['B04', 'Diagramme, die nicht lügen', '不说谎的图表', 'Diagrams that do not lie', { status: 'ready', deep: true }],
+        ['C01', 'Wie sicher ist mein Ergebnis? Mit Unsicherheiten rechnen', '我的结果有多可靠？带着不确定度计算', 'How certain is my result? Calculating with uncertainties', { status: 'ready', deep: true, pre: ['EX-B03', 'M-B04'] }],
+        ['C02', 'Aus der Kurve eine Gerade machen', '把曲线变成直线', 'Turning a curve into a straight line', { status: 'ready', deep: true, pre: ['M-C28'] }],
+        ['C03', 'Einen Versuch planen: sechs Messungen, klug verteilt', '设计实验：六次测量怎样分配', 'Planning an experiment: six measurements, cleverly placed', { status: 'ready', deep: true, pre: ['EX-B01', 'M-C28'] }]
+      ]
     }
   ]
 };
