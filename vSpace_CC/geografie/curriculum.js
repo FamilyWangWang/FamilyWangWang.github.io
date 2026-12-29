@@ -21,7 +21,8 @@
         ['C01', 'Hotspot: wie Hawaii entsteht und versinkt', '热点：夏威夷怎样诞生又下沉', 'Hotspot: how Hawaii rises and sinks', { status: 'ready', deep: true, pre: ['X-B01', 'X-B02'] }],
         ['C02', 'Gesteinsschichten lesen: Was war zuerst da?', '读懂岩层：谁先谁后？', 'Reading rock layers: what came first?', { status: 'ready', deep: true, pre: ['X-B03'] }],
         ['C03', 'Falten, Brüche und die Wurzeln der Berge', '褶皱、断层与山根', 'Folds, faults and the roots of mountains', { status: 'ready', deep: true, pre: ['X-B01'] }],
-        ['C04', 'Erdwärme: Heizung aus der Tiefe', '地热：来自深处的暖气', 'Geothermal energy: heating from the deep', { status: 'ready', deep: true, pre: ['X-B01'] }]
+        ['C04', 'Erdwärme: Heizung aus der Tiefe', '地热：来自深处的暖气', 'Geothermal energy: heating from the deep', { status: 'ready', deep: true, pre: ['X-B01'] }],
+        ['D01', 'Der Takt der Eiszeiten: Milanković', '冰期的节拍：米兰科维奇', 'The rhythm of the ice ages: Milanković', { status: 'ready', deep: true, pre: ['D-B10'] }]
       ]
     },
     {
@@ -52,7 +53,12 @@
         ['C07', 'Eisschmelze: Wann steigt das Meer?', '冰融化：海面什么时候会上升？', 'Melting ice: when does the sea rise?', { status: 'ready', deep: true, pre: ['D-B10'] }],
         ['C08', 'Klimadiagramme lesen: Wo bin ich?', '读气候图：我在哪里？', 'Reading climate diagrams: where am I?', { status: 'ready', deep: true, pre: ['D-C03'] }],
         ['C09', 'Permafrost: Boden aus Eis', '永久冻土：冰做的大地', 'Permafrost: ground made of ice', { status: 'ready', deep: true, pre: ['D-B10'] }],
-        ['C10', 'Gewitter und Hagel: ein Turm aus Luft', '雷雨与冰雹：空气堆成的高塔', 'Thunderstorms and hail: a tower of air', { status: 'ready', deep: true, pre: ['D-C01'] }]
+        ['C10', 'Gewitter und Hagel: ein Turm aus Luft', '雷雨与冰雹：空气堆成的高塔', 'Thunderstorms and hail: a tower of air', { status: 'ready', deep: true, pre: ['D-C01'] }],
+        ['C11', 'Die glaziale Serie: Was das Eis hinterließ', '冰川沉积系列：冰留下了什么', 'The glacial series: what the ice left behind', { status: 'ready', deep: true, pre: ['D-B10'] }],
+        ['C12', 'Böden: Was unter dem Gras geschieht', '土壤：草地下面发生了什么', 'Soils: what happens under the grass', { status: 'ready', deep: true }],
+        ['C13', 'Das Delta: neues Land, das wieder versinkt', '三角洲：新生又下沉的土地', 'The delta: new land that sinks again', { status: 'ready', deep: true, pre: ['D-B05'] }],
+        ['C14', 'Grundwasser: Trichter, Springbrunnen, Salz', '地下水：漏斗、自流井与咸水', 'Groundwater: cones, fountains, salt', { status: 'ready', deep: true, pre: ['D-B02'] }],
+        ['D01', 'Der Jetstream: Warum Wetter hängen bleibt', '急流：天气为什么会“卡住”', 'The jet stream: why weather gets stuck', { status: 'ready', deep: true, pre: ['D-C01'] }]
       ]
     },
     {

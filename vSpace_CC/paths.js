@@ -199,6 +199,9 @@ window.VSPACE_PATHS = {
       ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04'],
       ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05']
     ],
+    geografie: [
+      ['Eiszeit und Böden', '冰期与土壤', 'Ice age and soils', 'D-C11 D-C12']
+    ],
     informatik: [
       ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IN-C08 IN-C09 IN-C10 IN-C11 IR-C02 IR-C05 IR-C06 IR-C09 IR-C10 IR-C11']
     ],
@@ -234,6 +237,9 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02 L-D06 L-D05 L-D10']
     ],
+    geografie: [
+      ['Wasser unter der Erde und im Delta', '地下水与三角洲', 'Water below the ground and in the delta', 'D-C14 D-C13']
+    ],
     informatik: [
       ['Grenzen und Codes', '极限与编码', 'Limits and codes', 'IN-D01 IN-D03 IN-D04'],
       ['Computergrafik', '计算机图形学', 'Computer graphics', 'IR-D04']
@@ -265,6 +271,9 @@ window.VSPACE_PATHS = {
       ['Gentechnik', '基因技术', 'Genetic engineering', 'L-D01 L-D09 L-D03'],
       ['Immunabwehr', '免疫防御', 'Immune defence', 'Y-D03'],
       ['Nervenzellen und Synapsen', '神经细胞与突触', 'Nerve cells and synapses', 'Y-D01 Y-D04 Y-D02 Y-D05']
+    ],
+    geografie: [
+      ['Klima der Erde', '地球气候', 'Climate of the Earth', 'D-D01 X-D01']
     ],
     informatik: [
       ['Schlüssel und lernende Maschinen', '密钥与会学习的机器', 'Keys and learning machines', 'IN-D02 IR-D01 IR-D05 IR-D03'],
