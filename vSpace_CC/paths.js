@@ -107,6 +107,7 @@ window.VSPACE_PATHS = {
     ],
     technik: [
       ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06'],
+      ['Bagger, Segel, Tunnel', '挖掘机、帆船与隧道', 'Excavator, sail, tunnel', 'TM-B07 TM-B08 TB-B04'],
       ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03']
     ]
   },
@@ -164,6 +165,7 @@ window.VSPACE_PATHS = {
     ],
     technik: [
       ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TB-C02 TB-C04 TM-C01 TM-C04'],
+      ['Kuppel und Schaltung', '穹顶与变速箱', 'Dome and gearbox', 'TB-C05 TM-C10'],
       ['Herd und Kopfhörer', '电磁炉与耳机', 'Hob and headphones', 'TG-C03 TG-C04']
     ]
   },
@@ -199,6 +201,7 @@ window.VSPACE_PATHS = {
     ],
     technik: [
       ['Uhren, Triebwerke, Raketen', '钟表、发动机与火箭', 'Clocks, engines, rockets', 'TM-C02 TM-C03 TB-C03 TM-C05 TM-C06 TM-C07'],
+      ['Hubschrauber und Roboter', '直升机与机器人', 'Helicopter and robot', 'TM-C08 TM-C09'],
       ['Bildschirm und Navigation', '屏幕与导航', 'Screen and navigation', 'TG-C01 TG-C02']
     ]
   },

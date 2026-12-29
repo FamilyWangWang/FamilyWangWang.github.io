@@ -17,10 +17,12 @@
         ['B01', 'Die Fachwerkbrücke: Warum Dreiecke?', '桁架桥：为什么用三角形？', 'The truss bridge: why triangles?', { status: 'ready', deep: true, pre: ['M-B01'] }],
         ['B02', 'Der Balken: Warum sind Träger wie ein I geformt?', '梁：钢梁为什么像字母 I？', 'The beam: why are girders shaped like an I?', { status: 'ready', deep: true, pre: ['TB-B01'] }],
         ['B03', 'Der Turmkran: Warum kippt er nicht um?', '塔吊：为什么不会倒？', 'The tower crane: why does it not tip over?', { status: 'ready', deep: true, pre: ['M-B01'] }],
+        ['B04', 'Die Tunnelbohrmaschine: ein Wurm, der sein Rohr mitbaut', '盾构机：边走边造管道的虫子', 'The tunnel boring machine: a worm that builds its own tube', { status: 'ready', deep: true }],
         ['C01', 'Der Bogen: Steine, die sich selbst halten', '石拱：自己站住的石块', 'The arch: stones that hold themselves up', { status: 'ready', deep: true }],
         ['C02', 'Die Hängebrücke: alles hängt am Seil', '悬索桥：全靠一根缆', 'The suspension bridge: everything hangs on a cable', { status: 'ready', deep: true, pre: ['TB-C01'] }],
         ['C03', 'Hochhaus im Erdbeben', '地震中的高楼', 'High-rise in an earthquake', { status: 'ready', deep: true }],
-        ['C04', 'Stahlbeton: zwei Schwächen, ein starker Baustoff', '钢筋混凝土：两个弱点，一种强材料', 'Reinforced concrete: two weaknesses, one strong material', { status: 'ready', deep: true, pre: ['TB-B02'] }]
+        ['C04', 'Stahlbeton: zwei Schwächen, ein starker Baustoff', '钢筋混凝土：两个弱点，一种强材料', 'Reinforced concrete: two weaknesses, one strong material', { status: 'ready', deep: true, pre: ['TB-B02'] }],
+        ['C05', 'Die Kuppel: Warum das Pantheon ein Loch haben darf', '穹顶：万神殿为什么可以开个洞', 'The dome: why the Pantheon may have a hole', { status: 'ready', deep: true, pre: ['TB-C01'] }]
       ]
     },
     {
@@ -36,13 +38,18 @@
         ['B04', 'Die Schraube: eine aufgewickelte Rampe', '螺旋：卷起来的斜坡', 'The screw: a ramp wound up', { status: 'ready', deep: true }],
         ['B05', 'Die Nähmaschine: der Trick mit der Schlinge', '缝纫机：线圈的窍门', 'The sewing machine: the trick with the loop', { status: 'ready', deep: true }],
         ['B06', 'Der Aufzug: Gegengewicht und Fangvorrichtung', '电梯：对重与安全钳', 'The lift: counterweight and safety gear', { status: 'ready', deep: true, pre: ['M-B06'] }],
+        ['B07', 'Der Baggerarm: drei Gelenke, drei Zylinder', '挖掘机的手臂：三个关节，三个油缸', 'The excavator arm: three joints, three cylinders', { status: 'ready', deep: true }],
+        ['B08', 'Segeln: im Zickzack gegen den Wind', '帆船：走之字形逆风前进', 'Sailing: zigzagging against the wind', { status: 'ready', deep: true }],
         ['C01', 'Das Differential: zwei Räder, zwei Geschwindigkeiten', '差速器：两只轮子，两种速度', 'The differential: two wheels, two speeds', { status: 'ready', deep: true, pre: ['M-B12'] }],
         ['C02', 'Die Pendeluhr: Zeit in kleinen Portionen', '摆钟：把时间分成小份', 'The pendulum clock: time in small portions', { status: 'ready', deep: true, pre: ['M-B12', 'S-C02'] }],
         ['C03', 'Die Dampfmaschine: vom Hin und Her zur Drehung', '蒸汽机：从往复到旋转', 'The steam engine: from to and fro to turning', { status: 'ready', deep: true }],
         ['C04', 'Das Planetengetriebe: ein Satz Räder, viele Gänge', '行星齿轮：一组齿轮，多个挡位', 'The planetary gear: one set of wheels, many gears', { status: 'ready', deep: true, pre: ['TM-C01'] }],
         ['C05', 'Der Quadrokopter: fliegen mit vier Rotoren', '四旋翼无人机：用四个旋翼飞行', 'The quadcopter: flying with four rotors', { status: 'ready', deep: true }],
         ['C06', 'Das Strahltriebwerk: saugen, pressen, brennen, blasen', '喷气发动机：吸气、压缩、燃烧、喷出', 'The jet engine: suck, squeeze, burn, blow', { status: 'ready', deep: true, pre: ['TM-C03'] }],
-        ['C07', 'Raketenstufen: Ballast abwerfen', '多级火箭：扔掉包袱', 'Rocket stages: dropping dead weight', { status: 'ready', deep: true }]
+        ['C07', 'Raketenstufen: Ballast abwerfen', '多级火箭：扔掉包袱', 'Rocket stages: dropping dead weight', { status: 'ready', deep: true }],
+        ['C08', 'Der Hubschrauber: steuern mit der Taumelscheibe', '直升机：用倾斜盘操纵', 'The helicopter: steering with the swash plate', { status: 'ready', deep: true, pre: ['TM-C05'] }],
+        ['C09', 'Der Roboterarm: rückwärts gerechnet', '机械臂：倒着算', 'The robot arm: calculated backwards', { status: 'ready', deep: true }],
+        ['C10', 'Das Schaltgetriebe: Warum kracht es nicht?', '手动变速箱：换挡为什么不打齿？', 'The manual gearbox: why does it not crunch?', { status: 'ready', deep: true, pre: ['M-B12'] }]
       ]
     },
     {
