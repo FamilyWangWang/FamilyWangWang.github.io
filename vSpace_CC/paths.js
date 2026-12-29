@@ -35,7 +35,8 @@ window.VSPACE_PATHS = {
       ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08'],
       ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04'],
       ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07', 'E-B11'],
-      ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03']
+      ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03'],
+      ['Raumfahrt, Kometen, Sonne', '航天、彗星与太阳', 'Space flight, comets, Sun', 'U-B06 U-B07 U-B08 U-B09']
     ],
     mathe: [
       ['Zahlen, Prozente, Terme', '数、百分数与代数式', 'Numbers, percentages, terms', 'I-B05 I-B06 I-B04 I-B02'],
@@ -119,7 +120,8 @@ window.VSPACE_PATHS = {
       ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C13 M-C15'],
       ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27'],
       ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C05'],
-      ['Jahreszeiten und Sternhimmel', '四季与星空', 'Seasons and the night sky', 'U-C01 U-C02', 'U-C03 U-C05 U-C04']
+      ['Jahreszeiten und Sternhimmel', '四季与星空', 'Seasons and the night sky', 'U-C01 U-C02', 'U-C03 U-C05 U-C04'],
+      ['Sterne und Milchstraße', '恒星与银河', 'Stars and the Milky Way', 'U-C08 U-C07', 'U-C06 U-C09']
     ],
     mathe: [
       ['Potenzen und Wurzeln', '幂与根号', 'Powers and roots', 'I-C10 I-C01', 'I-C12 I-C11'],

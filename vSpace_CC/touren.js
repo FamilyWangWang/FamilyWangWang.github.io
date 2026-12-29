@@ -71,9 +71,11 @@
         ['U-B03', t('Wie weit ist es überhaupt? Baue das Sonnensystem in deiner Stadt nach.', '到底有多远？在你的城市里搭一个太阳系。', 'How far is it anyway? Rebuild the solar system in your town.')],
         ['M-C12', t('Im All gibt es nichts, woran man sich abstoßen kann. Man muss etwas wegwerfen.', '太空里没有东西可以蹬，只能往后扔东西。', 'In space there is nothing to push off from. You have to throw something away.')],
         ['TM-C07', t('Der größte Teil der Rakete ist Treibstoff. Leere Tanks müssen unterwegs weg.', '火箭的大部分是燃料，空罐子要在路上扔掉。', 'Most of the rocket is fuel. Empty tanks have to go on the way.')],
+        ['U-B06', t('Motor aus! Ab jetzt schwebt alles an Bord. Aber warum eigentlich?', '发动机关了！从现在起，船上的一切都飘着。可这是为什么呢？', 'Engine off! From now on everything on board floats. But why, actually?')],
         ['R-C10', t('Monate in einer dichten Kapsel: Wohin mit dem ausgeatmeten CO₂?', '在密闭的舱里待几个月：呼出的 CO₂ 怎么办？', 'Months in a sealed capsule: what to do with the CO₂ breathed out?')],
         ['U-C04', t('„Houston, wir haben ein Problem“, und die Antwort kommt erst nach vielen Minuten.', '“休斯敦，我们遇到了麻烦”，可回答要过很多分钟才到。', '"Houston, we have a problem", and the answer comes only after many minutes.')],
         ['M-C21', t('Vor der Landung muss das Schiff bremsen. Die Marsluft ist sehr dünn, reicht ein Fallschirm?', '着陆前飞船必须减速。火星空气非常稀薄，降落伞够用吗？', 'Before landing the ship must brake. The air on Mars is very thin, is a parachute enough?')],
+        ['U-B07', t('Den Rest bremst ein Triebwerk. Übe das vorher auf dem Mond, dort gibt es gar keine Luft.', '剩下的靠发动机减速。先在月球上练一练，那里完全没有空气。', 'An engine brakes the rest. Practise this on the Moon first, there is no air at all there.')],
         ['M-B03', t('Angekommen! Du wiegst nur noch gut ein Drittel und hast doch dieselbe Masse.', '到了！你的体重只剩三分之一多一点，质量却没变。', 'Arrived! You weigh only a good third and still have the same mass.')],
         ['IR-B02', t('Der Rover kann nicht auf Befehle warten. Schreib ihm ein Programm.', '火星车等不了指令，给它写个程序吧。', 'The rover cannot wait for commands. Write it a program.')]
       ],
