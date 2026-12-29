@@ -5,6 +5,7 @@ import { T, L3, V, COL, THREE, fill, nz, makeSim } from '../mathe/idee/sims/kit3
 import { gruppe, hinein, zahnrad } from '../technik/shared/teile.js';
 import * as R from './regeln.js';
 import { MODI2, MODELL2 } from './sims2.js';
+import { MODI3, MODELL3 } from './sims3.js';
 const H = { sim: null, fertig: false, neu() {} }, uhr = { t: 0 };
 export function verbinde(sim, neu) { H.sim = sim; H.neu = neu; }
 /** the test run is over (or a new one starts): only then the plan shows the loads */
@@ -186,6 +187,7 @@ export const MODELL = {
   rad: { pruefe: s => R.pruefeRad(stufen(s), s.lv), dauer: () => 6, keys: ['n', 'a0', 'b0', 'a1', 'b1', 'a2', 'b2', 'a3', 'b3'] },
   rakete: { pruefe: s => R.pruefeRakete(rstufen(s), s.lv), dauer: dauerRakete, keys: ['n', 'm0', 't0', 'e0', 'm1', 't1', 'e1', 'm2', 't2', 'e2'] },
   robot: { pruefe: s => R.pruefeRobot(s.h, s.b, s.lv), dauer: s => takt(s) * R.pruefeRobot(s.h, s.b, s.lv).L.length + 0.2, keys: ['h', 'b'] },
-  ...MODELL2
+  ...MODELL2,
+  ...MODELL3
 };
-export const baue = makeSim({ bruecke, kugel, rad, rakete, robot, ...MODI2 });
+export const baue = makeSim({ bruecke, kugel, rad, rakete, robot, ...MODI2, ...MODI3 });
