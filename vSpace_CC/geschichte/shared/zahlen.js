@@ -160,3 +160,51 @@ export const HERZ = ['0000000000000000', '0001110001110000', '0011111011111000',
 export const hebt = (art, r, i) => (art === 'leinwand' ? (r + i) % 2 === 0 : art === 'koeper' ? (((i - r) % 4) + 4) % 4 < 2 : HERZ[r % 16][i % 16] === '1');
 export const kartenZahl = art => ({ leinwand: 2, koeper: 4, herz: 16 })[art];
 export const LOCH = { a: '10101010', b: '01010101', c: '11001100', d: '11110000', e: '00000000' };
+
+// ---------- timber-frame house ----------
+/* model values: stone wall 60 cm of 2.4 t/m³; timber frame 16 cm, a quarter wood (0.7 t/m³), three quarters clay with straw (1.4 t/m³) */
+export const steinWand = m2 => m2 * 0.6 * 2.4;
+export const fachWand = m2 => m2 * 0.16 * (0.25 * 0.7 + 0.75 * 1.4);
+
+// ---------- seismoscope ----------
+/* model: size of the jerk at the device in arbitrary units */
+export const STOSS = { tuer: 1, karren: 2, beben: 4 };
+
+// ---------- longitude ----------
+export const laenge = h => h * 15;                                                       // degrees for h hours
+export const gangFehler = (s, tage = 42) => s * tage;                                    // seconds
+export const gradFehler = s => s / 240;                                                  // 4 minutes = 1 degree
+export const kmProGrad = b => 40000 / 360 * Math.cos(b * RAD);
+
+// ---------- telegraph ----------
+export const MORSE = { e: '.', t: '-', a: '.-', q: '--.-', s: '...', o: '---' };
+/** length in units: dot 1, dash 3, gap 1 */
+export const einheiten = c => [...MORSE[c]].reduce((a, x) => a + (x === '.' ? 1 : 3), 0) + MORSE[c].length - 1;
+export const TEL = { u: 40, spule: 200, km: 10, braucht: 20, weit: 600 };
+export const strom = (km, u = TEL.u) => u / (TEL.spule + TEL.km * km) * 1000;            // mA
+
+// ---------- Enigma ----------
+/* three-rotor machine as built: rotors I, II, III from the left, reflector B, rings A, no plugboard, start AAA */
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', WALZE = ['EKMFLGDQVZNTOWYHXUSPAIBRCJ', 'AJDKSIRUXBLHWTMCQGZNPYFVOE', 'BDFHJLCPRTXVZNYEIWGAKMUSQO'], KERBE = ['Q', 'E', 'V'], UKW = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
+/** encodes the text; returns { aus, wege: for every letter the 9 contact numbers of its way, stand } */
+export function enigma(text, start = 'AAA') {
+  const p = [...start].map(c => ABC.indexOf(c)), wege = []; let aus = '';
+  const hin = (w, x) => (ABC.indexOf(WALZE[w][(x + p[w]) % 26]) - p[w] + 26) % 26, her = (w, x) => (WALZE[w].indexOf(ABC[(x + p[w]) % 26]) - p[w] + 26) % 26;
+  for (const c of text) {
+    if (ABC[p[1]] === KERBE[1]) { p[0] = (p[0] + 1) % 26; p[1] = (p[1] + 1) % 26; } else if (ABC[p[2]] === KERBE[2]) p[1] = (p[1] + 1) % 26; p[2] = (p[2] + 1) % 26;
+    const w = [ABC.indexOf(c)]; w.push(hin(2, w[0])); w.push(hin(1, w[1])); w.push(hin(0, w[2])); w.push(ABC.indexOf(UKW[w[3]])); w.push(her(0, w[4])); w.push(her(1, w[5])); w.push(her(2, w[6])); wege.push(w); aus += ABC[w[7]];
+  }
+  return { aus, wege, stand: p.map(x => ABC[x]).join('') };
+}
+/* with the start NXI the guessed word fits without a clash at one single place */
+export const FUNK = { klar: 'HEUTEWETTERBERICHTNORD', wort: 'WETTERBERICHT', start: 'NXI' };
+export const geheim = () => enigma(FUNK.klar, FUNK.start).aus;
+/** letters of the guessed word that would stand below themselves if it starts at place v */
+export const stoesse = v => [...FUNK.wort].map((c, i) => geheim()[v + i] === c);
+
+// ---------- Su Song's clock ----------
+/* model values: 36 scoops, one full scoop every 24 s, so 100 turns of the wheel a day */
+export const SUSONG = { schoepfer: 36, s: 24 };
+export const uhrzeit = n => n * SUSONG.s;                                                 // seconds
+export const tempoPegel = p => Math.sqrt(p / 100);                                       // speed of the clock for a water level of p per cent
+export const vorsprung = tage => tage * 360 / 365.2422;                                  // degrees the stars are ahead of the Sun
