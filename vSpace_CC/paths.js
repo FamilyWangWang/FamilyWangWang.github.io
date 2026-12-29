@@ -71,7 +71,7 @@ window.VSPACE_PATHS = {
     ],
     geschichte: [
       ['Pyramide, Burg und Buchdruck', '金字塔、城堡与印刷', 'Pyramid, castle and printing', 'HA-B03 HA-B01 HT-B01'],
-      ['Spuren lesen', '读懂遗迹', 'Reading traces', 'HS-B01 HS-B02']
+      ['Spuren lesen', '读懂遗迹', 'Reading traces', 'HS-B01 HS-B02 HS-B03']
     ]
   },
   8: {
@@ -121,6 +121,8 @@ window.VSPACE_PATHS = {
     geschichte: [
       ['Rom und Griechenland', '罗马与希腊', 'Rome and Greece', 'HA-B02 HA-B04 HT-B02 HA-B05'],
       ['Kran und Kogge', '起重机与柯克船', 'Crane and cog', 'HA-B06 HT-B03'],
+      ['Kathedrale und Eisen', '大教堂与铁', 'Cathedral and iron', 'HA-B07 HT-B05'],
+      ['Weben mit Programm', '用程序织布', 'Weaving with a program', 'HT-B06'],
       ['Technik im alten China', '中国古代技术', 'Technology in ancient China', 'HT-B04']
     ]
   },
@@ -182,6 +184,9 @@ window.VSPACE_PATHS = {
       ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TB-C02 TB-C04 TM-C01 TM-C04'],
       ['Kuppel und Schaltung', '穹顶与变速箱', 'Dome and gearbox', 'TB-C05 TM-C10'],
       ['Herd und Kopfhörer', '电磁炉与耳机', 'Hob and headphones', 'TG-C03 TG-C04']
+    ],
+    geschichte: [
+      ['Himmel und Erde messen', '测量天与地', 'Measuring sky and Earth', 'HS-C01 HT-C01']
     ]
   },
   10: {

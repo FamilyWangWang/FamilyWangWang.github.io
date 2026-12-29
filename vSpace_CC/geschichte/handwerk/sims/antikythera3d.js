@@ -1,0 +1,40 @@
+/* Gears of the Antikythera mechanism – lesson HT-C01, built on mathe/idee/sims/kit3d.js (ES module).
+   keys teil 'paar' (z teeth of the driven wheel '24' | '48' | '96', u turns of the crank 0…2) | 'zug' (n pairs 1…3, j years 1…19) | 'saros' (k periods 0…3)
+   seen 'p:<z>:<u>' · 'z:<n>:<j>' · 's:<k>'
+   numbers from geschichte/shared/zahlen.js. Registers window.Sims.antikythera3d(init). */
+import { T, L3, V, THREE, COL, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import * as Z from '../../shared/zahlen.js';
+import { zahnrad } from '../../shared/figuren.js';
+const w = x => s => s.teil === x, BRONZE = 0xc08a3e, HELL = 0xd8b060, GRAU = 0x9a958a, C = 0.0031;
+const modell = {
+  cam: [V(0.12, 0.72, 1.75), V(0.02, 0.52, 0)], schem: s => (s.teil === 'saros' ? L3('Wo ist es gerade Mittag?', '此时哪里是正午？', 'Where is it noon now?') : L3('Umdrehungen', '转过的圈数', 'Turns')),
+  init: { teil: 'paar', z: '48', u: 0, n: 1, j: 1, k: 0 },
+  ctl: { z: { t: 'seg', label: L3('Zähne am kleinen Partner', '被带动的齿轮齿数', 'Teeth of the driven wheel'), opts: ['24', '48', '96'].map(v => [v, v]), vis: w('paar') }, u: { t: 'sl', min: 0, max: 2, step: 0.25, fmt: v => nz(v, 2), label: L3('Umdrehungen der Kurbel', '手柄转的圈数', 'Turns of the crank'), vis: w('paar') }, n: { t: 'sl', min: 1, max: 3, step: 1, label: L3('Zahnradpaare hintereinander', '依次相连的齿轮对数', 'Pairs of gears in a row'), vis: w('zug') }, j: { t: 'sl', min: 1, max: 19, step: 1, fmt: v => nz(v), label: L3('Jahre (Umläufe der Sonne)', '年数（太阳转的圈数）', 'Years (turns of the Sun)'), vis: w('zug') }, k: { t: 'sl', min: 0, max: 3, step: 1, label: L3('Perioden von 223 Monaten', '过了几个 223 月的周期', 'Periods of 223 months'), vis: w('saros') } },
+  see: s => (s.hide ? [] : s.teil === 'paar' ? [`p:${s.z}:${s.u}`] : s.teil === 'zug' ? [`z:${s.n}:${s.j}`] : ['s:' + s.k]),
+  ro(s) {
+    if (s.teil === 'paar') return fill(L3('48 Zähne treiben {z} Zähne: {u} Umdrehungen links, {v} rechts, in Gegenrichtung.', '48 齿带动 {z} 齿：左边转 {u} 圈，右边反向转 {v} 圈。', '48 teeth drive {z} teeth: {u} turns on the left, {v} on the right, the other way round.'), { z: s.z, u: nz(s.u, 2), v: nz(s.u * 48 / +s.z, 2) });
+    if (s.teil === 'zug') return fill(L3('Nach {j} Jahr(en) hat sich das letzte Rad {x}-mal gedreht.', '{j} 年后，最后一个齿轮转了 {x} 圈。', 'After {j} year(s) the last wheel has turned {x} times.'), { j: s.j, x: nz(Z.stufe(s.n) * s.j, 2) });
+    return s.k ? fill(L3('{k} × 223 Monate = {d} Tage. Der Ort der Finsternis liegt {g}° weiter westlich.', '{k} × 223 个月 = {d} 天。日食地点向西移了 {g}°。', '{k} × 223 months = {d} days. The place of the eclipse lies {g}° further west.'), { k: s.k, d: nz(Z.sarosTage() * s.k, 1), g: nz(((Z.sarosTage() * s.k) % 1) * 360, 0) }) : T(L3('Eine Sonnenfinsternis über Griechenland.', '希腊上空发生日食。', 'An eclipse of the Sun over Greece.'));
+  },
+  draw(s, g) {
+    if (s.hide) { g.tx(170, 100, '?', 30, 'middle', COL.red, 700); return; }
+    if (s.teil === 'paar') { const v = s.u * 48 / +s.z, f = 60; g.tx(20, 44, '48', 12, 'start', 'var(--text)', 700); g.rect(50, 32, s.u * f, 16, 'fill:' + COL.gold); g.tx(58 + s.u * f, 45, nz(s.u, 2), 11, 'start', 'var(--text)', 700); g.tx(20, 94, s.z, 12, 'start', 'var(--text)', 700); g.rect(50, 82, v * f, 16, 'fill:' + COL.blue); g.tx(58 + v * f, 95, nz(v, 2), 11, 'start', 'var(--text)', 700); return; }
+    if (s.teil === 'zug') { [1, 2, 3].forEach(i => { const y = 14 + i * 40, x = Z.stufe(i), an = i <= s.n, [a, b] = Z.ANTI.paare[i - 1]; g.tx(20, y, `${a} : ${b}`, 11, 'start', an ? 'var(--text)' : 'var(--muted)', 700); if (an) { g.rect(84, y - 12, x * 14, 16, 'fill:' + (i === s.n ? COL.gold : COL.grey)); g.tx(90 + x * 14, y, nz(x, 2), 11, 'start', 'var(--text)', 700); } }); g.tx(20, 170, T(L3('Umdrehungen pro Jahr nach jedem Paar', '每经过一对，每年转的圈数', 'turns per year after each pair')), 9, 'start'); return; }
+    for (let i = 0; i <= s.k; i++) { const x = 60 + i * 72; g.s.el('circle', { cx: x, cy: 84, r: 26, style: 'fill:#4f86b8;stroke:var(--text);stroke-width:1' }); const a = (-((Z.sarosTage() * i) % 1) * 360 - 90) * Z.RAD; g.dot(x + 19 * Math.cos(a), 84 + 19 * Math.sin(a), COL.red, 5); g.tx(x, 130, i ? nz(Math.floor(Z.sarosTage() * i / 365.2422), 0) + ' ' + T(L3('Jahre', '年', 'years')) : T(L3('Beginn', '开始', 'start')), 9); }
+  },
+  build(s, k) {
+    if (s.teil === 'saros') {
+      const R = 0.42, c = V(0, 0.52, 0); k.ball(R, 0x3f7fb5, c.x, c.y, c.z).geometry = new THREE.SphereGeometry(R, 48, 32); const X1 = V(1, 0, 0), kipp = 0.75, dre = v => v.applyAxisAngle(X1, kipp).add(c); k.rod(dre(V(0, -R - 0.05, 0)), dre(V(0, R + 0.08, 0)), 0.008, 0x8a8a8a); k.cyl(0.2, 0.03, 0x7a5230, 0, 0.015, 0); k.rod(V(0, 0.02, 0), V(0, 0.12, 0), 0.03, 0x7a5230); const P = (lon, r = R + 0.004, br = 38) => { const b = br * Z.RAD, l = lon * Z.RAD; return dre(V(r * Math.cos(b) * Math.sin(l), r * Math.sin(b), r * Math.cos(b) * Math.cos(l))); };
+      [[-4, 52, 0.12], [12, 60, 0.13], [38, 55, 0.15], [66, 58, 0.16], [94, 60, 0.15], [55, 36, 0.12], [82, 40, 0.13], [0, 14, 0.15], [-12, 22, 0.13], [-130, 58, 0.13], [-108, 48, 0.15], [-122, 38, 0.11], [-104, 64, 0.12], [-65, 72, 0.1], [-92, 6, 0.13]].forEach(([l, b, r]) => { const p = P(l, R - r * 0.955, b), o = k.ball(r, 0x7fa35c, p.x, p.y, p.z); o.geometry = new THREE.SphereGeometry(r, 36, 24); o.castShadow = false; });
+      const zeig = s.hide ? 0 : s.k, alt = P(0); k.ball(0.022, 0x222222, alt.x, alt.y, alt.z); k.label(P(0, R + 0.06), T(L3('Griechenland', '希腊', 'Greece'))); if (s.hide) return; for (let i = 1; i <= zeig; i++) { const l = -((Z.sarosTage() * i) % 1) * 360, p = P(l, R + 0.012), o = k.ball(i === zeig ? 0.045 : 0.026, 0x2b1f4a, p.x, p.y, p.z); o.castShadow = false; k.label(P(l, R + 0.09), String(i)); } const pts = []; for (let i = 0; i <= 40; i++) { const l = -((Z.sarosTage() * zeig) % 1) * 360 * i / 40; pts.push(P(l, R + 0.02)); } if (zeig) k.tube(pts, 0.005, 0xc44832); return;
+    }
+    k.box(1.7, 0.03, 0.5, 0x7a5230, 0, 0.0, 0); const dreh = x => x * 2 * Math.PI, y = 0.55;
+    if (s.teil === 'paar') { const c = 0.0052, r1 = 48 * c, r2 = +s.z * c, x1 = -0.32, x2 = x1 + r1 + r2, u = s.hide ? 0 : s.u; const A = zahnrad(k, 48, r1, 0.05, BRONZE); A.position.set(x1, y, 0); A.rotation.z = -dreh(u); const B = zahnrad(k, +s.z, r2, 0.05, HELL); B.position.set(x2, y, 0); B.rotation.z = dreh(u * 48 / +s.z) + Math.PI / +s.z; [[x1, r1], [x2, r2]].forEach(([x]) => { const a = k.cyl(0.018, 0.2, 0x5b4630, x, y, -0.03); a.rotation.x = Math.PI / 2; k.rod(V(x, 0.01, -0.1), V(x, y, -0.1), 0.014, 0x7a5230); }); k.label(V(x1, y + r1 + 0.03, 0.03), '48'); k.label(V(x2, y + r2 + 0.03, 0.03), s.z); const a = -dreh(u); k.rod(V(x1, y, 0.07), V(x1 + 0.17 * Math.cos(a), y + 0.17 * Math.sin(a), 0.07), 0.011, 0x5b4630); const h = k.cyl(0.013, 0.09, 0xc44832, x1 + 0.17 * Math.cos(a), y + 0.17 * Math.sin(a), 0.11); h.rotation.x = Math.PI / 2; return; }
+    const n = s.hide ? 3 : s.n, j = s.hide ? 0 : s.j, X = [-0.56]; Z.ANTI.paare.forEach(([a, b], i) => X.push(X[i] + (a + b) * C)); const win = i => (i ? Z.stufe(i) : 1) * j * (i % 2 ? 1 : -1);
+    Z.ANTI.paare.forEach(([a, b], i) => { const z = 0.12 - i * 0.075, an = i < n, m = (h) => (an ? h : k.glass(GRAU, 0.28)); const A = zahnrad(k, a, a * C, 0.035, m(BRONZE)); A.position.set(X[i], y, z); A.rotation.z = dreh(win(i)); const B = zahnrad(k, b, b * C, 0.035, m(HELL)); B.position.set(X[i + 1], y, z); B.rotation.z = dreh(win(i + 1)) + Math.PI / b; if (an) { k.label(V(X[i], y - a * C - 0.05 + (i === 1 ? -0.02 : 0), z + 0.03), String(a)); k.label(V(X[i + 1], y + b * C + 0.02 + i * 0.03, z + 0.03), String(b)); } });
+    X.forEach((x, i) => { const z1 = 0.12 - Math.max(0, i - 1) * 0.075 + 0.03, a = k.cyl(0.011, z1 + 0.22, 0x5b4630, x, y, (z1 - 0.22) / 2); a.rotation.x = Math.PI / 2; k.rod(V(x, 0.01, -0.2), V(x, y, -0.2), 0.012, 0x7a5230); });
+    if (!s.hide) { const q = X[n], a = dreh(win(n)) + Math.PI / 2, z = 0.12 - (n - 1) * 0.075 + 0.05; k.rod(V(q, y, z), V(q + 0.16 * Math.cos(a), y + 0.16 * Math.sin(a), z), 0.007, 0xc44832); }
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.antikythera3d = makeSim({ modell });

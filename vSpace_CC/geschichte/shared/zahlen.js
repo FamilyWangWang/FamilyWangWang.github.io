@@ -114,3 +114,49 @@ export const wegAussen = (R, grad) => (R + WAGEN.spur / 2) * grad * RAD;
 export const wegInnen = (R, grad) => (R - WAGEN.spur / 2) * grad * RAD;
 /** error of the figure in degrees after s metres straight on if one wheel is larger by p per cent */
 export const drift = (s, p) => s * p / 100 / WAGEN.spur / RAD;
+
+// ---------- flying buttress ----------
+/* One bay of a nave: span 12 m, bay length 5 m, vault 100 t, springing 20 m above the floor; masonry simplified to 2 t per m³.
+   Horizontal thrust of an arch with evenly spread load W, span w, rise f: W·w/(8f). Wind and the weight of the flyer are left out. */
+export const DOM = { w: 12, W: 100, h: 20, pfeiler: 210, tief: 3, f: { flach: 3, rund: 6, spitz: 9 } };
+export const schub = form => DOM.W * DOM.w / (8 * DOM.f[form]);
+/** where the line of force meets the ground, metres outside the middle of the wall / of the pier */
+export const wandGewicht = (d, fenster) => 10 * d * DOM.h * (fenster ? 0.5 : 1);
+export const linieWand = (d, fenster) => schub('spitz') * DOM.h / (wandGewicht(d, fenster) + DOM.W / 2);
+export const wandHaelt = (d, fenster) => linieWand(d, fenster) < d / 2;
+export const linieStrebe = (form, fiale) => schub(form) * DOM.h / (DOM.pfeiler + fiale);
+export const strebeHaelt = (form, fiale) => linieStrebe(form, fiale) < DOM.tief / 2;
+
+// ---------- circular enclosure of Goseck ----------
+/* flat horizon, no refraction; the axis of the Earth was tilted by about 24.2° in 4900 BC; the year is taken as a circle */
+export const GOSECK = { breite: 51.2, neigung: 24.2, d: 75 };
+export const dekl = tag => -GOSECK.neigung * Math.cos(2 * Math.PI * tag / 365);        // tag = days after the winter solstice
+/** direction of sunrise in degrees from north over east */
+export const aufgang = (tag, breite = GOSECK.breite) => Math.acos(Math.sin(dekl(tag) * RAD) / Math.cos(breite * RAD)) / RAD;
+
+// ---------- Eratosthenes ----------
+export const ERATO = { winkel: 7.2, stadien: 5000, um: 40000 };
+export const mittagswinkel = km => km / ERATO.um * 360;                                 // sun overhead at Syene, round Earth
+export const umfangStadien = grad => 360 / grad * ERATO.stadien;
+export const umfangKm = (grad, stadion) => umfangStadien(grad) * stadion / 1000;
+
+// ---------- Antikythera mechanism ----------
+/* gear train of the Moon pointer: three pairs, driver : driven; all other wheels are left out */
+export const ANTI = { paare: [[64, 38], [48, 24], [127, 32]], saros: 223, monat: 29.530588 };
+export const stufe = n => ANTI.paare.slice(0, n).reduce((a, [x, y]) => a * x / y, 1);
+export const sarosTage = () => ANTI.saros * ANTI.monat;
+
+// ---------- bloomery ----------
+/* 100 kg of dry ore: q per cent sand (SiO2), the rest iron oxide Fe2O3. 1 kg of sand takes 1.86 kg of iron into the slag (fayalite). */
+export const RENN = { fe: 0.699, bindet: 1.86, kohle: 10, holz: 5, baum: 1000 };
+export const eisen = q => Math.max(0, (100 - q) * RENN.fe - q * RENN.bindet);
+export const zustand = t => (t < 1200 ? 'fest' : t < 1400 ? 'gut' : 'guss');
+export const holz = kg => kg * RENN.kohle * RENN.holz;                                  // kg of wood for kg of finished iron
+export const baeume = kg => holz(kg) / RENN.baum;
+
+// ---------- Jacquard loom ----------
+export const HERZ = ['0000000000000000', '0001110001110000', '0011111011111000', '0111111111111100', '0111111111111100', '0111111111111100', '0011111111111000', '0001111111110000', '0000111111100000', '0000011111000000', '0000001110000000', '0000000100000000', '0000000000000000', '0000000000000000', '0000000000000000', '0000000000000000'];
+/** is warp thread i lifted in weft row r? */
+export const hebt = (art, r, i) => (art === 'leinwand' ? (r + i) % 2 === 0 : art === 'koeper' ? (((i - r) % 4) + 4) % 4 < 2 : HERZ[r % 16][i % 16] === '1');
+export const kartenZahl = art => ({ leinwand: 2, koeper: 4, herz: 16 })[art];
+export const LOCH = { a: '10101010', b: '01010101', c: '11001100', d: '11110000', e: '00000000' };
