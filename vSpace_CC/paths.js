@@ -34,7 +34,7 @@ window.VSPACE_PATHS = {
       ['Schatten, Spiegel, Brechung', '影子、镜子与折射', 'Shadows, mirrors, refraction', 'O-B01 O-B02 O-B03 O-B04 O-B05', 'O-B09 O-B13 O-B11 O-B12 O-B10'],
       ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08'],
       ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04 S-B05'],
-      ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07 E-B16', 'E-B11'],
+      ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07 E-B16', 'E-B11 E-B17'],
       ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03'],
       ['Raumfahrt, Kometen, Sonne', '航天、彗星与太阳', 'Space flight, comets, Sun', 'U-B06 U-B07 U-B08 U-B09'],
       ['Richtig experimentieren', '正确地做实验', 'Doing experiments properly', 'EX-B01 EX-B02 EX-B05']
@@ -78,8 +78,8 @@ window.VSPACE_PATHS = {
   8: {
     physik: [
       ['Strom, Spannung, Widerstand', '电流、电压与电阻', 'Current, voltage, resistance', 'E-B04 E-B05 E-B06 E-B10', 'E-B14 E-B13 E-B15 E-B12 E-B09'],
-      ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08'],
-      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B15 M-B13 M-B11'],
+      ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08', 'M-B20'],
+      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B19 M-B15 M-B13 M-B11'],
       ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
       ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04 W-B06', 'W-B05 M-B17 W-B07'],
       ['Messfehler und Diagramme', '测量误差与图表', 'Errors and diagrams', 'EX-B03 EX-B04']
