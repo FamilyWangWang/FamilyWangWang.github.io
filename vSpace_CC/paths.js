@@ -132,7 +132,7 @@ window.VSPACE_PATHS = {
   9: {
     physik: [
       ['Leistung und Schaltungen', '电功率与电路', 'Power and circuits', 'E-C01 E-C02', 'E-C18 E-C14 E-C15 E-C11 E-C12 E-C13 E-C09'],
-      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C24 M-B18'],
+      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C31 M-C24 M-B18'],
       ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C28 M-C04', 'M-C19 M-C17 M-C12 M-C21 M-C14'],
       ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C13 M-C15'],
       ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27'],
@@ -200,7 +200,7 @@ window.VSPACE_PATHS = {
       ['Elektromagnetismus', '电磁学', 'Electromagnetism', 'E-C08 E-C03 E-C04 E-C05 E-C06 E-C07', 'E-C16 E-C17 E-C10'],
       ['Wärme und Energie', '热与能量', 'Heat and energy', 'W-C01 W-C06 W-C05 W-C08', 'W-C12 W-C13 W-C14 W-C10 W-C07 W-C11'],
       ['Wärmetransport', '热的传递', 'Heat transfer', 'W-C02 W-C03 W-C04', 'W-C16 W-C15 W-C09'],
-      ['Schwingungen und Lärm', '振动与噪声', 'Oscillations and noise', 'S-C01 S-C02 S-C03', 'S-C04 S-C05 S-C06 S-C07 M-C30'],
+      ['Schwingungen und Lärm', '振动与噪声', 'Oscillations and noise', 'S-C01 S-C02 S-C03', 'S-C08 S-C04 S-C05 S-C06 S-C07 M-C30'],
       ['Atome und Radioaktivität', '原子与放射性', 'Atoms and radioactivity', 'K-C01 K-C02 K-C03 K-C04', 'K-C05'],
       ['Versuche planen', '设计实验', 'Planning experiments', 'EX-C03']
     ],
