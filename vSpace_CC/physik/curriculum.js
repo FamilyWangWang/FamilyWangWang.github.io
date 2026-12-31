@@ -169,6 +169,7 @@
         ['C27', 'Strohhalm und Saugpumpe: Wie hoch drückt der Luftdruck das Wasser?', '吸管与抽水泵：大气压能把水压多高？', 'Straw and suction pump: how high does air pressure push water?', { status: 'ready', pre: ['M-B10'], deep: true }],
         ['C33', 'Die undichte Flasche: Wie weit spritzt das Wasser?', '漏水的瓶子：水能喷多远？', 'The leaking bottle: how far does the water squirt?', { status: 'ready', deep: true, pre: ['M-B09'] }],
         ['C34', 'Langer Strohhalm, kurzer Strahl', '吸管越长，水射得越近', 'Long straw, short jet', { status: 'ready', deep: true, pre: ['M-C33'] }],
+        ['C35', 'Zwei Kugeln am Faden sinken', '细线连着的两个小球下沉', 'Two balls on a thread are sinking', { status: 'ready', deep: true, pre: ['M-C07'] }],
         ['B14', 'Luftdruck in der Höhe: die Chipstüte', '高处的气压：薯片袋', 'Air pressure at altitude: the crisp packet', { status: 'ready', pre: ['M-B10'], deep: true }],
         ['B17', 'Wasser mit Haut: Tropfen und dünne Röhrchen', '有“皮肤”的水：水滴与细管', 'Water with a skin: drops and thin tubes', { status: 'ready', deep: true, pre: ['W-B01'] }],
         ['B18', 'Das Gummiband-Katapult: weit und genau schießen', '橡皮筋弹射器：射得远，射得准', 'The rubber-band catapult: shooting far and accurately', { status: 'ready', deep: true, pre: ['M-B04'] }],
