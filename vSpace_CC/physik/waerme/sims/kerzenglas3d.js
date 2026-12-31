@@ -1,0 +1,28 @@
+/* A candle under a glass – lesson W-C17, built on mathe/idee/sims/kit3d.js (ES module).
+   model: only the cooling of the enclosed air lifts the water, constant pressure, room 20 °C, glass 500 cm³:
+   share of the glass filled with water = 1 − 293 / (273 + T). Air when the flame goes out: 60 / 85 / 110 °C with 1 / 2 / 3 candles; flame out after 10 s, then T falls with time constant 12 s; level fixed while burning.
+   keys teil 'zeit' (t 0 … 60 s step 5, one candle) | 'anzahl' (n 1 … 3, cold again) | 'warm' (no candle, glass warmed to W 20 … 100 °C, cold again)
+   seen 't:<t>' · 'n:<n>' · 'w:<W>'. Registers window.Sims.kerzenglas3d(init). */
+import { T, L3, V, COL, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const w = x => s => s.teil === x, HEISS = [0, 60, 85, 110], anteil = (T0, T1 = 20) => 1 - (273 + T1) / (273 + T0), luft = t => (t <= 10 ? 60 : 20 + 40 * Math.exp(-(t - 10) / 12)), stand = (s, t = s.t) => (s.teil === 'zeit' ? (t <= 10 ? 0 : anteil(60, luft(t))) : s.teil === 'anzahl' ? anteil(HEISS[s.n]) : anteil(s.W));
+const GR = 0.24, GH = 0.85, Y0 = 0.1;
+const modell = {
+  cam: [V(0.3, 0.85, 2.15), V(0, 0.42, 0)], schem: s => (s.teil === 'zeit' ? L3('Wasser im Glas (%) nach der Zeit (s)', '杯中的水（%）随时间（s）的变化', 'Water in the glass (%) against time (s)') : L3('Anteil des Glases voll Wasser (%)', '杯子被水充满的部分（%）', 'Share of the glass filled with water (%)')), init: { teil: 'zeit', t: 0, n: 1, W: 20 },
+  ctl: { t: { t: 'sl', min: 0, max: 60, step: 5, fmt: v => nz(v) + ' s', label: L3('Zeit seit dem Überstülpen', '罩上杯子后的时间', 'Time since covering'), vis: w('zeit') }, n: { t: 'sl', min: 1, max: 3, step: 1, fmt: v => nz(v), label: L3('Zahl der Kerzen', '蜡烛的支数', 'Number of candles'), vis: w('anzahl') }, W: { t: 'sl', min: 20, max: 100, step: 20, fmt: v => nz(v) + ' °C', label: L3('Luft im Glas beim Aufsetzen', '扣下时杯中空气的温度', 'Air in the glass when put down'), vis: w('warm') } },
+  see: s => (s.hide ? [] : [s.teil === 'zeit' ? 't:' + s.t : s.teil === 'anzahl' ? 'n:' + s.n : 'w:' + s.W]),
+  ro: s => (s.teil === 'zeit' ? fill(L3('{f} Luft im Glas: {a} °C. Wasser füllt {p} % des Glases.', '{f}杯中空气：{a} °C。水占杯子的 {p}%。', '{f} Air in the glass: {a} °C. Water fills {p}% of the glass.'), { f: T(s.t < 10 ? L3('Die Kerze brennt.', '蜡烛在燃烧。', 'The candle burns.') : s.t === 10 ? L3('Die Flamme geht gerade aus.', '火焰刚刚熄灭。', 'The flame is just going out.') : L3('Die Kerze ist aus.', '蜡烛已熄灭。', 'The candle is out.')), a: nz(luft(s.t), 0), p: nz(stand(s) * 100, 1) }) : fill(L3('Abgekühlt von {a} °C auf 20 °C. Wasser füllt {p} % des Glases, das sind {v} cm³.', '从 {a} °C 冷却到 20 °C。水占杯子的 {p}%，也就是 {v} cm³。', 'Cooled from {a} °C to 20 °C. Water fills {p}% of the glass, that is {v} cm³.'), { a: s.teil === 'anzahl' ? HEISS[s.n] : s.W, p: nz(stand(s) * 100, 1), v: nz(stand(s) * 500, 0) })),
+  draw(s, g) {
+    if (s.teil === 'zeit') { const ax = g.axes({ x0: 0, x1: 62, y0: 0, y1: 15, xs: [0, 10, 20, 30, 40, 50, 60], ys: [0, 5, 10, 15], xl: 's', yl: '%' }); if (s.hide) { g.tx(190, 80, '?', 30, 'middle', COL.red, 700); return; } ax.seg(10, 0, 10, 14, `stroke:${COL.red};stroke-width:1.5;stroke-dasharray:4 3`); ax.txt(10, 13.6, T(L3('Flamme aus', '火焰熄灭', 'flame out')), COL.red, 10.5); if (s.t > 0) ax.fn(t => stand(s, t) * 100, COL.blue, 2.6, 0, s.t); ax.dot(s.t, stand(s) * 100, COL.gold, 5); return; }
+    if (s.hide) { g.tx(170, 90, '?', 30, 'middle', COL.red, 700); return; }
+    const l = s.teil === 'anzahl' ? [1, 2, 3].map(n => [n, anteil(HEISS[n]), n === s.n]) : [20, 40, 60, 80, 100].map(q => [q + ' °C', anteil(q), q === s.W]), b = 280 / l.length; g.line(30, 140, 326, 140, 'stroke:var(--text);stroke-width:1.4'); l.forEach(([n, p, an], i) => { const x = 40 + b * (i + 0.5), h = p * 420, ges = an || s.seen.includes((s.teil === 'anzahl' ? 'n:' : 'w:') + (s.teil === 'anzahl' ? n : n.split(' ')[0])); if (ges) { g.rect(x - 19, 140 - h, 38, h, `fill:${COL.blue};opacity:${an ? 0.95 : 0.4}`); g.tx(x, 134 - h, nz(p * 100, 1) + ' %', 11.5, 'middle', an ? 'var(--text)' : 'var(--muted)', 700); } g.tx(x, 157, String(n), 11, 'middle', 'var(--text)', an ? 700 : 500); });
+  },
+  build(s, k) {
+    const p = s.hide ? 0 : stand(s), kerzen = s.teil === 'warm' ? 0 : s.teil === 'anzahl' ? s.n : 1, an = s.teil === 'zeit' && s.t < 10; k.box(1.7, 0.04, 1.2, 0xb98d5c, 0, -0.02, 0); k.cyl(0.52, 0.02, 0xe9edf0, 0, 0.01, 0, 56); for (let i = 0; i < 48; i++) { const f = i * Math.PI / 24; k.rod(V(Math.cos(f) * 0.5, 0.02, Math.sin(f) * 0.5), V(Math.cos(f) * 0.53, 0.14, Math.sin(f) * 0.53), 0.034, 0xdfe5e9); }
+    k.cyl(0.5, 0.08, k.glass(0x3f8fc4, 0.55), 0, 0.06, 0, 56); if (p > 0.002) k.cyl(GR - 0.012, p * GH, k.glass(0x2f7fb8, 0.6), 0, Y0 + p * GH / 2, 0, 48);
+    (kerzen === 1 ? [0] : kerzen === 2 ? [-0.09, 0.09] : [-0.14, 0, 0.14]).slice(0, kerzen).forEach((x, i) => { const z = kerzen === 3 ? (i === 1 ? -0.09 : 0.06) : 0; k.cyl(0.05, 0.3, 0xf4ead2, x, 0.17, z, 24); k.rod(V(x, 0.32, z), V(x, 0.36, z), 0.005, 0x2b2b2b); if (an) { k.ball(0.026, k.mat(0xffb02e, { emissive: 0xff8a00, emissiveIntensity: 1 }), x, 0.385, z); k.ball(0.016, k.mat(0xfff0a8, { emissive: 0xffe070, emissiveIntensity: 1 }), x, 0.42, z); k.ball(0.07, k.glass(0xffd95a, 0.2), x, 0.4, z); } });
+    k.cyl(GR, GH, k.glass(0xcfe6ee, 0.22), 0, Y0 - 0.04 + GH / 2, 0, 48); k.cyl(GR, 0.015, k.glass(0xcfe6ee, 0.5), 0, Y0 - 0.04 + GH, 0, 48);
+    k.label(V(0.42, Y0 + p * GH, 0), s.hide ? '?' : nz(p * 100, 1) + ' %'); if (!s.hide && s.teil === 'zeit') k.label(V(-0.42, 0.72, 0), nz(luft(s.t), 0) + ' °C');
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.kerzenglas3d = makeSim({ modell });

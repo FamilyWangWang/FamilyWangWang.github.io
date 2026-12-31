@@ -32,7 +32,7 @@ window.VSPACE_PATHS = {
   7: {
     physik: [
       ['Schatten, Spiegel, Brechung', '影子、镜子与折射', 'Shadows, mirrors, refraction', 'O-B01 O-B02 O-B03 O-B04 O-B05', 'O-B09 O-B13 O-B11 O-B12 O-B10'],
-      ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08'],
+      ['Linsen, Auge und Farben', '透镜、眼睛与颜色', 'Lenses, the eye and colours', 'O-B06 O-B07 O-B08', 'O-B14'],
       ['Töne und Lautstärke', '音调与响度', 'Pitch and loudness', 'S-B01 S-B02 S-B03', 'S-B04 S-B05'],
       ['Ladung und Schaltungen', '电荷与电路', 'Charge and circuits', 'E-B08 E-B01 E-B02 E-B03 E-B07 E-B16', 'E-B11 E-B17'],
       ['Erde, Mond und Sonne', '地球、月亮与太阳', 'Earth, Moon and Sun', 'U-B01 U-B02', 'U-B05 U-B04 U-B03'],
@@ -198,7 +198,7 @@ window.VSPACE_PATHS = {
   10: {
     physik: [
       ['Elektromagnetismus', '电磁学', 'Electromagnetism', 'E-C08 E-C03 E-C04 E-C05 E-C06 E-C07', 'E-C16 E-C17 E-C10'],
-      ['Wärme und Energie', '热与能量', 'Heat and energy', 'W-C01 W-C06 W-C05 W-C08', 'W-C12 W-C13 W-C14 W-C10 W-C07 W-C11'],
+      ['Wärme und Energie', '热与能量', 'Heat and energy', 'W-C01 W-C06 W-C05 W-C08', 'W-C12 W-C13 W-C14 W-C10 W-C07 W-C17 W-C11'],
       ['Wärmetransport', '热的传递', 'Heat transfer', 'W-C02 W-C03 W-C04', 'W-C16 W-C15 W-C09'],
       ['Schwingungen und Lärm', '振动与噪声', 'Oscillations and noise', 'S-C01 S-C02 S-C03', 'S-C08 S-C04 S-C05 S-C06 S-C07 M-C30'],
       ['Atome und Radioaktivität', '原子与放射性', 'Atoms and radioactivity', 'K-C01 K-C02 K-C03 K-C04', 'K-C05'],
