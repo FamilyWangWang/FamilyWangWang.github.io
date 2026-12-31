@@ -45,6 +45,7 @@
         ['C18', 'Gemischte Lämpchen: Welches leuchtet heller?', '混接的小灯：哪只更亮？', 'Mixed lamps: which one is brighter?', { status: 'ready', deep: true, pre: ['E-C02'] }],
         ['C19', 'Drei Heizdrähte, eine Sicherung: Wie wird es am wärmsten?', '三根电热丝，一根保险丝：怎样接最热？', 'Three heating coils, one fuse: how does it get warmest?', { status: 'ready', deep: true, pre: ['E-C02'] }],
         ['C20', 'Zwei Lampen, zwei Schalter, nur zwei Drähte', '两盏灯、两个开关，却只有两根线', 'Two lamps, two switches, only two wires', { status: 'ready', deep: true, pre: ['E-C02'] }],
+        ['C21', 'Lampe mit Vorwiderstand: der Arbeitspunkt', '灯泡串联电阻：工作点', 'A lamp with a series resistor: the operating point', { status: 'ready', deep: true, pre: ['E-B15'] }],
         ['C12', 'Der Heißleiter als Feuermelder', '用作火灾报警器的热敏电阻', 'The thermistor as a fire alarm', { status: 'ready', pre: ['E-B06', 'E-C02'], deep: true }],
         ['C13', 'Der Spannungsteiler: Dimmer und Lautstärkeregler', '分压器：调光器与音量调节', 'The voltage divider: dimmers and volume controls', { status: 'ready', pre: ['E-B06', 'E-B03'], deep: true }],
         ['C08', 'Ørsteds Versuch: Strom erzeugt ein Magnetfeld', '奥斯特实验：电流产生磁场', 'Ørsted’s experiment: current produces a magnetic field', { status: 'ready', pre: ['E-A04'], deep: true }],
