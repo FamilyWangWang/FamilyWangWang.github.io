@@ -253,3 +253,44 @@ export const NEBRA = { breite: 51.3, winkel: 82, monat: 29.53, jahr: 365.24 };
 export const sonnenWinkel = b => 2 * Math.asin(Math.sin(23.9 * RAD) / Math.cos(b * RAD)) / RAD;   // degrees between the sunsets of midwinter and midsummer, tilt 23.9 degrees around 1700 BC
 /** days by which 12-month years have fallen behind after n years; with leap months as soon as a whole month is missing */
 export const mondRest = (n, schalt) => { const r = n * (NEBRA.jahr - 12 * NEBRA.monat); return schalt ? r - NEBRA.monat * Math.floor(r / NEBRA.monat) : r; };
+
+// ---------- post mill (all model values except the gearing of the Britz mill) ----------
+export const MUEHLE = { kaemme: 72, fluegel: 15, spann: 20, reib: 2400, cp: 0.1, voll: { voll: 1, halb: 0.5, leer: 0.15 }, min: 2, max: 8 };
+export const windAnteil = d => (Math.abs(d) >= 90 ? 0 : Math.cos(d * RAD) ** 3);         // share of the power when the sails are turned away by d degrees (simple model: cos cubed)
+export const steertKraft = r => MUEHLE.reib / r;                                          // N at the distance r metres from the post
+export const steinDreh = n => MUEHLE.fluegel * MUEHLE.kaemme / n;                         // turns of the stone per minute, pinion with n bars
+export const muehleP = (v, tuch) => 0.5 * 1.2 * Math.PI * (MUEHLE.spann / 2) ** 2 * v ** 3 * MUEHLE.cp * MUEHLE.voll[tuch] / 1000;   // kW
+export const muehleUrteil = p => (p < MUEHLE.min ? 0 : p <= MUEHLE.max ? 1 : 2);
+
+// ---------- suanpan ----------
+export const perlWert = (o, u) => 5 * o + u;                                              // beads at the beam: o above (5 each), u below (1 each)
+/** adding p (1…9) to the digit e (0…9) on one rod: { regel: 'direkt' | 'fuenf' | 'zehn', neu: new digit, uebertrag: 0 | 1 } */
+export const perlPlus = (e, p) => { const s = e + p; return { regel: s >= 10 ? 'zehn' : (e % 5) + (p % 5) < 5 ? 'direkt' : 'fuenf', neu: s % 10, uebertrag: s >= 10 ? 1 : 0 }; };
+
+// ---------- Rosetta stone ----------
+export const ROSETTA = { h: 112.3, b: 75.7, d: 28.4, zeilen: { hiero: 14, demo: 32, grie: 54 }, woerter: 486, zeichen: 1419 };   // cm, lines that are left, Greek words and hieroglyphs as counted by Champollion
+export const NAMEN = { pto: ['p', 't', 'o', 'l', 'm', 'ee', 's'], kle: ['k', 'l', 'e', 'o', 'p', 'a', 'd', 'r', 'a'] };                 // signs of the two names one after the other (simplified); ee = doubled reed, d = the second sign for t
+export const inBeiden = z => NAMEN.pto.some(x => x[0] === z) && NAMEN.kle.includes(z);
+
+// ---------- Oetzi and radiocarbon ----------
+export const OETZI = { roh: 4550, fehler: 19, band: 45, anteil: 57, t12: 5730 };          // raw age in years BP (combined value of Zurich and Oxford), band: about two standard deviations of measurement and curve
+export const c14Anteil = a => 100 * 0.5 ** (a / OETZI.t12);                                // per cent of the C-14 left after a years
+// calibration curve IntCal20 (Reimer et al. 2020), raw age for the calendar years 3500 … 3000 BC in steps of 10
+export const INTCAL = [4684, 4653, 4628, 4639, 4660, 4672, 4670, 4685, 4705, 4701, 4691, 4706, 4690, 4629, 4577, 4549, 4531, 4506, 4487, 4478, 4475, 4484, 4473, 4480, 4464, 4464, 4478, 4495, 4499, 4518, 4529, 4514, 4495, 4482, 4486, 4507, 4514, 4506, 4503, 4499, 4470, 4436, 4421, 4409, 4421, 4439, 4439, 4429, 4402, 4384, 4364];
+export const eichWert = j => INTCAL[Math.round((3500 - j) / 10)];                          // j = year BC
+export const eichPasst = j => Math.abs(eichWert(j) - OETZI.roh) <= OETZI.band;
+
+// ---------- longship (model values, sizes near Skuldelev 2 and the Gokstad ship) ----------
+export const LANG = { bogen: 270, lap: 3, rand: 10 };                                      // cm: girth of one side, overlap of two planks, heart and sapwood that are cut away
+export const plankenBreite = d => d / 2 - LANG.rand;                                       // usable width in cm of a split plank from a trunk of diameter d cm
+export const plankenGaenge = d => Math.ceil(LANG.bogen / (plankenBreite(d) - LANG.lap) - 1e-9);   // rows of planks per side
+const stuetz = [[60, 2.5], [90, 6], [130, 9], [180, 7.5]];
+/** speed in knots; b = angle between course and the direction the wind comes from (0 head wind, 180 wind from behind) */
+export const langKn = (art, b) => { if (art === 'riemen') return 3 + b / 180; if (b < 60) return 0; for (let i = 1; i < stuetz.length; i++) if (b <= stuetz[i][0]) { const [x, y] = stuetz[i - 1], [u, v] = stuetz[i]; return y + (v - y) * (b - x) / (u - x); } return 7.5; };
+
+// ---------- paper (model values) ----------
+export const PAPIER = { schicht: 10, fest: [0.008, 0.15, 0.4, 0.94] };                      // litres of pulp per m² of sieve; share of fibres after: vat, sieve, press, drying
+export const blattGewicht = c => PAPIER.schicht * c;                                       // g/m² for c grams of fibre per litre
+export const blattUrteil = g => (g < 40 ? 0 : g <= 120 ? 1 : 2);
+export const wasserImBlatt = i => 80 * (1 - PAPIER.fest[i]) / PAPIER.fest[i];              // g of water per m² with 80 g of fibre
+export const blattFest = (r, zug) => ({ gar: [8, 2], laengs: [9, 2], kreuz: [6, 5] })[r][zug === 'laengs' ? 0 : 1];   // breaking force of a strip in N (model)

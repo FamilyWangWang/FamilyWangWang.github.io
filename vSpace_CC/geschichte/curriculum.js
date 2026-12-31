@@ -29,9 +29,9 @@
     {
       id: 'handwerk', prefix: 'HT', dir: 'handwerk', color: '#5a4a78', icon: 'gear',
       name: { de: 'Handwerk und Technik', zh: '手艺与技术', en: 'Crafts and technology' },
-      desc: { de: 'Lettern spiegelverkehrt setzen und ausprobieren, warum 170 Ruderer in drei Reihen übereinander saßen, eine Kogge beladen, Eisen aus roter Erde holen, mit Lochkarten weben, den Mond mit Zahnrädern berechnen, Erdbeben melden, Seladon am Hang brennen, telegrafieren, die Enigma knacken und eine Wasseruhr takten.',
-              zh: '把铅字反着排，试一试 170 名桨手为什么要上下坐成三排，给柯克船装货，从红土里炼铁，用打孔卡织布，用齿轮推算月亮，报告地震，在山坡上烧青瓷，发电报，破解恩尼格玛机，让水钟走出节拍。',
-              en: 'Set type in mirror writing and try out why 170 rowers sat in three rows above each other, load a cog, get iron from red earth, weave with punched cards, compute the Moon with gears, report earthquakes, fire celadon on a hillside, send telegrams, break the Enigma and make a water clock tick.' },
+      desc: { de: 'Lettern spiegelverkehrt setzen und ausprobieren, warum 170 Ruderer in drei Reihen übereinander saßen, eine Kogge beladen, Eisen aus roter Erde holen, mit Lochkarten weben, den Mond mit Zahnrädern berechnen, Erdbeben melden, Seladon am Hang brennen, eine Windmühle in den Wind drehen, mit Perlen rechnen, Planken für ein Langschiff spalten, Papier schöpfen, telegrafieren, die Enigma knacken und eine Wasseruhr takten.',
+              zh: '把铅字反着排，试一试 170 名桨手为什么要上下坐成三排，给柯克船装货，从红土里炼铁，用打孔卡织布，用齿轮推算月亮，报告地震，在山坡上烧青瓷，让风车迎风，打算盘，为维京长船劈木板，抄纸，发电报，破解恩尼格玛机，让水钟走出节拍。',
+              en: 'Set type in mirror writing and try out why 170 rowers sat in three rows above each other, load a cog, get iron from red earth, weave with punched cards, compute the Moon with gears, report earthquakes, fire celadon on a hillside, turn a windmill into the wind, calculate with beads, split planks for a longship, scoop paper, send telegrams, break the Enigma and make a water clock tick.' },
       lessons: [
         ['B01', 'Der Buchdruck: Schreiben mit Bleibuchstaben', '活字印刷：用铅字写书', 'Printing: writing with letters of lead', { status: 'ready', deep: true }],
         ['B02', 'Die Triere: 170 Ruderer in drei Reihen', '三列桨战船：170 名桨手分三排', 'The trireme: 170 rowers in three rows', { status: 'ready', deep: true }],
@@ -41,6 +41,10 @@
         ['B06', 'Der Jacquard-Webstuhl: ein Programm aus Pappe', '雅卡尔提花织机：硬纸板写的程序', 'The Jacquard loom: a program of cardboard', { status: 'ready', deep: true }],
         ['B07', 'Zhang Heng: Drachen, die Erdbeben melden', '张衡地动仪：会报告地震的龙', 'Zhang Heng: dragons that report earthquakes', { status: 'ready', deep: true }],
         ['B08', 'Der Drachenofen: 1280 Grad am Berghang', '龙窑：山坡上的 1280 度', 'The dragon kiln: 1280 degrees on a hillside', { status: 'ready', deep: true }],
+        ['B09', 'Die Bockwindmühle: ein Haus, das sich dreht', '木架风车：会转身的房子', 'The post mill: a house that turns', { status: 'ready', deep: true, pre: ['M-B05'] }],
+        ['B10', 'Der Suanpan: Rechnen mit Perlen', '算盘：用珠子计算', 'The suanpan: calculating with beads', { status: 'ready', deep: true }],
+        ['B11', 'Das Langschiff: gespaltenes Holz, zwei Antriebe', '维京长船：劈出来的木板，两种动力', 'The longship: split wood, two drives', { status: 'ready', deep: true }],
+        ['B12', 'Papier: aus Lumpen und Wasser', '造纸：破布和水变成纸', 'Paper: from rags and water', { status: 'ready', deep: true }],
         ['C01', 'Antikythera: ein Computer aus Zahnrädern', '安提基特拉：齿轮做的计算机', 'Antikythera: a computer made of gears', { status: 'ready', deep: true }],
         ['C02', 'Der Telegraf: Nachrichten so schnell wie Strom', '电报：和电一样快的消息', 'The telegraph: messages as fast as electricity', { status: 'ready', deep: true }],
         ['C03', 'Die Enigma: eine Maschine mit einer Schwäche', '恩尼格玛机：有一个弱点的密码机', 'The Enigma: a machine with one weakness', { status: 'ready', deep: true }],
@@ -50,17 +54,19 @@
     {
       id: 'spuren', prefix: 'HS', dir: 'spuren', color: '#4a6e52', icon: 'rock',
       name: { de: 'Spuren lesen', zh: '读懂遗迹', en: 'Reading traces' },
-      desc: { de: 'Schicht für Schicht in die Vergangenheit graben, mit Jahresringen auf das Jahr genau datieren, die Sonnenwende beobachten, die Himmelsscheibe von Nebra deuten, mit einem Schatten Norden finden, mit einem Schatten die Erde messen und mit einer Uhr den Weg über das Meer finden.',
-              zh: '一层一层向过去发掘，用年轮把年代准确定到某一年，观察冬至的太阳，解读内布拉星象盘，用影子找北，用影子量地球，用一只钟在海上找到方位。',
-              en: 'Dig into the past layer by layer, date wood to the exact year with tree rings, watch the solstice, read the sky disc of Nebra, find north with a shadow, measure the Earth with a shadow and find the way across the sea with a clock.' },
+      desc: { de: 'Schicht für Schicht in die Vergangenheit graben, mit Jahresringen auf das Jahr genau datieren, die Sonnenwende beobachten, die Himmelsscheibe von Nebra deuten, Hieroglyphen entziffern, Ötzi datieren, mit einem Schatten Norden finden, mit einem Schatten die Erde messen und mit einer Uhr den Weg über das Meer finden.',
+              zh: '一层一层向过去发掘，用年轮把年代准确定到某一年，观察冬至的太阳，解读内布拉星象盘，破译圣书体，测定冰人奥茨的年代，用影子找北，用影子量地球，用一只钟在海上找到方位。',
+              en: 'Dig into the past layer by layer, date wood to the exact year with tree rings, watch the solstice, read the sky disc of Nebra, decipher hieroglyphs, date Ötzi, find north with a shadow, measure the Earth with a shadow and find the way across the sea with a clock.' },
       lessons: [
         ['B01', 'Die Ausgrabung: den Boden lesen wie ein Buch', '考古发掘：像读书一样读土层', 'The excavation: reading the ground like a book', { status: 'ready', deep: true }],
         ['B02', 'Jahresringe: Holz mit eingebautem Kalender', '树轮：自带日历的木头', 'Tree rings: wood with a built-in calendar', { status: 'ready', deep: true }],
         ['B03', 'Goseck: ein Kalender aus Holzpfählen', '戈塞克：木桩围成的历法', 'Goseck: a calendar of wooden posts', { status: 'ready', deep: true }],
         ['B04', 'Der Sonnenkompass: Norden finden wie die Wikinger?', '太阳罗盘：维京人这样找北？', 'The sun compass: finding north like the Vikings?', { status: 'ready', deep: true }],
         ['B05', 'Die Himmelsscheibe von Nebra: ein Bild mit Rechenregel?', '内布拉星象盘：藏着历法规则的图画？', 'The sky disc of Nebra: a picture with a rule for the calendar?', { status: 'ready', deep: true }],
+        ['B06', 'Der Stein von Rosette: drei Schriften, ein Text', '罗塞塔石碑：三种文字，一篇文章', 'The Rosetta stone: three scripts, one text', { status: 'ready', deep: true }],
         ['C01', 'Eratosthenes misst die Erde mit einem Schatten', '埃拉托色尼：用影子测量地球', 'Eratosthenes measures the Earth with a shadow', { status: 'ready', deep: true }],
-        ['C02', 'Wo sind wir? Die Uhr, die Schiffe rettete', '我们在哪里？拯救船只的钟', 'Where are we? The clock that saved ships', { status: 'ready', deep: true }]
+        ['C02', 'Wo sind wir? Die Uhr, die Schiffe rettete', '我们在哪里？拯救船只的钟', 'Where are we? The clock that saved ships', { status: 'ready', deep: true }],
+        ['C03', 'Ötzi: eine Uhr aus Kohlenstoff', '冰人奥茨：用碳做的时钟', 'Ötzi: a clock made of carbon', { status: 'ready', deep: true, pre: ['HS-B02'] }]
       ]
     }
   ]
