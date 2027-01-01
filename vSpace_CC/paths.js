@@ -117,7 +117,9 @@ window.VSPACE_PATHS = {
     technik: [
       ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06 TB-B05'],
       ['Bagger, Segel, Tunnel', '挖掘机、帆船与隧道', 'Excavator, sail, tunnel', 'TM-B07 TM-B08 TB-B04'],
-      ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03']
+      ['Fahrrad, Reißverschluss, Rolltreppe', '自行车、拉链与扶梯', 'Bicycle, zip, escalator', 'TM-B09 TM-B10 TM-B11'],
+      ['Geräte im Haus', '家里的设备', 'Devices at home', 'TG-B01 TG-B02 TG-B03'],
+      ['Stift, Strichcode, Melder', '圆珠笔、条码与报警器', 'Pen, bar code, alarm', 'TG-B04 TG-B05 TG-B06']
     ],
     geschichte: [
       ['Rom und Griechenland', '罗马与希腊', 'Rome and Greece', 'HA-B02 HA-B04 HT-B02 HA-B05'],
@@ -186,6 +188,7 @@ window.VSPACE_PATHS = {
     technik: [
       ['Bögen und Getriebe', '拱与传动', 'Arches and gears', 'TB-C01 TB-C02 TB-C04 TM-C01 TM-C04'],
       ['Kuppel und Schaltung', '穹顶与变速箱', 'Dome and gearbox', 'TB-C05 TM-C10'],
+      ['Bremse und Mikrowelle', '碟刹与微波炉', 'Brake and microwave', 'TM-C11 TG-C05'],
       ['Herd und Kopfhörer', '电磁炉与耳机', 'Hob and headphones', 'TG-C03 TG-C04']
     ],
     geschichte: [

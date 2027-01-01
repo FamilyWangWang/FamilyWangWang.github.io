@@ -41,6 +41,9 @@
         ['B06', 'Der Aufzug: Gegengewicht und Fangvorrichtung', '电梯：对重与安全钳', 'The lift: counterweight and safety gear', { status: 'ready', deep: true, pre: ['M-B06'] }],
         ['B07', 'Der Baggerarm: drei Gelenke, drei Zylinder', '挖掘机的手臂：三个关节，三个油缸', 'The excavator arm: three joints, three cylinders', { status: 'ready', deep: true }],
         ['B08', 'Segeln: im Zickzack gegen den Wind', '帆船：走之字形逆风前进', 'Sailing: zigzagging against the wind', { status: 'ready', deep: true }],
+        ['B09', 'Das Fahrradrad: dünne Speichen, die nur ziehen', '自行车轮：只会拉的细辐条', 'The bicycle wheel: thin spokes that only pull', { status: 'ready', deep: true }],
+        ['B10', 'Der Reißverschluss: kleine Zähne und ein Keil', '拉链：小牙齿和楔子', 'The zip: small teeth and a wedge', { status: 'ready', deep: true }],
+        ['B11', 'Die Rolltreppe: Stufen, die immer waagerecht bleiben', '自动扶梯：始终水平的台阶', 'The escalator: steps that always stay level', { status: 'ready', deep: true }],
         ['C01', 'Das Differential: zwei Räder, zwei Geschwindigkeiten', '差速器：两只轮子，两种速度', 'The differential: two wheels, two speeds', { status: 'ready', deep: true, pre: ['M-B12'] }],
         ['C02', 'Die Pendeluhr: Zeit in kleinen Portionen', '摆钟：把时间分成小份', 'The pendulum clock: time in small portions', { status: 'ready', deep: true, pre: ['M-B12', 'S-C02'] }],
         ['C03', 'Die Dampfmaschine: vom Hin und Her zur Drehung', '蒸汽机：从往复到旋转', 'The steam engine: from to and fro to turning', { status: 'ready', deep: true }],
@@ -50,7 +53,8 @@
         ['C07', 'Raketenstufen: Ballast abwerfen', '多级火箭：扔掉包袱', 'Rocket stages: dropping dead weight', { status: 'ready', deep: true }],
         ['C08', 'Der Hubschrauber: steuern mit der Taumelscheibe', '直升机：用倾斜盘操纵', 'The helicopter: steering with the swash plate', { status: 'ready', deep: true, pre: ['TM-C05'] }],
         ['C09', 'Der Roboterarm: rückwärts gerechnet', '机械臂：倒着算', 'The robot arm: calculated backwards', { status: 'ready', deep: true }],
-        ['C10', 'Das Schaltgetriebe: Warum kracht es nicht?', '手动变速箱：换挡为什么不打齿？', 'The manual gearbox: why does it not crunch?', { status: 'ready', deep: true, pre: ['M-B12'] }]
+        ['C10', 'Das Schaltgetriebe: Warum kracht es nicht?', '手动变速箱：换挡为什么不打齿？', 'The manual gearbox: why does it not crunch?', { status: 'ready', deep: true, pre: ['M-B12'] }],
+        ['C11', 'Die Scheibenbremse: Wie zwei Finger ein Fahrrad anhalten', '碟刹：两根手指怎样刹住自行车', 'The disc brake: how two fingers stop a bicycle', { status: 'ready', deep: true, pre: ['M-C10'] }]
       ]
     },
     {
@@ -63,10 +67,14 @@
         ['B01', 'Der Touchscreen: Wie merkt das Glas deinen Finger?', '触摸屏：玻璃怎么知道手指在哪里？', 'The touchscreen: how does the glass notice your finger?', { status: 'ready', deep: true }],
         ['B02', 'Der Staubsauger ohne Beutel: Staub aus der Kurve werfen', '无袋吸尘器：把灰尘甩出去', 'The bagless vacuum cleaner: throwing dust out of the bend', { status: 'ready', deep: true }],
         ['B03', 'Der Spülkasten: ein Regler ganz ohne Strom', '抽水马桶水箱：不用电的调节器', 'The toilet cistern: a controller without any electricity', { status: 'ready', deep: true }],
+        ['B04', 'Der Kugelschreiber: eine rollende Kugel in Tinte', '圆珠笔：在油墨里滚动的小球', 'The ballpoint pen: a ball rolling in ink', { status: 'ready', deep: true }],
+        ['B05', 'Der Strichcode: Was piept an der Kasse?', '条形码：收银台为什么会“嘀”？', 'The bar code: what beeps at the checkout?', { status: 'ready', deep: true }],
+        ['B06', 'Der Rauchmelder: Alarm, wenn Licht um die Ecke kommt', '烟雾报警器：光拐弯了就报警', 'The smoke alarm: it sounds when light comes round the corner', { status: 'ready', deep: true }],
         ['C01', 'Der LCD-Bildschirm: Licht an- und ausdrehen', '液晶屏：把光“拧”开和“拧”关', 'The LCD screen: twisting light on and off', { status: 'ready', deep: true }],
         ['C02', 'Satellitennavigation: Wo bin ich?', '卫星导航：我在哪里？', 'Satellite navigation: where am I?', { status: 'ready', deep: true }],
         ['C03', 'Kopfhörer gegen Lärm: Schall löscht Schall', '降噪耳机：用声音消灭声音', 'Noise-cancelling headphones: sound wipes out sound', { status: 'ready', deep: true }],
-        ['C04', 'Das Induktionsfeld: Der Topf heizt sich selbst', '电磁炉：锅自己发热', 'The induction hob: the pot heats itself', { status: 'ready', deep: true }]
+        ['C04', 'Das Induktionsfeld: Der Topf heizt sich selbst', '电磁炉：锅自己发热', 'The induction hob: the pot heats itself', { status: 'ready', deep: true }],
+        ['C05', 'Der Mikrowellenherd: heiße Flecken im Abstand einer halben Welle', '微波炉：相隔半个波长的热点', 'The microwave oven: hot spots half a wave apart', { status: 'ready', deep: true }]
       ]
     }
   ]

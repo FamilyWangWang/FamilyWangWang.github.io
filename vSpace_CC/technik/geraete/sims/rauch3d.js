@@ -1,0 +1,36 @@
+/* Optical smoke alarm – lesson TG-B06, built on mathe/idee/sims/kit3d.js (ES module).
+   model: signal at the sensor 8 % per smoke step, alarm from 40 %; room 2.5 m high, smoke reaches the ceiling after 10 s and its layer grows downwards by 2 cm per second.
+   keys teil 'kammer' (r 0 … 10) | 'stoff' (q 'rauch' | 'nebel' | 'co') | 'ort' (h 10 | 15 | 20 | 25 tenths of a metre)
+   seen 'r:<r>' · 'q:<q>' · 'h:<h>'. Registers window.Sims.rauch3d(init). */
+import { T, L3, V, COL, THREE, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const w = x => s => s.teil === x, sig = s => (s.teil === 'stoff' ? { rauch: 64, nebel: 72, co: 0 }[s.q] : 8 * s.r), zeit = h => 10 + (25 - h) * 5, ort = [10, 15, 20, 25];
+const NAME = { rauch: L3('Rauch', '烟', 'smoke'), nebel: L3('Nebel vom Duschen', '淋浴的水雾', 'mist from a shower'), co: L3('Kohlenmonoxid', '一氧化碳', 'carbon monoxide') }, zuf = (i, a) => { const x = Math.sin(i * 127.1 + a * 311.7) * 43758.5453; return x - Math.floor(x); };
+const modell = {
+  cam: [V(0.35, 1.45, 2.05), V(0, 0.38, 0)], schem: s => (s.teil === 'ort' ? L3('Zeit vom Brand bis zum Alarm', '从起火到报警的时间', 'Time from fire to alarm') : L3('Licht am Empfänger', '接收器收到的光', 'Light at the sensor')), init: { teil: 'kammer', r: 0, q: 'rauch', h: 25 },
+  ctl: {
+    r: { t: 'sl', min: 0, max: 10, step: 1, label: L3('Rauch in der Kammer (Stufe)', '烟室里的烟（级）', 'Smoke in the chamber (level)'), vis: w('kammer') },
+    q: { t: 'seg', label: L3('In der Kammer ist', '烟室里有', 'In the chamber there is'), opts: Object.keys(NAME).map(x => [x, NAME[x]]), vis: w('stoff') },
+    h: { t: 'seg', label: L3('Höhe über dem Boden', '离地高度', 'Height above the floor'), opts: [[10, L3('1,0 m', '1.0 m', '1.0 m')], [15, L3('1,5 m', '1.5 m', '1.5 m')], [20, L3('2,0 m', '2.0 m', '2.0 m')], [25, L3('Decke 2,5 m', '天花板 2.5 m', 'ceiling 2.5 m')]], many: true, vis: w('ort') }
+  },
+  see: s => (s.hide ? [] : [s.teil === 'kammer' ? 'r:' + s.r : s.teil === 'stoff' ? 'q:' + s.q : 'h:' + s.h]),
+  ro(s) { if (s.teil === 'ort') return fill(L3('Alarm nach {t} Sekunden.', '{t} 秒后报警。', 'Alarm after {t} seconds.'), { t: nz(zeit(s.h)) }); const x = sig(s); return fill(x >= 40 ? L3('Empfänger: {x} %. ALARM!', '接收器：{x}%。报警！', 'Sensor: {x}%. ALARM!') : L3('Empfänger: {x} %. Kein Alarm.', '接收器：{x}%。不报警。', 'Sensor: {x}%. No alarm.'), { x: nz(x) }); },
+  draw(s, g) {
+    if (s.teil === 'ort') { ort.forEach((h, i) => { const y = 136 - i * 36, da = h === s.h; g.tx(66, y + 15, nz(h / 10, 1) + ' m', 11, 'end', 'var(--text)', da ? 700 : 500); if (da && s.hide) { g.tx(90, y + 20, '?', 22, 'middle', COL.red, 700); return; } if (!da && !s.seen.includes('h:' + h) && !(s.hide && h === 25)) return; const L = zeit(h) * 2.3; g.rect(74, y, L, 22, `fill:${da ? COL.red : COL.grey};opacity:${da ? 1 : 0.5}`); g.tx(80 + L, y + 15, zeit(h) + ' s', 11, 'start', 'var(--text)', 700); }); g.line(74, 20, 74, 164, 'stroke:var(--text);stroke-width:1.2'); return; }
+    const X = p => 40 + p * 2.6, x = sig(s); g.rect(40, 66, 260, 36, 'fill:none;stroke:var(--line);stroke-width:1.2'); if (!s.hide) g.rect(40, 66, x * 2.6, 36, `fill:${x >= 40 ? COL.red : COL.gold}`); [0, 20, 40, 60, 80, 100].forEach(p => g.tx(X(p), 118, p + ' %', 10)); g.line(X(40), 52, X(40), 106, `stroke:${COL.red};stroke-width:1.8;stroke-dasharray:4 3`); g.tx(X(40), 44, T(L3('ab hier Alarm', '达到这里就报警', 'alarm from here')), 11, 'middle', COL.red, 700); if (s.hide) g.tx(X(20), 94, '?', 26, 'middle', COL.red, 700);
+  },
+  build(s, k) {
+    if (s.teil === 'ort') {
+      const H = 0.95, u = H / 25, Y0 = 0.03; k.box(1.8, 0.03, 1.1, 0xb98d5c, 0, 0.015, 0); k.box(1.8, H, 0.02, 0xefe9dc, 0, Y0 + H / 2, -0.55); k.box(0.02, H, 1.1, 0xe6dfd0, -0.9, Y0 + H / 2, 0); k.box(1.8, 0.02, 1.1, k.glass(0xffffff, 0.25), 0, Y0 + H + 0.01, 0); k.box(0.6, 0.16, 0.42, 0x7f93b5, 0.5, Y0 + 0.1, -0.25); k.box(0.16, 0.05, 0.3, 0xffffff, 0.7, Y0 + 0.2, -0.25); k.box(0.2, 0.2, 0.2, 0x6d4f35, -0.55, Y0 + 0.1, 0.1); k.add(new THREE.ConeGeometry(0.06, 0.18, 14), k.mat(0xff8a1f, { emissive: 0xff6a10, emissiveIntensity: 0.9 }), -0.55, Y0 + 0.29, 0.1);
+      const y = Y0 + s.h * u, A = k.cyl(0.075, 0.035, 0xffffff, 0.05, 0, 0); if (s.h === 25) A.position.set(0, y - 0.02, 0); else { A.rotation.x = Math.PI / 2; A.position.set(0, y, -0.52); } const led = k.ball(0.014, k.mat(0xff2a1a, { emissive: 0xff0000, emissiveIntensity: 0 }), A.position.x, y - (s.h === 25 ? 0.045 : 0), A.position.z + (s.h === 25 ? 0 : 0.03)); k.label(V(0.16, y - 0.07, A.position.z + 0.05), nz(s.h / 10, 1) + ' m'); if (s.hide) { k.label(V(0.4, 0.9, 0.2), '?'); return null; }
+      const L = k.box(1.78, 1, 1.08, k.mat(0x555a60, { transparent: true, opacity: 0.5, depthWrite: false }), 0, 0, 0); L.castShadow = false; return { L, led, u, top: Y0 + H, t: 0 };
+    }
+    k.cyl(0.78, 0.05, 0xf1f1ee, 0, 0.05, 0, 60); for (let i = 0; i < 40; i++) { const a = i * Math.PI / 20; if (a > 0.9 && a < 2.25) continue; const o = k.box(0.02, 0.3, 0.1, 0x22262a, 0.72 * Math.cos(a), 0.22, 0.72 * Math.sin(a)); o.rotation.y = -a + 0.6; }
+    const y = 0.22, A = V(-0.55, y, 0), E = V(0.28, y, 0.5), C = V(0, y, 0); k.box(0.16, 0.12, 0.12, 0x3f464d, -0.6, y, 0); k.ball(0.045, k.mat(0xff5a3a, { emissive: 0xff3a1a, emissiveIntensity: 0.9 }), -0.5, y, 0); const e = k.box(0.14, 0.12, 0.14, 0x2f6fae, E.x + 0.03, y, E.z + 0.04); e.rotation.y = 0.5; const w1 = k.box(0.03, 0.26, 0.34, 0x15181b, -0.16, y - 0.02, 0.37); w1.rotation.y = 0.9; k.box(0.06, 0.24, 0.3, 0x15181b, 0.62, y, 0);
+    const str = k.rod(A, V(0.59, y, 0), 0.028, k.mat(0xff6a4a, { transparent: true, opacity: 0.35, depthWrite: false })); str.castShadow = false; k.label(V(-0.62, y + 0.14, 0), T(L3('Leuchtdiode', '发光二极管', 'LED'))); k.label(V(E.x + 0.2, y + 0.06, E.z + 0.08), T(L3('Empfänger', '接收器', 'sensor'))); if (s.hide) { k.label(V(0.05, 0.55, 0), '?'); }
+    const x = sig(s), n = s.teil === 'stoff' ? (s.q === 'co' ? 90 : 70) : s.r * 9, c = s.teil === 'stoff' ? { rauch: 0x5b5f64, nebel: 0x9fc8e6, co: 0xc49a3c }[s.q] : 0x5b5f64, rad = s.q === 'co' && s.teil === 'stoff' ? 0.006 : 0.016, P = s.hide && s.teil === 'kammer' ? [] : [...Array(n)].map((_, i) => { const a = zuf(i, 1) * 2 * Math.PI, q = 0.62 * Math.sqrt(zuf(i, 2)); return { o: k.ball(rad, c, q * Math.cos(a), 0.1 + 0.28 * zuf(i, 3), q * Math.sin(a)), i, a, q, y: 0.1 + 0.28 * zuf(i, 3) }; });
+    if (!s.hide && x > 0) for (let i = 0; i < Math.round(x / 9); i++) { const p = V(-0.1 + 0.34 * zuf(i, 7), y + 0.02 * (zuf(i, 8) - 0.5), 0); k.arrow(p, V(E.x - 0.02, y, E.z - 0.05).lerp(p, 0.04), 0.0045, 0xff5a3a); } if (!s.hide && x >= 40) k.ball(0.05, k.mat(0xff2a1a, { emissive: 0xff0000, emissiveIntensity: 1 }), -0.2, 0.12, -0.6); void C; return { P, t: 0 };
+  },
+  frame(s, dt, r) { r.t += Math.min(dt, 0.1); if (s.teil === 'ort') { const t = (r.t * 14) % (zeit(s.h) + 25), d = Math.max(0.001, Math.min(24, (t - 10) * 0.2) * r.u); r.L.visible = t > 10; r.L.scale.y = d; r.L.position.y = r.top - d / 2; r.led.material.emissiveIntensity = t >= zeit(s.h) ? 1 : 0; return; } r.P.forEach(p => { const a = p.a + r.t * 0.12 * (1 + 0.5 * Math.sin(p.i)); p.o.position.set(p.q * Math.cos(a), p.y + 0.02 * Math.sin(r.t + p.i), p.q * Math.sin(a)); }); }
+};
+window.Sims = window.Sims || {};
+window.Sims.rauch3d = makeSim({ modell });
