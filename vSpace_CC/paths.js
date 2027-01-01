@@ -112,7 +112,7 @@ window.VSPACE_PATHS = {
       ['Schiffe und Städte', '船与城市', 'Ships and cities', 'GM-B03 GM-B04']
     ],
     informatik: [
-      ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IR-B01 IR-B03 IR-B04']
+      ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IN-B09 IN-B10 IN-B11 IN-B12 IR-B01 IR-B03 IR-B04']
     ],
     technik: [
       ['Brücken, Kräne, Maschinen', '桥、塔吊与机器', 'Bridges, cranes, machines', 'TB-B01 TB-B02 TB-B03 TM-B02 TM-B03 TM-B04 TM-B05 TM-B06 TB-B05'],
@@ -182,7 +182,7 @@ window.VSPACE_PATHS = {
       ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
     ],
     informatik: [
-      ['Codes und Geheimschriften', '编码与密码', 'Codes and secret writing', 'IN-B05 IN-C01 IN-C04 IN-C07'],
+      ['Codes und Geheimschriften', '编码与密码', 'Codes and secret writing', 'IN-B05 IN-C01 IN-C04 IN-C07 IN-C12 IN-C14'],
       ['Wie Computer rechnen', '计算机怎样计算', 'How computers calculate', 'IR-C01 IR-C03 IR-C04 IR-C07 IR-C08']
     ],
     technik: [
@@ -230,7 +230,7 @@ window.VSPACE_PATHS = {
       ['Eiszeit und Böden', '冰期与土壤', 'Ice age and soils', 'D-C11 D-C12']
     ],
     informatik: [
-      ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IN-C08 IN-C09 IN-C10 IN-C11 IR-C02 IR-C05 IR-C06 IR-C09 IR-C10 IR-C11']
+      ['Algorithmen, KI und 3D-Grafik', '算法、人工智能与三维图形', 'Algorithms, AI and 3D graphics', 'IN-C02 IN-C03 IN-C05 IN-C06 IN-C08 IN-C09 IN-C10 IN-C11 IN-C13 IR-C02 IR-C05 IR-C06 IR-C09 IR-C10 IR-C11 IR-C12']
     ],
     technik: [
       ['Uhren, Triebwerke, Raketen', '钟表、发动机与火箭', 'Clocks, engines, rockets', 'TM-C02 TM-C03 TB-C03 TM-C05 TM-C06 TM-C07'],

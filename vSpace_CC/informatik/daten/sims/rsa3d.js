@@ -1,0 +1,37 @@
+/* Public key – lesson IN-C14, built on mathe/idee/sims/kit3d.js (ES module).
+   RSA with tiny primes 3 · 11 = 33, public exponent 3, secret exponent 7 (3 · 7 = 21 = 1 + 20); all powers computed modulo 33.
+   'netz': n people: shared secret keys n(n − 1)/2, key pairs 2n. 'knack': trial division up to the root of a number with z digits, 1 000 000 000 divisions per second (model value, naive method).
+   keys teil 'netz' (n 2 … 10) | 'uhr' (m 2 … 9, a 'zu' | 'auf' | 'falsch') | 'knack' (z 10 | 20 | 30 | 40)
+   seen 'n:<n>' · 'm:<m>:<a>' · 'z:<z>'. Registers window.Sims.rsa3d(init). */
+import { T, L3, V, COL, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const w = x => s => s.teil === x, pot = (b, e) => { let r = 1; for (let i = 0; i < e; i++) r = r * b % 33; return r; }, zu = m => pot(m, 3), weg = s => { const E = s.a === 'zu' ? 3 : s.a === 'auf' ? 7 : 5, b = s.a === 'zu' ? s.m : zu(s.m), L = [b]; for (let i = 1; i < E; i++) L.push(L[L.length - 1] * b % 33); return { b, E, L, r: L[L.length - 1] }; };
+const KZ = { 10: L3('0,0001 Sekunden', '0.0001 秒', '0.0001 seconds'), 20: L3('10 Sekunden', '10 秒', '10 seconds'), 30: L3('12 Tage', '12 天', '12 days'), 40: L3('3200 Jahre', '3200 年', '3200 years') };
+const modell = {
+  cam: [V(0.4, 1.6, 2.2), V(0, 0.28, 0)], schem: s => ({ netz: L3('Wie viele Schlüssel braucht die Gruppe?', '这个群体需要多少把钥匙？', 'How many keys does the group need?'), uhr: L3('Immer wieder malnehmen, Rest beim Teilen durch 33', '反复相乘，取除以 33 的余数', 'Multiply again and again, remainder after dividing by 33'), knack: L3('Zeit zum Zerlegen durch Ausprobieren', '靠试除分解所需的时间', 'Time for factoring by trying') })[s.teil], init: { teil: 'netz', n: 3, m: 4, a: 'zu', z: 10 },
+  ctl: {
+    n: { t: 'sl', min: 2, max: 10, step: 1, label: L3('Menschen in der Gruppe', '群体人数', 'People in the group'), vis: w('netz') },
+    m: { t: 'sl', min: 2, max: 9, step: 1, label: L3('Nachricht (eine Zahl)', '消息（一个数）', 'Message (a number)'), vis: w('uhr') }, a: { t: 'seg', many: true, label: L3('Was tun?', '做什么？', 'What to do?'), opts: [['zu', L3('verschlüsseln: hoch 3', '加密：3 次方', 'encrypt: to the power 3')], ['auf', L3('entschlüsseln: hoch 7', '解密：7 次方', 'decrypt: to the power 7')], ['falsch', L3('falscher Schlüssel: hoch 5', '错误的钥匙：5 次方', 'wrong key: to the power 5')]], vis: w('uhr') },
+    z: { t: 'seg', label: L3('Stellen der Zahl', '数的位数', 'Digits of the number'), opts: [10, 20, 30, 40].map(x => [x, String(x)]), vis: w('knack') }
+  },
+  see: s => (s.hide ? [] : [s.teil === 'netz' ? 'n:' + s.n : s.teil === 'uhr' ? 'm:' + s.m + ':' + s.a : 'z:' + s.z]),
+  ro(s) {
+    if (s.teil === 'netz') return fill(L3('Gemeinsame Geheimschlüssel: {a}. Mit Schlüsselpaaren: {b}, davon {n} geheim.', '两两共享的密钥：{a} 把。用钥匙对：{b} 把，其中 {n} 把保密。', 'Shared secret keys: {a}. With key pairs: {b}, of these {n} secret.'), { a: s.n * (s.n - 1) / 2, b: 2 * s.n, n: s.n });
+    if (s.teil === 'knack') return fill(L3('{z} Stellen: im Modell bis zu {t}.', '{z} 位：模型中最多需要{t}。', '{z} digits: in the model up to {t}.'), { z: s.z, t: T(KZ[s.z]) });
+    const q = weg(s); return fill(s.a === 'zu' ? L3('Aus {m} wird das Geheimnis {r}.', '{m} 变成密文 {r}。', '{m} becomes the secret {r}.') : s.a === 'auf' ? L3('Aus dem Geheimnis {b} wird wieder {r}.', '密文 {b} 又变回 {r}。', 'The secret {b} becomes {r} again.') : L3('Aus {b} wird {r}. Gesucht war {m}.', '{b} 变成 {r}，而原来是 {m}。', '{b} becomes {r}. Wanted was {m}.'), { m: s.m, b: q.b, r: q.r });
+  },
+  draw(s, g) {
+    if (s.teil === 'netz') { const a = s.n * (s.n - 1) / 2, b = 2 * s.n; [[T(L3('für jedes Paar ein Geheimnis', '每两人一个秘密', 'one secret for each pair')), a, COL.red], [T(L3('Schlüsselpaare', '钥匙对', 'key pairs')), b, COL.green]].forEach(([t, v, c], i) => { const y = 42 + i * 62; g.tx(24, y - 7, t, 11, 'start', 'var(--muted)', 600); if (s.hide) { g.tx(36, y + 22, '?', 22, 'middle', COL.red, 700); return; } g.rect(24, y, v * 5.9, 28, 'fill:' + c); g.tx(30 + v * 5.9, y + 20, v, 14, 'start', 'var(--text)', 700); }); return; }
+    if (s.teil === 'knack') { [10, 20, 30, 40].forEach((z, i) => { const y = 24 + i * 36, da = z === s.z; g.tx(52, y + 16, z, 13, 'end', da ? 'var(--text)' : 'var(--muted)', 700); if (da && s.hide) { g.tx(70, y + 18, '?', 20, 'middle', COL.red, 700); return; } if (!da && !s.seen.includes('z:' + z)) return; g.rect(60, y, 20 + i * 42, 24, `fill:${[COL.red, COL.red, COL.gold, COL.green][i]};opacity:${da ? 1 : 0.45}`); g.tx(88 + i * 42, y + 16, T(KZ[z]), 11.5, 'start', 'var(--text)', 700); }); return; }
+    const q = weg(s); q.L.forEach((x, i) => { const X = 34 + i * 45; g.rect(X - 17, 62, 34, 34, `fill:${i === q.L.length - 1 ? (s.a === 'falsch' ? COL.red : COL.green) : i ? COL.blue : COL.gold}`); g.tx(X, 84, s.hide && i === q.L.length - 1 ? '?' : x, 15, 'middle', '#fff', 700); g.tx(X, 50, T(L3('hoch', '幂', 'power')) + ' ' + (i + 1), 9.5, 'middle', 'var(--muted)', 600); }); g.tx(170, 132, s.hide ? '' : fill(L3('{b} hoch {e} : 33 → Rest {r}', '{b} 的 {e} 次方 ÷ 33 → 余 {r}', '{b} to the power {e} : 33 → remainder {r}'), { b: q.b, e: q.E, r: q.r }), 13, 'middle', 'var(--text)', 700);
+  },
+  build(s, k) {
+    k.box(2.2, 0.04, 1.6, 0xd9cfbd, 0, 0, 0);
+    if (s.teil === 'netz') { const P = i => V(0.66 * Math.sin(i * 2 * Math.PI / s.n), 0, -0.6 * Math.cos(i * 2 * Math.PI / s.n)); for (let i = 0; i < s.n; i++) { const q = P(i); k.cyl(0.06, 0.24, 0x2f6fae, q.x, 0.14, q.z, 16); k.ball(0.065, 0xe7b995, q.x, 0.32, q.z); if (!s.hide) for (let j = 0; j < i; j++) k.rod(q.clone().setY(0.17), P(j).setY(0.17), 0.008, 0xc44832); k.box(0.06, 0.05, 0.03, 0x2e8a6e, q.x * 1.18, 0.05, q.z * 1.18 + 0.03); k.ball(0.022, 0xd9a520, q.x * 1.18 + 0.06, 0.045, q.z * 1.18 + 0.03); } if (s.hide) k.label(V(0, 0.55, 0), '?'); return null; }
+    if (s.teil === 'knack') { const n = s.z / 10; for (let i = 0; i < s.z; i++) k.box(0.1, 0.1, 0.1, [0xc44832, 0xb8862b, 0x2f6fae, 0x2e8a6e][n - 1], (i % 10 - 4.5) * 0.13, 0.07, 0.45 - Math.floor(i / 10) * 0.16); k.label(V(0, 0.16, 0.6), fill(L3('{z} Stellen', '{z} 位', '{z} digits'), { z: s.z })); const h = [0.05, 0.25, 0.5, 0.85][n - 1]; if (s.hide) k.label(V(0, 0.6, -0.45), '?'); else { k.cyl(0.12, h, 0xb8862b, 0, 0.02 + h / 2, -0.5, 30); k.label(V(0.14, h + 0.03, -0.45), T(KZ[s.z])); } return null; }
+    const q = weg(s), P = i => V(0.82 * Math.sin(i * 2 * Math.PI / 33), 0.06, -0.66 * Math.cos(i * 2 * Math.PI / 33)); for (let i = 0; i < 33; i++) { const p = P(i), f = i === q.b ? 0xb8862b : !s.hide && i === q.r ? (s.a === 'falsch' ? 0xc44832 : 0x2e8a6e) : 0xbfc5c9; k.cyl(0.055, 0.05, f, p.x, 0.045, p.z, 20); if (i % 3 === 0 || i === q.b || (!s.hide && i === q.r)) k.label(V(p.x * 1.08, 0.04, p.z * 1.08), String(i)); }
+    for (let i = 1; i < q.L.length - (s.hide ? 1 : 0); i++) { const a = P(q.L[i - 1]), b = P(q.L[i]); if (a.distanceTo(b) < 0.01) continue; const m = a.clone().add(b).multiplyScalar(0.5); m.y = 0.3 + 0.2 * a.distanceTo(b); k.tube([a.setY(0.08), m, b.setY(0.08)], 0.01, i === q.L.length - 1 ? 0x2e8a6e : 0x2f6fae); }
+    k.box(0.3, 0.22, 0.12, s.a === 'zu' ? 0xb8862b : s.a === 'auf' ? 0x2e8a6e : 0xc44832, 0, 0.16, 0); k.label(V(0, 0.14, 0.08), T(s.a === 'zu' ? L3('öffentlich: hoch 3', '公开：3 次方', 'public: power 3') : s.a === 'auf' ? L3('geheim: hoch 7', '保密：7 次方', 'secret: power 7') : L3('geraten: hoch 5', '猜的：5 次方', 'guessed: power 5'))); if (s.hide) k.label(V(0, 0.55, 0), '?'); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.rsa3d = makeSim({ modell });

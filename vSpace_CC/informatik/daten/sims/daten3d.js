@@ -1,0 +1,45 @@
+/* Databases – lesson IN-B12, built on mathe/idee/sims/kit3d.js (ES module).
+   made-up school library. 'eine': Mia moves class; one big list repeats her class in each of her n loans, separate tables hold it once.
+   'join': loan → child number → child → class: 3 hops, computed from the tables. 'filter': 12 children, 7 in class 7a, 5 in the chess club, 3 of them both.
+   keys teil 'eine' (art 'eine' | 'drei', n 1 … 8) | 'join' (b 1 … 4, t 0 … 3) | 'filter' (f 'kl' | 'sch' | 'und' | 'oder' | 'nicht')
+   seen '<art>:<n>' · 'b:<b>' (at t = 3) · 'f:<f>'. Registers window.Sims.daten3d(init). */
+import { T, L3, V, COL, fill, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+const w = x => s => s.teil === x, KIND = [[11, 'Mia', '7a'], [12, 'Ali', '7b'], [13, 'Lena', '7a'], [14, 'Tom', '8c']], BUCH = [[1, L3('Wale', '鲸鱼', 'Whales')], [2, L3('Robotik', '机器人', 'Robotics')], [3, L3('Vulkane', '火山', 'Volcanoes')], [4, L3('Pferde', '马', 'Horses')]], LEIH = { 1: 13, 2: 11, 3: 14, 4: 12 };
+const TIT = [...BUCH.map(b => b[1]), L3('Sterne', '星星', 'Stars'), L3('Ritter', '骑士', 'Knights'), L3('Schach', '国际象棋', 'Chess'), L3('Inseln', '岛屿', 'Islands')];
+const P12 = [[1, 1], [1, 0], [0, 1], [1, 0], [0, 0], [1, 1], [0, 1], [1, 0], [0, 0], [1, 1], [1, 0], [0, 0]], F = { kl: p => p[0], sch: p => p[1], und: p => p[0] && p[1], oder: p => p[0] || p[1], nicht: p => p[0] && !p[1] }, anz = f => P12.filter(p => F[f](p)).length;
+const FT = { kl: L3('Klasse 7a', '7a 班', 'class 7a'), sch: L3('Schach-AG', '国际象棋社', 'chess club'), und: L3('7a UND Schach', '7a 且 象棋', '7a AND chess'), oder: L3('7a ODER Schach', '7a 或 象棋', '7a OR chess'), nicht: L3('7a UND NICHT Schach', '7a 且 非象棋', '7a AND NOT chess') };
+const aend = s => (s.art === 'eine' ? s.n : 1);
+const modell = {
+  cam: [V(0.15, 2.45, 1.75), V(0, 0.1, 0.03)], schem: s => ({ eine: L3('Zellen, die man ändern muss', '需要修改的格子', 'Cells that must be changed'), join: L3('Von Nummer zu Nummer', '从号码到号码', 'From number to number'), filter: L3('Wie viele Kinder passen?', '符合条件的有几人？', 'How many children match?') })[s.teil], init: { teil: 'eine', art: 'eine', n: 4, b: 1, t: 0, f: 'kl' },
+  ctl: {
+    art: { t: 'seg', label: L3('Aufbau', '结构', 'Structure'), opts: [['eine', L3('eine große Liste', '一张大表', 'one big list')], ['drei', L3('getrennte Tabellen', '分开的表', 'separate tables')]], vis: w('eine') }, n: { t: 'sl', min: 1, max: 8, step: 1, label: L3('Ausgeliehene Bücher von Mia', 'Mia 借的书', 'Books borrowed by Mia'), vis: w('eine') },
+    b: { t: 'seg', label: L3('Gesucht: Klasse zum Buch', '查：这本书在哪个班', 'Wanted: class for the book'), opts: BUCH.map(b => [b[0], b[1]]), vis: w('join'), on: s => { s.t = 0; } }, t: { t: 'sl', min: 0, max: 3, step: 1, label: L3('Schritt', '步骤', 'Step'), vis: w('join') },
+    f: { t: 'seg', many: true, label: L3('Abfrage', '查询', 'Query'), opts: Object.keys(FT).map(x => [x, FT[x]]), vis: w('filter') }
+  },
+  see: s => (s.hide ? [] : s.teil === 'eine' ? [s.art + ':' + s.n] : s.teil === 'filter' ? ['f:' + s.f] : s.t === 3 ? ['b:' + s.b] : []),
+  ro(s) {
+    if (s.teil === 'eine') return fill(L3('Mia wechselt von 7a nach 7b. Zu ändern: {n}', 'Mia 从 7a 转到 7b。要改的格子：{n}', 'Mia moves from 7a to 7b. To change: {n}'), { n: aend(s) });
+    if (s.teil === 'filter') return fill(L3('{n} von 12 Kindern passen.', '12 个孩子中有 {n} 个符合。', '{n} of 12 children match.'), { n: anz(s.f) });
+    const k = LEIH[s.b], K = KIND.find(x => x[0] === k); return fill([L3('Gesucht: In welcher Klasse ist das Buch „{t}“ gerade?', '查：《{t}》现在在哪个班？', 'Wanted: in which class is the book “{t}” right now?'), L3('Tabelle Bücher: „{t}“ hat die Nummer {b}.', '图书表：《{t}》的编号是 {b}。', 'Table books: “{t}” has the number {b}.'), L3('Tabelle Ausleihe: Buch {b} hat Kind {k}.', '借阅表：{b} 号书在 {k} 号孩子那里。', 'Table loans: child {k} has book {b}.'), L3('Tabelle Kinder: {k} ist {n}, Klasse {c}.', '学生表：{k} 号是 {n}，{c} 班。', 'Table children: {k} is {n}, class {c}.')][s.t], { t: T(BUCH[s.b - 1][1]), b: s.b, k, n: K[1], c: K[2] });
+  },
+  draw(s, g) {
+    if (s.teil === 'eine') { ['eine', 'drei'].forEach((a, i) => { const y = 40 + i * 56, da = a === s.art, v = a === 'eine' ? s.n : 1; g.tx(20, y - 6, T(a === 'eine' ? L3('eine große Liste', '一张大表', 'one big list') : L3('getrennte Tabellen', '分开的表', 'separate tables')), 11, 'start', da ? 'var(--text)' : 'var(--muted)', 600); if (da && s.hide) g.tx(30, y + 22, '?', 22, 'middle', COL.red, 700); else if (da) { g.rect(20, y, v * 32, 26, `fill:${a === 'eine' ? COL.red : COL.green}`); g.tx(28 + v * 32, y + 18, v, 14, 'start', 'var(--text)', 700); } }); return; }
+    if (s.teil === 'filter') { const A = [118, 88], B = [212, 88]; [[A, COL.blue], [B, COL.gold]].forEach(([c, f]) => g.s.el('circle', { cx: c[0], cy: c[1], r: 62, style: `fill:${f};opacity:.25;stroke:${f};stroke-width:1.5` })); g.tx(84, 18, T(FT.kl), 11, 'middle', COL.blue, 700); g.tx(252, 18, T(FT.sch), 11, 'middle', COL.gold, 700); const nu = anz('nicht'), b = anz('und'), ns = anz('sch') - b, r = 12 - anz('oder'), Z = [[86, nu, ['kl', 'oder', 'nicht']], [165, b, ['kl', 'sch', 'und', 'oder']], [244, ns, ['sch', 'oder']], [318, r, []]]; Z.forEach(([x, v, L]) => g.tx(x, x > 300 ? 160 : 94, s.hide ? (L.includes('und') ? '?' : '') : v, L.includes(s.f) && !s.hide ? 24 : 14, 'middle', L.includes(s.f) && !s.hide ? COL.red : 'var(--muted)', 700)); return; }
+    const k = LEIH[s.b], K = KIND.find(x => x[0] === k), Z = [[T(L3('Buch', '书', 'book')), T(BUCH[s.b - 1][1])], [T(L3('Buch-Nr.', '书号', 'book no.')), s.b], [T(L3('Kind-Nr.', '学号', 'child no.')), k], [T(L3('Klasse', '班级', 'class')), K[2]]]; Z.forEach(([a, v], i) => { const x = 46 + i * 83, da = i <= s.t && !(s.hide && i > 0); g.rect(x - 34, 62, 68, 44, `fill:${da ? [COL.grey, COL.blue, COL.gold, COL.green][i] : 'none'};stroke:var(--line);stroke-width:1.2`); g.tx(x, 50, s.hide && (i === 1 || i === 2) ? '' : a, 10.5, 'middle', 'var(--muted)', 600); g.tx(x, 89, da ? v : '?', 13, 'middle', da ? '#fff' : COL.red, 700); if (i) g.line(x - 48, 84, x - 36, 84, 'stroke:var(--text);stroke-width:2'); });
+  },
+  build(s, k) {
+    k.box(2.6, 0.04, 1.7, 0xd9cfbd, 0, 0, 0);
+    const zelle = (x, z, b, c, t, h = 0.05) => { k.box(b, h, 0.15, c, x, 0.02 + h / 2, z); if (t !== '') k.label(V(x, h - 0.01, z + 0.02), String(t)); }, tab = (x0, z0, B, kopf, R, farbe) => { let x = x0; kopf.forEach((t, i) => { const xm = x + B[i] / 2; zelle(xm, z0, B[i] - 0.012, 0x4a5560, t); R.forEach((r, j) => zelle(xm, z0 + 0.17 * (j + 1), B[i] - 0.012, farbe(j, i), r[i], farbe(j, i) === 0xf3f0e8 ? 0.05 : 0.09)); x += B[i]; }); }, GR = 0xf3f0e8;
+    if (s.teil === 'eine') {
+      const B7 = s.hide ? '?' : '7b', rot = 0xc44832; if (s.art === 'eine') tab(-0.72, -0.72, [0.6, 0.42, 0.42], [T(L3('Buch', '书', 'book')), T(L3('Kind', '孩子', 'child')), T(L3('Klasse', '班级', 'class'))], TIT.slice(0, s.n).map(t => [T(t), 'Mia', s.hide ? '7a' : B7]), (j, i) => (i === 2 && !s.hide ? rot : GR));
+      else { tab(-1.15, -0.72, [0.52, 0.42], [T(L3('Buch', '书', 'book')), T(L3('Kind-Nr.', '学号', 'child no.'))], TIT.slice(0, s.n).map(t => [T(t), 11]), () => GR); tab(-0.05, -0.55, [0.34, 0.4, 0.4], [T(L3('Nr.', '号', 'no.')), T(L3('Name', '姓名', 'name')), T(L3('Klasse', '班级', 'class'))], KIND.map(q => [q[0], q[1], q[0] === 11 && !s.hide ? B7 : q[2]]), (j, i) => (j === 0 && i === 2 && !s.hide ? 0x2e8a6e : GR)); } if (s.hide) k.label(V(0.9, 0.35, 0.3), '?'); return null;
+    }
+    if (s.teil === 'join') {
+      const t = s.hide ? 0 : s.t, kd = LEIH[s.b], jk = KIND.findIndex(q => q[0] === kd); tab(-1.24, -0.45, [0.24, 0.5], [T(L3('Nr.', '号', 'no.')), T(L3('Buch', '书', 'book'))], BUCH.map(b => [b[0], T(b[1])]), (j, i) => (j === s.b - 1 && (i === 1 || t >= 1) ? 0x2f6fae : GR)); tab(-0.36, -0.45, [0.34, 0.34], [T(L3('Buch', '书', 'book')), T(L3('Kind', '孩子', 'child'))], [1, 2, 3, 4].map(b => [b, LEIH[b]]), (j, i) => (j === s.b - 1 && (i === 0 ? t >= 1 : t >= 2) ? 0xb8862b : GR)); tab(0.44, -0.45, [0.24, 0.3, 0.3], [T(L3('Nr.', '号', 'no.')), T(L3('Name', '姓名', 'name')), T(L3('Kl.', '班', 'class'))], KIND, (j, i) => (j === jk && (i === 0 ? t >= 2 : t >= 3) ? 0x2e8a6e : GR));
+      const z = j => -0.45 + 0.17 * (j + 1); if (t >= 1) k.tube([V(-1.12, 0.12, z(s.b - 1)), V(-0.7, 0.45, z(s.b - 1)), V(-0.2, 0.13, z(s.b - 1))], 0.012, 0x2f6fae); if (t >= 2) k.tube([V(0.14, 0.12, z(s.b - 1)), V(0.35, 0.45, (z(s.b - 1) + z(jk)) / 2), V(0.55, 0.13, z(jk))], 0.012, 0xb8862b); return null;
+    }
+    P12.forEach((p, i) => { const x = (i % 6 - 2.5) * 0.38, z = i < 6 ? -0.25 : 0.4, da = !s.hide && F[s.f](p), y = da ? 0.14 : 0; if (da) k.box(0.3, 0.14, 0.3, 0xc44832, x, 0.09, z); k.cyl(0.07, 0.24, p[0] ? 0x2f6fae : 0x9aa1a6, x, 0.14 + y, z, 18); k.ball(0.07, 0xe7b995, x, 0.33 + y, z); if (p[1]) { k.box(0.12, 0.02, 0.12, 0xb8862b, x, 0.41 + y, z); k.cyl(0.03, 0.07, 0xb8862b, x, 0.45 + y, z); } }); k.label(V(-0.95, 0.02, 0.75), T(L3('blau: Klasse 7a', '蓝色：7a 班', 'blue: class 7a'))); k.label(V(0.6, 0.02, 0.75), T(L3('mit Hut: Schach-AG', '戴帽子：象棋社', 'with a hat: chess club'))); if (s.hide) k.label(V(0, 0.75, 0), '?'); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.daten3d = makeSim({ modell });
