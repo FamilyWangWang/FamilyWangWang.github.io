@@ -6,13 +6,13 @@ import { gruppe, hinein, zahnrad } from '../technik/shared/teile.js';
 import * as R from './regeln.js';
 import { MODI2, MODELL2 } from './sims2.js';
 import { MODI3, MODELL3 } from './sims3.js';
-const H = { sim: null, fertig: false, neu() {} }, uhr = { t: 0 };
+import { MODI4, MODELL4 } from './sims4.js';
+import { MODI5, MODELL5 } from './sims5.js';
+import { H, setze, taste } from './tippen.js';
+const uhr = { t: 0 };
 export function verbinde(sim, neu) { H.sim = sim; H.neu = neu; }
 /** the test run is over (or a new one starts): only then the plan shows the loads */
 export function fertig(b) { H.fertig = b; if (b) H.sim.flat.relabel(); }
-/** change the design from inside the 2D view; keeps the keyboard focus on the same spot */
-function setze(patch, k) { H.sim.apply(Object.assign({ lauf: 0 }, patch)); H.neu(); if (k) { const e = H.sim.flat.svg.querySelector(`[data-k="${k}"]`); if (e) e.focus({ preventScroll: true }); } }
-const taste = (e, k, name, fn) => { e.setAttribute('data-k', k); e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', name); e.classList.add('sim-hit'); e.addEventListener('click', fn); e.addEventListener('keydown', x => { if (x.key === 'Enter' || x.key === ' ') { x.preventDefault(); fn(); } }); return e; };
 const halt = s => { s.lauf = 0; };
 const ZUG = '#c93f2c', DRUCK = '#3f7fc8', GRAU = '#8a8f94', PI = Math.PI;
 
@@ -188,6 +188,8 @@ export const MODELL = {
   rakete: { pruefe: s => R.pruefeRakete(rstufen(s), s.lv), dauer: dauerRakete, keys: ['n', 'm0', 't0', 'e0', 'm1', 't1', 'e1', 'm2', 't2', 'e2'] },
   robot: { pruefe: s => R.pruefeRobot(s.h, s.b, s.lv), dauer: s => takt(s) * R.pruefeRobot(s.h, s.b, s.lv).L.length + 0.2, keys: ['h', 'b'] },
   ...MODELL2,
-  ...MODELL3
+  ...MODELL3,
+  ...MODELL4,
+  ...MODELL5
 };
-export const baue = makeSim({ bruecke, kugel, rad, rakete, robot, ...MODI2, ...MODI3 });
+export const baue = makeSim({ bruecke, kugel, rad, rakete, robot, ...MODI2, ...MODI3, ...MODI4, ...MODI5 });
