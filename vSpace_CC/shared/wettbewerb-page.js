@@ -1,13 +1,13 @@
-/* vSpace – competition training (wettbewerb.html): the route with ticks, or one practice paper (?t=A) with a clock, points and explanations.
-   Data: wettbewerb/daten.js. State in localStorage cc.wettbewerb = { run: { t, s (start in ms), r: [answers] } | null, a: { A: { n (points), best, z (times taken), m (minutes), d (date), r: [answers] } } }. */
+/* vSpace – competition training (wettbewerb.html): the route with ticks (?w=physik: the physics route), one practice paper (?t=A) with a clock, or one set of open tasks (?a=1) with hints and a scoring list.
+   Data: wettbewerb/daten.js, wettbewerb/offen.js. State in localStorage cc.wettbewerb = { run: { t, s (start in ms), r: [answers] } | null, a: { A: { n (points), best, z (times taken), m (minutes), d (date), r: [answers] } }, o: { 1: [per task { h (hints opened), z: 1 (solution opened), p: [0 | 1 per scoring line] }] } }. */
 (function () {
   'use strict';
-  const { I18N, Curriculum, Progress, Store, el } = window.CC, W = window.VSPACE_WETTBEWERB, H = window.VSPACE_ZUHAUSE, T = I18N.t, R = I18N.rich, L = (de, zh, en) => ({ de, zh, en });
+  const { I18N, Curriculum, Progress, Store, el } = window.CC, W = window.VSPACE_WETTBEWERB, H = window.VSPACE_ZUHAUSE, O = window.VSPACE_OFFEN, T = I18N.t, R = I18N.rich, L = (de, zh, en) => ({ de, zh, en });
   const S = {
     title: L('Wettbewerb: das Training', '竞赛准备', 'Competition training'),
     lede: L('Ein Weg in sechs Etappen für Wettbewerbe wie die Internationale JuniorScienceOlympiade (IJSO). Erst im 3D-Labor üben, dann mit echten Dingen messen, dann unter Zeitdruck rechnen.', '为国际初中科学奥林匹克（IJSO）这类竞赛准备的六个阶段。先在 3D 实验室练习，再动手实测，最后限时答题。', 'A route in six stages for competitions such as the International Junior Science Olympiad (IJSO). First practise in the 3D lab, then measure with real things, then calculate against the clock.'),
     count: L('{a} von {b} Schritten erledigt', '已完成 {a} / {b} 步', '{a} of {b} steps done'), start: L('Los geht’s', '开始', 'Start'), next: L('Nächster Schritt', '下一步', 'Next step'), all: L('Alle Schritte geschafft!', '全部步骤都完成了！', 'All steps done!'),
-    stage: L('Etappe {n}', '第 {n} 阶段', 'Stage {n}'), method: L('Handwerkszeug', '方法', 'Method'), lab: L('3D-Labor', '3D 实验', '3D lab'), home: L('Zu Hause messen', '在家实测', 'Measure at home'), know: L('Fehlt dir etwas? Hier nachlesen', '有不懂的？在这里补', 'Something missing? Read up here'),
+    stage: L('Etappe {n}', '第 {n} 阶段', 'Stage {n}'), level: L('Stufe {n}', '第 {n} 级', 'Level {n}'), method: L('Handwerkszeug', '方法', 'Method'), lab: L('3D-Labor', '3D 实验', '3D lab'), home: L('Zu Hause messen', '在家实测', 'Measure at home'), know: L('Fehlt dir etwas? Hier nachlesen', '有不懂的？在这里补', 'Something missing? Read up here'),
     tests: L('Drei Probetests', '三套模拟测验', 'Three practice papers'), testsP: L('Je 24 Fragen in 45 Minuten: 8 aus der Physik, 8 aus der Chemie, 8 aus der Biologie. Immer ist genau eine Antwort richtig. Leg dir Papier, Stift und einen einfachen Taschenrechner bereit.', '每套 24 题，45 分钟：物理、化学、生物各 8 题。每题只有一个正确答案。请准备纸、笔和普通计算器。', '24 questions in 45 minutes each: 8 from physics, 8 from chemistry, 8 from biology. Exactly one answer is always right. Have paper, a pen and a simple calculator ready.'),
     best: L('Bestes Ergebnis: {n} von 24', '最好成绩：24 题对 {n} 题', 'Best result: {n} of 24'), never: L('noch nicht versucht', '还没做过', 'not tried yet'), running: L('läuft gerade', '正在进行', 'running now'),
     tips: L('So arbeitest du unter Zeitdruck', '限时答题的方法', 'How to work against the clock'),
@@ -17,7 +17,14 @@
     left: L('Noch {m} min', '还剩 {m} 分钟', '{m} min left'), lastMin: L('Letzte Minute', '最后一分钟', 'Last minute'), given: L('{a} von 24 beantwortet', '已答 {a} / 24', '{a} of 24 answered'), other: L('Gerade läuft {t}. Gib ihn zuerst ab.', '{t} 正在进行，请先交卷。', '{t} is running. Hand it in first.'),
     res: L('{n} von 24 richtig', '24 题对 {n} 题', '{n} of 24 right'), time: L('Gebrauchte Zeit: {m} Minuten', '用时：{m} 分钟', 'Time used: {m} minutes'), up: L('Die Zeit war um, deine Antworten wurden gezählt.', '时间到了，已按你的答案计分。', 'Time was up, your answers were counted.'), of8: L('{n} von 8', '{n} / 8', '{n} of 8'),
     weak: L('Am meisten bringt dir jetzt {f}. Unten steht bei jeder Frage die passende Lektion.', '现在最值得加强的是{f}。下面每道题都附有对应的课。', 'What helps you most now is {f}. Below every question you find the matching lesson.'), top: L('Sehr stark. Nimm dir als Nächstes die Originalaufgaben vor.', '非常好。接下来可以做真题了。', 'Very strong. Take on the original tasks next.'),
-    right: L('Richtig', '正确', 'Right'), wrong: L('Falsch', '错误', 'Wrong'), none: L('Nicht beantwortet', '没有作答', 'Not answered'), sol: L('Richtig ist: {t}', '正确答案：{t}', 'The right answer: {t}'), lesson: L('Lektion: {t}', '课程：{t}', 'Lesson: {t}'), q: L('Frage {n}', '第 {n} 题', 'Question {n}')
+    right: L('Richtig', '正确', 'Right'), wrong: L('Falsch', '错误', 'Wrong'), none: L('Nicht beantwortet', '没有作答', 'Not answered'), sol: L('Richtig ist: {t}', '正确答案：{t}', 'The right answer: {t}'), lesson: L('Lektion: {t}', '课程：{t}', 'Lesson: {t}'), q: L('Frage {n}', '第 {n} 题', 'Question {n}'),
+    ways: L('Wettbewerb wählen', '选择竞赛', 'Choose a competition'), ijso: L('JuniorScience (IJSO)', '初中科学奥赛（IJSO）', 'Junior Science (IJSO)'), phys: L('Physik', '物理', 'Physics'),
+    ledeP: L('Ein Weg in drei Stufen für Physikwettbewerbe, von der 7. Klasse bis zur ersten Runde der PhysikOlympiade. Erst im 3D-Labor verstehen, dann zu Hause messen, dann Aufgaben lösen und die Lösung sauber aufschreiben.', '为物理竞赛准备的三级路线，从 7 年级到物理奥赛第一轮。先在 3D 实验室弄懂，再在家测量，最后解题，并把解答写清楚。', 'A route in three levels for physics competitions, from year 7 to the first round of the Physics Olympiad. First understand in the 3D lab, then measure at home, then solve tasks and write the solution down properly.'),
+    open3: L('Drei Aufgabensätze', '三套开放题', 'Three task sets'), openP: L('In jedem Satz stecken drei Aufgaben mit zusammen 30 Punkten. Hier gibt es nichts anzukreuzen: Du rechnest und begründest auf Papier. Wenn du feststeckst, öffnest du Tipps, einen nach dem anderen. Danach bewertest du deine Lösung selbst.', '每套三题，共 30 分。这里不是选择题：在纸上计算并说明理由。卡住时可以逐条打开提示，最后自己给解答打分。', 'Each set has three tasks with 30 points altogether. There is nothing to tick here: you calculate and reason on paper. If you get stuck, you open hints one after the other. Then you score your own solution.'),
+    write: L('So schreibst du eine Lösung auf', '解答应该这样写', 'How to write down a solution'), sheet: L('3 Aufgaben, 30 Punkte', '3 题，30 分', '3 tasks, 30 points'), pts: L('{a} von {b} Punkten', '{a} / {b} 分', '{a} of {b} points'), task: L('Aufgabe {n}', '第 {n} 题', 'Task {n}'),
+    hint: L('Tipp {n} zeigen', '显示提示 {n}', 'Show hint {n}'), hintN: L('Tipp {n}', '提示 {n}', 'Hint {n}'), show: L('Lösung zeigen und bewerten', '显示解答并打分', 'Show the solution and score'), first: L('Hast du deine Lösung fertig aufgeschrieben? Danach lässt sich nicht mehr unbefangen rechnen.', '你的解答写完了吗？看过答案就没法再独立思考了。', 'Have you finished writing your solution? Afterwards you can no longer work it out on your own.'), yesS: L('Ja, zeigen', '写完了，显示', 'Yes, show it'), not: L('Noch nicht', '还没有', 'Not yet'),
+    solT: L('Musterlösung', '参考解答', 'Model solution'), score: L('Deine Punkte', '给自己打分', 'Your points'), scoreP: L('Hake nur ab, was wirklich auf deinem Papier steht. Ein anderer richtiger Weg zählt genauso.', '只勾选你纸上确实写了的内容。用别的正确方法同样得分。', 'Tick only what is really on your paper. Another correct way counts just as much.'), setRes: L('Gesamt: {a} von {b} Punkten', '总分：{a} / {b}', 'Total: {a} of {b} points'), reset: L('Neu beginnen', '重新开始', 'Start again'), print: L('Aufgaben drucken', '打印题目', 'Print the tasks'), read: L('Dazu passt', '相关课程', 'Related'), pt: L('{n} P.', '{n} 分', '{n} pt'),
+    fair: L('Alle Aufgaben hier sind selbst ausgedacht. Läuft gerade eine Wettbewerbsrunde, löst du deren Aufgaben allein: ohne Vorlage aus dem Netz und ohne fremde Hilfe. Regeln und Termine stehen bei den Veranstaltern.', '这里的题目都是自己编的。如果正在进行某一轮竞赛，它的题目必须独立完成，不能照搬网上的答案，也不能请人代劳。规则和日期请看主办方网站。', 'All tasks here are our own. While a competition round is running, you solve its tasks alone: without a solution from the net and without help from others. Rules and dates are on the organisers’ pages.')
   };
   const FACH = { p: L('Physik', '物理', 'Physics'), c: L('Chemie', '化学', 'Chemistry'), b: L('Biologie', '生物', 'Biology') };
   const TIPS = [
@@ -27,15 +34,23 @@
     L('Lies die Bedingungen genau: „ohne Reibung“, „gleiche Masse“, „im Dunkeln“. Dort steckt meist der Schlüssel.', '仔细读条件：“不计摩擦”“质量相同”“在暗处”。关键往往就在那里。', 'Read the conditions closely: “without friction”, “equal mass”, “in the dark”. The key is usually there.'),
     L('Beim Experimentieren zählt das Protokoll mit: Tabelle mit Einheiten, beschriftete Achsen, Fehlerquellen, ein klarer Satz als Ergebnis.', '实验部分，记录也计分：带单位的表格、标好的坐标轴、误差来源，以及一句明确的结论。', 'In the experimental part the record counts too: a table with units, labelled axes, sources of error, one clear sentence as the result.')
   ];
+  const REGELN = [
+    L('Zeichne zuerst eine Skizze und trage alle gegebenen Größen mit Einheiten ein.', '先画草图，标出所有已知量和单位。', 'First draw a sketch and enter all given quantities with their units.'),
+    L('Schreib in einem Satz auf, welches Gesetz du benutzt und warum es hier gilt.', '用一句话写出用了什么定律，以及为什么它在这里成立。', 'Write in one sentence which law you use and why it holds here.'),
+    L('Rechne so lange wie möglich mit Buchstaben. Setze Zahlen erst am Ende ein, immer mit Einheit.', '尽量先用字母推导，最后才代入数字，并始终带单位。', 'Calculate with letters for as long as possible. Put in numbers only at the end, always with units.'),
+    L('Runde das Ergebnis auf so viele Stellen, wie die Angaben hergeben, meist zwei oder drei.', '结果保留的位数与已知数据相当，通常两到三位。', 'Round the result to as many digits as the data allow, mostly two or three.'),
+    L('Mach eine Probe: Stimmt die Einheit? Ist die Größe glaubhaft? Was käme heraus, wenn ein Wert null wäre?', '检验：单位对吗？大小合理吗？如果某个量为零，会得到什么？', 'Check it: is the unit right? Is the size believable? What would come out if one value were zero?'),
+    L('Beende jede Teilaufgabe mit einem Antwortsatz. Auch ein halber Weg bringt Punkte, wenn man ihn nachlesen kann.', '每一小题都用一句话作答。只做了一半，只要写得清楚，也能得分。', 'End every part with a sentence as the answer. Even half a solution brings points if it can be followed.')
+  ];
   const main = document.getElementById('main'), fill = (s, o) => T(s).replace(/\{(\w)\}/g, (m, k) => (k in o ? o[k] : m)), line = o => R(o).replace(/^<p>|<\/p>$/g, '');
-  const lade = () => { const o = Store.get('wettbewerb', {}); return { run: o && o.run ? o.run : null, a: (o && o.a) || {} }; }, sichere = o => Store.set('wettbewerb', o);
-  const paper = W.tests.find(t => t.id === new URLSearchParams(location.search).get('t')); let uhr = null, sicher = false, zeitUm = false;
+  const lade = () => { const o = Store.get('wettbewerb', {}); return { run: o && o.run ? o.run : null, a: (o && o.a) || {}, o: (o && o.o) || {} }; }, sichere = o => Store.set('wettbewerb', o);
+  const PAR = new URLSearchParams(location.search), paper = W.tests.find(t => t.id === PAR.get('t')), satz = O.saetze.find(t => t.id === PAR.get('a')), PHYS = PAR.get('w') === 'physik'; let uhr = null, sicher = false, zeitUm = false;
   const daheim = () => Store.get('versuche', {}), LIMIT = W.minuten * 60000;
-  const schritte = e => [...e.methode.map(id => ['m', id]), ...e.versuche.map(id => ['v', id]), ...e.zuhause.map(id => ['h', id]), ...(e.test ? [['t', e.test]] : [])];
-  const fertig = ([k, id], st, hk) => (k === 't' ? !!st.a[id] : k === 'h' ? !!(hk[id] || {}).e : Progress.isDone(id));
-  const ziel = ([k, id]) => (k === 't' ? 'wettbewerb.html?t=' + id : k === 'h' ? 'zuhause.html?v=' + id : Curriculum.lessonUrl(id));
-  const name = ([k, id]) => T(k === 't' ? W.tests.find(t => t.id === id).titel : k === 'h' ? H.versuche.find(v => v.id === id).title : Curriculum.find(id).lesson.title);
-  const art = ([k, id]) => (k === 't' ? T(L('24 Fragen, 45 Minuten', '24 题，45 分钟', '24 questions, 45 minutes')) : k === 'h' ? T(S.home) : k === 'm' ? T(S.method) : T(S.lab) + ' · ' + T(Curriculum.find(id).subject.name));
+  const schritte = e => [...e.methode.map(id => ['m', id]), ...e.versuche.map(id => ['v', id]), ...e.zuhause.map(id => ['h', id]), ...(e.test ? [['t', e.test]] : []), ...(e.offen ? [['o', e.offen]] : [])];
+  const fertig = ([k, id], st, hk) => (k === 't' ? !!st.a[id] : k === 'o' ? O.fertig(O.saetze.find(t => t.id === id), st.o[id]) : k === 'h' ? !!(hk[id] || {}).e : Progress.isDone(id));
+  const ziel = ([k, id]) => (k === 't' ? 'wettbewerb.html?t=' + id : k === 'o' ? 'wettbewerb.html?a=' + id : k === 'h' ? 'zuhause.html?v=' + id : Curriculum.lessonUrl(id));
+  const name = ([k, id]) => T(k === 't' ? W.tests.find(t => t.id === id).titel : k === 'o' ? O.saetze.find(t => t.id === id).titel : k === 'h' ? H.versuche.find(v => v.id === id).title : Curriculum.find(id).lesson.title);
+  const art = ([k, id]) => (k === 't' ? T(L('24 Fragen, 45 Minuten', '24 题，45 分钟', '24 questions, 45 minutes')) : k === 'o' ? T(S.sheet) : k === 'h' ? T(S.home) : k === 'm' ? T(S.method) : T(S.lab) + ' · ' + T(Curriculum.find(id).subject.name));
 
   /** A run whose time is over is counted with the answers saved so far. */
   function abrechnen(st, minuten) {
@@ -45,22 +60,26 @@
   function pruefeZeit() { const st = lade(); if (!st.run) return st; if (!W.tests.some(t => t.id === st.run.t)) { st.run = null; sichere(st); return st; } if (Date.now() - st.run.s >= LIMIT) { zeitUm = st.run.t; abrechnen(st, W.minuten); } return st; }
 
   function uebersicht() {
-    document.title = T(S.title) + ' · vSpace'; const st = pruefeZeit(), hk = daheim(), alle = W.etappen.flatMap(schritte), n = alle.filter(s => fertig(s, st, hk)).length, next = alle.find(s => !fertig(s, st, hk));
+    document.title = T(S.title) + ' · vSpace'; const st = pruefeZeit(), hk = daheim(), etappen = PHYS ? W.physik : W.etappen, alle = etappen.flatMap(schritte), n = alle.filter(s => fertig(s, st, hk)).length, next = alle.find(s => !fertig(s, st, hk));
     const zeile = s => { const ok = fertig(s, st, hk); return el('li', { class: 'w-step' + (ok ? ' is-done' : '') + (s === naechst ? ' is-next' : '') }, el('span', { class: 'w-tick', 'aria-hidden': 'true', text: ok ? '✓' : '' }), el('a', { href: ziel(s) }, el('strong', { text: name(s) }), el('small', { text: art(s) + (ok ? ' · ✓' : '') }))); };
     let naechst = null; const etappe = e => { const ss = schritte(e), k = ss.filter(s => fertig(s, st, hk)).length; naechst = next ? ss.find(s => s[0] === next[0] && s[1] === next[1]) || null : null;
-      const det = el('details', { class: 'w-stage' }, el('summary', {}, el('span', { class: 'w-no', text: fill(S.stage, { n: e.id }) }), el('strong', { text: T(e.titel) }), el('span', { class: 'tour-count', text: k === ss.length ? '★' : `${k}/${ss.length}` })), el('p', { class: 'path-note', text: T(e.text) }), el('ul', { class: 'w-steps' }, ...ss.map(zeile)),
+      const det = el('details', { class: 'w-stage' }, el('summary', {}, el('span', { class: 'w-no', text: fill(PHYS ? S.level : S.stage, { n: e.id }) }), el('strong', { text: T(e.titel) }), el('span', { class: 'tour-count', text: k === ss.length ? '★' : `${k}/${ss.length}` })), el('p', { class: 'path-note', text: T(e.text) }), el('ul', { class: 'w-steps' }, ...ss.map(zeile)),
         el('p', { class: 'w-know' }, el('span', { text: T(S.know) + ': ' }), ...e.wissen.flatMap((id, i) => [i ? ' · ' : '', el('a', { href: Curriculum.lessonUrl(id), text: T(Curriculum.find(id).lesson.title) })])));
       if (naechst || (!next && e.id === 1)) det.open = true; return det; };
-    main.append(el('div', { class: 'w-page' }, el('div', { class: 'tool-head' }, el('h1', { text: T(S.title) }), el('p', { class: 'lede', text: T(S.lede) })),
+    main.append(el('div', { class: 'w-page' }, el('div', { class: 'tool-head' }, el('h1', { text: T(S.title) }), el('p', { class: 'lede', text: T(PHYS ? S.ledeP : S.lede) }), el('nav', { class: 'w-ways', 'aria-label': T(S.ways) }, el('a', { href: 'wettbewerb.html', 'aria-current': PHYS ? null : 'page', text: T(S.ijso) }), el('a', { href: 'wettbewerb.html?w=physik', 'aria-current': PHYS ? 'page' : null, text: T(S.phys) }))),
       el('div', { class: 'path-sum' }, el('div', { class: 'path-bar', role: 'img', 'aria-label': fill(S.count, { a: n, b: alle.length }) }, el('i', { style: `width:${n / alle.length * 100}%` })), el('span', { text: fill(S.count, { a: n, b: alle.length }) })),
       next ? el('a', { class: 'resume-link path-next', href: ziel(next) }, el('span', { class: 'resume-label', text: T(n ? S.next : S.start) + ' →' }), el('span', { class: 'resume-sub', text: name(next) })) : el('p', { class: 'path-done', text: '★ ' + T(S.all) }),
-      ...W.etappen.map(etappe),
-      el('section', {}, el('h2', { text: T(S.tests) }), el('p', { class: 'path-note', text: T(S.testsP) }), el('div', { class: 'work-list' }, ...W.tests.map(t => el('a', { class: 'work-card w-card', href: 'wettbewerb.html?t=' + t.id }, el('strong', { text: T(t.titel) }), el('span', { class: 'work-text', text: T(t.text) }), el('span', { class: 'tour-count', text: st.run && st.run.t === t.id ? '◐ ' + T(S.running) : st.a[t.id] ? fill(S.best, { n: st.a[t.id].best }) : T(S.never) }))))),
-      el('section', {}, el('h2', { text: T(S.tips) }), el('ol', { class: 'w-tips' }, ...TIPS.map(x => el('li', { text: T(x) })))),
-      el('section', {}, el('h2', { text: T(S.real) }), el('p', { class: 'path-note', text: T(S.realP) }), el('ul', { class: 'w-steps' }, ...W.links.map(x => el('li', { class: 'w-step' }, el('span', { class: 'w-tick', 'aria-hidden': 'true', text: '↗' }), el('a', { href: x.url, target: '_blank', rel: 'noopener' }, el('strong', { text: T(x.titel) }), el('small', { text: T(x.text) }))))))));
+      ...etappen.map(etappe),
+      ...(PHYS ? offenTeil(st) : [
+        el('section', {}, el('h2', { text: T(S.tests) }), el('p', { class: 'path-note', text: T(S.testsP) }), el('div', { class: 'work-list' }, ...W.tests.map(t => el('a', { class: 'work-card w-card', href: 'wettbewerb.html?t=' + t.id }, el('strong', { text: T(t.titel) }), el('span', { class: 'work-text', text: T(t.text) }), el('span', { class: 'tour-count', text: st.run && st.run.t === t.id ? '◐ ' + T(S.running) : st.a[t.id] ? fill(S.best, { n: st.a[t.id].best }) : T(S.never) }))))),
+        el('section', {}, el('h2', { text: T(S.tips) }), el('ol', { class: 'w-tips' }, ...TIPS.map(x => el('li', { text: T(x) }))))]),
+      el('section', {}, el('h2', { text: T(S.real) }), el('p', { class: 'path-note', text: T(PHYS ? S.fair : S.realP) }), el('ul', { class: 'w-steps' }, ...(PHYS ? W.linksPhysik : W.links).map(x => el('li', { class: 'w-step' }, el('span', { class: 'w-tick', 'aria-hidden': 'true', text: '↗' }), el('a', { href: x.url, target: '_blank', rel: 'noopener' }, el('strong', { text: T(x.titel) }), el('small', { text: T(x.text) }))))))));
   }
 
-  const kopf = t => el('div', { class: 'tool-head' }, el('p', { class: 'tour-back' }, el('a', { href: 'wettbewerb.html', text: T(S.back) })), el('h1', { text: T(t.titel) }), el('p', { class: 'lede', text: T(t.text) }));
+  const regeln = () => el('section', { class: 'w-rules' }, el('h2', { text: T(S.write) }), el('ol', { class: 'w-tips' }, ...REGELN.map(x => el('li', { text: T(x) }))));
+  const offenTeil = st => [el('section', {}, el('h2', { text: T(S.open3) }), el('p', { class: 'path-note', text: T(S.openP) }), el('div', { class: 'work-list' }, ...O.saetze.map(t => { const r = st.o[t.id], n = O.punkte(t, r).reduce((a, b) => a + b, 0); return el('a', { class: 'work-card w-card', href: 'wettbewerb.html?a=' + t.id }, el('strong', { text: T(t.titel) }), el('span', { class: 'work-text', text: T(t.text) }), el('span', { class: 'work-text', text: t.aufgaben.map(a => T(a.titel)).join(' · ') }), el('span', { class: 'tour-count', text: r && r.some(x => x && x.z) ? fill(S.pts, { a: n, b: O.summe(t) }) : T(S.never) })); }))), regeln()];
+
+  const kopf = t => el('div', { class: 'tool-head' }, el('p', { class: 'tour-back' }, el('a', { href: 'wettbewerb.html' + (satz ? '?w=physik' : ''), text: T(S.back) })), el('h1', { text: T(t.titel) }), el('p', { class: 'lede', text: T(t.text) }));
   const starte = t => { const st = lade(); st.run = { t: t.id, s: Date.now(), r: Array(t.fragen.length).fill(null) }; sichere(st); sicher = false; zeitUm = false; render(); scrollTo(0, 0); };
 
   function lauf(t, st) {
@@ -85,6 +104,27 @@
     document.title = T(t.titel) + ' · vSpace'; const st = pruefeZeit(); if (st.run && st.run.t === t.id) return lauf(t, st); if (st.a[t.id]) return ergebnis(t, st.a[t.id]);
     main.append(el('div', { class: 'w-page' }, kopf(t), el('p', { text: T(S.testsP) }), el('p', { text: T(S.rules) }), st.run ? el('p', { class: 'w-note' }, el('a', { href: 'wettbewerb.html?t=' + st.run.t, text: fill(S.other, { t: T(W.tests.find(x => x.id === st.run.t).titel) }) })) : el('button', { type: 'button', class: 'btn btn-primary', text: T(S.go), onclick: () => starte(t) })));
   }
-  const render = () => { clearInterval(uhr); main.innerHTML = ''; paper ? test(paper) : uebersicht(); };
+  // ---------- open tasks: hints one by one, then the solution with a scoring list ----------
+  let fragt = -1;
+  function offen(t) {
+    document.title = T(t.titel) + ' · vSpace'; const stand = lade().o[t.id] || [], summe = el('p', { class: 'w-score', role: 'status' });
+    const merke = (i, patch) => { const s = lade(), r = t.aufgaben.map((a, k) => (s.o[t.id] || [])[k] || {}); r[i] = Object.assign({}, r[i], patch); s.o[t.id] = r; sichere(s); };
+    const neu = (i, sel) => { const y = scrollY; render(); scrollTo(0, y); const b = sel && main.querySelectorAll('.w-task')[i].querySelector(sel); if (b) b.focus({ preventScroll: true }); };
+    const zaehl = () => { const r = lade().o[t.id], p = O.punkte(t, r); summe.textContent = fill(S.setRes, { a: p.reduce((a, b) => a + b, 0), b: O.summe(t) }); main.querySelectorAll('.w-task').forEach((x, i) => { const c = x.querySelector('.w-pts'); if (c) c.textContent = fill(S.pts, { a: p[i], b: 10 }); }); };
+    const aufgabe = (a, i) => {
+      const s = stand[i] || {}, h = s.z ? a.tipps.length : s.h || 0;
+      return el('section', { class: 'w-task' }, el('small', { text: fill(S.task, { n: i + 1 }) + ' · ' + fill(S.pt, { n: 10 }) }), el('h2', { text: T(a.titel) }), el('div', { class: 'w-text', html: R(a.text) }), el('ol', { class: 'w-teile' }, ...a.teile.map(q => el('li', { html: line(q) }))),
+        el('div', { class: 'w-help' }, ...a.tipps.slice(0, h).map((x, k) => el('div', { class: 'w-tipp', tabindex: '-1' }, el('strong', { text: fill(S.hintN, { n: k + 1 }) }), el('span', { html: line(x) }))),
+          s.z ? null : fragt === i ? el('div', { class: 'w-ask', role: 'alert' }, el('p', { text: T(S.first) }), el('button', { type: 'button', class: 'btn btn-primary', text: T(S.yesS), onclick: () => { fragt = -1; merke(i, { z: 1 }); neu(i, '.w-sol'); } }), el('button', { type: 'button', class: 'btn', text: T(S.not), onclick: () => { fragt = -1; neu(i, '.w-zeig'); } }))
+            : el('div', { class: 'w-hand' }, h < a.tipps.length ? el('button', { type: 'button', class: 'btn w-mehr', text: fill(S.hint, { n: h + 1 }), onclick: () => { merke(i, { h: h + 1 }); neu(i, '.w-tipp:nth-of-type(' + (h + 1) + ')'); } }) : null, el('button', { type: 'button', class: 'btn btn-primary w-zeig', text: T(S.show), onclick: () => { fragt = i; neu(i, '.w-ask button'); } })),
+          s.z ? el('div', { class: 'w-sol', tabindex: '-1' }, el('h3', { text: T(S.solT) }), el('ol', { class: 'w-teile' }, ...a.loesung.map(q => el('li', { html: line(q) }))), el('h3', {}, el('span', { text: T(S.score) + ': ' }), el('span', { class: 'w-pts' })), el('p', { class: 'path-note', text: T(S.scoreP) }),
+            ...a.punkte.map(([p, x], k) => el('label', { class: 'w-o' }, el('input', { type: 'checkbox', checked: s.p && s.p[k] ? '' : null, onchange: ev => { const alt = ((lade().o[t.id] || [])[i] || {}).p || []; merke(i, { p: a.punkte.map((_, j) => (j === k ? +ev.target.checked : alt[j] ? 1 : 0)) }); zaehl(); } }), el('span', { text: T(x) }), el('span', { class: 'w-p', text: fill(S.pt, { n: p }) }))),
+            el('p', { class: 'w-know' }, el('span', { text: T(S.read) + ': ' }), ...a.lessons.flatMap((id, k) => [k ? ' · ' : '', el('a', { href: Curriculum.lessonUrl(id), text: T(Curriculum.find(id).lesson.title) })]))) : null));
+    };
+    const fertigAll = O.fertig(t, stand);
+    main.append(el('div', { class: 'w-page w-open' }, kopf(t), el('p', { class: 'w-intro', text: T(S.openP) }), el('p', { class: 'w-intro' }, el('button', { type: 'button', class: 'btn', text: T(S.print), onclick: () => print() })), ...t.aufgaben.map(aufgabe), fertigAll ? summe : null,
+      stand.length ? el('p', { class: 'w-again' }, el('button', { type: 'button', class: 'btn', text: T(S.reset), onclick: () => { const s = lade(); delete s.o[t.id]; sichere(s); fragt = -1; render(); scrollTo(0, 0); } })) : null, regeln())); zaehl();
+  }
+  const render = () => { clearInterval(uhr); main.innerHTML = ''; paper ? test(paper) : satz ? offen(satz) : uebersicht(); };
   I18N.mountSwitcher(document.getElementById('lang')); CC.mountSubjects(document.getElementById('subjects'), null); I18N.apply(); I18N.onChange(render); render();
 })();

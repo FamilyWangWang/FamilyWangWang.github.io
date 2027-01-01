@@ -1,4 +1,4 @@
-/* vSpace – competition training (wettbewerb.html): the route in six stages and three practice papers. Plain script without DOM; check: node tools/check-wettbewerb.js
+/* vSpace – competition training (wettbewerb.html): the route in six stages, the physics route in three levels and three practice papers. Plain script without DOM; check: node tools/check-wettbewerb.js
    All questions are our own. Official papers are only linked, never copied.
    stage: { id, titel, text, methode: [lesson ids], versuche: [lesson ids], zuhause: [ids of zuhause/versuche.js], wissen: [lesson ids], test?: paper id }
    question: { f: 'p' | 'c' | 'b', l: lesson id, q, o: [4 options], a: index, e } */
@@ -13,6 +13,12 @@
     { id: 4, titel: L('Aus Kurven Gesetze lesen', '从曲线读出规律', 'Reading laws from curves'), text: L('Messwerte so auftragen, dass eine Gerade entsteht, und aus ihrer Steigung eine Naturkonstante berechnen.', '把数据画成直线，再由斜率算出自然常数。', 'Plot readings so that a straight line results and calculate a constant of nature from its slope.'), methode: ['EX-C01', 'EX-C02'], versuche: ['O-C06', 'O-C07', 'M-C29', 'M-C30', 'R-C14', 'J-C11'], zuhause: ['pendel', 'platte', 'rampe'], wissen: ['O-B04', 'O-C01', 'S-C02', 'R-C02'], test: 'B' },
     { id: 5, titel: L('Stoffe trennen, nachweisen, titrieren', '分离、检验与滴定', 'Separating, testing, titrating'), text: L('Die wichtigsten Handgriffe im Chemielabor und die Rechnungen, die dazugehören.', '化学实验室最重要的操作，以及相应的计算。', 'The most important skills in the chemistry laboratory and the calculations that go with them.'), methode: ['EX-C03'], versuche: ['H-C06', 'H-C07', 'T-C10', 'T-C11', 'T-C12', 'T-C13', 'O-C08'], zuhause: ['becher'], wissen: ['R-C01', 'R-C05', 'H-C01', 'H-C02', 'Z-C01'] },
     { id: 6, titel: L('Leben untersuchen', '研究生命', 'Investigating life'), text: L('Enzyme, Zellen, Chromosomen und Stammbäume. Auch in der Biologie wird gezählt, gemessen und gerechnet.', '酶、细胞、染色体和家系图。生物学同样要数、要测、要算。', 'Enzymes, cells, chromosomes and family trees. Biology too is about counting, measuring and calculating.'), methode: [], versuche: ['L-C09', 'L-C10', 'L-C11', 'L-C12', 'L-C13', 'L-C14'], zuhause: ['flasche'], wissen: ['L-C01', 'L-C02', 'L-C04', 'L-C06', 'Y-C03'], test: 'C' }
+  ];
+  /** second route: physics competitions, three levels. offen: id of a set in wettbewerb/offen.js */
+  const physik = [
+    { id: 1, titel: L('Klasse 7 bis 8', '初级：7–8 年级', 'Years 7 to 8'), text: L('Schaltungen, Gleichgewicht, Wärme und Licht. Du brauchst noch keine langen Formeln, aber genaue Begründungen.', '电路、平衡、热和光。还不需要长公式，但理由要写准确。', 'Circuits, balance, heat and light. You do not need long formulas yet, but precise reasons.'), methode: ['EX-B03', 'EX-B05'], versuche: ['E-B17', 'E-C18', 'M-B19', 'M-B20', 'M-C31', 'W-C16', 'W-C17', 'S-C08', 'O-B14'], zuhause: ['kegel', 'kerze'], wissen: ['E-B03', 'M-B05', 'M-C01', 'M-B08'], offen: '1' },
+    { id: 2, titel: L('Klasse 9 bis 10', '高级：9–10 年级', 'Years 9 to 10'), text: L('Jetzt wird gerechnet: Ströme, Strahlen, Seile und Linsen. Jede Lösung beginnt mit einer Skizze.', '现在要计算了：电流、水流、绳子和透镜。每道题都从画图开始。', 'Now you calculate: currents, jets, ropes and lenses. Every solution begins with a sketch.'), methode: ['EX-C01'], versuche: ['E-C19', 'E-C20', 'E-C21', 'M-C33', 'M-C34', 'M-C32', 'W-C18', 'O-C09', 'O-C10'], zuhause: ['strohhalm', 'faden'], wissen: ['E-C01', 'E-C02', 'M-C08', 'W-C10', 'O-C01'], offen: '2' },
+    { id: 3, titel: L('Klasse 10 bis 11', '奥赛级：10–11 年级', 'Years 10 to 11'), text: L('Aufgaben wie in der ersten Runde einer Physikolympiade: mehrere Gedanken hintereinander, und am Ende eine Probe.', '类似物理奥赛第一轮的题目：要连续想几步，最后还要检验。', 'Tasks like in the first round of a physics olympiad: several ideas one after the other and a check at the end.'), methode: ['EX-C02', 'EX-C03'], versuche: ['M-C35', 'M-C36', 'S-C09', 'M-C37', 'M-C38', 'M-C39', 'E-C22', 'E-C23', 'M-C40'], zuhause: ['flaschenton', 'eis'], wissen: ['M-C07', 'M-C06', 'M-C03', 'S-C01'], offen: '3' }
   ];
   const tests = [
     { id: 'A', titel: L('Probetest A', '模拟测验 A', 'Practice paper A'), text: L('Klasse 7 bis 8, nach Etappe 2', '7–8 年级水平，第 2 阶段之后', 'Years 7 to 8, after stage 2'), fragen: [
@@ -98,7 +104,12 @@
     { url: 'https://www.scienceolympiaden.de/', titel: L('ScienceOlympiaden (IPN Kiel)', '德国科学奥林匹克官网（IPN 基尔）', 'Science Olympiads, Germany (IPN Kiel)'), text: L('Anmeldung, Termine und das Aufgabenarchiv der deutschen Auswahl', '报名、日期，以及德国选拔赛的历年试题', 'Registration, dates and the archive of tasks of the German selection') },
     { url: 'https://www.ijsoweb.org/', titel: L('IJSO international', '国际初中科学奥林匹克（IJSO）', 'IJSO international'), text: L('Lehrplan und frühere Prüfungen, auf Englisch', '考纲和历届试卷（英文）', 'Syllabus and past papers, in English') }
   ];
+  const linksPhysik = [
+    { url: 'https://www.mnu.de/wettbewerbe#physikwettbewerb', titel: L('Bundesweiter Physikwettbewerb (MNU)', '德国全国物理竞赛（MNU）', 'German national physics competition (MNU)'), text: L('Juniorstufe bis Klasse 8, Fortgeschrittene in Klasse 9 und 10', '初级组到 8 年级，高级组 9–10 年级', 'Junior level up to year 8, advanced level in years 9 and 10') },
+    { url: 'https://www.scienceolympiaden.de/ipho', titel: L('PhysikOlympiade in Deutschland', '德国物理奥林匹克', 'Physics Olympiad in Germany'), text: L('Auswahl für die internationale Olympiade, mit früheren Aufgaben', '国际奥赛选拔，附往届试题', 'Selection for the international olympiad, with earlier tasks') },
+    { url: 'https://www.gypt.org/', titel: L('German Young Physicists’ Tournament (GYPT)', '德国青年物理学家竞赛（GYPT）', 'German Young Physicists’ Tournament (GYPT)'), text: L('Forschen im Team: ein offenes Problem untersuchen und verteidigen', '团队研究：探究一个开放问题并答辩', 'Research in a team: investigate an open problem and defend your results') }
+  ];
   /** answers [index | null] → points in total and per subject */
   const punkte = (t, r) => t.fragen.reduce((o, q, i) => { const ok = r[i] === q.a; o.n += ok; o[q.f] += ok; if (r[i] == null) o.leer++; return o; }, { n: 0, p: 0, c: 0, b: 0, leer: 0 });
-  window.VSPACE_WETTBEWERB = { etappen, tests, links, minuten: 45, punkte };
+  window.VSPACE_WETTBEWERB = { etappen, physik, tests, links, linksPhysik, minuten: 45, punkte };
 })();

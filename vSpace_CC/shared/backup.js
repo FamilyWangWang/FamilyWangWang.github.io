@@ -19,7 +19,7 @@
   const known = id => { const x = Curriculum.find(id); return !!(x && x.lesson.status === 'ready'); };
   /** keep only what this site could have written itself */
   function clean(d) {
-    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {}, practice: {}, log: {}, versuche: {}, wettbewerb: { a: {} } };
+    const o = { progress: {}, review: {}, challenges: {}, challengeDraft: {}, practice: {}, log: {}, versuche: {}, wettbewerb: { a: {}, o: {} } };
     if (obj(d.progress)) for (const id in d.progress) { const p = d.progress[id]; if (!known(id) || !obj(p)) continue; const q = {}; if (int(p.step, 0, 60)) q.step = p.step; if (int(p.max, 0, 60)) q.max = p.max; if (p.done === true) q.done = true; if (p.deepSeen === true) q.deepSeen = true; if (typeof p.doneAt === 'number' || (typeof p.doneAt === 'string' && p.doneAt.length < 40)) q.doneAt = p.doneAt; o.progress[id] = q; }
     if (obj(d.review)) for (const k in d.review) { const r = d.review[k]; if (/^[A-Z]{1,2}-[A-D]\d\d\.[qd]\d+$/.test(k) && known(k.split('.')[0]) && Array.isArray(r) && r.length === 4 && int(r[0], 0, 5) && int(r[1], 0, 1e5) && int(r[2], 0, 1e6) && int(r[3], 0, 1e6)) o.review[k] = r; }
     const flat = x => obj(x) && Object.values(x).every(v => ['string', 'number', 'boolean'].includes(typeof v) || (obj(v) && Object.entries(v).every(([k, w]) => /^[ORU]\d-[ORU]\d$/.test(k) && int(w, 1, 3))) || (Array.isArray(v) && v.every(w => typeof w === 'number')));
@@ -40,6 +40,10 @@
       const x = d.wettbewerb.a[k]; if (!/^[A-Z]$/.test(k) || !obj(x) || !int(x.n, 0, 24) || !int(x.best, x.n, 24) || !int(x.z, 1, 1e4) || !int(x.m, 1, 45) || !/^\d{4}-\d\d-\d\d$/.test(x.d) || !Array.isArray(x.r) || x.r.length !== 24 || !x.r.every(v => v === null || int(v, 0, 3))) continue;
       o.wettbewerb.a[k] = { n: x.n, best: x.best, z: x.z, m: x.m, d: x.d, r: x.r };
     }
+    if (obj(d.wettbewerb) && obj(d.wettbewerb.o)) for (const k in d.wettbewerb.o) {   // open tasks: hints opened, solution opened, scoring list
+      const x = d.wettbewerb.o[k]; if (!/^\d$/.test(k) || !Array.isArray(x) || x.length !== 3 || !x.every(obj)) continue;
+      o.wettbewerb.o[k] = x.map(v => Object.assign({}, int(v.h, 0, 9) ? { h: v.h } : {}, v.z === 1 ? { z: 1 } : {}, Array.isArray(v.p) && v.p.length < 12 && v.p.every(w => int(w, 0, 1)) ? { p: v.p } : {}));
+    }
     if (int(d.pathGrade, 5, 13)) o.pathGrade = d.pathGrade; return o;
   }
   /** both sides joined: finished stays finished, the further step, the question practised more often, the better design */
@@ -56,11 +60,12 @@
     }
     const voll = v => (v && v.r ? v.r.flat().filter(Boolean).length : 0) + (v && v.e ? 1000 : 0); o.versuche = o.versuche || {};   // the table with more values
     for (const k in b.versuche || {}) if (!o.versuche[k] || voll(b.versuche[k]) > voll(o.versuche[k])) o.versuche[k] = b.versuche[k];
-    o.wettbewerb = { a: Object.assign({}, (o.wettbewerb || {}).a) }; for (const k in (b.wettbewerb || {}).a || {}) { const x = o.wettbewerb.a[k], y = b.wettbewerb.a[k]; if (!x || y.z > x.z) o.wettbewerb.a[k] = Object.assign({}, y, { best: Math.max(y.best, x ? x.best : 0) }); else x.best = Math.max(x.best, y.best); }
+    o.wettbewerb = { a: Object.assign({}, (o.wettbewerb || {}).a), o: Object.assign({}, (o.wettbewerb || {}).o) }; for (const k in (b.wettbewerb || {}).a || {}) { const x = o.wettbewerb.a[k], y = b.wettbewerb.a[k]; if (!x || y.z > x.z) o.wettbewerb.a[k] = Object.assign({}, y, { best: Math.max(y.best, x ? x.best : 0) }); else x.best = Math.max(x.best, y.best); }
+    const weit = r => r.reduce((m, v) => m + (v.z ? 100 : 0) + (v.h || 0) + (v.p || []).reduce((c, w) => c + 10 * w, 0), 0); for (const k in (b.wettbewerb || {}).o || {}) if (!o.wettbewerb.o[k] || weit(b.wettbewerb.o[k]) > weit(o.wettbewerb.o[k])) o.wettbewerb.o[k] = b.wettbewerb.o[k];
     o.challengeDraft = Object.assign({}, b.challengeDraft, o.challengeDraft); if (o.pathGrade == null && b.pathGrade) o.pathGrade = b.pathGrade; return o;
   }
   const read = () => { const o = { pathGrade: Store.get('pathGrade', null) }; ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'versuche', 'wettbewerb'].forEach(k => { o[k] = Store.get(k, {}); }); return o; };
-  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'versuche', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); }) || Store.set('wettbewerb', { run: Store.get('wettbewerb', {}).run || null, a: (o.wettbewerb || {}).a || {} });
+  const write = o => ['progress', 'review', 'challenges', 'challengeDraft', 'practice', 'log', 'versuche', 'pathGrade'].forEach(k => { if (o[k] != null) Store.set(k, o[k]); }) || Store.set('wettbewerb', { run: Store.get('wettbewerb', {}).run || null, a: (o.wettbewerb || {}).a || {}, o: (o.wettbewerb || {}).o || {} });
   const summary = o => T(S.sum).replace('{a}', Object.values(o.progress).filter(p => p.done).length).replace('{b}', Object.keys(o.review).length).replace('{c}', Object.keys(o.challenges).length);
   const pack = () => JSON.stringify({ app: 'vspace-cc', v: 1, date: new Date().toISOString().slice(0, 10), data: read() });
   /** text of a file → summary, or null if it is not a backup */
