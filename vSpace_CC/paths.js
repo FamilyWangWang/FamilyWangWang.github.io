@@ -92,8 +92,9 @@ window.VSPACE_PATHS = {
       ['Flächen und Kreis', '面积与圆', 'Areas and the circle', 'G-B13 G-B14 G-B05', 'G-B19'],
       ['Prismen und Ansichten', '棱柱与视图', 'Prisms and views', 'G-B01 G-B02 G-B04', 'G-B03 G-B06'],
       ['Mehrstufiger Zufall', '多步随机试验', 'Multi-stage chance', 'P-B03 P-B04', 'P-B05 P-B06'],
-      ['Beweisen: möglich oder unmöglich?', '证明：可能还是不可能？', 'Proving: possible or impossible?', 'MK-B01 MK-B02', 'MK-B03 MK-B04'],
-      ['Rechnen mit Resten', '用余数计算', 'Calculating with remainders', 'MK-B12', 'MK-B14']
+      ['Beweisen: möglich oder unmöglich?', '证明：可能还是不可能？', 'Proving: possible or impossible?', 'MK-B01 MK-B02', 'MK-B03 MK-B04 MK-B20'],
+      ['Rechnen mit Resten', '用余数计算', 'Calculating with remainders', 'MK-B12', 'MK-B14'],
+      ['Geometrie beweisen: Winkel, Flächen, Falten', '几何证明：角、面积与折纸', 'Proving geometry: angles, areas, folding', 'MK-B15 MK-B17', 'MK-B16 MK-B19']
     ],
     chemie: [
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
@@ -156,7 +157,8 @@ window.VSPACE_PATHS = {
       ['Kreis und Zylinder', '圆与圆柱', 'Circle and cylinder', 'I-C02 G-C01', 'G-C26 G-C19 G-C20 G-C18'],
       ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C03 P-C05 P-C07 P-C04'],
       ['Daten auswerten', '分析数据', 'Analysing data', 'P-C06 P-C08', 'P-C09'],
-      ['Zahlen im Wettbewerb: Euklid und die Krüge', '竞赛中的数：辗转相除与倒水', 'Numbers in competitions: Euclid and the jugs', 'MK-C01', 'MK-C02']
+      ['Zahlen im Wettbewerb: Euklid und die Krüge', '竞赛中的数：辗转相除与倒水', 'Numbers in competitions: Euclid and the jugs', 'MK-C01', 'MK-C02'],
+      ['Kürzeste Wege, Ansichten, falsche Muster', '最短路线、视图与骗人的规律', 'Shortest ways, views, false patterns', 'MK-B18 MK-C04', 'MK-C03']
     ],
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],

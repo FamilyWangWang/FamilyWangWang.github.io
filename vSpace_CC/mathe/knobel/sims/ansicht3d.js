@@ -1,0 +1,24 @@
+/* How few cubes are enough? – lesson MK-C03, built on mathe/idee/sims/kit3d.js (ES module).
+   Board 3 × 3 (columns a = left … right, rows b = back … front), h = nine heights 0 … 3 (row by row from the back). Tap a field: one cube more, after 3 empty again.
+   key z 0 … 2 = pair of views to reach (front view: highest tower of every column; side view from the right: highest tower of every row, back row on the right)
+   seen 'ok:<z>:<cubes>' (both views right) · 'bau:<cubes>'. MIN / MAX checked by trying all 4^9 boards. Registers window.Sims.ansicht3d(init). */
+import { T, L3, V, COL, fill, makeSim } from '../../idee/sims/kit3d.js';
+export const ZIEL = [{ v: [2, 1, 3], s: [3, 1, 2] }, { v: [2, 2, 1], s: [1, 2, 1] }, { v: [3, 3, 1], s: [1, 2, 3] }];
+const H = s => [...s.h].map(Number), vorn = h => [0, 1, 2].map(a => Math.max(h[a], h[a + 3], h[a + 6])), seite = h => [0, 1, 2].map(b => Math.max(...h.slice(3 * b, 3 * b + 3))), gl = (a, b) => a.join() === b.join(), neu = s => { s.h = '000000000'; }, tipp = i => s => { const h = H(s); h[i] = (h[i] + 1) % 4; s.h = h.join(''); };
+const modell = {
+  cam: [V(0.75, 1.0, 1.75), V(0, 0.18, 0)], schem: L3('Oben das Ziel, unten dein Bau', '上面是目标，下面是你搭的', 'Above the goal, below your building'), hint: L3('Ziehen: drehen · Felder: antippen', '拖动：旋转 · 点格子：加方块', 'Drag: rotate · tap fields'), init: { teil: 'bauen', h: '000000000', z: 0 }, reset: neu, act: { neu, voll: s => { const Z = ZIEL[s.z]; s.h = [0, 1, 2].flatMap(b => [0, 1, 2].map(a => Math.min(Z.v[a], Z.s[b]))).join(''); } },
+  ctl: { z: { t: 'seg', label: L3('Aufgabe', '题目', 'Problem'), opts: [[0, '1'], [1, '2'], [2, '3']], on: neu }, neu: { t: 'btn', label: L3('abräumen', '清空', 'clear') } },
+  see: s => { if (s.hide) return []; const h = H(s), n = h.reduce((a, b) => a + b, 0), Z = ZIEL[s.z]; return ['bau:' + n, gl(vorn(h), Z.v) && gl(seite(h), Z.s) && `ok:${s.z}:${n}`].filter(Boolean); },
+  ro(s) { const h = H(s), n = h.reduce((a, b) => a + b, 0), Z = ZIEL[s.z], V1 = gl(vorn(h), Z.v), S1 = gl(seite(h), Z.s); return fill(L3('{n} Würfel. ', '{n} 个方块。', '{n} cubes. '), { n }) + T(V1 && S1 ? L3('Beide Ansichten stimmen!', '两个视图都对了！', 'Both views are right!') : V1 ? L3('Vorderansicht stimmt, Seitenansicht noch nicht.', '正视图对了，侧视图还不对。', 'The front view is right, the side view not yet.') : S1 ? L3('Seitenansicht stimmt, Vorderansicht noch nicht.', '侧视图对了，正视图还不对。', 'The side view is right, the front view not yet.') : L3('Die Ansichten stimmen noch nicht.', '两个视图都还不对。', 'The views are not right yet.')); },
+  draw(s, g) {
+    const h = H(s), Z = ZIEL[s.z], q = 18, bild = (x0, y0, F, c, ok) => { for (let a = 0; a < 3; a++) for (let y = 0; y < 3; y++) g.rect(x0 + a * q, y0 - (y + 1) * q, q - 1, q - 1, `fill:${y < F[a] ? c : 'none'};stroke:var(--line);stroke-width:.8`); g.line(x0 - 3, y0 + 1, x0 + 3 * q + 2, y0 + 1, `stroke:${ok ? COL.green : 'var(--text)'};stroke-width:2.5`); }, r = a => a.slice().reverse();
+    g.tx(70, 13, T(L3('von vorn', '从前面', 'from the front')), 11, 'middle', 'var(--muted)', 600); g.tx(160, 13, T(L3('von rechts', '从右边', 'from the right')), 11, 'middle', 'var(--muted)', 600); g.tx(12, 50, T(L3('Ziel', '目标', 'goal')), 11, 'start', COL.gold, 700); g.tx(12, 130, T(L3('Bau', '搭的', 'yours')), 11, 'start', COL.blue, 700);
+    bild(45, 76, Z.v, COL.gold, true); bild(133, 76, r(Z.s), COL.gold, true); if (!s.hide) { bild(45, 156, vorn(h), COL.blue, gl(vorn(h), Z.v)); bild(133, 156, r(seite(h)), COL.blue, gl(seite(h), Z.s)); }
+    g.tx(268, 13, T(L3('Plan von oben', '俯视图', 'plan from above')), 11, 'middle', 'var(--muted)', 600); const Q = 36; h.forEach((n, i) => { const x = 214 + (i % 3) * Q, y = 24 + Math.floor(i / 3) * Q; g.rect(x, y, Q - 2, Q - 2, `rx:4;fill:${n && !s.hide ? COL.blue : 'none'};fill-opacity:${0.25 + n * 0.22};stroke:var(--line);stroke-width:1.3`); g.tx(x + Q / 2 - 1, y + Q / 2 + 5, s.hide ? '' : n || '', 16, 'middle', 'var(--text)', 700); g.tap(g.rect(x, y, Q - 2, Q - 2, 'fill:transparent'), tipp(i), `${i + 1}`); }); g.tx(268, 150, T(L3('▲ vorn', '▲ 前', '▲ front')), 11, 'middle', 'var(--muted)', 600);
+  },
+  build(s, k) {
+    const e = 0.24, h = H(s), Q = i => [(i % 3 - 1) * e, (Math.floor(i / 3) - 1) * e]; k.box(3 * e + 0.5, 0.05, 3 * e + 0.5, 0xd9cfbd, 0, 0, 0); k.label(V(0, 0.03, 1.5 * e + 0.2), T(L3('vorn', '前', 'front'))); k.label(V(1.5 * e + 0.2, 0.03, 0), T(L3('rechts', '右', 'right'))); h.forEach((n, i) => { const [x, z] = Q(i), b = k.box(e * 0.96, 0.01, e * 0.96, 0xfbfaf4, x, 0.03, z); k.tap(b, tipp(i)); if (!s.hide) for (let y = 0; y < n; y++) k.tap(k.box(e * 0.95, e * 0.95, e * 0.95, [0x2f6fae, 0x4a8cc8, 0x7fb2de][y], x, 0.035 + (y + 0.5) * e, z), tipp(i)); }); if (s.hide) k.label(V(0, 0.3, 0), '?'); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.ansicht3d = makeSim({ modell });

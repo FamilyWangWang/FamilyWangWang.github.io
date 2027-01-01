@@ -290,8 +290,16 @@
         ['B12', 'Mit Resten rechnen: Wochentage und letzte Ziffern', '用余数计算：星期与末位数字', 'Calculating with remainders: weekdays and last digits', { status: 'ready', deep: true }],
         ['B13', 'Die Treppe und die Fibonacci-Zahlen', '上楼梯与斐波那契数', 'The staircase and the Fibonacci numbers', { status: 'ready', deep: true }],
         ['B14', 'Briefmarken zu 3 und 5: Welche Beträge gehen?', '面值 3 和 5 的邮票：能凑出哪些金额？', 'Stamps of 3 and 5: which amounts work?', { status: 'ready', deep: true, pre: ['MK-B12'] }],
+        ['B15', 'Winkeljagd im Stern', '星形里的找角游戏', 'Hunting angles in the star', { status: 'ready', deep: true }],
+        ['B16', 'Flächen am Nagelbrett: die Formel von Pick', '钉板上的面积：皮克公式', 'Areas on the geoboard: Pick’s formula', { status: 'ready', deep: true }],
+        ['B17', '64 = 65? Wenn Bilder täuschen', '64 = 65？会骗人的图', '64 = 65? When pictures deceive', { status: 'ready', deep: true }],
+        ['B18', 'Spiegeln und der kürzeste Weg', '镜像与最短路线', 'Reflection and the shortest way', { status: 'ready', deep: true }],
+        ['B19', '60 Grad ohne Winkelmesser: Falten', '不用量角器折出 60°', '60 degrees without a protractor: folding', { status: 'ready', deep: true, pre: ['MK-B15'] }],
+        ['B20', 'Der rollende Würfel', '滚动的骰子', 'The rolling die', { status: 'ready', deep: true, pre: ['MK-B02'] }],
         ['C01', 'Die größte Fliese: Euklids Verfahren', '最大的瓷砖：辗转相除法', 'The largest tile: Euclid’s method', { status: 'ready', deep: true, pre: ['MK-B10'] }],
-        ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }]
+        ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }],
+        ['C03', 'Mit wie wenigen Würfeln geht es?', '最少要几个方块？', 'How few cubes are enough?', { status: 'ready', deep: true, pre: ['MK-B20'] }],
+        ['C04', '1, 2, 4, 8, 16, … 31: Muster, die trügen', '1、2、4、8、16、……31：骗人的规律', '1, 2, 4, 8, 16, … 31: patterns that deceive', { status: 'ready', deep: true, pre: ['MK-B17'] }]
       ]
     }
   ]

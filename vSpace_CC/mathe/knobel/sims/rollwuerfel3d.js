@@ -1,0 +1,28 @@
+/* The rolling die – lesson MK-B20, built on mathe/idee/sims/kit3d.js (ES module).
+   Board 6 × 5 (x 0 … 5, z 0 back … 4 front), start x 0 … 2, z 2 (key sx). The die is rolled over its edges: weg = string of r l v h (right, left, towards the viewer, to the back).
+   Start: top 1, front 2, right 3; opposite faces add to 7. Rolling changes top + front + right by an odd number, just as the colour of the field changes.
+   keys weg, sx, paritaet (show the sum of the three visible faces)
+   seen 'o:<x>,<z>:<top>' · 'n:<number of rolls>' · 'zu:<top>' (back at the start) · 'vr' (four times right). Registers window.Sims.rollwuerfel3d(init). */
+import { T, L3, V, COL, THREE, fill, makeSim } from '../../idee/sims/kit3d.js';
+import { gruppe, hinein } from '../../../technik/shared/teile.js';
+const ROLL = { r: ([t, f, r]) => [7 - r, f, t], l: ([t, f, r]) => [r, f, 7 - t], v: ([t, f, r]) => [7 - f, t, r], h: ([t, f, r]) => [f, 7 - t, r] }, DX = { r: 1, l: -1, v: 0, h: 0 }, DZ = { r: 0, l: 0, v: 1, h: -1 };
+const spur = s => { let x = s.sx, z = 2, o = [1, 2, 3]; const L = [{ x, z, o }]; for (const c of s.weg) { x += DX[c]; z += DZ[c]; o = ROLL[c](o); L.push({ x, z, o }); } return L; };
+const geh = c => s => { const p = spur(s).at(-1), x = p.x + DX[c], z = p.z + DZ[c]; if (x < 0 || x > 5 || z < 0 || z > 4 || s.weg.length >= 24) return; s.weg += c; }, neu = s => { s.weg = ''; };
+const modell = {
+  cam: [V(0.25, 1.25, 1.8), V(0, 0.05, -0.02)], schem: L3('Spur: die obere Zahl auf jedem Feld', '轨迹：每格朝上的点数', 'Track: the top number on every field'), hint: L3('Ziehen: drehen · Nachbarfeld: antippen', '拖动：旋转 · 点相邻的格子：滚动', 'Drag: rotate · tap a neighbouring field'), init: { teil: 'rollen', weg: '', sx: 0 }, flags: ['paritaet'], reset: neu, act: { r: geh('r'), l: geh('l'), h: geh('h'), v: geh('v'), zurueck: s => { s.weg = s.weg.slice(0, -1); }, neu },
+  ctl: { l: { t: 'btn', label: L3('← links', '← 左', '← left') }, r: { t: 'btn', label: L3('rechts →', '右 →', 'right →') }, h: { t: 'btn', label: L3('↑ hinten', '↑ 后', '↑ back') }, v: { t: 'btn', label: L3('↓ vorn', '↓ 前', '↓ front') }, zurueck: { t: 'btn', label: L3('ein Zug zurück', '退一步', 'undo one') }, neu: { t: 'btn', label: L3('von vorn', '重新开始', 'start again') } },
+  see(s) { if (s.hide) return []; const L = spur(s), p = L.at(-1), n = L.length - 1; return [`o:${p.x},${p.z}:${p.o[0]}`, 'n:' + n, n && p.x === s.sx && p.z === 2 && 'zu:' + p.o[0], s.weg.endsWith('rrrr') && 'vr'].filter(Boolean); },
+  ro(s) { const L = spur(s), [t, f, r] = L.at(-1).o, q = t + f + r; return fill(L3('Züge: {n}. Oben {t}, vorn {f}, rechts {r}', '步数：{n}。上 {t}，前 {f}，右 {r}', 'Moves: {n}. Top {t}, front {f}, right {r}'), { n: L.length - 1, t, f, r }) + (s.paritaet ? fill(q % 2 ? L3('. Summe {q}: ungerade', '。和 {q}：奇数', '. Sum {q}: odd') : L3('. Summe {q}: gerade', '。和 {q}：偶数', '. Sum {q}: even'), { q }) : ''); },
+  draw(s, g) {
+    const q = 32, X = (x, z) => [170 + (x - 3) * q, 10 + z * q], L = spur(s), last = {}; L.forEach(p => { last[p.x + ',' + p.z] = p.o[0]; }); for (let x = 0; x < 6; x++) for (let z = 0; z < 5; z++) { const [u, v] = X(x, z); g.rect(u, v, q, q, `fill:${(x + z + s.sx) % 2 ? '#8a6a48' : '#e6d6b4'}`); }
+    if (!s.hide) { g.path(L.map(p => { const [u, v] = X(p.x, p.z); return [u + q / 2, v + q / 2]; }), `stroke:${COL.blue};stroke-width:3;opacity:.7`); for (const c in last) { const [x, z] = c.split(',').map(Number), [u, v] = X(x, z), da = x === L.at(-1).x && z === L.at(-1).z; g.dot(u + q / 2, v + q / 2, da ? COL.red : COL.blue, 11); g.tx(u + q / 2, v + q / 2 + 5, last[c], 14, 'middle', '#fff', 700); } } const [u, v] = X(s.sx, 2); g.rect(u + 1.5, v + 1.5, q - 3, q - 3, `fill:none;stroke:${COL.gold};stroke-width:3`);
+    const p = L.at(-1); for (const c in DX) { const x = p.x + DX[c], z = p.z + DZ[c]; if (x < 0 || x > 5 || z < 0 || z > 4) continue; const [a, b] = X(x, z); g.tap(g.rect(a, b, q, q, 'fill:transparent'), geh(c), c); }
+  },
+  build(s, k) {
+    const d = 0.27, Q = (x, z) => [(x - 2.5) * d, (z - 2) * d]; k.box(6 * d + 0.08, 0.05, 5 * d + 0.08, 0x5a4630, 0, 0, 0); const L = spur(s), p = L.at(-1); for (let x = 0; x < 6; x++) for (let z = 0; z < 5; z++) { const [a, b] = Q(x, z), o = k.box(d * 0.97, 0.012, d * 0.97, (x + z + s.sx) % 2 ? 0x8a6a48 : 0xe6d6b4, a, 0.03, b), c = Object.keys(DX).find(c => p.x + DX[c] === x && p.z + DZ[c] === z); if (c) k.tap(o, geh(c)); } const [sx, sz] = Q(s.sx, 2); [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(([a, b]) => k.box(b ? d * 0.95 : 0.014, 0.006, b ? 0.014 : d * 0.95, 0xe0a030, sx + a * d * 0.46, 0.039, sz + b * d * 0.46));
+    if (s.hide) { k.label(V(sx, 0.35, sz), '?'); return null; } L.slice(0, -1).forEach((e, i) => { const [a, b] = Q(e.x, e.z), [u, v] = Q(L[i + 1].x, L[i + 1].z); k.rod(V(a, 0.042, b), V(u, 0.042, v), 0.007, 0x2f6fae); });
+    const e = 0.21, [x, z] = Q(p.x, p.z), [t, f, r] = p.o, G = gruppe(k, x, 0.037 + e / 2, z); hinein(G, k.box(e, e, e, 0xfbfaf4, 0, 0, 0)); const AU = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [-1, 1], [1, -1]], 5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], 6: [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, 0], [1, 0]] }, h = e / 2 + 0.001, u = e * 0.27; const au = (n, P, ax) => AU[n].forEach(([a, b]) => { const c = k.cyl(e * 0.085, 0.004, n === 1 ? 0xc44832 : 0x23282d, 0, 0, 0, 18); c.position.copy(P(a * u, b * u)); if (ax === 'x') c.rotation.z = Math.PI / 2; if (ax === 'z') c.rotation.x = Math.PI / 2; hinein(G, c); }); au(t, (a, b) => V(a, h, b), 'y'); au(f, (a, b) => V(a, b, h), 'z'); au(7 - f, (a, b) => V(a, b, -h), 'z'); au(r, (a, b) => V(h, a, b), 'x'); au(7 - r, (a, b) => V(-h, a, b), 'x'); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.rollwuerfel3d = makeSim({ modell });
