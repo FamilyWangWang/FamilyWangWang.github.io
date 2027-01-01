@@ -9,6 +9,7 @@
    Every ctl key is a state key; apply(cfg) sets them, plus reset (clears seen), locked (hides controls), hide and the flags
    (these are off unless the step sets them). g = 2D helpers (axes, curves), k = 3D helpers (everything built is disposed
    before the next build).
+   k.text(t, x, y, z, h, { color, up, parent }) writes a number on a surface: use it when there are many numbers (labels push each other away).
    Tapping: k.tap(object, fn) in build and g.tap(svgElement, fn, name) in draw make things clickable; fn(st) changes the state.
    Nothing reacts while st.hide is set or 'tap' is in locked. mode.hint: own text under the 3D view. */
 import { THREE, createBench } from '../../../shared/bench3d.js';
@@ -129,6 +130,11 @@ function kit3d(bench, dyn, onTap) {
     },
     label(pos, text) { if (!labels[used]) labels[used] = bench.label(V(0, 0, 0), { offset: V(0, 0.035, 0) }); const l = labels[used++]; l.retarget(pos); l.text = text; l.show(true); return l; },
     tap(obj, fn) { taps.push(obj); bench.pickable(obj, () => onTap(fn)); return obj; },
+    /** text written on a small plate (no shadow): lying flat, or standing upright facing +z if o.up; h = letter height; o.parent: group */
+    text(t, x, y, z, h, o = {}) {
+      const c = document.createElement('canvas'), n = String(t); c.width = 64 * Math.max(1, n.length * 0.62 + 0.3); c.height = 64; const q = c.getContext('2d'); q.font = '700 54px system-ui, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = o.color || '#ffffff'; q.fillText(n, c.width / 2, 35);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(h * c.width / 64, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.position.set(x, y, z); if (!o.up) m.rotation.x = -Math.PI / 2; (o.parent || dyn).add(m); return m;
+    },
     begin() { taps.splice(0).forEach(o => bench.unpick(o)); while (dyn.children.length) { const o = dyn.children.pop(); o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && !Array.isArray(c.material)) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); } }); } used = 0; },
     end() { labels.forEach((l, i) => { if (i >= used) l.show(false); }); }
   };

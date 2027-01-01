@@ -45,7 +45,8 @@ window.VSPACE_PATHS = {
       ['Winkel und Dreiecke', '角与三角形', 'Angles and triangles', 'G-B09 G-B12 G-B07 G-B11', 'G-B18'],
       ['Besondere Linien und Thales', '特殊线与泰勒斯定理', 'Special lines and Thales', 'G-B10 G-B16 G-B08', 'G-B17 G-B15'],
       ['Daten und Wahrscheinlichkeit', '数据与概率', 'Data and probability', 'P-B07 P-B01 P-B02', 'P-B08'],
-      ['Knobeln: Wege, Spiele, Logik', '解谜：路线、游戏与逻辑', 'Puzzles: walks, games, logic', 'MK-B07 MK-B05', 'MK-B06 MK-B08']
+      ['Knobeln: Wege, Spiele, Logik', '解谜：路线、游戏与逻辑', 'Puzzles: walks, games, logic', 'MK-B07 MK-B05', 'MK-B06 MK-B08'],
+      ['Knobeln: Teiler, Primzahlen, Fibonacci', '解谜：因数、质数与斐波那契', 'Puzzles: divisors, primes, Fibonacci', 'MK-B09 MK-B10', 'MK-B11 MK-B13']
     ],
     chemie: [
       ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02 T-B10', 'T-B04 T-B09 T-B07 T-B05 T-B08 T-B11'],
@@ -91,7 +92,8 @@ window.VSPACE_PATHS = {
       ['Flächen und Kreis', '面积与圆', 'Areas and the circle', 'G-B13 G-B14 G-B05', 'G-B19'],
       ['Prismen und Ansichten', '棱柱与视图', 'Prisms and views', 'G-B01 G-B02 G-B04', 'G-B03 G-B06'],
       ['Mehrstufiger Zufall', '多步随机试验', 'Multi-stage chance', 'P-B03 P-B04', 'P-B05 P-B06'],
-      ['Beweisen: möglich oder unmöglich?', '证明：可能还是不可能？', 'Proving: possible or impossible?', 'MK-B01 MK-B02', 'MK-B03 MK-B04']
+      ['Beweisen: möglich oder unmöglich?', '证明：可能还是不可能？', 'Proving: possible or impossible?', 'MK-B01 MK-B02', 'MK-B03 MK-B04'],
+      ['Rechnen mit Resten', '用余数计算', 'Calculating with remainders', 'MK-B12', 'MK-B14']
     ],
     chemie: [
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
@@ -153,7 +155,8 @@ window.VSPACE_PATHS = {
       ['Quadratische Funktionen', '二次函数', 'Quadratic functions', 'F-C02 F-C09 F-C05', 'F-C08 F-C06'],
       ['Kreis und Zylinder', '圆与圆柱', 'Circle and cylinder', 'I-C02 G-C01', 'G-C26 G-C19 G-C20 G-C18'],
       ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C03 P-C05 P-C07 P-C04'],
-      ['Daten auswerten', '分析数据', 'Analysing data', 'P-C06 P-C08', 'P-C09']
+      ['Daten auswerten', '分析数据', 'Analysing data', 'P-C06 P-C08', 'P-C09'],
+      ['Zahlen im Wettbewerb: Euklid und die Krüge', '竞赛中的数：辗转相除与倒水', 'Numbers in competitions: Euclid and the jugs', 'MK-C01', 'MK-C02']
     ],
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],

@@ -283,7 +283,15 @@
         ['B05', 'Das letzte Hölzchen: rückwärts denken', '最后一根火柴：倒着想', 'The last stick: thinking backwards', { status: 'ready', deep: true }],
         ['B06', 'Gewinnen mit Symmetrie', '用对称取胜', 'Winning with symmetry', { status: 'ready', deep: true, pre: ['MK-B05'] }],
         ['B07', 'Die sieben Brücken von Königsberg', '哥尼斯堡的七座桥', 'The seven bridges of Königsberg', { status: 'ready', deep: true }],
-        ['B08', 'Ritter und Schurken: logisch schließen', '骑士与无赖：逻辑推理', 'Knights and knaves: logical reasoning', { status: 'ready', deep: true }]
+        ['B08', 'Ritter und Schurken: logisch schließen', '骑士与无赖：逻辑推理', 'Knights and knaves: logical reasoning', { status: 'ready', deep: true }],
+        ['B09', 'Teiler und das Rätsel der 30 Spinde', '因数与 30 个储物柜之谜', 'Divisors and the puzzle of the 30 lockers', { status: 'ready', deep: true }],
+        ['B10', 'Zahlen aus Primsteinen bauen', '用质数积木搭出数', 'Building numbers from prime bricks', { status: 'ready', deep: true, pre: ['MK-B09'] }],
+        ['B11', 'Warum die Quersumme entscheidet', '为什么看数字之和', 'Why the digit sum decides', { status: 'ready', deep: true }],
+        ['B12', 'Mit Resten rechnen: Wochentage und letzte Ziffern', '用余数计算：星期与末位数字', 'Calculating with remainders: weekdays and last digits', { status: 'ready', deep: true }],
+        ['B13', 'Die Treppe und die Fibonacci-Zahlen', '上楼梯与斐波那契数', 'The staircase and the Fibonacci numbers', { status: 'ready', deep: true }],
+        ['B14', 'Briefmarken zu 3 und 5: Welche Beträge gehen?', '面值 3 和 5 的邮票：能凑出哪些金额？', 'Stamps of 3 and 5: which amounts work?', { status: 'ready', deep: true, pre: ['MK-B12'] }],
+        ['C01', 'Die größte Fliese: Euklids Verfahren', '最大的瓷砖：辗转相除法', 'The largest tile: Euclid’s method', { status: 'ready', deep: true, pre: ['MK-B10'] }],
+        ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }]
       ]
     }
   ]
