@@ -23,6 +23,8 @@
         ['B08', 'Das Fachwerkhaus: Halt durch Dreiecke', '木构架房屋：靠三角形站稳', 'The timber-frame house: held up by triangles', { status: 'ready', deep: true }],
         ['B09', 'Stonehenge: 25 Tonnen ohne Rad und Kran', '巨石阵：没有车轮和起重机，怎样搬 25 吨', 'Stonehenge: 25 tonnes without wheel or crane', { status: 'ready', deep: true }],
         ['B10', 'Dujiangyan: einen Fluss teilen ohne Staudamm', '都江堰：不筑大坝，把江水分开', 'Dujiangyan: dividing a river without a dam', { status: 'ready', deep: true }],
+        ['B11', 'Die Moai: Statuen, die gehen?', '摩艾石像：会走路的雕像？', 'The moai: statues that walk?', { status: 'ready', deep: true }],
+        ['B12', 'Mohenjo-Daro: eine Stadt mit Abwasser', '摩亨佐达罗：有下水道的古城', 'Mohenjo-Daro: a city with drains', { status: 'ready', deep: true }],
         ['C01', 'Eupalinos: ein Tunnel von zwei Seiten', '欧帕利诺斯：从两头挖通的隧道', 'Eupalinos: a tunnel from two sides', { status: 'ready', deep: true }]
       ]
     },
@@ -48,7 +50,8 @@
         ['C01', 'Antikythera: ein Computer aus Zahnrädern', '安提基特拉：齿轮做的计算机', 'Antikythera: a computer made of gears', { status: 'ready', deep: true }],
         ['C02', 'Der Telegraf: Nachrichten so schnell wie Strom', '电报：和电一样快的消息', 'The telegraph: messages as fast as electricity', { status: 'ready', deep: true }],
         ['C03', 'Die Enigma: eine Maschine mit einer Schwäche', '恩尼格玛机：有一个弱点的密码机', 'The Enigma: a machine with one weakness', { status: 'ready', deep: true }],
-        ['C04', 'Su Songs Uhrturm: Wasser, das ein Rad anhält', '苏颂的水运仪象台：能让轮子停下的水', 'Su Song’s clock tower: water that stops a wheel', { status: 'ready', deep: true }]
+        ['C04', 'Su Songs Uhrturm: Wasser, das ein Rad anhält', '苏颂的水运仪象台：能让轮子停下的水', 'Su Song’s clock tower: water that stops a wheel', { status: 'ready', deep: true }],
+        ['C05', 'Newcomens Maschine: Die Luft macht die Arbeit', '纽科门蒸汽机：干活的是空气', 'Newcomen’s engine: the air does the work', { status: 'ready', deep: true }],
       ]
     },
     {
@@ -64,9 +67,12 @@
         ['B04', 'Der Sonnenkompass: Norden finden wie die Wikinger?', '太阳罗盘：维京人这样找北？', 'The sun compass: finding north like the Vikings?', { status: 'ready', deep: true }],
         ['B05', 'Die Himmelsscheibe von Nebra: ein Bild mit Rechenregel?', '内布拉星象盘：藏着历法规则的图画？', 'The sky disc of Nebra: a picture with a rule for the calendar?', { status: 'ready', deep: true }],
         ['B06', 'Der Stein von Rosette: drei Schriften, ein Text', '罗塞塔石碑：三种文字，一篇文章', 'The Rosetta stone: three scripts, one text', { status: 'ready', deep: true }],
+        ['B07', 'Quipu: Zahlen aus Knoten', '结绳记数：用绳结写数字', 'Quipu: numbers made of knots', { status: 'ready', deep: true }],
+        ['B08', 'Die Karte der Cholera: London 1854', '霍乱地图：伦敦 1854 年', 'The cholera map: London 1854', { status: 'ready', deep: true }],
         ['C01', 'Eratosthenes misst die Erde mit einem Schatten', '埃拉托色尼：用影子测量地球', 'Eratosthenes measures the Earth with a shadow', { status: 'ready', deep: true }],
         ['C02', 'Wo sind wir? Die Uhr, die Schiffe rettete', '我们在哪里？拯救船只的钟', 'Where are we? The clock that saved ships', { status: 'ready', deep: true }],
-        ['C03', 'Ötzi: eine Uhr aus Kohlenstoff', '冰人奥茨：用碳做的时钟', 'Ötzi: a clock made of carbon', { status: 'ready', deep: true, pre: ['HS-B02'] }]
+        ['C03', 'Ötzi: eine Uhr aus Kohlenstoff', '冰人奥茨：用碳做的时钟', 'Ötzi: a clock made of carbon', { status: 'ready', deep: true, pre: ['HS-B02'] }],
+        ['C04', 'Der Kalender der Maya: zwei Räder, 52 Jahre', '玛雅历法：两个轮子，52 年', 'The Maya calendar: two wheels, 52 years', { status: 'ready', deep: true }],
       ]
     }
   ]

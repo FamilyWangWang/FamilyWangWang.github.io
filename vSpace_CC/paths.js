@@ -70,7 +70,7 @@ window.VSPACE_PATHS = {
       ['Schloss und Schlüssel', '锁与钥匙', 'Lock and key', 'TM-B01']
     ],
     geschichte: [
-      ['Pyramide, Burg und Buchdruck', '金字塔、城堡与印刷', 'Pyramid, castle and printing', 'HA-B03 HA-B01 HT-B01'],
+      ['Pyramide, Burg und Buchdruck', '金字塔、城堡与印刷', 'Pyramid, castle and printing', 'HA-B03 HA-B01 HT-B01 HA-B11'],
       ['Spuren lesen', '读懂遗迹', 'Reading traces', 'HS-B01 HS-B02 HS-B03'],
       ['Stonehenge und Nebra', '巨石阵与内布拉', 'Stonehenge and Nebra', 'HA-B09 HS-B05']
     ]
@@ -123,12 +123,13 @@ window.VSPACE_PATHS = {
     ],
     geschichte: [
       ['Rom und Griechenland', '罗马与希腊', 'Rome and Greece', 'HA-B02 HA-B04 HT-B02 HA-B05'],
+      ['Stadt und Krankheit', '城市与疾病', 'City and disease', 'HA-B12 HS-B08'],
       ['Kran, Mühle und Schiffe', '起重机、风车与船', 'Crane, mill and ships', 'HA-B06 HT-B03 HT-B09 HT-B11'],
       ['Kathedrale, Fachwerk und Eisen', '大教堂、木构架与铁', 'Cathedral, timber frame and iron', 'HA-B07 HA-B08 HT-B05'],
       ['Weben mit Programm', '用程序织布', 'Weaving with a program', 'HT-B06'],
       ['Technik im alten China', '中国古代技术', 'Technology in ancient China', 'HT-B04 HT-B07 HA-B10 HT-B08 HT-B10 HT-B12'],
       ['Norden finden', '找到北方', 'Finding north', 'HS-B04'],
-      ['Eine Schrift entziffern', '破译文字', 'Deciphering a script', 'HS-B06']
+      ['Schrift und Knoten entziffern', '破译文字与绳结', 'Deciphering scripts and knots', 'HS-B06 HS-B07']
     ]
   },
   9: {
@@ -193,7 +194,8 @@ window.VSPACE_PATHS = {
       ['Herd und Kopfhörer', '电磁炉与耳机', 'Hob and headphones', 'TG-C03 TG-C04']
     ],
     geschichte: [
-      ['Himmel und Erde messen', '测量天与地', 'Measuring sky and Earth', 'HS-C01 HT-C01 HA-C01'],
+      ['Himmel und Erde messen', '测量天与地', 'Measuring sky and Earth', 'HS-C01 HT-C01 HA-C01 HS-C04'],
+      ['Die erste Dampfmaschine', '最早的蒸汽机', 'The first steam engine', 'HT-C05'],
       ['Die Kohlenstoff-Uhr', '碳时钟', 'The carbon clock', 'HS-C03'],
       ['Uhren auf See und an Land', '海上与陆上的钟', 'Clocks at sea and on land', 'HS-C02 HT-C04'],
       ['Nachrichten senden und verschlüsseln', '发送与加密消息', 'Sending and coding messages', 'HT-C02 HT-C03']
