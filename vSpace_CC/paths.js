@@ -60,7 +60,7 @@ window.VSPACE_PATHS = {
     ],
     geografie: [
       ['Karten und Höhen', '地图与海拔', 'Maps and altitude', 'D-B01 D-B09'],
-      ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02'],
+      ['Platten und Vulkane', '板块与火山', 'Plates and volcanoes', 'X-B01 X-B02', 'X-B05'],
       ['Gesteine und Krater', '岩石与陨石坑', 'Rocks and craters', 'X-B03', 'X-B04']
     ],
     informatik: [
@@ -104,12 +104,12 @@ window.VSPACE_PATHS = {
       ['Frösche und Ameisen', '青蛙与蚂蚁', 'Frogs and ants', 'J-B15 J-B16']
     ],
     geografie: [
-      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03', 'D-B04'],
+      ['Wasser formt die Landschaft', '水塑造地貌', 'Water shapes the landscape', 'D-B02 D-B03 D-B13', 'D-B04'],
       ['Flüsse und Hochwasser', '河流与洪水', 'Rivers and floods', 'D-B05 D-B06'],
       ['Küste, Wind und Eis', '海岸、风与冰', 'Coast, wind and ice', 'D-B07 D-B10', 'D-B08'],
       ['Mensch und Land', '人与土地', 'People and land', 'GM-B01 GM-B02'],
       ['Hänge in Bewegung', '会滑动的山坡', 'Slopes on the move', 'D-B11 D-B12'],
-      ['Schiffe und Städte', '船与城市', 'Ships and cities', 'GM-B03 GM-B04']
+      ['Schiffe und Städte', '船与城市', 'Ships and cities', 'GM-B03 GM-B04 GM-B05']
     ],
     informatik: [
       ['Algorithmen und Netze', '算法与网络', 'Algorithms and networks', 'IN-B02 IN-B03 IN-B04 IN-B06 IN-B07 IN-B09 IN-B10 IN-B11 IN-B12 IR-B01 IR-B03 IR-B04']
@@ -174,11 +174,11 @@ window.VSPACE_PATHS = {
     geografie: [
       ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01 D-C10'],
       ['Winde der Tropen', '热带的风', 'Winds of the tropics', 'D-C03 D-C04', 'D-C05'],
-      ['Klimadiagramme', '气候图', 'Climate diagrams', 'D-C08'],
-      ['Meer, Eis und Klima', '海洋、冰与气候', 'Sea, ice and climate', 'D-C02 D-C07 D-C09', 'D-C06'],
+      ['Klimadiagramme und Pflanzenzonen', '气候图与植被带', 'Climate diagrams and plant zones', 'D-B14 D-C08'],
+      ['Meer, Eis und Klima', '海洋、冰与气候', 'Sea, ice and climate', 'D-C02 D-C07 D-C09 D-C15', 'D-C06'],
       ['Wasser, Stadt und Bevölkerung', '水、城市与人口', 'Water, cities and population', 'GM-C01 GM-C02 GM-C03', 'GM-C04'],
       ['Energie aus dem Boden', '来自地下的能源', 'Energy from the ground', 'X-C04 GM-C05'],
-      ['Gebirge und Inselketten', '山脉与岛链', 'Mountains and island chains', 'X-C03 X-C01'],
+      ['Gebirge, Inselketten und Atolle', '山脉、岛链与环礁', 'Mountains, island chains and atolls', 'X-C03 X-C01 D-C16'],
       ['Erdgeschichte', '地球历史', 'History of the Earth', 'X-C02']
     ],
     informatik: [
@@ -265,7 +265,8 @@ window.VSPACE_PATHS = {
       ['Energie in der Zelle', '细胞中的能量', 'Energy in the cell', 'L-D02 L-D06 L-D05 L-D10']
     ],
     geografie: [
-      ['Wasser unter der Erde und im Delta', '地下水与三角洲', 'Water below the ground and in the delta', 'D-C14 D-C13']
+      ['Wasser unter der Erde und im Delta', '地下水与三角洲', 'Water below the ground and in the delta', 'D-C14 D-C13 GM-C06'],
+      ['Die Erde von oben', '从天上看地球', 'The Earth from above', 'GM-C07']
     ],
     informatik: [
       ['Grenzen und Codes', '极限与编码', 'Limits and codes', 'IN-D01 IN-D03 IN-D04'],

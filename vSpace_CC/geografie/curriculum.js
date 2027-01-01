@@ -18,6 +18,7 @@
         ['B02', 'Vulkane: sanft oder explosiv?', '火山：温和还是爆炸？', 'Volcanoes: gentle or explosive?', { status: 'ready', deep: true, pre: ['X-B01'] }],
         ['B03', 'Gesteine: der Kreislauf der Steine', '岩石：石头的循环', 'Rocks: the cycle of stones', { status: 'ready', deep: true, pre: ['X-B02'] }],
         ['B04', 'Einschlagkrater: das Nördlinger Ries', '陨石坑：诺德林格里斯', 'Impact craters: the Nördlinger Ries', { status: 'ready', deep: true }],
+        ['B05', 'Geysir: Warum spuckt er immer wieder?', '间歇泉：为什么一次又一次地喷发？', 'Geyser: why does it keep erupting?', { status: 'ready', deep: true, pre: ['X-B02'] }],
         ['C01', 'Hotspot: wie Hawaii entsteht und versinkt', '热点：夏威夷怎样诞生又下沉', 'Hotspot: how Hawaii rises and sinks', { status: 'ready', deep: true, pre: ['X-B01', 'X-B02'] }],
         ['C02', 'Gesteinsschichten lesen: Was war zuerst da?', '读懂岩层：谁先谁后？', 'Reading rock layers: what came first?', { status: 'ready', deep: true, pre: ['X-B03'] }],
         ['C03', 'Falten, Brüche und die Wurzeln der Berge', '褶皱、断层与山根', 'Folds, faults and the roots of mountains', { status: 'ready', deep: true, pre: ['X-B01'] }],
@@ -44,6 +45,8 @@
         ['B10', 'Gletscher: Warum sie wachsen und schrumpfen', '冰川：为什么会前进和后退', 'Glaciers: why they advance and retreat', { status: 'ready', deep: true, pre: ['D-B09'] }],
         ['B11', 'Hangrutschung: Wann rutscht ein Berg?', '滑坡：山坡什么时候会滑下来？', 'Landslide: when does a hillside slide?', { status: 'ready', deep: true, pre: ['D-B02'] }],
         ['B12', 'Lawinen: wenn der Schnee abreißt', '雪崩：当积雪断裂', 'Avalanches: when the snow breaks away', { status: 'ready', deep: true, pre: ['D-B11'] }],
+        ['B13', 'Der Wasserfall, der rückwärts wandert', '向后走的瀑布', 'The waterfall that walks backwards', { status: 'ready', deep: true, pre: ['D-B03'] }],
+        ['B14', 'Regenwald, Steppe, Tundra: Was lässt Bäume wachsen?', '雨林、草原、苔原：树木靠什么生长？', 'Rainforest, steppe, tundra: what lets trees grow?', { status: 'ready', deep: true }],
         ['C01', 'Warmfront und Kaltfront: Warum es regnet', '暖锋与冷锋：为什么下雨', 'Warm front and cold front: why it rains', { status: 'ready', deep: true, pre: ['D-B02'] }],
         ['C02', 'Meeresströmungen: Wind, Wärme und Salz', '洋流：风、热量与盐', 'Ocean currents: wind, heat and salt', { status: 'ready', deep: true }],
         ['C03', 'Passat und Regengürtel der Tropen', '信风与热带雨带', 'Trade winds and the tropical rain belt', { status: 'ready', deep: true }],
@@ -58,6 +61,8 @@
         ['C12', 'Böden: Was unter dem Gras geschieht', '土壤：草地下面发生了什么', 'Soils: what happens under the grass', { status: 'ready', deep: true }],
         ['C13', 'Das Delta: neues Land, das wieder versinkt', '三角洲：新生又下沉的土地', 'The delta: new land that sinks again', { status: 'ready', deep: true, pre: ['D-B05'] }],
         ['C14', 'Grundwasser: Trichter, Springbrunnen, Salz', '地下水：漏斗、自流井与咸水', 'Groundwater: cones, fountains, salt', { status: 'ready', deep: true, pre: ['D-B02'] }],
+        ['C15', 'Sturmflut: Wenn der Wind das Meer hebt', '风暴潮：当风把海水推高', 'Storm surge: when the wind lifts the sea', { status: 'ready', deep: true, pre: ['D-B07'] }],
+        ['C16', 'Atoll: Der Ring, unter dem ein Vulkan liegt', '环礁：圆环下面藏着一座火山', 'Atoll: the ring with a volcano below it', { status: 'ready', deep: true, pre: ['X-C01'] }],
         ['D01', 'Der Jetstream: Warum Wetter hängen bleibt', '急流：天气为什么会“卡住”', 'The jet stream: why weather gets stuck', { status: 'ready', deep: true, pre: ['D-C01'] }]
       ]
     },
@@ -72,11 +77,14 @@
         ['B02', 'Bodenerosion: Was hält die Erde am Hang?', '水土流失：什么能把土留在坡上？', 'Soil erosion: what keeps the soil on the slope?', { status: 'ready', deep: true }],
         ['B03', 'Schleuse: ein Aufzug für Schiffe', '船闸：船的电梯', 'Canal lock: a lift for ships', { status: 'ready', deep: true }],
         ['B04', 'Wie eine Stadt wächst', '城市怎样长大', 'How a city grows', { status: 'ready', deep: true }],
+        ['B05', 'Warum immer Wasser aus dem Hahn kommt', '水龙头里为什么总有水', 'Why there is always water in the tap', { status: 'ready', deep: true }],
         ['C01', 'Stausee: Strom aus dem Tal', '水库：来自山谷的电', 'Reservoir: electricity from the valley', { status: 'ready', deep: true, pre: ['D-B06'] }],
         ['C02', 'Wärmeinsel Stadt: heiße Nächte', '城市热岛：炎热的夜晚', 'The city as a heat island: hot nights', { status: 'ready', deep: true }],
         ['C03', 'Bevölkerungspyramiden: junge und alte Länder', '人口金字塔：年轻与年老的国家', 'Population pyramids: young and old countries', { status: 'ready', deep: true }],
         ['C04', 'Aralsee: Wie ein See verschwindet', '咸海：一个湖怎样消失', 'The Aral Sea: how a lake disappears', { status: 'ready', deep: true }],
-        ['C05', 'Tagebau: eine Grube wandert durchs Land', '露天矿：会移动的大坑', 'Open-cast mining: a pit moves across the land', { status: 'ready', deep: true, pre: ['D-B02'] }]
+        ['C05', 'Tagebau: eine Grube wandert durchs Land', '露天矿：会移动的大坑', 'Open-cast mining: a pit moves across the land', { status: 'ready', deep: true, pre: ['D-B02'] }],
+        ['C06', 'Wasser in der Wüste: Kanat, Tropfen und Salz', '沙漠里的水：坎儿井、滴灌与盐', 'Water in the desert: qanat, drops and salt', { status: 'ready', deep: true, pre: ['D-B02'] }],
+        ['C07', 'Die Erde von oben: Was Satelliten sehen', '从天上看地球：卫星能看到什么', 'The Earth from above: what satellites see', { status: 'ready', deep: true }]
       ]
     }
   ]
