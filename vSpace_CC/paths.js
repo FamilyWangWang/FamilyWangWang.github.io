@@ -162,14 +162,15 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Stofftransport und Enzyme', '细胞的物质运输与酶', 'Transport in cells and enzymes', 'L-C01 L-C09 L-C10', 'L-C12 L-C11'],
       ['Blut', '血液', 'Blood', 'Y-C01 Y-C12 Y-C10'],
-      ['Immunsystem und Epidemien', '免疫系统与流行病', 'Immune system and epidemics', 'Y-C03 J-C03 Y-C14 Y-C13 J-C10'],
+      ['Immunsystem und Epidemien', '免疫系统与流行病', 'Immune system and epidemics', 'Y-C16 Y-C03 J-C03 Y-C14 Y-C13 J-C10'],
       ['Bakterien und Viren', '细菌与病毒', 'Bacteria and viruses', 'L-C07 L-C08'],
       ['Niere und Hormone', '肾脏与激素', 'Kidney and hormones', 'Y-C04 Y-C05 Y-C08'],
       ['Nerven und Sinne', '神经与感官', 'Nerves and senses', 'Y-C02 Y-C11 Y-C06'],
       ['Muskeln und Knochen', '肌肉与骨骼', 'Muscles and bone', 'Y-C07 Y-C15'],
       ['Schwangerschaft', '怀孕', 'Pregnancy', 'Y-C09'],
       ['Pflanzen: Licht und Wasser', '植物：光与水', 'Plants: light and water', 'J-C04 J-C08 J-C11'],
-      ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C01 J-C06 J-C07', 'J-C09']
+      ['Ökosysteme', '生态系统', 'Ecosystems', 'J-C14 J-C01 J-C06 J-C07', 'J-C09'],
+      ['Verhalten und Forschen', '行为与研究方法', 'Behaviour and research', 'J-C12 J-C13 J-C16']
     ],
     geografie: [
       ['Wetter: Fronten und Regen', '天气：锋面与降雨', 'Weather: fronts and rain', 'D-C01 D-C10'],
@@ -224,7 +225,7 @@ window.VSPACE_PATHS = {
     biologie: [
       ['Erbinformation', '遗传信息', 'Genetic information', 'L-C02 L-C05'],
       ['Zellteilung', '细胞分裂', 'Cell division', 'L-C03 L-C04 L-C13'],
-      ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05 L-C14']
+      ['Vererbung und Evolution', '遗传与进化', 'Heredity and evolution', 'L-C06 J-C02 J-C05 J-C15 L-C14']
     ],
     geografie: [
       ['Eiszeit und Böden', '冰期与土壤', 'Ice age and soils', 'D-C11 D-C12']

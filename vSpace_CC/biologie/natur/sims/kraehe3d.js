@@ -1,0 +1,38 @@
+/* Crow and whelk – lesson J-C12, built on mathe/idee/sims/kit3d.js (ES module).
+   expected number of drops from height H: N = 1 + 20.4 / (H − 0.84) (known smooth fit to Zach's data, H in m); climbing = N · H
+   keys teil 'hoehe' (H 2 … 12 m) | 'oft' (n 0 … 10 drops of 100 whelks, a quarter of the rest breaks every time: model) | 'gross' (gr klein | mittel | gross: energy, rounded model values)
+   seen 'h:<H>' · 'n:<n>' · 'g:<gr>'. Registers window.Sims.kraehe3d(init). */
+import { T, L3, V, COL, THREE, fill, nz, makeSim } from '../../../mathe/idee/sims/kit3d.js';
+import { gruppe, hinein } from '../../../technik/shared/teile.js';
+const w = x => s => s.teil === x, N = H => 1 + 20.4 / (H - 0.84), M = H => N(H) * H, rest = n => Math.round(100 * 0.75 ** n), uhr = { t: 0 };
+const GR = { klein: { n: L3('klein', '小', 'small'), e: 1, k: 6 }, mittel: { n: L3('mittel', '中', 'medium'), e: 3, k: 4.5 }, gross: { n: L3('groß', '大', 'large'), e: 8.5, k: 2.3 } };
+function kraehe(k, sc) { const g = gruppe(k), c = 0x1d2026, b = k.ball(0.09, c, 0, 0, 0); b.scale.set(1.7, 0.9, 0.9); const s = k.add(new THREE.ConeGeometry(0.022, 0.09, 8), 0x2d2d2d, 0.24, 0.045, 0); s.rotation.z = -Math.PI / 2; const t = k.box(0.16, 0.012, 0.09, c, -0.2, 0, 0), f = [1, -1].map(q => { const p = gruppe(k, 0, 0.03, q * 0.05), a = k.box(0.13, 0.014, 0.3, c, 0, 0, q * 0.15); hinein(p, a); p.userData.q = q; return p; }); hinein(g, b, k.ball(0.058, c, 0.15, 0.05, 0), s, t, k.ball(0.009, 0xffffff, 0.185, 0.07, 0.045), k.ball(0.009, 0xffffff, 0.185, 0.07, -0.045), f); g.scale.setScalar(sc); g.userData.f = f; return g; }
+function schnecke(k, r, x, y, z, auf) { const g = gruppe(k, x, y, z); if (auf) { hinein(g, k.ball(r * 0.55, 0xe08a4a, 0, r * 0.5, 0)); [0, 2.1, 4.2].forEach(a => { const o = k.box(r * 0.8, r * 0.14, r * 0.6, 0x9a8a74, Math.cos(a) * r * 0.9, r * 0.1, Math.sin(a) * r * 0.9); o.rotation.y = a; hinein(g, o); }); return g; } for (let i = 0; i < 4; i++) { const q = r * (1 - i * 0.24), o = k.ball(q, i % 2 ? 0xb7a58a : 0x9a8a74, i * r * 0.62 - r * 0.3, r * 0.9 + i * r * 0.14, 0); hinein(g, o); } return g; }
+const modell = {
+  cam: [V(0.35, 1.15, 2.7), V(0, 0.55, 0)], schem: s => ({ hoehe: L3('Steighöhe insgesamt', '总共爬升的高度', 'Climbing in total'), oft: L3('Noch heile Schnecken', '还没碎的螺', 'Whelks still whole'), gross: L3('Energie: hinein und hinaus', '能量：得到与付出', 'Energy: in and out') }[s.teil]),
+  init: { teil: 'hoehe', H: 2, n: 0, gr: 'klein' },
+  ctl: { H: { t: 'sl', min: 2, max: 12, step: 1, fmt: v => v + ' m', label: L3('Fallhöhe', '摔落高度', 'Dropping height'), vis: w('hoehe') }, n: { t: 'sl', min: 0, max: 10, step: 1, fmt: v => nz(v), label: L3('Würfe je Schnecke', '每只螺摔的次数', 'Drops per whelk'), vis: w('oft') }, gr: { t: 'seg', label: L3('Größe der Schnecke', '螺的大小', 'Size of the whelk'), opts: Object.keys(GR).map(x => [x, GR[x].n]), vis: w('gross') } },
+  see: s => (s.hide ? [] : [{ hoehe: 'h:' + s.H, oft: 'n:' + s.n, gross: 'g:' + s.gr }[s.teil]]),
+  ro(s) {
+    if (s.teil === 'hoehe') return fill(L3('Aus {h} m im Mittel {n} Würfe. Zusammen {m} m hinauf.', '从 {h} m 摔下，平均要 {n} 次，共爬升 {m} m。', 'From {h} m, {n} drops on average. Together {m} m of climbing.'), { h: nz(s.H), n: nz(N(s.H), 1), m: nz(M(s.H), 1) });
+    if (s.teil === 'oft') return fill(L3('Nach {n} Würfen sind {r} von 100 noch heil. Beim nächsten Wurf zerbricht davon etwa jede vierte.', '摔 {n} 次后，100 只里还有 {r} 只完好。下一次，其中约四分之一会碎。', 'After {n} drops {r} out of 100 are still whole. On the next drop about one in four of them breaks.'), { n: nz(s.n), r: nz(rest(s.n)) });
+    const g = GR[s.gr]; return fill(L3('Futter {e} kJ, Arbeit {k} kJ: {d} kJ.', '食物 {e} kJ，消耗 {k} kJ：{d} kJ。', 'Food {e} kJ, work {k} kJ: {d} kJ.'), { e: nz(g.e, 1), k: nz(g.k, 1), d: (g.e > g.k ? '+' : '') + nz(g.e - g.k, 1) });
+  },
+  draw(s, g) {
+    if (s.teil === 'gross') { const q = GR[s.gr]; [[L3('Futter', '食物', 'food'), q.e, COL.green], [L3('Arbeit', '消耗', 'work'), q.k, COL.red]].forEach(([n, v, c], i) => { const y = 42 + i * 62; g.tx(20, y - 6, T(n), 11.5, 'start', 'var(--text)', 700); g.line(20, y, 20, y + 26, 'stroke:var(--text);stroke-width:1.2'); if (s.hide) { g.tx(40, y + 21, '?', 22, 'middle', COL.red, 700); return; } g.rect(20, y, v * 28, 26, `fill:${c}`); g.tx(28 + v * 28, y + 18, nz(v, 1) + ' kJ', 12, 'start', 'var(--text)', 700); }); return; }
+    if (s.teil === 'oft') { const a = g.axes({ x0: 0, x1: 10, y0: 0, y1: 105, xs: [0, 2, 4, 6, 8, 10], ys: [0, 25, 50, 75, 100], xl: '', yl: '' }); if (s.hide) { g.tx(180, 95, '?', 30, 'middle', COL.red, 700); return; } for (let i = 0; i <= s.n; i++) { g.rect(a.X(i) - 8, a.Y(rest(i)), 16, a.Y(0) - a.Y(rest(i)), `fill:${i === s.n ? COL.gold : COL.grey}`); g.tx(a.X(i), a.Y(rest(i)) - 4, nz(rest(i)), 9.5, 'middle', 'var(--text)', 700); } return; }
+    const a = g.axes({ x0: 0, x1: 13, y0: 25, y1: 40, xs: [2, 4, 6, 8, 10, 12], ys: [25, 30, 35, 40], xl: 'm', yl: 'm' }); if (s.hide) { g.tx(180, 95, '?', 30, 'middle', COL.red, 700); return; } for (let h = 2; h <= 12; h++) if (h === s.H || s.seen.includes('h:' + h)) a.dot(h, M(h), h === s.H ? COL.red : COL.gold, h === s.H ? 6 : 4); a.txt(s.H, M(s.H), nz(M(s.H), 1) + ' m', COL.red, 11, s.H > 8 ? 'end' : 'start', s.H > 8 ? -9 : 9, -6);
+  },
+  build(s, k) {
+    uhr.t = 0; k.box(2.5, 0.06, 1.3, 0xd8c9a2, 0, 0.0, 0);
+    if (s.teil === 'oft') { const r = s.hide ? 100 : rest(s.n); for (let i = 0; i < 100; i++) { const auf = ((i * 37) % 100) >= r; schnecke(k, 0.034, -0.95 + (i % 10) * 0.21, 0.03, -0.5 + Math.floor(i / 10) * 0.112, auf); } const v = kraehe(k, 1); v.position.set(0, 0.85, -0.2); k.label(V(0, 1.02, -0.2), s.hide ? '?' : `${nz(r)} / 100`); return { v, y: 0.85 }; }
+    [[-0.1, 0.34], [0.28, 0.42], [0.1, 0.3]].forEach(([x, q], i) => { const o = k.add(new THREE.DodecahedronGeometry(q, 0), [0x8d9196, 0x7c8187, 0x9a9ea3][i], x, 0.02, -0.1 + i * 0.16); o.scale.y = 0.35; });
+    if (s.teil === 'gross') { const r = { klein: 0.05, mittel: 0.08, gross: 0.12 }[s.gr], q = GR[s.gr]; schnecke(k, r, 0.05, 0.13, 0.12, false); const v = kraehe(k, 1.5); v.position.set(-0.55, 0.62, 0); if (!s.hide) { k.cyl(0.09, q.e * 0.1, 0x2e8a6e, 0.72, 0.03 + q.e * 0.05, 0.1); k.cyl(0.09, q.k * 0.1, 0xc44832, 0.98, 0.03 + q.k * 0.05, 0.1); k.label(V(0.72, 0.05 + q.e * 0.1, 0.1), nz(q.e, 1) + ' kJ'); k.label(V(1.0, 0.05 + q.k * 0.1, 0.1), nz(q.k, 1) + ' kJ'); } else k.label(V(0.85, 0.5, 0.1), '?'); return { v, y: 0.62 }; }
+    const u = 0.095, y0 = 0.14; k.rod(V(-0.95, 0.03, 0), V(-0.95, y0 + 12 * u, 0), 0.016, 0xe8e4da); for (let i = 0; i <= 12; i += 2) { k.box(0.09, 0.008, 0.02, 0xc44832, -0.95, y0 + i * u, 0.01); if (i % 4 === 0) k.label(V(-1.08, y0 + i * u - 0.035, 0), i + ' m'); }
+    const v = kraehe(k, 1.05); v.position.set(0.08, y0 + s.H * u + 0.1, 0.1); if (!s.hide) { const n = N(s.H), m = Math.ceil(n - 0.05); for (let i = 0; i < m; i++) { const q = Math.min(1, n - i); k.rod(V(0.6 + i * 0.033, y0, 0.1), V(0.6 + i * 0.033, y0 + s.H * u * q, 0.1), 0.01, 0xb8862b); } k.label(V(0.6 + m * 0.0165, y0 + s.H * u + 0.04, 0.1), nz(n, 1) + ' ×'); } else k.label(V(0.75, 0.6, 0.1), '?');
+    const sn = schnecke(k, 0.05, 0.08, y0 + s.H * u, 0.1, false); return { v, y: y0 + s.H * u + 0.1, sn, y0, H: s.H * u };
+  },
+  frame(s, dt, r) { if (!r || !r.v) return; uhr.t += Math.min(dt, 0.05); const a = Math.sin(uhr.t * 9) * 0.55; r.v.userData.f.forEach(f => { f.rotation.x = -f.userData.q * a; }); r.v.position.y = r.y + 0.012 * Math.sin(uhr.t * 9); if (r.sn) { const t = uhr.t % 2.4, f = Math.min(1, Math.max(0, t - 0.7) ** 2 * 3); r.sn.position.y = r.y0 - 0.04 + r.H * (1 - f); } }
+};
+window.Sims = window.Sims || {};
+window.Sims.kraehe3d = makeSim({ modell });
