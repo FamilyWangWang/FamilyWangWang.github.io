@@ -37,7 +37,7 @@
       if (Array.isArray(x.r) && x.r.length < 20 && x.r.every(z => Array.isArray(z) && z.length < 20 && z.every(s => typeof s === 'string' && s.length < 12))) y.r = x.r; if (Object.keys(y).length) o.versuche[k] = y;
     }
     if (obj(d.wettbewerb) && obj(d.wettbewerb.a)) for (const k in d.wettbewerb.a) {   // finished practice papers; a running one stays on its device
-      const x = d.wettbewerb.a[k]; if (!/^[A-Z]$/.test(k) || !obj(x) || !int(x.n, 0, 24) || !int(x.best, x.n, 24) || !int(x.z, 1, 1e4) || !int(x.m, 1, 45) || !/^\d{4}-\d\d-\d\d$/.test(x.d) || !Array.isArray(x.r) || x.r.length !== 24 || !x.r.every(v => v === null || int(v, 0, 3))) continue;
+      const x = d.wettbewerb.a[k]; if (!/^[A-Z]$/.test(k) || !obj(x) || !int(x.n, 0, 24) || !int(x.best, x.n, 24) || !int(x.z, 1, 1e4) || !int(x.m, 1, 45) || !/^\d{4}-\d\d-\d\d$/.test(x.d) || !Array.isArray(x.r) || ![15, 24].includes(x.r.length) || x.best > x.r.length || !x.r.every(v => v === null || int(v, 0, 3))) continue;
       o.wettbewerb.a[k] = { n: x.n, best: x.best, z: x.z, m: x.m, d: x.d, r: x.r };
     }
     if (obj(d.wettbewerb) && obj(d.wettbewerb.o)) for (const k in d.wettbewerb.o) {   // open tasks: hints opened, solution opened, scoring list

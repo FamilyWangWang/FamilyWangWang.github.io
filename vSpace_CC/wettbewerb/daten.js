@@ -110,6 +110,6 @@
     { url: 'https://www.gypt.org/', titel: L('German Young Physicists’ Tournament (GYPT)', '德国青年物理学家竞赛（GYPT）', 'German Young Physicists’ Tournament (GYPT)'), text: L('Forschen im Team: ein offenes Problem untersuchen und verteidigen', '团队研究：探究一个开放问题并答辩', 'Research in a team: investigate an open problem and defend your results') }
   ];
   /** answers [index | null] → points in total and per subject */
-  const punkte = (t, r) => t.fragen.reduce((o, q, i) => { const ok = r[i] === q.a; o.n += ok; o[q.f] += ok; if (r[i] == null) o.leer++; return o; }, { n: 0, p: 0, c: 0, b: 0, leer: 0 });
+  const punkte = (t, r) => t.fragen.reduce((o, q, i) => { const ok = r[i] === q.a; o.n += ok; o[q.f] += ok; if (r[i] == null) o.leer++; return o; }, { n: 0, p: 0, c: 0, b: 0, z: 0, g: 0, k: 0, leer: 0 });
   window.VSPACE_WETTBEWERB = { etappen, physik, tests, links, linksPhysik, minuten: 45, punkte };
 })();

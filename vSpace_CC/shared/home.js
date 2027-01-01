@@ -144,7 +144,7 @@
     home:    { de: 'Versuche für zu Hause', zh: '家庭实验', en: 'Experiments at home' },
     homeP:   { de: 'Pendel, Rampe, Reaktionszeit: selbst messen und mit der Formel vergleichen.', zh: '摆、坡道、反应时间：自己动手测量，再和公式比一比。', en: 'Pendulum, ramp, reaction time: measure it yourself and compare with the formula.' },
     comp:    { de: 'Wettbewerb: das Training', zh: '竞赛准备', en: 'Competition training' },
-    compP:   { de: 'Zwei Wege: JuniorScienceOlympiade mit Probetests und Physikwettbewerbe mit offenen Aufgaben.', zh: '两条路线：国际初中科学奥赛配模拟测验，物理竞赛配开放题。', en: 'Two routes: the Junior Science Olympiad with practice papers, physics competitions with open tasks.' },
+    compP:   { de: 'Drei Wege: JuniorScienceOlympiade, Physik und Mathematik, mit Probetests, offenen Aufgaben und Beweisen.', zh: '三条路线：国际初中科学奥赛、物理和数学，配有模拟测验、开放题和证明题。', en: 'Three routes: the Junior Science Olympiad, physics and mathematics, with practice papers, open tasks and proofs.' },
     report:  { de: 'Wochenbericht', zh: '学习周报', en: 'Weekly report' },
     reportP: { de: 'Was hast du diese Woche geschafft? Zum Ansehen, Drucken und Weitergeben.', zh: '这一周完成了什么？可以看、打印，也可以发给家长。', en: 'What did you get done this week? To look at, print and pass on.' },
     due1:    { de: 'Heute fällig: 1 Frage', zh: '今天该复习：1 题', en: 'Due today: 1 question' }
