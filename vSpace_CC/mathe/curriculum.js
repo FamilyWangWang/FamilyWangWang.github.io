@@ -4,7 +4,7 @@
    urns and a Galton board, vectors in space, and "seeing why" – formulas and limits built from blocks.
    Whether another family project covers a topic does not matter; what counts is whether 3D helps.
    Row format as in physik/curriculum.js: [code, German, Chinese, English, { status, pre }].
-   Lesson-id prefixes G / P / V / I / F / A / N must not clash with other subjects (physics uses E O M W S K Q). */
+   Lesson-id prefixes G / P / V / I / F / A / N / MK must not clash with other subjects (physics uses E O M W S K Q). */
 (window.CURRICULA = window.CURRICULA || {}).mathe = {
   fields: [
     {
@@ -267,6 +267,23 @@
         ['D06', 'Die Riemannsche Zahlenkugel', '黎曼球面', 'The Riemann sphere', { status: 'ready', deep: true, pre: ['N-D01'] }],
         ['D07', 'Komplexe Funktionen als Flächen: Höhenlinien und Winkeltreue', '复变函数的曲面：等高线与保角性', 'Complex functions as surfaces: level lines and conformality', { status: 'ready', deep: true, pre: ['N-D04'] }],
         ['D08', 'Mandelbrot- und Julia-Mengen', '曼德博集合与朱利亚集合', 'Mandelbrot and Julia sets', { status: 'ready', deep: true, pre: ['N-D02'] }]
+      ]
+    },
+    {
+      id: 'knobel', prefix: 'MK', dir: 'knobel', color: '#a8632a', icon: 'idea',
+      name: { de: 'Knobeln und Beweisen', zh: '解谜与证明', en: 'Puzzles and proofs' },
+      desc: { de: 'Denkwerkzeuge für Mathematik-Wettbewerbe: Spiele gewinnen, Unmögliches beweisen, Muster verstehen.',
+              zh: '数学竞赛的思维工具：赢得游戏、证明“不可能”、看懂规律。',
+              en: 'Thinking tools for maths competitions: winning games, proving the impossible, understanding patterns.' },
+      lessons: [
+        ['B01', 'Das Schubfachprinzip: Socken im Dunkeln', '抽屉原理：黑暗中摸袜子', 'The pigeonhole principle: socks in the dark', { status: 'ready', deep: true }],
+        ['B02', 'Gerade oder ungerade: das Becherspiel', '奇数还是偶数：翻杯子', 'Even or odd: the cup game', { status: 'ready', deep: true }],
+        ['B03', 'Dominosteine auf dem Schachbrett', '棋盘上的多米诺骨牌', 'Dominoes on the chessboard', { status: 'ready', deep: true, pre: ['MK-B02'] }],
+        ['B04', 'Was sich nie ändert: die Chamäleon-Inseln', '永远不变的量：变色龙岛', 'What never changes: the chameleon islands', { status: 'ready', deep: true, pre: ['MK-B02'] }],
+        ['B05', 'Das letzte Hölzchen: rückwärts denken', '最后一根火柴：倒着想', 'The last stick: thinking backwards', { status: 'ready', deep: true }],
+        ['B06', 'Gewinnen mit Symmetrie', '用对称取胜', 'Winning with symmetry', { status: 'ready', deep: true, pre: ['MK-B05'] }],
+        ['B07', 'Die sieben Brücken von Königsberg', '哥尼斯堡的七座桥', 'The seven bridges of Königsberg', { status: 'ready', deep: true }],
+        ['B08', 'Ritter und Schurken: logisch schließen', '骑士与无赖：逻辑推理', 'Knights and knaves: logical reasoning', { status: 'ready', deep: true }]
       ]
     }
   ]

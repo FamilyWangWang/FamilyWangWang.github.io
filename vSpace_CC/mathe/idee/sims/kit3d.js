@@ -8,7 +8,9 @@
              { t: 'tog', label } · { t: 'btn', label }  (button: calls mode.act[key]); optional vis(st) → bool
    Every ctl key is a state key; apply(cfg) sets them, plus reset (clears seen), locked (hides controls), hide and the flags
    (these are off unless the step sets them). g = 2D helpers (axes, curves), k = 3D helpers (everything built is disposed
-   before the next build). */
+   before the next build).
+   Tapping: k.tap(object, fn) in build and g.tap(svgElement, fn, name) in draw make things clickable; fn(st) changes the state.
+   Nothing reacts while st.hide is set or 'tap' is in locked. mode.hint: own text under the 3D view. */
 import { THREE, createBench } from '../../../shared/bench3d.js';
 import { wrap3d, svgKit } from './wrap3d.js';
 const { I18N, el } = window.CC;
@@ -23,7 +25,7 @@ export const sg = (x, d = 0) => { const r = rnd(x, d); return (r < 0 ? '−' : '
 export const nz = (x, d = 2) => { const r = rnd(x, d); let k = 0; while (k < d && Math.abs(r * 10 ** k - Math.round(r * 10 ** k)) > 1e-7) k++; return sg(r, k); };
 export const fill = (s, o) => T(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 
-function kit2d(svg) {
+function kit2d(svg, onTap) {
   const s = svgKit(svg);
   const line = (x1, y1, x2, y2, style) => s.el('line', { x1, y1, x2, y2, style });
   const path = (pts, style) => pts.length > 1 && s.el('path', { d: 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L'), style: 'fill:none;' + style });
@@ -55,7 +57,8 @@ function kit2d(svg) {
       txt(x, y, t2, color, size = 9, anchor = 'start', ox = 5, oy = -4) { tx(X(x) + ox, Y(y) + oy, t2, size, anchor, color, 700); }
     };
   }
-  return { s, line, path, poly, tx, dot, rect, axes };
+  const tap = (e, fn, name = '') => { e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); if (name) e.setAttribute('aria-label', name); e.style.cursor = 'pointer'; e.addEventListener('click', () => onTap(fn)); e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onTap(fn); } }); return e; };
+  return { s, line, path, poly, tx, dot, rect, axes, tap };
 }
 
 function makeFlat(mode, defaults, init) {
@@ -66,7 +69,7 @@ function makeFlat(mode, defaults, init) {
   const see = x => { if (!st.seen.includes(x)) st.seen.push(x); };
   function build(stage, controls) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'walk-svg'); svg.setAttribute('viewBox', '0 0 340 180'); stage.append(svg);
-    g = kit2d(svg);
+    g = kit2d(svg, tap);
     for (const k in mode.ctl) {
       const c = mode.ctl[k], set = v => { if (locked(k)) return update(); st[k] = v; if (c.on) c.on(st); update(); }, label = () => T(c.label);
       if (c.t === 'sl') ctl[k] = Controls.slider({ label, min: c.min, max: c.max, step: c.step, value: st[k], format: c.fmt || (v => nz(v)), onChange: v => set(Math.round(Math.round((v - c.min) / c.step) * c.step * 1e6 + c.min * 1e6) / 1e6) });
@@ -86,7 +89,9 @@ function makeFlat(mode, defaults, init) {
     svg.innerHTML = ''; mode.draw(st, g);
     if (api) api.changed();
   }
+  function tap(fn) { if (st.hide || locked('tap')) return; fn(st); update(); }
   return {
+    tap,
     get state() { return st; },
     get svg() { return svg; },
     mount(stage, controls, a) { build(stage, controls); update(); api = a; },
@@ -102,11 +107,11 @@ function makeFlat(mode, defaults, init) {
   };
 }
 
-function kit3d(bench, dyn) {
+function kit3d(bench, dyn, onTap) {
   const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.55 }, o));
   const glass = (color, opacity = 0.35) => new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 0.25, depthWrite: false, side: THREE.DoubleSide });
   const add = (geo, m, x, y, z, shadow = true) => { const o = new THREE.Mesh(geo, m.isMaterial ? m : mat(m)); o.position.set(x, y, z); o.castShadow = shadow && !(o.material.transparent); o.receiveShadow = true; dyn.add(o); return o; };
-  const labels = [];
+  const labels = [], taps = [];
   let used = 0;
   const k = {
     dyn, mat, glass, add,
@@ -123,7 +128,8 @@ function kit3d(bench, dyn) {
       return add(new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false }), m, 0, 0, z0);
     },
     label(pos, text) { if (!labels[used]) labels[used] = bench.label(V(0, 0, 0), { offset: V(0, 0.035, 0) }); const l = labels[used++]; l.retarget(pos); l.text = text; l.show(true); return l; },
-    begin() { while (dyn.children.length) { const o = dyn.children.pop(); o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && !Array.isArray(c.material)) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); } }); } used = 0; },
+    tap(obj, fn) { taps.push(obj); bench.pickable(obj, () => onTap(fn)); return obj; },
+    begin() { taps.splice(0).forEach(o => bench.unpick(o)); while (dyn.children.length) { const o = dyn.children.pop(); o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && !Array.isArray(c.material)) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); } }); } used = 0; },
     end() { labels.forEach((l, i) => { if (i >= used) l.show(false); }); }
   };
   return k;
@@ -135,7 +141,7 @@ export function makeSim(modes, defaults = {}) {
     const createView = (container, flat) => {
       const bench = createBench(container, { cameraPos: mode.cam[0], target: mode.cam[1], fov: 36, minDistance: 0.5, maxDistance: 7, maxPolar: 1.52, designAspect: 1.6 });
       const dyn = new THREE.Group(); bench.scene.add(dyn);
-      const k = kit3d(bench, dyn); let last = '', refs = null;
+      const k = kit3d(bench, dyn, flat.tap); let last = '', refs = null;
       if (mode.frame) bench.onFrame(dt => { if (refs) mode.frame(flat.state, dt, refs, flat.svg); });
       return { bench, sync() {
         const st = flat.state, now = JSON.stringify([Object.keys(st).filter(x => x !== 'seen' && x !== 'locked').map(x => st[x]), I18N.lang]);
@@ -143,6 +149,6 @@ export function makeSim(modes, defaults = {}) {
         k.begin(); refs = mode.build(st, k) || null; k.end();
       } };
     };
-    return wrap3d(makeFlat(mode, defaults, init), createView, st => (typeof mode.schem === 'function' ? mode.schem(st) : mode.schem), L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'));
+    return wrap3d(makeFlat(mode, defaults, init), createView, st => (typeof mode.schem === 'function' ? mode.schem(st) : mode.schem), mode.hint || L3('Ziehen: drehen · Scrollen: zoomen', '拖动：旋转视角 · 滚轮：缩放', 'Drag: rotate · scroll: zoom'));
   };
 }
