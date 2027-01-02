@@ -46,7 +46,8 @@ window.VSPACE_PATHS = {
       ['Besondere Linien und Thales', '特殊线与泰勒斯定理', 'Special lines and Thales', 'G-B10 G-B16 G-B08', 'G-B17 G-B15'],
       ['Daten und Wahrscheinlichkeit', '数据与概率', 'Data and probability', 'P-B07 P-B01 P-B02', 'P-B08'],
       ['Knobeln: Wege, Spiele, Logik', '解谜：路线、游戏与逻辑', 'Puzzles: walks, games, logic', 'MK-B07 MK-B05', 'MK-B06 MK-B08'],
-      ['Knobeln: Teiler, Primzahlen, Fibonacci', '解谜：因数、质数与斐波那契', 'Puzzles: divisors, primes, Fibonacci', 'MK-B09 MK-B10', 'MK-B11 MK-B13']
+      ['Knobeln: Teiler, Primzahlen, Fibonacci', '解谜：因数、质数与斐波那契', 'Puzzles: divisors, primes, Fibonacci', 'MK-B09 MK-B10', 'MK-B11 MK-B13'],
+      ['Knobeln: geschickt zählen', '解谜：巧妙计数', 'Puzzles: counting cleverly', 'MK-B24 MK-B25', 'MK-B23']
     ],
     chemie: [
       ['Stoffe und Teilchen', '物质与粒子', 'Substances and particles', 'T-B01 T-B06 T-B02 T-B10', 'T-B04 T-B09 T-B07 T-B05 T-B08 T-B11'],
@@ -94,7 +95,8 @@ window.VSPACE_PATHS = {
       ['Mehrstufiger Zufall', '多步随机试验', 'Multi-stage chance', 'P-B03 P-B04', 'P-B05 P-B06'],
       ['Beweisen: möglich oder unmöglich?', '证明：可能还是不可能？', 'Proving: possible or impossible?', 'MK-B01 MK-B02', 'MK-B03 MK-B04 MK-B20'],
       ['Rechnen mit Resten', '用余数计算', 'Calculating with remainders', 'MK-B12', 'MK-B14'],
-      ['Geometrie beweisen: Winkel, Flächen, Falten', '几何证明：角、面积与折纸', 'Proving geometry: angles, areas, folding', 'MK-B15 MK-B17', 'MK-B16 MK-B19']
+      ['Geometrie beweisen: Winkel, Flächen, Falten', '几何证明：角、面积与折纸', 'Proving geometry: angles, areas, folding', 'MK-B15 MK-B17', 'MK-B16 MK-B19'],
+      ['Netze beweisen: Party und Leitungen', '网络中的证明：聚会与管线', 'Proving with networks: party and pipes', 'MK-B21 MK-B22', '']
     ],
     chemie: [
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
@@ -158,7 +160,8 @@ window.VSPACE_PATHS = {
       ['Bedingte Wahrscheinlichkeit', '条件概率', 'Conditional probability', 'P-C01 P-C02', 'P-C03 P-C05 P-C07 P-C04'],
       ['Daten auswerten', '分析数据', 'Analysing data', 'P-C06 P-C08', 'P-C09'],
       ['Zahlen im Wettbewerb: Euklid und die Krüge', '竞赛中的数：辗转相除与倒水', 'Numbers in competitions: Euclid and the jugs', 'MK-C01', 'MK-C02'],
-      ['Kürzeste Wege, Ansichten, falsche Muster', '最短路线、视图与骗人的规律', 'Shortest ways, views, false patterns', 'MK-B18 MK-C04', 'MK-C03']
+      ['Kürzeste Wege, Ansichten, falsche Muster', '最短路线、视图与骗人的规律', 'Shortest ways, views, false patterns', 'MK-B18 MK-C04', 'MK-C03'],
+      ['Doppelt zählen und wiegen', '算两次与称量', 'Counting twice and weighing', 'MK-C05 MK-C06', 'MK-C07']
     ],
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],

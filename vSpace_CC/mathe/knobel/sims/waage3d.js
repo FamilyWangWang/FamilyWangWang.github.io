@@ -1,0 +1,36 @@
+/* Finding the false coin – lesson MK-C06, built on mathe/idee/sims/kit3d.js (ES module).
+   N coins, one is false; art 's' (it is heavier) | 'u' (heavier or lighter, unknown). Tap a coin: table → left pan → right pan → table.
+   The program does not fix the false coin in advance: it always answers so that as many possibilities as it can remain (no lucky wins).
+   keys N, art, W = allowed weighings, lage = '0lr' per coin, kand = possibilities per coin (1 heavier, 2 lighter, 3 both), n = weighings used, erg = '' | 'l' | 'r' | 'g', log
+   seen 'sieg:<N>:<art>:<n>' · 'plan:<N>:<art>:<worst number of possibilities>' (pans set up before the first weighing). Registers window.Sims.waage3d(init). */
+import { T, L3, V, COL, fill, makeSim } from '../../idee/sims/kit3d.js';
+const voll = s => String(s.art === 's' ? 1 : 3).repeat(s.N), neu = s => { s.lage = '0'.repeat(s.N); s.kand = voll(s); s.n = 0; s.erg = ''; s.log = ''; }, zahl = k => [...k].reduce((a, x) => a + (+x & 1) + (+x >> 1 & 1), 0), an = (s, x) => [...s.lage].filter(y => y === x).length;
+export const nach = (s, e) => [...s.kand].map((k, i) => { const p = s.lage[i], h = +k & 1, t = +k & 2; return e === 'g' ? (p === '0' ? k : '0') : p === '0' ? '0' : p === e ? String(h) : String(t); }).join('');
+const faelle = s => ['l', 'r', 'g'].map(e => [e, zahl(nach(s, e))]), bereit = s => !s.erg && an(s, 'l') > 0 && an(s, 'l') === an(s, 'r');
+const tipp = i => s => { if (s.erg) { s.erg = ''; } const x = { 0: 'l', l: 'r', r: '0' }[s.lage[i]]; if (x !== '0' && an(s, x) >= 6) return; s.lage = s.lage.slice(0, i) + x + s.lage.slice(i + 1); };
+const wiegen = s => { if (!bereit(s) || s.n >= s.W) return; const F = faelle(s), m = Math.max(...F.map(x => x[1])), B = F.filter(x => x[1] === m), e = B[(s.n + s.N) % B.length][0]; s.log += (s.log ? ',' : '') + `${an(s, 'l')}${e}${m}`; s.kand = nach(s, e); s.erg = e; s.n++; };
+const fertig = s => zahl(s.kand) === 1;
+const modell = {
+  cam: [V(0.1, 1.5, 2.3), V(0, 0.36, -0.05)], schem: L3('Was ist noch möglich?', '还剩哪些可能？', 'What is still possible?'), hint: L3('Münze antippen: links, rechts, zurück', '点硬币：左盘、右盘、放回', 'Tap a coin: left, right, back'), init: { N: 9, art: 's', W: 2, lage: '0'.repeat(9), kand: '1'.repeat(9), n: 0, erg: '', log: '' }, act: { wiegen, ab: s => { s.lage = '0'.repeat(s.N); s.erg = ''; }, neu }, ready: s => { if (s.lage.length !== s.N || (!s.n && s.kand !== voll(s))) neu(s); }, reset: neu,
+  ctl: { wiegen: { t: 'btn', label: L3('wiegen', '称量', 'weigh') }, ab: { t: 'btn', label: L3('Schalen leeren', '清空秤盘', 'clear the pans') }, neu: { t: 'btn', label: L3('von vorn', '重新开始', 'start again') } },
+  see: s => (s.hide ? [] : [fertig(s) && s.n && `sieg:${s.N}:${s.art}:${s.n}`, !s.n && bereit(s) && `plan:${s.N}:${s.art}:${Math.max(...faelle(s).map(x => x[1]))}`].filter(Boolean)),
+  ro(s) {
+    const k = zahl(s.kand), v = { k, n: s.n, W: s.W, a: an(s, 'l'), b: an(s, 'r') }; if (fertig(s)) { const i = [...s.kand].findIndex(x => x !== '0'); return fill(s.art === 's' ? L3('Gefunden mit {n} Wägungen: Münze {i}!', '称了 {n} 次就找到了：{i} 号！', 'Found with {n} weighings: coin {i}!') : s.kand[i] === '1' ? L3('Gefunden mit {n} Wägungen: Münze {i} ist zu schwer!', '称了 {n} 次就找到了：{i} 号偏重！', 'Found with {n} weighings: coin {i} is too heavy!') : L3('Gefunden mit {n} Wägungen: Münze {i} ist zu leicht!', '称了 {n} 次就找到了：{i} 号偏轻！', 'Found with {n} weighings: coin {i} is too light!'), { n: s.n, i: i + 1 }); }
+    if (s.erg) return T({ l: L3('Die linke Seite ist schwerer. ', '左边较重。', 'The left side is heavier. '), r: L3('Die rechte Seite ist schwerer. ', '右边较重。', 'The right side is heavier. '), g: L3('Gleichgewicht. ', '平衡。', 'Balanced. ') }[s.erg]) + fill(s.n >= s.W ? L3('Keine Wägung mehr übrig, aber noch {k} Möglichkeiten.', '没有称量机会了，但还有 {k} 种可能。', 'No weighing left, but still {k} possibilities.') : L3('Noch {k} Möglichkeiten, {n} von {W} Wägungen benutzt.', '还有 {k} 种可能，{W} 次中已用 {n} 次。', 'Still {k} possibilities, {n} of {W} weighings used.'), v);
+    if (an(s, 'l') !== an(s, 'r')) return fill(L3('Links {a}, rechts {b}: Lege auf beide Seiten gleich viele.', '左 {a} 枚，右 {b} 枚：两边要放一样多。', 'Left {a}, right {b}: put equally many on both sides.'), v); if (!v.a) return fill(L3('{k} Möglichkeiten, {n} von {W} Wägungen benutzt.', '{k} 种可能，{W} 次中已用 {n} 次。', '{k} possibilities, {n} of {W} weighings used.'), v);
+    const F = faelle(s); return fill(L3('Möglichkeiten danach: links schwerer {l}, rechts schwerer {r}, gleich {g}', '称后的可能数：左重 {l}，右重 {r}，平衡 {g}', 'Possibilities afterwards: left heavier {l}, right heavier {r}, balanced {g}'), { l: F[0][1], r: F[1][1], g: F[2][1] });
+  },
+  draw(s, g) {
+    const q = Math.min(50, 310 / Math.min(6, s.N)); for (let i = 0; i < s.N; i++) { const x = 170 + (i % 6 - (Math.min(6, s.N - Math.floor(i / 6) * 6) - 1) / 2) * q, y = 30 + Math.floor(i / 6) * 50, k = s.hide ? '1' : s.kand[i], c = k === '0' ? 'var(--bg)' : k === '3' ? COL.gold : k === '2' ? COL.blue : COL.red, o = g.dot(x, y, c, 17); o.style.cssText += `;stroke:${k === '0' ? 'var(--line)' : c};stroke-width:1.5`; if (!s.hide) g.tap(o, tipp(i), String(i + 1)); g.tx(x, y + 5, i + 1, 13, 'middle', k === '0' ? 'var(--muted)' : '#fff', 700).style.pointerEvents = 'none'; }
+    const y = s.N > 6 ? 122 : 84; if (s.art === 'u') [[COL.gold, L3('schwer oder leicht', '偏重或偏轻', 'heavy or light')], [COL.red, L3('schwer?', '偏重？', 'heavy?')], [COL.blue, L3('leicht?', '偏轻？', 'light?')]].forEach(([c, l], i) => { const x = [14, 150, 240][i]; g.dot(x, y, c, 5); g.tx(x + 9, y + 4, T(l), 11, 'start', 'var(--text)', 600); });
+    if (s.log) s.log.split(',').forEach((l, i) => { const a = l.match(/\d+/)[0], m = l.match(/\d+$/)[0], e = l[a.length]; g.tx(170, y + 20 + i * 15, `${i + 1}.  ${a} : ${a}   ${T({ l: L3('links schwerer', '左重', 'left heavier'), r: L3('rechts schwerer', '右重', 'right heavier'), g: L3('gleich', '平衡', 'balanced') }[e])}   → ${m}`, 11, 'middle', 'var(--text)', 600); });
+  },
+  build(s, k) {
+    k.box(2.5, 0.05, 1.5, 0xb98a5a, 0, 0, 0); const d = s.erg === 'l' ? 0.1 : s.erg === 'r' ? -0.1 : 0, z = -0.28, H = 0.82, mu = (i, x, y, zz) => { const c = s.hide || s.kand[i] !== '0' ? 0xe0b040 : 0x9aa0a6, o = k.cyl(0.082, 0.028, c, x, y, zz, 28); o.material.metalness = 0.35; if (!s.hide) k.tap(o, tipp(i)); const t = k.text(i + 1, x, y + 0.016, zz, 0.1, { color: '#2b2b2b' }); if (!s.hide) k.tap(t, tipp(i)); };
+    k.cyl(0.16, 0.04, 0x3b4046, 0, 0.045, z); k.cyl(0.02, H, 0x6b7178, 0, H / 2 + 0.03, z); k.ball(0.035, 0xe0b040, 0, H + 0.04, z); const L = V(-0.66, H + 0.02 - d, z), R = V(0.66, H + 0.02 + d, z); k.rod(L, R, 0.015, 0x6b7178);
+    [[L, 'l', -1], [R, 'r', 1]].forEach(([p, c]) => { const y = p.y - 0.48; [[-0.24, 0.1], [0.24, 0.1], [0, -0.22]].forEach(([a, b]) => k.rod(p, V(p.x + a, y, z + b), 0.004, 0x3b4046)); k.cyl(0.3, 0.02, 0xc9ced3, p.x, y, z, 36); let j = 0; [...s.lage].forEach((x, i) => { if (x === c) { mu(i, p.x + (j % 3 - 1) * 0.18, y + 0.026, z + (Math.floor(j / 3) - 0.5) * 0.19); j++; } }); });
+    for (let i = 0; i < s.N; i++) if (s.lage[i] === '0') mu(i, (i % 6 - (Math.min(6, s.N - Math.floor(i / 6) * 6) - 1) / 2) * 0.24, 0.042, 0.3 + Math.floor(i / 6) * 0.24); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.waage3d = makeSim({ modell });
