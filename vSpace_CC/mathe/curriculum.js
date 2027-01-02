@@ -312,6 +312,9 @@
         ['B34', 'Eine Ziffer rutscht hinein', '插进一个数字', 'A digit slips in', { status: 'ready', deep: true, pre: ['I-B04'] }],
         ['B35', 'Drei Ziffern, sechs Zahlen und die 222', '三个数字、六个数和 222', 'Three digits, six numbers and the 222', { status: 'ready', deep: true }],
         ['B36', 'Wie viele Zahlen gibt es? Stelle für Stelle', '这样的数有几个？一位一位地数', 'How many numbers are there? Place by place', { status: 'ready', deep: true }],
+        ['B37', 'Wie viele Dreiecke mit ganzen Seiten?', '边长是整数的三角形有几个？', 'How many triangles with whole-number sides?', { status: 'ready', deep: true, pre: ['G-B07'] }],
+        ['B38', 'Parallele und Winkelhalbierende', '平行线加角平分线', 'Parallel and angle bisector', { status: 'ready', deep: true, pre: ['G-B09'] }],
+        ['B39', 'Die Mitte der Hypotenuse', '斜边的中点', 'The midpoint of the hypotenuse', { status: 'ready', deep: true, pre: ['G-B08'] }],
         ['C01', 'Die größte Fliese: Euklids Verfahren', '最大的瓷砖：辗转相除法', 'The largest tile: Euclid’s method', { status: 'ready', deep: true, pre: ['MK-B10'] }],
         ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }],
         ['C03', 'Mit wie wenigen Würfeln geht es?', '最少要几个方块？', 'How few cubes are enough?', { status: 'ready', deep: true, pre: ['MK-B20'] }],
@@ -331,7 +334,12 @@
         ['C17', 'Eine Ecke ergänzen: aus Summen wird ein Produkt', '补一个角：把和变成乘积', 'Adding a corner: sums become a product', { status: 'ready', deep: true, pre: ['I-B01'] }],
         ['C18', 'Die Quersumme als Maßstab', '数字和当尺子', 'The digit sum as a ruler', { status: 'ready', deep: true, pre: ['MK-B11'] }],
         ['C19', 'Der Unterschied zweier Quadrate', '两个平方数的差', 'The difference of two squares', { status: 'ready', deep: true, pre: ['I-B01'] }],
-        ['C20', 'Wie viele Nullen hat 30!?', '30! 末尾有几个零？', 'How many zeros does 30! have?', { status: 'ready', deep: true, pre: ['MK-B10'] }]
+        ['C20', 'Wie viele Nullen hat 30!?', '30! 末尾有几个零？', 'How many zeros does 30! have?', { status: 'ready', deep: true, pre: ['MK-B10'] }],
+        ['C21', 'Eine Vierteldrehung löst die Aufgabe', '转 90 度就解出来', 'A quarter turn solves the problem', { status: 'ready', deep: true, pre: ['G-C13'] }],
+        ['C22', 'Zwei Tangenten, gleich lang', '两条切线一样长', 'Two tangents, equally long', { status: 'ready', deep: true, pre: ['G-B16'] }],
+        ['C23', 'Zwei Kreise berühren sich', '两个圆碰在一起', 'Two circles touch', { status: 'ready', deep: true, pre: ['G-B08', 'MK-C22'] }],
+        ['C24', 'Das gefaltete Rechteck', '折过去的长方形', 'The folded rectangle', { status: 'ready', deep: true, pre: ['G-C13'] }],
+        ['C25', 'Neun Punkte auf einem Kreis', '九点圆', 'Nine points on one circle', { status: 'ready', deep: true, pre: ['G-B17', 'MK-B26'] }]
       ]
     }
   ]

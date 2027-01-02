@@ -98,9 +98,9 @@ window.VSPACE_PATHS = {
       ['Rechnen mit Resten', '用余数计算', 'Calculating with remainders', 'MK-B12', 'MK-B14'],
       ['Geometrie beweisen: Winkel, Flächen, Falten', '几何证明：角、面积与折纸', 'Proving geometry: angles, areas, folding', 'MK-B15 MK-B17', 'MK-B16 MK-B19'],
       ['Netze beweisen: Party und Leitungen', '网络中的证明：聚会与管线', 'Proving with networks: party and pipes', 'MK-B21 MK-B22', ''],
-      ['Geometrie beweisen: Hilfslinien und Verhältnisse', '几何证明：辅助线与比例', 'Proving geometry: extra lines and ratios', 'MK-B26 MK-B27', 'MK-B28'],
+      ['Geometrie beweisen: Hilfslinien und Verhältnisse', '几何证明：辅助线与比例', 'Proving geometry: extra lines and ratios', 'MK-B26 MK-B27', 'MK-B28 MK-B38 MK-B39'],
       ['Beweisideen: unendlich viele, das Extreme, das Feste', '证明思想：无穷、极端与不变', 'Proof ideas: infinitely many, the extreme, the fixed', 'MK-B29 MK-B30', 'MK-B31 MK-B32'],
-      ['Gleichungen mit ganzen Zahlen', '整数方程', 'Equations with whole numbers', 'MK-B33 MK-B34', '']
+      ['Gleichungen mit ganzen Zahlen', '整数方程', 'Equations with whole numbers', 'MK-B33 MK-B34', 'MK-B37']
     ],
     chemie: [
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
@@ -166,7 +166,7 @@ window.VSPACE_PATHS = {
       ['Zahlen im Wettbewerb: Euklid und die Krüge', '竞赛中的数：辗转相除与倒水', 'Numbers in competitions: Euclid and the jugs', 'MK-C01', 'MK-C02'],
       ['Kürzeste Wege, Ansichten, falsche Muster', '最短路线、视图与骗人的规律', 'Shortest ways, views, false patterns', 'MK-B18 MK-C04', 'MK-C03'],
       ['Doppelt zählen und wiegen', '算两次与称量', 'Counting twice and weighing', 'MK-C05 MK-C06', 'MK-C07'],
-      ['Geometrie im Wettbewerb: Wege, Winkel, Kreise', '竞赛几何：路线、角与圆', 'Competition geometry: ways, angles, circles', 'MK-C08 MK-C10', 'MK-C09 MK-C11'],
+      ['Geometrie im Wettbewerb: Wege, Winkel, Kreise', '竞赛几何：路线、角与圆', 'Competition geometry: ways, angles, circles', 'MK-C08 MK-C10', 'MK-C09 MK-C11 MK-C22 MK-C23 MK-C21 MK-C24 MK-C25'],
       ['Zahlen im Wettbewerb: Tripel, Reste, Mittelwerte', '竞赛中的数：勾股数、余数与平均数', 'Numbers in competitions: triples, remainders, means', 'MK-C14 MK-C15', 'MK-C13 MK-C16'],
       ['Zahlen im Wettbewerb: zerlegen und eingrenzen', '竞赛中的数：分解与缩小范围', 'Numbers in competitions: factors and bounds', 'MK-C17 MK-C19', 'MK-C18 MK-C20']
     ],

@@ -1,0 +1,26 @@
+/* A folded rectangle – lesson MK-C24, built on kit3d.js and geo3d.js (ES module). Rectangle A B C D with AB = a (long), BC = b.
+   teil 'diagonal': the corner B is folded over along the diagonal AC; teil 'ecke': folded so that C comes to lie on A (crease = perpendicular bisector of AC)
+   f = fold angle 0 … 180°. seen 'o:<a>:<b>' (diagonal, folded flat) · 'c:<a>:<b>' (ecke, folded flat). x = (a² + b²) / (2a). Registers window.Sims.faltrecht3d(init). */
+import { T, L3, V, COL, THREE, fill, nz, makeSim } from '../../idee/sims/kit3d.js';
+import { brett, blatt, mitte, fuss, plus, minus } from './geo3d.js';
+const D = s => s.teil === 'diagonal', teilX = s => (s.a * s.a + s.b * s.b) / (2 * s.a);
+const spiegel = (p, a, b) => { const f = fuss(p, a, b); return plus(f, minus(f, p)); };
+function figur(s) { const A = [0, 0], B = [s.a, 0], C = [s.a, s.b], E = [0, s.b], x = teilX(s);
+  if (D(s)) return { A, B, C, E, K1: A, K2: C, fest: [A, C, E], klapp: [A, B, C], B2: spiegel(B, A, C), S: [s.a - x, s.b], gemeinsam: [A, C, [s.a - x, s.b]] };
+  const P = [x, 0], Q = [s.a - x, s.b]; return { A, B, C, E, K1: P, K2: Q, fest: [A, P, Q, E], klapp: [P, B, C, Q], B2: spiegel(B, P, Q), S: P, gemeinsam: [A, P, Q], Q }; }
+const modell = {
+  cam: [V(0, 1.75, 1.45), V(0, 0.02, 0)], init: { teil: 'diagonal', a: 8, b: 4, f: 0 }, schem: s => (D(s) ? L3('Falten entlang der Diagonale AC', '沿对角线 AC 折', 'Folding along the diagonal AC') : L3('Falten, bis C auf A liegt', '折到 C 与 A 重合', 'Folding until C lies on A')),
+  ctl: { a: { t: 'sl', min: 5, max: 18, step: 1, label: L3('lange Seite a', '长边 a', 'long side a'), on(s) { s.b = Math.min(s.b, s.a - 1); } }, b: { t: 'sl', min: 2, max: 12, step: 1, label: L3('kurze Seite b', '短边 b', 'short side b'), on(s) { s.a = Math.max(s.a, s.b + 1); } }, f: { t: 'sl', min: 0, max: 180, step: 15, fmt: v => v + '°', label: L3('Faltwinkel', '折叠角', 'fold angle') } },
+  see(s) { if (s.hide || s.f < 180) return []; return [(D(s) ? 'o:' : 'c:') + s.a + ':' + s.b]; },
+  ro(s) { if (s.f < 180) return T(L3('Falte ganz um (180°), dann erscheinen die Maße.', '完全折过去（180°），就会显示尺寸。', 'Fold right over (180°), then the measurements appear.')); const x = teilX(s), o = { x: nz(x, 2), f: nz(x * s.b / 2, 2), k: nz(s.b / s.a * Math.hypot(s.a, s.b), 2) }; return D(s) ? fill(L3('AS = SC = {x}. Doppelt liegt die Fläche {f}', 'AS = SC = {x}。重叠面积 {f}', 'AS = SC = {x}. The overlap has the area {f}'), o) : fill(L3('AP = {x}, Faltlinie PQ = {k}, doppelt liegt die Fläche {f}', 'AP = {x}，折痕 PQ = {k}，重叠面积 {f}', 'AP = {x}, crease PQ = {k}, the overlap has the area {f}'), o); },
+  draw(s, g) { const p = figur(s), flach = s.f === 180 && !s.hide, ys = [0, s.b, flach ? p.B2[1] : 0, flach && !D(s) ? 0 : 0], y0 = Math.min(...ys), y1 = Math.max(...ys), xs = [0, s.a, flach ? p.B2[0] : 0], x0 = Math.min(...xs), x1 = Math.max(...xs), q = Math.min(280 / (x1 - x0), 140 / (y1 - y0)), b = blatt(g, { q, x: (x0 + x1) / 2, y: (y0 + y1) / 2 }); [[p.A, p.B], [p.B, p.C], [p.C, p.E], [p.E, p.A]].forEach(x => b.stab(...x, 'var(--muted)', 1, '4 3')); b.platte(p.fest, COL.grey, 0.3); if (flach) { const kl = D(s) ? [p.A, p.B2, p.C] : [p.K1, p.B2, p.A, p.Q]; b.platte(kl, COL.gold, 0.45); b.platte(p.gemeinsam, COL.red, 0.45); b.name(D(s) ? mitte(p.S, p.C) : mitte(p.A, p.S), nz(teilX(s), 2), 0, D(s) ? -5 : 13, COL.red); if (D(s)) b.name(p.S, 'S', -6, -4); else { b.name(p.S, 'P', 3, 12); b.name(p.Q, 'Q', 0, -4); } } else b.platte(p.klapp, COL.gold, 0.45); b.stab(p.K1, p.K2, COL.red, 2, '5 3'); b.name(p.A, D(s) || !flach ? 'A' : 'A = C', -6, 11); if (!flach) b.name(p.B, 'B', 8, 9); b.name(p.C, 'C', 8, -1); b.name(p.E, 'D', -7, -2); if (s.hide) g.tx(315, 92, '?', 22, 'middle', COL.red, 700); },
+  build(s, k) {
+    const p = figur(s), q = Math.min(1.7 / s.a, 0.9 / s.b), b = brett(k, { q, x: s.a / 2, y: s.b / 2, d: 1.6 }), h = 0.012, flach = s.f === 180; b.platte(p.fest, 0xf2eee2, 1, 0.004);
+    /* folding part: thin two-coloured plate turning about the crease */ const K = b.P(p.K1, h), R = b.P(p.K2, h).sub(K).normalize(), grp = new THREE.Group(), pts = p.klapp.map(x => b.P(x, h).sub(K)), geo = new THREE.BufferGeometry(), fl = []; for (let i = 1; i < pts.length - 1; i++) [pts[0], pts[i], pts[i + 1]].forEach(v => fl.push(v.x, v.y, v.z)); geo.setAttribute('position', new THREE.Float32BufferAttribute(fl, 3)); geo.computeVertexNormals();
+    const o = k.add(geo, new THREE.MeshStandardMaterial({ color: 0xe0b040, side: THREE.DoubleSide, roughness: 0.6, transparent: flach, opacity: flach ? 0.72 : 1 }), 0, 0, 0); o.position.copy(K); o.quaternion.setFromAxisAngle(R, -s.f * 0.995 * Math.PI / 180); if (flach) o.position.y += 0.004;
+    b.stab(p.K1, p.K2, 0xc44832, 0.008, h); if (flach && !s.hide) { const S = p.S; b.platte(p.gemeinsam, 0xc44832, 0.55, 0.02); b.stab(p.A, S, 0x2f6fae, 0.012, 0.035); b.stab(D(s) ? p.C : p.Q, S, D(s) ? 0x2f6fae : 0xc44832, 0.012, 0.035); b.name(S, D(s) ? 'S' : 'P'); if (!D(s)) b.name(p.Q, 'Q'); b.name(mitte(p.A, S), nz(teilX(s), 2), 0.05); }
+    b.name(p.A, 'A'); b.name(p.E, 'D'); if (D(s)) b.name(p.C, 'C'); if (s.f < 30) { b.name(p.B, 'B'); if (!D(s)) b.name(p.C, 'C'); } b.name([s.a / 2, -0.07 / q], s.a, 0.02); b.name([-0.09 / q, s.b / 2], s.b, 0.02); if (s.hide) k.label(V(0, 0.2, 0), '?'); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.faltrecht3d = makeSim({ modell });
