@@ -326,5 +326,7 @@ ul.tour-line { margin-top: 0; }
 .w-sol { margin-top: 18px; padding: 4px 20px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .w-sol .w-o > span:nth-child(2) { flex: 1; min-width: 0; } .w-p { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
 .w-open .w-score { margin-top: 34px; } .w-sol .w-know { margin: 12px 0 4px; }
+.w-lines { margin: 18px 0 0; padding-left: 26px; display: grid; gap: 6px; font-size: 17px; line-height: 1.5; } .w-lines p { margin: 0; padding: 8px 12px; } .w-lines .w-o { font-size: 17px; align-items: flex-start; } .w-lines .w-o input { margin-top: 3px; } .w-lines .is-bad p { border-left: 4px solid var(--bad); background: var(--surface); }
+.w-hand a.btn { text-decoration: none; } .w-claim { font-size: 18px; line-height: 1.5; } .w-sol h2 { margin: 14px 0 4px; } .w-sol p { font-size: 16.5px; line-height: 1.55; }
 @media (max-width: 560px) { .w-sol { padding: 4px 12px 10px; } }
 @media print { .w-open .w-help, .w-open .w-intro, .w-open .w-score, .w-open .w-again, .w-open .w-rules { display: none; } .w-task { break-inside: avoid; } }
