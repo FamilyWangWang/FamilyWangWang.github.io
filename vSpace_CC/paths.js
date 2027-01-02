@@ -83,7 +83,7 @@ window.VSPACE_PATHS = {
     physik: [
       ['Strom, Spannung, Widerstand', '电流、电压与电阻', 'Current, voltage, resistance', 'E-B04 E-B05 E-B06 E-B10', 'E-B14 E-B13 E-B15 E-B12 E-B09'],
       ['Kraft, Masse, Dichte', '力、质量与密度', 'Force, mass, density', 'M-B16 M-B01 M-B02 M-B03 M-B04 M-B08', 'M-B20'],
-      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B19 M-B15 M-B13 M-B11'],
+      ['Einfache Maschinen', '简单机械', 'Simple machines', 'M-B05 M-B06 M-B07 M-B12', 'M-B19 M-B15 M-B13 M-B21 M-B11'],
       ['Druck', '压强', 'Pressure', 'M-B09 M-B10', 'M-B14'],
       ['Teilchen und Wärme', '粒子与热', 'Particles and heat', 'W-B01 W-B02 W-B03 W-B04 W-B06', 'W-B05 M-B17 W-B07'],
       ['Messfehler und Diagramme', '测量误差与图表', 'Errors and diagrams', 'EX-B03 EX-B04']
@@ -146,10 +146,10 @@ window.VSPACE_PATHS = {
   9: {
     physik: [
       ['Leistung und Schaltungen', '电功率与电路', 'Power and circuits', 'E-C01 E-C02', 'E-C18 E-C19 E-C20 E-C21 E-C22 E-C23 E-C14 E-C15 E-C11 E-C12 E-C13 E-C09'],
-      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C31 M-C39 M-C38 M-C24 M-B18'],
-      ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C28 M-C04', 'M-C19 M-C32 M-C17 M-C12 M-C21 M-C40 M-C14'],
-      ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C23 M-C25 M-C37 M-C13 M-C15'],
-      ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27 M-C33 M-C34 M-C35 M-C36'],
+      ['Bewegungen', '运动', 'Motion', 'M-C01 M-C02 M-C03 M-C11', 'M-C22 M-C41 M-C42 M-C31 M-C39 M-C38 M-C24 M-B18'],
+      ['Kraft und Bewegung', '力与运动', 'Force and motion', 'M-C09 M-C28 M-C04', 'M-C19 M-C32 M-C17 M-C12 M-C43 M-C46 M-C21 M-C40 M-C14'],
+      ['Arbeit und Energie', '功与能量', 'Work and energy', 'M-C05 M-C06', 'M-C20 M-C44 M-C45 M-C23 M-C25 M-C37 M-C13 M-C15'],
+      ['Druck und Auftrieb', '压强与浮力', 'Pressure and buoyancy', 'M-C08 M-C07 M-C10', 'M-C26 M-C16 M-C27 M-C33 M-C34 M-C35 M-C36 M-C47'],
       ['Linsen und Geräte', '透镜与光学仪器', 'Lenses and instruments', 'O-C01 O-C02', 'O-C03 O-C04 O-C09 O-C10 O-C05 O-C06 O-C07 O-C08'],
       ['Jahreszeiten und Sternhimmel', '四季与星空', 'Seasons and the night sky', 'U-C01 U-C02', 'U-C03 U-C05 U-C04'],
       ['Sterne und Milchstraße', '恒星与银河', 'Stars and the Milky Way', 'U-C08 U-C07', 'U-C06 U-C09'],
