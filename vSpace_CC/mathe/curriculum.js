@@ -301,13 +301,21 @@
         ['B23', 'Das Turnier: Eine Kette findet sich immer', '循环赛：总能排成一条链', 'The tournament: there is always a chain', { status: 'ready', deep: true }],
         ['B24', 'Doppelt gezählt? Ein- und Ausschalten', '数重了吗？容斥原理', 'Counted twice? Inclusion and exclusion', { status: 'ready', deep: true }],
         ['B25', 'Bonbons verteilen mit zwei Trennstäben', '分糖果：隔板法', 'Sharing sweets with two dividers', { status: 'ready', deep: true }],
+        ['B26', 'Die Mitten eines Vierecks', '四边形各边的中点', 'The midpoints of a quadrilateral', { status: 'ready', deep: true, pre: ['G-B13'] }],
+        ['B27', 'Flächen vergleichen ohne zu messen', '不用测量比较面积', 'Comparing areas without measuring', { status: 'ready', deep: true, pre: ['G-B14'] }],
+        ['B28', 'Zerschneiden und neu legen', '剪开再拼', 'Cutting and relaying', { status: 'ready', deep: true, pre: ['G-B14'] }],
         ['C01', 'Die größte Fliese: Euklids Verfahren', '最大的瓷砖：辗转相除法', 'The largest tile: Euclid’s method', { status: 'ready', deep: true, pre: ['MK-B10'] }],
         ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }],
         ['C03', 'Mit wie wenigen Würfeln geht es?', '最少要几个方块？', 'How few cubes are enough?', { status: 'ready', deep: true, pre: ['MK-B20'] }],
         ['C04', '1, 2, 4, 8, 16, … 31: Muster, die trügen', '1、2、4、8、16、……31：骗人的规律', '1, 2, 4, 8, 16, … 31: patterns that deceive', { status: 'ready', deep: true, pre: ['MK-B17'] }],
         ['C05', 'Zweimal zählen, einmal staunen', '同一样东西数两遍', 'Count twice, be surprised once', { status: 'ready', deep: true }],
         ['C06', 'Die falsche Münze', '找出假硬币', 'The false coin', { status: 'ready', deep: true, pre: ['MK-B01'] }],
-        ['C07', 'Muster im pascalschen Dreieck', '帕斯卡三角形里的图案', 'Patterns in Pascal’s triangle', { status: 'ready', deep: true, pre: ['MK-B02'] }]
+        ['C07', 'Muster im pascalschen Dreieck', '帕斯卡三角形里的图案', 'Patterns in Pascal’s triangle', { status: 'ready', deep: true, pre: ['MK-B02'] }],
+        ['C08', 'Der beste Treffpunkt für drei Dörfer', '三个村庄的最佳集合点', 'The best meeting point for three villages', { status: 'ready', deep: true, pre: ['MK-B18'] }],
+        ['C09', 'Vier Punkte auf einem Kreis', '圆上的四个点', 'Four points on a circle', { status: 'ready', deep: true, pre: ['G-B15'] }],
+        ['C10', 'Die Winkelhalbierende teilt gerecht', '角平分线怎样分对边', 'The angle bisector divides fairly', { status: 'ready', deep: true, pre: ['MK-B27'] }],
+        ['C11', 'Sehnen durch einen Punkt', '过一点的弦', 'Chords through a point', { status: 'ready', deep: true, pre: ['MK-C09'] }],
+        ['C12', 'Ein Tetraeder im Würfel', '正方体里的正四面体', 'A tetrahedron in the cube', { status: 'ready', deep: true, pre: ['G-C02'] }]
       ]
     }
   ]

@@ -96,7 +96,8 @@ window.VSPACE_PATHS = {
       ['Beweisen: möglich oder unmöglich?', '证明：可能还是不可能？', 'Proving: possible or impossible?', 'MK-B01 MK-B02', 'MK-B03 MK-B04 MK-B20'],
       ['Rechnen mit Resten', '用余数计算', 'Calculating with remainders', 'MK-B12', 'MK-B14'],
       ['Geometrie beweisen: Winkel, Flächen, Falten', '几何证明：角、面积与折纸', 'Proving geometry: angles, areas, folding', 'MK-B15 MK-B17', 'MK-B16 MK-B19'],
-      ['Netze beweisen: Party und Leitungen', '网络中的证明：聚会与管线', 'Proving with networks: party and pipes', 'MK-B21 MK-B22', '']
+      ['Netze beweisen: Party und Leitungen', '网络中的证明：聚会与管线', 'Proving with networks: party and pipes', 'MK-B21 MK-B22', ''],
+      ['Geometrie beweisen: Hilfslinien und Verhältnisse', '几何证明：辅助线与比例', 'Proving geometry: extra lines and ratios', 'MK-B26 MK-B27', 'MK-B28']
     ],
     chemie: [
       ['Massen und Reaktionsgleichungen', '质量与化学方程式', 'Masses and equations', 'R-B02 R-B05 R-B06 R-B03', 'R-B07 R-B08'],
@@ -161,7 +162,8 @@ window.VSPACE_PATHS = {
       ['Daten auswerten', '分析数据', 'Analysing data', 'P-C06 P-C08', 'P-C09'],
       ['Zahlen im Wettbewerb: Euklid und die Krüge', '竞赛中的数：辗转相除与倒水', 'Numbers in competitions: Euclid and the jugs', 'MK-C01', 'MK-C02'],
       ['Kürzeste Wege, Ansichten, falsche Muster', '最短路线、视图与骗人的规律', 'Shortest ways, views, false patterns', 'MK-B18 MK-C04', 'MK-C03'],
-      ['Doppelt zählen und wiegen', '算两次与称量', 'Counting twice and weighing', 'MK-C05 MK-C06', 'MK-C07']
+      ['Doppelt zählen und wiegen', '算两次与称量', 'Counting twice and weighing', 'MK-C05 MK-C06', 'MK-C07'],
+      ['Geometrie im Wettbewerb: Wege, Winkel, Kreise', '竞赛几何：路线、角与圆', 'Competition geometry: ways, angles, circles', 'MK-C08 MK-C10', 'MK-C09 MK-C11']
     ],
     chemie: [
       ['Salze und Elementfamilien', '盐与元素家族', 'Salts and element families', 'B-C06 B-C07 B-C01 B-C08', 'B-C09 T-C02'],
@@ -224,7 +226,7 @@ window.VSPACE_PATHS = {
       ['Trigonometrie', '三角学', 'Trigonometry', 'G-C14 G-C17 G-C25 G-C22 F-C01', 'F-C03'],
       ['Exponentielles Wachstum', '指数增长', 'Exponential growth', 'F-C04 F-C07 F-C11 I-C13', 'I-C14'],
       ['Potenzfunktionen und Hyperbeln', '幂函数与双曲线', 'Power functions and hyperbolas', 'F-C10 F-C12'],
-      ['Pyramide, Kegel, Kugel', '棱锥、圆锥与球', 'Pyramid, cone, sphere', 'G-C02 G-C21 G-C15 G-C03', 'G-C11 G-C16 G-C07 G-C10 G-C08 G-C05'],
+      ['Pyramide, Kegel, Kugel', '棱锥、圆锥与球', 'Pyramid, cone, sphere', 'G-C02 G-C21 G-C15 G-C03', 'G-C11 G-C16 G-C07 G-C10 G-C08 G-C05 MK-C12'],
       ['Unendlich und vierdimensional', '无穷与四维', 'Infinite and four-dimensional', 'I-C03', 'I-C06 I-C08 I-C04 I-C05 I-C07 I-C09'],
       ['Koordinaten im Raum', '空间坐标', 'Coordinates in space', 'V-C01']
     ],

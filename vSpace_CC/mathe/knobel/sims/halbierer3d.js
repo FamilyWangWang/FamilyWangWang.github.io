@@ -1,0 +1,24 @@
+/* The angle bisector divides the opposite side – lesson MK-C10, built on mathe/idee/sims/kit3d.js (ES module).
+   keys c = AB, b = AC (2 … 8), w (angle at A, 40° … 140°), f (direction of the ray from A in percent of w; 50 = bisector), lot (perpendiculars from D on AB and AC)
+   D = where the ray meets BC. seen 'h:<c>:<b>:<w>' (f = 50) · 'f:<f>' · 'lot:<f>'. Registers window.Sims.halbierer3d(init). */
+import { T, L3, V, COL, THREE, fill, sg, nz, makeSim } from '../../idee/sims/kit3d.js';
+const R = Math.PI / 180, lage = s => { const g = (180 - s.w) / 2 * R, A = [0, 0], B = [s.c * Math.cos(g + s.w * R), -s.c * Math.sin(g + s.w * R)], C = [s.b * Math.cos(g), -s.b * Math.sin(g)], p = s.f / 100 * s.w * R, t = s.c * Math.sin(p) / (s.c * Math.sin(p) + s.b * Math.sin(s.w * R - p)), D = [0, 1].map(i => B[i] + t * (C[i] - B[i])), a = Math.hypot(B[0] - C[0], B[1] - C[1]), fuss = P => { const l = Math.hypot(...P), q = (D[0] * P[0] + D[1] * P[1]) / l / l; return [P[0] * q, P[1] * q]; }; return { A, B, C, D, BD: a * t, DC: a * (1 - t), F: fuss(B), G: fuss(C), dc: Math.hypot(...D) * Math.sin(p), db: Math.hypot(...D) * Math.sin(s.w * R - p) }; };
+const sl = (min, max, step, label, fmt) => ({ t: 'sl', min, max, step, label, fmt: fmt || (x => nz(x)) });
+const modell = {
+  cam: [V(0.05, 2.0, 1.65), V(0, 0.05, 0)], schem: L3('Das Dreieck von oben', '俯视三角形', 'The triangle from above'), init: { c: 6, b: 3, w: 80, f: 50, lot: false },
+  ctl: { c: sl(2, 8, 1, 'AB'), b: sl(2, 8, 1, 'AC'), w: sl(40, 140, 10, L3('Winkel bei A', 'A 处的角', 'Angle at A'), x => x + '°'), f: sl(10, 90, 5, L3('Strahl: Anteil des Winkels', '射线占角的比例', 'Ray: share of the angle'), x => x + ' %'), lot: { t: 'tog', label: L3('Abstände von D zu den Seiten', 'D 到两边的距离', 'distances from D to the sides') } },
+  see: s => (s.hide ? [] : [s.f === 50 && `h:${s.c}:${s.b}:${s.w}`, 'f:' + s.f, s.lot && 'lot:' + s.f].filter(Boolean)),
+  ro(s) { const o = lage(s), t = fill(L3('BD = {x} · DC = {y} · BD : DC = {q} · AB : AC = {r}', 'BD = {x} · DC = {y} · BD : DC = {q} · AB : AC = {r}', 'BD = {x} · DC = {y} · BD : DC = {q} · AB : AC = {r}'), { x: sg(o.BD, 2), y: sg(o.DC, 2), q: sg(o.BD / o.DC, 2), r: sg(s.c / s.b, 2) }); return s.lot ? t + ' · ' + fill(L3('Abstände {x} und {y}', '距离 {x} 和 {y}', 'distances {x} and {y}'), { x: sg(o.dc, 2), y: sg(o.db, 2) }) : t; },
+  draw(s, g) {
+    const o = lage(s), m = Math.min(300 / (o.C[0] - o.B[0]), 140 / -Math.min(o.B[1], o.C[1]), 30), mx = (o.B[0] + o.C[0]) / 2, X = ([x, y]) => [170 + (x - mx) * m, 20 - y * m]; g.poly([o.A, o.B, o.D].map(X), `fill:${COL.blue};fill-opacity:.25;stroke:none`); g.poly([o.A, o.C, o.D].map(X), `fill:${COL.red};fill-opacity:.25;stroke:none`); g.line(...X(o.A), ...X(o.B), `stroke:${COL.blue};stroke-width:3`); g.line(...X(o.A), ...X(o.C), `stroke:${COL.red};stroke-width:3`); g.line(...X(o.B), ...X(o.D), `stroke:${COL.blue};stroke-width:5`); g.line(...X(o.D), ...X(o.C), `stroke:${COL.red};stroke-width:5`); if (!s.hide) g.line(...X(o.A), ...X(o.D), `stroke:${s.f === 50 ? COL.gold : 'var(--muted)'};stroke-width:2.5`);
+    if (s.lot && !s.hide) { g.line(...X(o.D), ...X(o.F), `stroke:${COL.green};stroke-width:2.2`); g.line(...X(o.D), ...X(o.G), `stroke:${COL.green};stroke-width:2.2`); } [['A', 0, -8], ['B', -10, 8], ['C', 10, 8], ['D', 2, 16]].forEach(([n, x, y]) => { if (n !== 'D' || !s.hide) g.tx(X(o[n])[0] + x, X(o[n])[1] + y, n, 12, 'middle', 'var(--text)', 700); });
+  },
+  build(s, k) {
+    const o = lage(s), m = Math.min(1.7 / (o.C[0] - o.B[0]), 1.15 / -Math.min(o.B[1], o.C[1]), 0.2), mx = (o.B[0] + o.C[0]) / 2, my = Math.min(o.B[1], o.C[1]) / 2, X = ([x, y], h = 0.1) => V((x - mx) * m, h, -(y - my) * m); k.box(2.05, 0.05, 1.5, 0xd9cfbd, 0, 0, 0);
+    [[o.A, o.B, o.D, 0x8fb8e0], [o.A, o.D, o.C, 0xe8a596]].forEach(([p, q, r, c]) => { const sh = new THREE.Shape(); [p, q, r].forEach((e, i) => { const v = X(e); i ? sh.lineTo(v.x, -v.z) : sh.moveTo(v.x, -v.z); }); sh.closePath(); const u = k.add(new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }), s.hide ? 0xc9c2b4 : c, 0, 0.026, 0); u.rotation.x = -Math.PI / 2; });
+    k.rod(X(o.A), X(o.B), 0.016, 0x2f6fae); k.rod(X(o.A), X(o.C), 0.016, 0xc44832); k.rod(X(o.B), X(o.D), 0.022, 0x2f6fae); k.rod(X(o.D), X(o.C), 0.022, 0xc44832); ['A', 'B', 'C'].forEach(n => { k.ball(0.032, 0xf4f1ea, ...X(o[n]).toArray()); k.label(X(o[n], 0.12), n); });
+    if (!s.hide) { k.rod(X(o.A), X(o.D), 0.013, s.f === 50 ? 0xe0a030 : 0x8a8f94); k.ball(0.032, 0xe0a030, ...X(o.D).toArray()); k.label(X(o.D, 0.12), 'D'); if (s.lot) { k.rod(X(o.D, 0.115), X(o.F, 0.115), 0.011, 0x2e8a6e); k.rod(X(o.D, 0.115), X(o.G, 0.115), 0.011, 0x2e8a6e); } } else { k.rod(X(o.B), X(o.C), 0.024, 0x8a8f94); } return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.halbierer3d = makeSim({ modell });
