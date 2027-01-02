@@ -304,6 +304,10 @@
         ['B26', 'Die Mitten eines Vierecks', '四边形各边的中点', 'The midpoints of a quadrilateral', { status: 'ready', deep: true, pre: ['G-B13'] }],
         ['B27', 'Flächen vergleichen ohne zu messen', '不用测量比较面积', 'Comparing areas without measuring', { status: 'ready', deep: true, pre: ['G-B14'] }],
         ['B28', 'Zerschneiden und neu legen', '剪开再拼', 'Cutting and relaying', { status: 'ready', deep: true, pre: ['G-B14'] }],
+        ['B29', 'Hören die Primzahlen irgendwann auf?', '质数会用完吗？', 'Do the primes ever run out?', { status: 'ready', deep: true, pre: ['MK-B12'] }],
+        ['B30', 'Dominosteine und Winkelsteine: vollständige Induktion', '多米诺与角块：数学归纳法', 'Dominoes and corner pieces: induction', { status: 'ready', deep: true }],
+        ['B31', 'Das kürzeste Rohrnetz: Nimm das Extreme', '最短的管线：抓住极端情形', 'The shortest pipes: take the extreme case', { status: 'ready', deep: true }],
+        ['B32', 'Das Schiebepuzzle: lösbar oder nie?', '滑块拼图：能解开还是永远不能？', 'The sliding puzzle: solvable or never?', { status: 'ready', deep: true }],
         ['C01', 'Die größte Fliese: Euklids Verfahren', '最大的瓷砖：辗转相除法', 'The largest tile: Euclid’s method', { status: 'ready', deep: true, pre: ['MK-B10'] }],
         ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }],
         ['C03', 'Mit wie wenigen Würfeln geht es?', '最少要几个方块？', 'How few cubes are enough?', { status: 'ready', deep: true, pre: ['MK-B20'] }],
@@ -315,7 +319,11 @@
         ['C09', 'Vier Punkte auf einem Kreis', '圆上的四个点', 'Four points on a circle', { status: 'ready', deep: true, pre: ['G-B15'] }],
         ['C10', 'Die Winkelhalbierende teilt gerecht', '角平分线怎样分对边', 'The angle bisector divides fairly', { status: 'ready', deep: true, pre: ['MK-B27'] }],
         ['C11', 'Sehnen durch einen Punkt', '过一点的弦', 'Chords through a point', { status: 'ready', deep: true, pre: ['MK-C09'] }],
-        ['C12', 'Ein Tetraeder im Würfel', '正方体里的正四面体', 'A tetrahedron in the cube', { status: 'ready', deep: true, pre: ['G-C02'] }]
+        ['C12', 'Ein Tetraeder im Würfel', '正方体里的正四面体', 'A tetrahedron in the cube', { status: 'ready', deep: true, pre: ['G-C02'] }],
+        ['C13', 'Pythagoreische Zahlentripel', '勾股数：整数边的直角三角形', 'Pythagorean triples', { status: 'ready', deep: true, pre: ['G-C13'] }],
+        ['C14', 'Zwei Reste zugleich: der chinesische Restsatz', '同时知道两个余数：中国剩余定理', 'Two remainders at once: the Chinese remainder theorem', { status: 'ready', deep: true, pre: ['MK-B12'] }],
+        ['C15', 'Summen aus zwei Quadraten: Was ein Rest verrät', '两个平方数之和：余数透露了什么', 'Sums of two squares: what a remainder reveals', { status: 'ready', deep: true, pre: ['MK-B12'] }],
+        ['C16', 'Die Mittelungleichung: Gleich ist am besten', '均值不等式：相等时最好', 'The mean inequality: equal is best', { status: 'ready', deep: true, pre: ['G-C24'] }]
       ]
     }
   ]
