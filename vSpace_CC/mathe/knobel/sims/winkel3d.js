@@ -1,0 +1,26 @@
+/* Differences of two squares – lesson MK-C19, built on mathe/idee/sims/kit3d.js (ES module).
+   teil 'legen': square a × a without a square b × b in the corner; t = 0 angle, 1 relaid as a rectangle (a − b) × (a + b); wanted ziel (0 = none)
+   teil 'liste': the numbers 1 … bis as towers: number of ways to write them as a² − b² (a > b ≥ 0), grey plate = none
+   seen 'd:<a² − b²>' · 'w:<ziel>:<a>:<b>' · 'neu' (relaid) · 'bis:<bis>'. Registers window.Sims.winkel3d(init). */
+import { T, L3, V, COL, THREE, fill, sg, nz, makeSim } from '../../idee/sims/kit3d.js';
+const L = s => s.teil === 'legen', wege = n => { let c = 0; for (let d = 1; d * d <= n; d++) if (n % d === 0 && (n / d - d) % 2 === 0) c++; return c; };
+const modell = {
+  cam: [V(0.05, 1.95, 1.4), V(0, 0, 0.03)], init: { teil: 'legen', a: 5, b: 2, neu: false, ziel: 0, bis: 12 }, schem: s => (L(s) ? L3('Großes Quadrat ohne kleines Quadrat', '大正方形去掉小正方形', 'Large square without a small square') : L3('Auf wie viele Arten ist die Zahl ein Unterschied zweier Quadrate?', '这个数有几种方法写成两个平方数的差？', 'In how many ways is the number a difference of two squares?')),
+  ctl: { a: { t: 'sl', min: 1, max: 24, step: 1, label: L3('a (großes Quadrat)', 'a（大正方形）', 'a (large square)'), vis: L, on(s) { s.b = Math.min(s.b, s.a - 1); } }, b: { t: 'sl', min: 0, max: 23, step: 1, label: L3('b (kleines Quadrat)', 'b（小正方形）', 'b (small square)'), vis: L, on(s) { s.b = Math.min(s.b, s.a - 1); } }, neu: { t: 'tog', label: L3('Zum Rechteck umlegen', '改拼成长方形', 'Relay as a rectangle'), vis: L }, bis: { t: 'sl', min: 1, max: 40, step: 1, label: L3('Zahlen bis', '数到', 'numbers up to'), vis: s => !L(s) } },
+  see(s) { if (s.hide) return []; if (!L(s)) return ['bis:' + s.bis]; const d = s.a * s.a - s.b * s.b; return ['d:' + d, s.neu && 'neu', d === s.ziel && `w:${d}:${s.a}:${s.b}`].filter(Boolean); },
+  ro(s) { if (!L(s)) { const o = []; for (let n = 1; n <= s.bis; n++) if (!wege(n)) o.push(n); return fill(L3('Keine Differenz zweier Quadrate: {l}', '不能写成平方差的数：{l}', 'Not a difference of two squares: {l}'), { l: o.join(', ') || '–' }); } const d = s.a * s.a - s.b * s.b; return fill(L3('{a}² − {b}² = {d} = {p} · {q}', '{a}² − {b}² = {d} = {p} × {q}', '{a}² − {b}² = {d} = {p} · {q}'), { a: s.a, b: s.b, d, p: s.a - s.b, q: s.a + s.b }) + (s.ziel ? fill(L3(' (gesucht {z}{h})', '（目标 {z}{h}）', ' (wanted {z}{h})'), { z: s.ziel, h: d === s.ziel ? ' ✓' : '' }) : ''); },
+  draw(s, g) {
+    if (!L(s)) { const d = 310 / 40; for (let n = 1; n <= 40; n++) { const w = wege(n), x = 15 + (n - 1) * d; if (n > s.bis || s.hide) { g.rect(x, 146, d - 1.2, 3, 'fill:var(--line)'); continue; } if (w) g.rect(x, 149 - w * 40, d - 1.2, w * 40, 'fill:' + (n % 2 ? COL.blue : COL.green) + ';fill-opacity:.75'); else g.rect(x, 139, d - 1.2, 10, 'fill:' + COL.red); if (n % 2 === 0) g.tx(x + d / 2, 162, n, 7.5, 'middle', n % 4 === 2 ? COL.red : 'var(--muted)', 700); } return; }
+    const { a, b } = s, W = s.neu ? a + b : a, q = Math.min(150 / a, 300 / W), x0 = 170 - W * q / 2, y0 = 10; if (s.neu) { g.rect(x0, y0, a * q, (a - b) * q, 'fill:' + COL.blue + ';fill-opacity:.6'); g.rect(x0 + a * q, y0, b * q, (a - b) * q, 'fill:' + COL.gold + ';fill-opacity:.8'); g.tx(170, y0 + (a - b) * q + 16, 'a + b = ' + (a + b), 11, 'middle', 'var(--text)', 700); }
+    else { g.rect(x0, y0, a * q, (a - b) * q, 'fill:' + COL.blue + ';fill-opacity:.6'); g.rect(x0, y0 + (a - b) * q, (a - b) * q, b * q, 'fill:' + COL.gold + ';fill-opacity:.8'); g.rect(x0 + (a - b) * q, y0 + (a - b) * q, b * q, b * q, 'fill:none;stroke:var(--muted);stroke-dasharray:4 3'); } if (s.hide) g.tx(300, 90, '?', 26, 'middle', COL.red, 700);
+  },
+  build(s, k) {
+    k.box(2.5, 0.04, 1.5, 0xd9cfbd, 0, -0.02, 0);
+    if (!L(s)) { for (let n = 1; n <= 40; n++) { const i = (n - 1) % 8, j = Math.floor((n - 1) / 8), x = -0.77 + i * 0.22, z = -0.42 + j * 0.215, w = wege(n); if (n > s.bis || s.hide) { k.box(0.17, 0.01, 0.17, 0xc9bda6, x, 0.005, z); k.text(n, x, 0.012, z, 0.1, { color: '#555555' }); continue; } const h = w ? w * 0.1 : 0.02; k.box(0.17, h, 0.17, w ? (n % 2 ? 0x4f8fd0 : 0x2e8a6e) : 0xc44832, x, h / 2, z); k.text(n, x, h + 0.003, z, 0.11); } return null; }
+    const { a, b } = s, W = s.neu ? a + b : a, q = Math.min(1.25 / a, 2.3 / W, 0.22), x0 = -W * q / 2, z0 = -0.62, F = (x, z, l, h, f) => { if (l <= 0 || h <= 0) return; k.box(l * q - 0.005, 0.06, h * q - 0.005, f, x0 + (x + l / 2) * q, 0.03, z0 + (z + h / 2) * q); if (q > 0.045) { for (let i = 1; i < l; i++) k.box(0.004, 0.002, h * q - 0.008, 0x222222, x0 + (x + i) * q, 0.061, z0 + (z + h / 2) * q); for (let i = 1; i < h; i++) k.box(l * q - 0.008, 0.002, 0.004, 0x222222, x0 + (x + l / 2) * q, 0.061, z0 + (z + i) * q); } };
+    F(0, 0, a, a - b, 0x4f8fd0); if (s.neu) F(a, 0, b, a - b, 0xe0b040); else { F(0, a - b, a - b, b, 0xe0b040); if (b) k.box(b * q - 0.005, 0.012, b * q - 0.005, k.glass(0x8a8f94, 0.3), x0 + (a - b / 2) * q, 0.006, z0 + (a - b / 2) * q); }
+    if (s.hide) { k.label(V(0, 0.1, 0), '?'); return null; } if (s.neu) { k.label(V(0, 0.07, z0 + (a - b) * q + 0.05), a + b); k.label(V(x0 - 0.06, 0.07, z0 + (a - b) * q / 2), a - b); } else { k.label(V(x0 + a * q / 2, 0.07, z0 - 0.02), a); if (b) k.label(V(x0 + (a - b / 2) * q, 0.03, z0 + (a - b / 2) * q), b + '²'); } return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.winkel3d = makeSim({ modell });

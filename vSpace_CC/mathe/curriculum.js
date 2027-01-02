@@ -308,6 +308,10 @@
         ['B30', 'Dominosteine und Winkelsteine: vollständige Induktion', '多米诺与角块：数学归纳法', 'Dominoes and corner pieces: induction', { status: 'ready', deep: true }],
         ['B31', 'Das kürzeste Rohrnetz: Nimm das Extreme', '最短的管线：抓住极端情形', 'The shortest pipes: take the extreme case', { status: 'ready', deep: true }],
         ['B32', 'Das Schiebepuzzle: lösbar oder nie?', '滑块拼图：能解开还是永远不能？', 'The sliding puzzle: solvable or never?', { status: 'ready', deep: true }],
+        ['B33', 'Köpfe und Beine: drei Unbekannte', '头和脚：三个未知数', 'Heads and legs: three unknowns', { status: 'ready', deep: true, pre: ['F-B05'] }],
+        ['B34', 'Eine Ziffer rutscht hinein', '插进一个数字', 'A digit slips in', { status: 'ready', deep: true, pre: ['I-B04'] }],
+        ['B35', 'Drei Ziffern, sechs Zahlen und die 222', '三个数字、六个数和 222', 'Three digits, six numbers and the 222', { status: 'ready', deep: true }],
+        ['B36', 'Wie viele Zahlen gibt es? Stelle für Stelle', '这样的数有几个？一位一位地数', 'How many numbers are there? Place by place', { status: 'ready', deep: true }],
         ['C01', 'Die größte Fliese: Euklids Verfahren', '最大的瓷砖：辗转相除法', 'The largest tile: Euclid’s method', { status: 'ready', deep: true, pre: ['MK-B10'] }],
         ['C02', 'Messen mit zwei Krügen', '用两个水壶量水', 'Measuring with two jugs', { status: 'ready', deep: true, pre: ['MK-C01'] }],
         ['C03', 'Mit wie wenigen Würfeln geht es?', '最少要几个方块？', 'How few cubes are enough?', { status: 'ready', deep: true, pre: ['MK-B20'] }],
@@ -323,7 +327,11 @@
         ['C13', 'Pythagoreische Zahlentripel', '勾股数：整数边的直角三角形', 'Pythagorean triples', { status: 'ready', deep: true, pre: ['G-C13'] }],
         ['C14', 'Zwei Reste zugleich: der chinesische Restsatz', '同时知道两个余数：中国剩余定理', 'Two remainders at once: the Chinese remainder theorem', { status: 'ready', deep: true, pre: ['MK-B12'] }],
         ['C15', 'Summen aus zwei Quadraten: Was ein Rest verrät', '两个平方数之和：余数透露了什么', 'Sums of two squares: what a remainder reveals', { status: 'ready', deep: true, pre: ['MK-B12'] }],
-        ['C16', 'Die Mittelungleichung: Gleich ist am besten', '均值不等式：相等时最好', 'The mean inequality: equal is best', { status: 'ready', deep: true, pre: ['G-C24'] }]
+        ['C16', 'Die Mittelungleichung: Gleich ist am besten', '均值不等式：相等时最好', 'The mean inequality: equal is best', { status: 'ready', deep: true, pre: ['G-C24'] }],
+        ['C17', 'Eine Ecke ergänzen: aus Summen wird ein Produkt', '补一个角：把和变成乘积', 'Adding a corner: sums become a product', { status: 'ready', deep: true, pre: ['I-B01'] }],
+        ['C18', 'Die Quersumme als Maßstab', '数字和当尺子', 'The digit sum as a ruler', { status: 'ready', deep: true, pre: ['MK-B11'] }],
+        ['C19', 'Der Unterschied zweier Quadrate', '两个平方数的差', 'The difference of two squares', { status: 'ready', deep: true, pre: ['I-B01'] }],
+        ['C20', 'Wie viele Nullen hat 30!?', '30! 末尾有几个零？', 'How many zeros does 30! have?', { status: 'ready', deep: true, pre: ['MK-B10'] }]
       ]
     }
   ]

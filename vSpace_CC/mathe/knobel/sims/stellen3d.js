@@ -1,0 +1,28 @@
+/* How many numbers are there? Counting place by place – lesson MK-B36, built on mathe/idee/sims/kit3d.js (ES module).
+   teil 'wuerfel': all three-digit numbers as a block 9 · 10 · 10 (hundreds upwards, tens to the right, ones to the front); filter f: 'alle' | 'versch' (three different digits) | 'ohne' (no 7) | 'mit' (at least one 7) | 'gerade' (even and different digits) | 'steigend' (digits increase); h = 0 whole block, 1 … 9 only this hundred
+   teil 'platz': numbers with n places, filter p: 'alle' | 'versch' | 'ungerade': choices per place as towers, product
+   seen 'f:<f>' (whole block) · 'h:<f>:<h>' · 'p:<p>:<n>'. Registers window.Sims.stellen3d(init). */
+import { T, L3, V, COL, THREE, fill, sg, nz, makeSim } from '../../idee/sims/kit3d.js';
+const ja = { alle: () => true, versch: (a, b, c) => a !== b && b !== c && a !== c, ohne: (a, b, c) => a !== 7 && b !== 7 && c !== 7, mit: (a, b, c) => a === 7 || b === 7 || c === 7, gerade: (a, b, c) => a !== b && b !== c && a !== c && c % 2 === 0, steigend: (a, b, c) => a < b && b < c };
+const zaehl = (f, h) => { let n = 0; for (let a = 1; a < 10; a++) if (!h || a === h) for (let b = 0; b < 10; b++) for (let c = 0; c < 10; c++) if (ja[f](a, b, c)) n++; return n; };
+const wahl = s => Array.from({ length: s.n }, (_, i) => (s.p === 'versch' ? (i ? 10 - i : 9) : i === s.n - 1 && s.p === 'ungerade' ? 5 : i ? 10 : 9)), prod = s => wahl(s).reduce((a, b) => a * b, 1), w = s => s.teil === 'wuerfel';
+const FF = [['alle', L3('alle', '全部', 'all')], ['versch', L3('drei verschiedene Ziffern', '三个数字互不相同', 'three different digits')], ['ohne', L3('keine 7', '没有 7', 'no 7')], ['mit', L3('mindestens eine 7', '至少有一个 7', 'at least one 7')], ['gerade', L3('verschieden und gerade', '互不相同且为偶数', 'different and even')], ['steigend', L3('Ziffern steigen', '数字递增', 'digits increase')]];
+const modell = {
+  cam: [V(1.15, 1.45, 1.9), V(0, 0.42, 0)], init: { teil: 'wuerfel', f: 'alle', h: 0, n: 3, p: 'alle' }, schem: s => (w(s) ? L3('Alle dreistelligen Zahlen von 100 bis 999', '从 100 到 999 的所有三位数', 'All three-digit numbers from 100 to 999') : L3('Auswahl an jeder Stelle', '每一位的选择', 'Choices at every place')),
+  ctl: { f: { t: 'seg', label: L3('Welche Zahlen?', '哪些数？', 'Which numbers?'), opts: FF, vis: w, many: true }, h: { t: 'sl', min: 0, max: 9, step: 1, label: L3('Hunderterziffer (0 = alle)', '百位数字（0 = 全部）', 'hundreds digit (0 = all)'), vis: w }, p: { t: 'seg', label: L3('Welche Zahlen?', '哪些数？', 'Which numbers?'), opts: [['alle', L3('alle', '全部', 'all')], ['versch', L3('verschiedene Ziffern', '数字互不相同', 'different digits')], ['ungerade', L3('ungerade', '奇数', 'odd')]], vis: s => !w(s) }, n: { t: 'sl', min: 1, max: 6, step: 1, label: L3('Stellen', '位数', 'places'), vis: s => !w(s) } },
+  see: s => (s.hide ? [] : w(s) ? [s.h ? 'h:' + s.f + ':' + s.h : 'f:' + s.f] : ['p:' + s.p + ':' + s.n]),
+  ro(s) { if (w(s)) return fill(s.h ? L3('{n} Zahlen mit der Hunderterziffer {h}', '百位是 {h} 的有 {n} 个', '{n} numbers with the hundreds digit {h}') : L3('{n} Zahlen', '{n} 个数', '{n} numbers'), { n: zaehl(s.f, s.h), h: s.h }); return wahl(s).join(' · ') + ' = ' + nz(prod(s)); },
+  draw(s, g) {
+    if (w(s)) { const h = s.h || 1; g.tx(170, 14, fill(L3('Schicht {h}00 bis {h}99', '{h}00 到 {h}99 这一层', 'layer {h}00 to {h}99'), { h }), 10); for (let b = 0; b < 10; b++) for (let c = 0; c < 10; c++) { const an = !s.hide && ja[s.f](h, b, c), x = 45 + b * 25, y = 22 + c * 15; g.rect(x, y, 23.5, 13.5, 'fill:' + (an ? COL.blue : 'var(--line)') + ';fill-opacity:' + (an ? 0.75 : 0.35)); g.tx(x + 12, y + 10, '' + h + b + c, 8, 'middle', an ? '#fff' : 'var(--muted)', 600); } return; }
+    const L = wahl(s), d = 300 / s.n; L.forEach((v, i) => { const x = 20 + i * d + d / 2; g.rect(x - 20, 50, 40, 46, 'rx:5;fill:' + COL.blue + ';fill-opacity:.15;stroke:' + COL.blue); g.tx(x, 81, s.hide ? '?' : v, 20, 'middle', COL.blue, 700); if (i) g.tx(20 + i * d, 79, '·', 20); }); g.tx(170, 136, s.hide ? '?' : '= ' + nz(prod(s)), 20, 'middle', 'var(--text)', 700);
+  },
+  build(s, k) {
+    if (!w(s)) { k.box(2.6, 0.05, 1.1, 0xd9cfbd, 0, -0.025, 0); const L = wahl(s), d = Math.min(0.42, 2.2 / s.n); L.forEach((v, i) => { const x = (i - (s.n - 1) / 2) * d, ung = s.p === 'ungerade' && i === s.n - 1; for (let j = 0; j < (s.hide ? 0 : v); j++) { const t = ung ? 2 * j + 1 : i ? j : j + 1; k.box(0.17, 0.075, 0.17, i ? 0x4f8fd0 : 0xe0a030, x, 0.04 + j * 0.082, 0); if (s.p !== 'versch') k.text(t, x, 0.04 + j * 0.082, 0.087, 0.07, { up: true }); } k.label(V(x, 0.06 + (s.hide ? 0 : v) * 0.082, 0), s.hide ? '?' : v); }); return null; }
+    k.box(1.6, 0.04, 1.6, 0xd9cfbd, 0, -0.04, 0); const d = 0.088, G = new THREE.BoxGeometry(d * 0.86, d * 0.86, d * 0.86), M = new THREE.Matrix4(), A = [], B = [];
+    for (let a = 1; a < 10; a++) for (let b = 0; b < 10; b++) for (let c = 0; c < 10; c++) { const weg = s.h && a !== s.h, an = !s.hide && !weg && ja[s.f](a, b, c); if (!an && (weg || s.hide && a > 1 && b < 9 && c < 9 && a < 9)) continue; (an ? A : B).push([(b - 4.5) * d, 0.03 + (a - 0.5) * d, (c - 4.5) * d]); }
+    const I = (L, m, sh) => { if (!L.length) return; const im = new THREE.InstancedMesh(G, m, L.length); L.forEach((p, i) => { M.setPosition(...p); im.setMatrixAt(i, M); }); im.castShadow = sh; k.dyn.add(im); }; I(A, k.mat(0x2f6fae), true); I(B, k.glass(0x8a8f94, s.hide ? 0.25 : 0.07), false);
+    k.label(V(-0.56, 0.45, 0.44), T(L3('Hunderter ↑', '百位 ↑', 'hundreds ↑'))); k.label(V(0, 0, 0.58), T(L3('Zehner →', '十位 →', 'tens →'))); k.label(V(0.6, 0, 0.1), T(L3('Einer ↙', '个位 ↙', 'ones ↙'))); if (s.hide) k.label(V(0, 0.9, 0), '?'); return null;
+  }
+};
+window.Sims = window.Sims || {};
+window.Sims.stellen3d = makeSim({ modell });
